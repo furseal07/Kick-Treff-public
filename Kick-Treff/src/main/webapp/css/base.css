@@ -1,0 +1,101 @@
+@charset "UTF-8";
+/* ══════════════════════════════════════════════════════════════
+   KICK-TREFF · 01-base.css
+   디자인 토큰(CSS 변수) + 전역 리셋
+   ─ 모든 페이지에서 첫 번째로 import
+   ─ 컬러/폰트/간격은 반드시 여기 변수로만 사용 (하드코딩 금지)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 디자인 토큰 ─────────────────────────────────────────── */
+:root {
+  /* Core Colors */
+  --bs-black:     #000000;
+  --bs-black-90:  #111111;
+  --bs-black-80:  #1A1A1A;
+  --bs-black-60:  #2E2E2E;
+  --bs-black-40:  #484848;
+  --bs-lime:      #C9FF00;
+  --bs-lime-dim:  #A8D600;
+  --bs-white:     #FFFFFF;
+  --bs-off-white: #F5F5F0;
+
+  /* Grays */
+  --bs-gray-80:   #888888;
+  --bs-gray-60:   #AAAAAA;
+  --bs-gray-20:   #D8D8D8;
+  --bs-gray-10:   #EFEFEF;
+
+  /* Semantic (상태/알림) */
+  --bs-red:       #FF3333;
+  --bs-red-bg:    #2A0000;
+  --bs-amber:     #FFB800;
+  --bs-amber-bg:  #2A1E00;
+  --bs-green:     #00CC44;
+  --bs-green-bg:  #001A0D;
+  --bs-blue:      #3B9EFF;
+  --bs-blue-bg:   #001830;
+
+  /* Page Surfaces */
+  --bs-page:      #0D0D0D;
+  --bs-surface:   #111111;
+  --bs-surface-2: #1A1A1A;
+  --bs-border:    #2E2E2E;
+  --bs-border-hi: #484848;
+
+  /* Tier Colors (USR-RANK / 티어 시스템) */
+  --tier-bronze:   #cd7f32;
+  --tier-silver:   #C0C0C0;
+  --tier-gold:     #FFD700;
+  --tier-platinum: #00CED1;
+  --tier-diamond:  var(--bs-lime);
+
+  /* Typography Stacks */
+  --bs-font-display: 'Anton', 'Arial Black', 'Impact', sans-serif;
+  --bs-font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --bs-font-body:    'DM Sans', 'Pretendard', -apple-system, sans-serif;
+  --bs-font-mono:    'DM Mono', 'Courier New', monospace;
+}
+
+/* ── 전역 리셋 ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bs-black);
+  color: var(--bs-white);
+  font-family: var(--bs-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; }
+input, select, textarea { font-family: inherit; border-radius: 0; }
+
+/* 한글 입력 시 줄바꿈 방지 */
+body, button, input, select, textarea {
+  word-break: keep-all;
+}
+
+/* ── 유틸리티(자주 쓰는 헬퍼) ──────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+.flex-row  { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }

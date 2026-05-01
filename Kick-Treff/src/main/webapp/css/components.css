@@ -1,0 +1,703 @@
+@charset "UTF-8";
+/* ══════════════════════════════════════════════════════════════
+   KICK-TREFF · 03-components.css
+   재사용 컴포넌트: 버튼·폼·배지·카드·알림·테이블·스탯·페이저
+   ──
+   📌 네이밍 규칙
+   ─ 공통 컴포넌트는 모두 .bs- prefix (Bold Street)
+   ─ 도메인 카드는 .match-card / .team-card / .user-card
+   ─ 페이지 고유 스타일은 prefix 붙여서 pages/ 폴더에 분리
+      (예: .auth-, .match-list-, .team-detail-)
+   ══════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════════════════
+   1. BUTTONS (.bs-btn)
+   ══════════════════════════════════════════════════════════════ */
+.bs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--bs-font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.1s;
+  white-space: nowrap;
+  background: transparent;
+  color: inherit;
+}
+
+/* Size */
+.bs-btn-xs { font-size: 10px; padding: 5px 12px;  letter-spacing: 1px; }
+.bs-btn-sm { font-size: 11px; padding: 8px 16px; }
+.bs-btn-md { font-size: 13px; padding: 11px 22px; }
+.bs-btn-lg { font-size: 15px; padding: 14px 30px; }
+
+/* Variants */
+.bs-btn-primary { background: var(--bs-lime); color: var(--bs-black); }
+.bs-btn-primary:hover  { background: var(--bs-lime-dim); }
+.bs-btn-primary:active { transform: scale(0.98); }
+
+.bs-btn-invert { background: var(--bs-white); color: var(--bs-black); }
+.bs-btn-invert:hover { background: var(--bs-gray-10); }
+
+.bs-btn-outline-lime {
+  background: transparent;
+  color: var(--bs-lime);
+  border: 1.5px solid var(--bs-lime);
+}
+.bs-btn-outline-lime:hover { background: rgba(201,255,0,0.08); }
+
+.bs-btn-outline-white {
+  background: transparent;
+  color: var(--bs-white);
+  border: 1.5px solid var(--bs-border-hi);
+}
+.bs-btn-outline-white:hover { border-color: var(--bs-white); }
+
+.bs-btn-ghost {
+  background: var(--bs-black-80);
+  color: var(--bs-gray-60);
+  border: 1px solid var(--bs-border);
+}
+.bs-btn-ghost:hover { color: var(--bs-white); border-color: var(--bs-border-hi); }
+
+.bs-btn-danger { background: var(--bs-red); color: var(--bs-white); }
+
+.bs-btn:disabled,
+.bs-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   2. FORMS (.bs-input / .bs-select / .bs-textarea / .bs-label)
+   ══════════════════════════════════════════════════════════════ */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bs-label {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-gray-80);
+}
+.bs-label .req { color: var(--bs-lime); margin-left: 2px; }
+
+.bs-input,
+.bs-select,
+.bs-textarea {
+  font-family: var(--bs-font-body);
+  font-size: 14px;
+  color: var(--bs-white);
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.1s;
+  appearance: none;
+  border-radius: 0;
+}
+.bs-input::placeholder { color: var(--bs-black-40); }
+.bs-input:hover,
+.bs-select:hover,
+.bs-textarea:hover { border-color: var(--bs-border-hi); }
+.bs-input:focus,
+.bs-select:focus,
+.bs-textarea:focus { border-color: var(--bs-lime); }
+
+.bs-input.error,
+.bs-select.error { border-color: var(--bs-red); }
+.bs-input.success,
+.bs-select.success { border-color: var(--bs-green); }
+.bs-input:disabled,
+.bs-select:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.bs-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+.bs-textarea { resize: vertical; min-height: 88px; }
+
+.form-hint  { font-family: var(--bs-font-mono); font-size: 10px; color: var(--bs-black-40); }
+.form-error { font-family: var(--bs-font-mono); font-size: 10px; color: var(--bs-red); }
+.form-ok    { font-family: var(--bs-font-mono); font-size: 10px; color: var(--bs-green); }
+
+/* 포지션 선택 (GK/DF/MF/FW pill) */
+.pos-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.pos-pill {
+  padding: 7px 18px;
+  border: 1.5px solid var(--bs-border);
+  font-family: var(--bs-font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-gray-80);
+  cursor: pointer;
+  transition: all 0.1s;
+  background: transparent;
+  user-select: none;
+}
+.pos-pill:hover { border-color: var(--bs-border-hi); color: var(--bs-white); }
+.pos-pill.selected {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   3. BADGES & STATUS
+   ══════════════════════════════════════════════════════════════ */
+.bs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+}
+
+.bs-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* 매치 상태 (RECRUITING / CONFIRMED / COMPLETED / CANCELED) */
+.badge-recruiting { background: var(--bs-blue-bg);  color: var(--bs-blue);    border: 1px solid rgba(59,158,255,.25); }
+.badge-recruiting .bs-dot { background: var(--bs-blue); }
+.badge-confirmed  { background: var(--bs-green-bg); color: var(--bs-green);   border: 1px solid rgba(0,204,68,.25); }
+.badge-confirmed .bs-dot  { background: var(--bs-green); }
+.badge-completed  { background: var(--bs-black-60); color: var(--bs-gray-60); border: 1px solid var(--bs-border); }
+.badge-completed .bs-dot  { background: var(--bs-gray-80); }
+.badge-canceled   { background: var(--bs-red-bg);   color: var(--bs-red);     border: 1px solid rgba(255,51,51,.25); }
+.badge-canceled .bs-dot   { background: var(--bs-red); }
+
+/* 계정 상태 (ACTIVE / SUSPENDED / DELETED) */
+.badge-active    { background: var(--bs-green-bg); color: var(--bs-green);    border: 1px solid rgba(0,204,68,.25); }
+.badge-suspended { background: var(--bs-amber-bg); color: var(--bs-amber);    border: 1px solid rgba(255,184,0,.25); }
+.badge-deleted   { background: var(--bs-black-60); color: var(--bs-gray-80);  border: 1px solid var(--bs-border); }
+
+/* 권한 배지 (USR / LDR / REF / ADM) */
+.role-badge {
+  display: inline-block;
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border: 1px solid;
+}
+.role-usr { color: var(--bs-gray-60); border-color: var(--bs-border); }
+.role-ldr { color: var(--bs-lime);    border-color: rgba(201,255,0,.35); background: rgba(201,255,0,.06); }
+.role-ref { color: var(--bs-blue);    border-color: rgba(59,158,255,.35); }
+.role-adm { color: var(--bs-red);     border-color: rgba(255,51,51,.35); }
+
+/* 티어 배지 (UNRANKED / BRONZE / SILVER / GOLD / PLATINUM / DIAMOND) */
+.tier-badge {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border: 1px solid;
+  display: inline-block;
+}
+.tier-unranked { color: var(--bs-gray-80);   border-color: var(--bs-border); }
+.tier-bronze   { color: var(--tier-bronze);   border-color: rgba(205,127,50,.4);  background: rgba(205,127,50,.06); }
+.tier-silver   { color: var(--tier-silver);   border-color: rgba(192,192,192,.4); background: rgba(192,192,192,.06); }
+.tier-gold     { color: var(--tier-gold);     border-color: rgba(255,215,0,.4);   background: rgba(255,215,0,.06); }
+.tier-platinum { color: var(--tier-platinum); border-color: rgba(0,206,209,.4);   background: rgba(0,206,209,.06); }
+.tier-diamond  { color: var(--tier-diamond);  border-color: rgba(201,255,0,.4);   background: rgba(201,255,0,.06); }
+
+
+/* ══════════════════════════════════════════════════════════════
+   4. CARDS (Match / Team / User)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 매치 카드 ─────────────────────────────────────────── */
+.match-card {
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  overflow: hidden;
+  transition: border-color 0.1s;
+}
+.match-card:hover { border-color: var(--bs-border-hi); }
+
+.match-card-header {
+  background: var(--bs-black-80);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.match-sport-label {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-gray-80);
+}
+
+.match-card-body { padding: 16px; }
+
+.match-teams {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.match-team { text-align: center; }
+
+.match-team-icon {
+  width: 40px; height: 40px;
+  margin: 0 auto 6px;
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.match-team-name {
+  font-family: var(--bs-font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .5px;
+  color: var(--bs-white);
+  text-transform: uppercase;
+}
+
+.match-vs {
+  font-family: var(--bs-font-display);
+  font-size: 20px;
+  color: var(--bs-black-40);
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.match-score {
+  font-family: var(--bs-font-display);
+  font-size: 36px;
+  color: var(--bs-white);
+  text-align: center;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+.match-score .s { color: var(--bs-lime); }
+
+.match-meta {
+  display: flex;
+  gap: 16px;
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-gray-80);
+  border-top: 1px solid var(--bs-border);
+  padding-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── 팀 카드 ────────────────────────────────────────────── */
+.team-card {
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  transition: border-color 0.1s;
+}
+.team-card:hover { border-color: var(--bs-border-hi); }
+
+.team-card-head {
+  background: var(--bs-black-80);
+  border-bottom: 1px solid var(--bs-border);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.team-logo {
+  width: 44px; height: 44px;
+  background: var(--bs-black-60);
+  border: 1px solid var(--bs-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.team-name {
+  font-family: var(--bs-font-display);
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  line-height: 1;
+}
+.team-region {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-gray-80);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.team-card-body { padding: 14px 16px; }
+
+.team-record {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--bs-border);
+}
+
+.record-item {
+  padding: 10px;
+  text-align: center;
+  border-right: 1px solid var(--bs-border);
+}
+.record-item:last-child { border-right: none; }
+
+.record-val {
+  font-family: var(--bs-font-display);
+  font-size: 28px;
+  line-height: 1;
+}
+.rv-w { color: var(--bs-lime); }
+.rv-d { color: var(--bs-gray-80); }
+.rv-l { color: var(--bs-red); }
+
+.record-label {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-black-40);
+  margin-top: 2px;
+}
+
+/* ── 사용자 카드 (프로필) ──────────────────────────────────── */
+.user-card {
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  overflow: hidden;
+}
+
+.user-card-head {
+  background: var(--bs-black-80);
+  border-bottom: 3px solid var(--bs-lime);
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.user-avatar {
+  width: 52px; height: 52px;
+  background: var(--bs-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--bs-font-display);
+  font-size: 24px;
+  color: var(--bs-black);
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-family: var(--bs-font-display);
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.user-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.user-card-body { padding: 14px 16px; }
+
+.user-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--bs-border);
+  border: 1px solid var(--bs-border);
+}
+
+.user-stat {
+  background: var(--bs-black-90);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.user-stat-val {
+  font-family: var(--bs-font-display);
+  font-size: 24px;
+  color: var(--bs-white);
+  line-height: 1;
+}
+
+.user-stat-label {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-black-40);
+  margin-top: 3px;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   5. ALERTS & TOASTS
+   ══════════════════════════════════════════════════════════════ */
+.bs-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid;
+  border-left: 3px solid;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.bs-alert-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+.bs-alert-title {
+  font-family: var(--bs-font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.bs-alert-info    { background: var(--bs-blue-bg);  border-color: rgba(59,158,255,.2); border-left-color: var(--bs-blue);  color: var(--bs-blue); }
+.bs-alert-success { background: var(--bs-green-bg); border-color: rgba(0,204,68,.2);   border-left-color: var(--bs-green); color: var(--bs-green); }
+.bs-alert-warning { background: var(--bs-amber-bg); border-color: rgba(255,184,0,.2);  border-left-color: var(--bs-amber); color: var(--bs-amber); }
+.bs-alert-danger  { background: var(--bs-red-bg);   border-color: rgba(255,51,51,.2);  border-left-color: var(--bs-red);   color: var(--bs-red); }
+
+/* 토스트 (우측 하단 알림) */
+.bs-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid var(--bs-border-hi);
+  background: var(--bs-black-80);
+  font-size: 13px;
+  color: var(--bs-white);
+  font-family: var(--bs-font-body);
+  font-weight: 500;
+  max-width: 340px;
+}
+.bs-toast-icon  { font-size: 14px; flex-shrink: 0; }
+.bs-toast-close { margin-left: auto; color: var(--bs-gray-80); cursor: pointer; font-size: 14px; background: transparent; border: 0; }
+
+/* 빈 상태 (요구사항: "OO이 없습니다" 메시지 다수) */
+.bs-empty {
+  text-align: center;
+  padding: 64px 24px;
+  border: 1px dashed var(--bs-border);
+  background: var(--bs-black-90);
+}
+.bs-empty-icon { font-size: 32px; opacity: 0.3; margin-bottom: 12px; }
+.bs-empty-msg {
+  font-family: var(--bs-font-mono);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-gray-80);
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   6. TABLE (.bs-table) - 랭킹/관리자 목록 등
+   ══════════════════════════════════════════════════════════════ */
+.bs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.bs-table thead { border-bottom: 2px solid var(--bs-lime); }
+
+.bs-table th {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-gray-80);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 400;
+  background: var(--bs-black-90);
+}
+
+.bs-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--bs-border);
+  color: var(--bs-gray-60);
+  vertical-align: middle;
+}
+
+.bs-table tr:hover td { background: var(--bs-black-80); }
+
+.rank-num {
+  font-family: var(--bs-font-display);
+  font-size: 22px;
+  color: var(--bs-black-40);
+}
+.rank-num.top { color: var(--bs-lime); }
+
+
+/* ══════════════════════════════════════════════════════════════
+   7. STATS (4분할 통계 카드)
+   ══════════════════════════════════════════════════════════════ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--bs-border);
+  border: 1px solid var(--bs-border);
+}
+
+.stat-card {
+  background: var(--bs-black-90);
+  padding: 16px;
+}
+
+.stat-label {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-black-40);
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-family: var(--bs-font-display);
+  font-size: 40px;
+  color: var(--bs-white);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.stat-value.lime  { color: var(--bs-lime); }
+.stat-value.red   { color: var(--bs-red); }
+.stat-value.blue  { color: var(--bs-blue); }
+.stat-value.amber { color: var(--bs-amber); }
+
+.stat-sub {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-black-40);
+  margin-top: 6px;
+}
+.stat-sub .up { color: var(--bs-lime); }
+
+
+/* ══════════════════════════════════════════════════════════════
+   8. PAGINATION (요구사항: 페이징 20건)
+   ══════════════════════════════════════════════════════════════ */
+.bs-pager {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  margin: 32px 0;
+}
+
+.bs-page-btn {
+  min-width: 34px;
+  height: 34px;
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.1s;
+}
+.bs-page-btn:hover { border-color: var(--bs-border-hi); color: var(--bs-white); }
+.bs-page-btn.active {
+  background: var(--bs-lime);
+  color: var(--bs-black);
+  border-color: var(--bs-lime);
+  font-weight: 700;
+}
+.bs-page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+
+/* ══════════════════════════════════════════════════════════════
+   9. TABS (페이지 내 탭 네비게이션)
+   ══════════════════════════════════════════════════════════════ */
+.bs-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.bs-tab {
+  padding: 10px 20px;
+  font-family: var(--bs-font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-black-40);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.1s;
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+}
+.bs-tab:hover { color: var(--bs-white); }
+.bs-tab.active { color: var(--bs-lime); border-bottom-color: var(--bs-lime); }
