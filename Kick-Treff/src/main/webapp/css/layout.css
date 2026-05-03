@@ -1,7 +1,11 @@
 @charset "UTF-8";
 /* ══════════════════════════════════════════════════════════════
-   KICK-TREFF · 02-layout.css
-   전역 레이아웃: 네비바, 티커, 페이지 헤더/섹션, 푸터, 메인 셸
+   KICK-TREFF · layout.css (v2)
+   네비, 티커, shell(사이드바+main), 페이지 헤더, 푸터
+
+   📌 너비 정책:
+   ─ 일반 페이지: max-width 1280px
+   ─ 사이드바 페이지: max-width 1920px (사이드바 280 + main)
    ══════════════════════════════════════════════════════════════ */
 
 /* ── 메인 셸 ────────────────────────────────────────────── */
@@ -12,6 +16,7 @@
   flex-direction: column;
 }
 
+/* 일반 main */
 .kt-main {
   flex: 1;
   width: 100%;
@@ -19,13 +24,31 @@
   margin: 0 auto;
   padding: 32px 24px 64px;
 }
+.kt-main--narrow { max-width: 720px; }
 
-.kt-main--narrow {
-  max-width: 720px;
+/* 사이드바 shell */
+.kt-shell {
+  flex: 1;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: calc(100vh - 56px);
+  background: var(--bs-page);
+}
+.kt-shell-main {
+  padding: 28px 40px 60px;
+  background: var(--bs-page);
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  .kt-shell { grid-template-columns: 1fr; }
+  .kt-shell-main { padding: 20px 16px 48px; }
 }
 
 /* ══════════════════════════════════════════════════════════════
-   상단 네비게이션 바
+   네비바
    ══════════════════════════════════════════════════════════════ */
 .bs-navbar {
   background: var(--bs-black);
@@ -37,7 +60,6 @@
   top: 0;
   z-index: 100;
 }
-
 .bs-nav-logo {
   display: flex;
   align-items: center;
@@ -45,7 +67,6 @@
   border-right: 1px solid var(--bs-border);
   flex-shrink: 0;
 }
-
 .bs-nav-wordmark {
   font-family: var(--bs-font-display);
   font-size: 22px;
@@ -55,12 +76,7 @@
   line-height: 1;
 }
 .bs-nav-wordmark .lime { color: var(--bs-lime); }
-
-.bs-nav-links {
-  display: flex;
-  flex: 1;
-}
-
+.bs-nav-links { display: flex; flex: 1; }
 .bs-nav-link {
   display: flex;
   align-items: center;
@@ -75,13 +91,13 @@
   cursor: pointer;
   transition: color 0.1s;
   white-space: nowrap;
+  text-decoration: none;
 }
 .bs-nav-link:hover { color: var(--bs-white); }
 .bs-nav-link.active {
   color: var(--bs-white);
   border-bottom-color: var(--bs-lime);
 }
-
 .bs-nav-right {
   display: flex;
   align-items: center;
@@ -89,7 +105,6 @@
   padding: 0 20px;
   border-left: 1px solid var(--bs-border);
 }
-
 .bs-nav-notif {
   width: 32px;
   height: 32px;
@@ -103,9 +118,9 @@
   font-size: 14px;
   transition: border-color 0.1s;
   background: transparent;
+  text-decoration: none;
 }
 .bs-nav-notif:hover { border-color: var(--bs-border-hi); color: var(--bs-white); }
-
 .notif-badge {
   position: absolute;
   top: 4px; right: 4px;
@@ -113,7 +128,6 @@
   background: var(--bs-lime);
   border-radius: 50%;
 }
-
 .bs-nav-avatar {
   width: 32px;
   height: 32px;
@@ -126,10 +140,112 @@
   font-size: 13px;
   color: var(--bs-black);
   cursor: pointer;
+  text-decoration: none;
 }
 
 /* ══════════════════════════════════════════════════════════════
-   티커 (이번주 MOM, 명예회원, MATCH 결과 흐르는 띠)
+   사이드바
+   ══════════════════════════════════════════════════════════════ */
+.kt-sidebar {
+  background: var(--bs-black-90);
+  border-right: 1px solid var(--bs-border);
+  padding: 20px 0 40px;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  align-self: start;
+}
+.kt-sidebar::-webkit-scrollbar { width: 3px; }
+.kt-sidebar::-webkit-scrollbar-thumb { background: var(--bs-border); }
+@media (max-width: 960px) {
+  .kt-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--bs-border);
+  }
+}
+
+.sb-section { padding: 16px 0 4px; }
+.sb-section:first-child { padding-top: 8px; }
+
+.sb-group-title {
+  font-family: var(--bs-font-display);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  padding: 4px 24px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb-group-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--bs-border);
+  margin-left: 6px;
+}
+
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 24px 8px 32px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all 0.12s;
+  color: var(--bs-gray-80);
+  font-size: 13px;
+  text-decoration: none;
+}
+.sb-item:hover {
+  background: rgba(255,255,255,0.03);
+  color: var(--bs-white);
+  border-left-color: var(--bs-border-hi);
+}
+.sb-item.on {
+  color: var(--bs-lime);
+  border-left-color: var(--bs-lime);
+  background: rgba(201,255,0,0.05);
+}
+
+.sb-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--bs-border-hi);
+  flex-shrink: 0;
+  transition: background 0.12s;
+}
+.sb-item:hover .sb-dot { background: var(--bs-gray-60); }
+.sb-item.on .sb-dot { background: var(--bs-lime); }
+
+.sb-badge {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  background: rgba(201,255,0,0.1);
+  border: 1px solid rgba(201,255,0,0.25);
+  color: var(--bs-lime);
+  padding: 1px 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.sb-badge.red {
+  background: rgba(255,51,51,0.1);
+  border-color: rgba(255,51,51,0.25);
+  color: var(--bs-red);
+}
+
+.sb-divider {
+  height: 1px;
+  background: var(--bs-border);
+  margin: 8px 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   티커
    ══════════════════════════════════════════════════════════════ */
 .bs-ticker {
   border-top: 1px solid var(--bs-lime);
@@ -139,13 +255,11 @@
   overflow: hidden;
   white-space: nowrap;
 }
-
 .bs-ticker-inner {
   display: inline-flex;
   gap: 32px;
   animation: kt-ticker 20s linear infinite;
 }
-
 .bs-ticker-item {
   font-family: var(--bs-font-heading);
   font-weight: 800;
@@ -155,7 +269,6 @@
   color: var(--bs-black);
   white-space: nowrap;
 }
-
 .bs-ticker-dot {
   width: 4px; height: 4px;
   background: var(--bs-black);
@@ -164,21 +277,19 @@
   display: inline-block;
   vertical-align: middle;
 }
-
 @keyframes kt-ticker {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
 /* ══════════════════════════════════════════════════════════════
-   페이지 헤더 (각 페이지 상단의 큰 제목 영역)
+   페이지 헤더
    ══════════════════════════════════════════════════════════════ */
 .pg-header {
-  margin-bottom: 48px;
-  padding-bottom: 32px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--bs-border);
 }
-
 .pg-eyebrow {
   font-family: var(--bs-font-mono);
   font-size: 10px;
@@ -197,7 +308,6 @@
   height: 1px;
   background: var(--bs-lime);
 }
-
 .pg-title {
   font-family: var(--bs-font-display);
   font-size: 56px;
@@ -212,7 +322,6 @@
   padding: 0 6px;
   display: inline-block;
 }
-
 .pg-desc {
   font-size: 14px;
   color: var(--bs-gray-60);
@@ -221,11 +330,7 @@
   margin-top: 20px;
 }
 
-/* ── 섹션 헤더 ───────────────────────────────────────────── */
-.section {
-  margin-bottom: 64px;
-}
-
+.section { margin-bottom: 64px; }
 .section-header {
   display: flex;
   align-items: baseline;
@@ -234,14 +339,12 @@
   padding-bottom: 14px;
   border-bottom: 1px solid var(--bs-border);
 }
-
 .section-num {
   font-family: var(--bs-font-mono);
   font-size: 10px;
   color: var(--bs-lime);
   letter-spacing: 1px;
 }
-
 .section-title {
   font-family: var(--bs-font-display);
   font-size: 28px;
@@ -249,7 +352,6 @@
   text-transform: uppercase;
   color: var(--bs-white);
 }
-
 .sub-title {
   font-family: var(--bs-font-mono);
   font-size: 10px;
@@ -259,8 +361,6 @@
   margin-bottom: 14px;
   margin-top: 28px;
 }
-
-/* ── 디바이더 ────────────────────────────────────────────── */
 .bs-divider {
   height: 1px;
   background: var(--bs-border);
@@ -277,9 +377,8 @@
   padding: 32px 24px 24px;
   margin-top: auto;
 }
-
 .bs-footer-inner {
-  max-width: 1280px;
+  max-width: 1920px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -287,7 +386,6 @@
   flex-wrap: wrap;
   gap: 24px;
 }
-
 .bs-footer-brand {
   font-family: var(--bs-font-display);
   font-size: 18px;
@@ -296,7 +394,6 @@
   text-transform: uppercase;
 }
 .bs-footer-brand .lime { color: var(--bs-lime); }
-
 .bs-footer-tagline {
   font-family: var(--bs-font-mono);
   font-size: 10px;
@@ -305,13 +402,11 @@
   color: var(--bs-black-40);
   margin-top: 6px;
 }
-
 .bs-footer-links {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
 }
-
 .bs-footer-link {
   font-family: var(--bs-font-mono);
   font-size: 11px;
@@ -319,9 +414,9 @@
   text-transform: uppercase;
   color: var(--bs-gray-80);
   cursor: pointer;
+  text-decoration: none;
 }
 .bs-footer-link:hover { color: var(--bs-white); }
-
 .bs-footer-copy {
   width: 100%;
   margin-top: 24px;
