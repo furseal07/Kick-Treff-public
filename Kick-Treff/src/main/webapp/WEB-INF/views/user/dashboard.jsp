@@ -295,7 +295,7 @@
           <div class="alarm-list">
             <c:forEach var="a" items="${dashboard.recentAlarms}">
               <div class="alarm-item">
-                <div class="alarm-dot ${a.new ? 'new' : 'old'}"></div>
+                <div class="alarm-dot ${a['new'] ? 'new' : 'old'}"></div>
                 <div class="alarm-content">
                   <div class="alarm-text">
                     <c:if test="${not empty a.emText}">
