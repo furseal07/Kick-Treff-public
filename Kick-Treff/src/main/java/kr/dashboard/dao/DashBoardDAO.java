@@ -34,13 +34,33 @@ public class DashBoardDAO {
     public DashBoardVO getDashboard(int userNum) throws Exception {
         DashBoardVO dashboard = new DashBoardVO();
 
-        // 1. 회원 정보 + 내 클럽
+        // 기본값
+        dashboard.setNickname("KICKER");
+        dashboard.setTierLabel("UNRANKED");
+        dashboard.setPrimaryPosition("미설정");
+        dashboard.setMyClub(null);
+
+        dashboard.setPlayedCount(0);
+        dashboard.setWinCount(0);
+        dashboard.setDrawCount(0);
+        dashboard.setLoseCount(0);
+        dashboard.setWinRate(0);
+        dashboard.setGoalCount(0);
+        dashboard.setAssistCount(0);
+        dashboard.setMomCount(0);
+
+        dashboard.setMannerScore(0);
+        dashboard.setPointBalance(0);
+        dashboard.setTierProgressNote("경기 데이터 연결 전입니다.");
+
+        dashboard.setMatches(new ArrayList<DashBoardVO.MatchItemVO>());
+        dashboard.setChats(new ArrayList<DashBoardVO.ChatItemVO>());
+        dashboard.setMyPosts(new ArrayList<DashBoardVO.MyPostVO>());
+        dashboard.setRecentAlarms(new ArrayList<DashBoardVO.AlarmVO>());
+
+        // DB 조회
         loadUserAndClub(userNum, dashboard);
-
-        // 2. 내가 쓴 게시글 (최근 5건)
         dashboard.setMyPosts(loadMyPosts(userNum));
-
-        // 3. 알림 (최근 4건)
         dashboard.setRecentAlarms(loadAlarms(userNum));
 
         return dashboard;
@@ -108,14 +128,17 @@ public class DashBoardDAO {
         Connection conn = null;
         PreparedStatement pstmt = null;
         ResultSet rs = null;
-        List<MyPostVO> list = new ArrayList<>();
+        List<MyPostVO> list = new ArrayList<MyPostVO>();
 
         try {
             conn = DBUtil.getConnection();
+
             String sql =
                 "SELECT * FROM ( " +
-                "  SELECT board_num, category, title, created_at " +
-                "    FROM post WHERE user_num = ? " +
+                "  SELECT board_num, club_num, category, title, created_at " +
+                "    FROM post " +
+                "   WHERE user_num = ? " +
+                "     AND category IN (1, 2, 3) " +
                 "   ORDER BY created_at DESC " +
                 ") WHERE ROWNUM <= 5";
 
@@ -125,22 +148,37 @@ public class DashBoardDAO {
 
             while (rs.next()) {
                 MyPostVO p = new MyPostVO();
+
                 p.setBoardNum(rs.getInt("board_num"));
-
-                // 카테고리 매핑 (1=자유, 2=공지, 3=팀)
-                int cat = rs.getInt("category");
-                String catCode  = (cat == 2) ? "NOTICE" : (cat == 3) ? "TEAM" : "FREE";
-                String catLabel = (cat == 2) ? "공지사항" : (cat == 3) ? "팀 게시판" : "자유게시판";
-                p.setCategory(catCode);
-                p.setCategoryLabel(catLabel);
-
                 p.setTitle(rs.getString("title"));
                 p.setCreatedAt(rs.getDate("created_at"));
+
+                int clubNum = rs.getInt("club_num");
+                boolean teamPost = !rs.wasNull();
+
+                int cat = rs.getInt("category");
+
+                if (teamPost) {
+                    p.setCategory("TEAM");
+
+                    if (cat == 2) {
+                        p.setCategoryLabel("팀 공지");
+                    } else if (cat == 3) {
+                        p.setCategoryLabel("팀 전술");
+                    } else {
+                        p.setCategoryLabel("팀 자유");
+                    }
+                } else {
+                    p.setCategory("FREE");
+                    p.setCategoryLabel("자유게시판");
+                }
+
                 list.add(p);
             }
         } finally {
             DBUtil.executeClose(rs, pstmt, conn);
         }
+
         return list;
     }
 
@@ -170,7 +208,7 @@ public class DashBoardDAO {
                 a.setNotificationNum(rs.getInt("notification_num"));
                 a.setEmText(rs.getString("title"));
                 a.setBodyText(rs.getString("content"));
-                a.setNew(rs.getInt("is_read") == 0);
+                a.setUnread(rs.getInt("is_read") == 0);
                 // 시간 표시는 깡통 단계라 임시
                 a.setTimeLabel(rs.getInt("is_read") == 0 ? "방금 전" : "어제");
                 list.add(a);

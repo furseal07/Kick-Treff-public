@@ -221,42 +221,51 @@ public class DashBoardVO {
     }
  
     public static class AlarmVO {
-        private int     notificationNum;
+    	private int     notificationNum;
         private String  emText;
         private String  bodyText;
         private String  timeLabel;
-        private boolean isNew;
-        
-		public int getNotificationNum() {
-			return notificationNum;
-		}
-		public void setNotificationNum(int notificationNum) {
-			this.notificationNum = notificationNum;
-		}
-		public String getEmText() {
-			return emText;
-		}
-		public void setEmText(String emText) {
-			this.emText = emText;
-		}
-		public String getBodyText() {
-			return bodyText;
-		}
-		public void setBodyText(String bodyText) {
-			this.bodyText = bodyText;
-		}
-		public String getTimeLabel() {
-			return timeLabel;
-		}
-		public void setTimeLabel(String timeLabel) {
-			this.timeLabel = timeLabel;
-		}
-		public boolean isNew() {
-			return isNew;
-		}
-		public void setNew(boolean isNew) {
-			this.isNew = isNew;
-		}
+        private boolean unread; // true = 안 읽음, false = 읽음
+
+        public int getNotificationNum() {
+            return notificationNum;
+        }
+
+        public void setNotificationNum(int notificationNum) {
+            this.notificationNum = notificationNum;
+        }
+
+        public String getEmText() {
+            return emText;
+        }
+
+        public void setEmText(String emText) {
+            this.emText = emText;
+        }
+
+        public String getBodyText() {
+            return bodyText;
+        }
+
+        public void setBodyText(String bodyText) {
+            this.bodyText = bodyText;
+        }
+
+        public String getTimeLabel() {
+            return timeLabel;
+        }
+
+        public void setTimeLabel(String timeLabel) {
+            this.timeLabel = timeLabel;
+        }
+
+        public boolean isUnread() {
+            return unread;
+        }
+
+        public void setUnread(boolean unread) {
+            this.unread = unread;
+        }
     }
 
     // ═══ getter/setter ═══
