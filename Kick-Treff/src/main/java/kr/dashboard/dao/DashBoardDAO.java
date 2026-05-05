@@ -56,7 +56,8 @@ public class DashBoardDAO {
         dashboard.setMatches(new ArrayList<DashBoardVO.MatchItemVO>());
         dashboard.setChats(new ArrayList<DashBoardVO.ChatItemVO>());
         dashboard.setMyPosts(new ArrayList<DashBoardVO.MyPostVO>());
-        dashboard.setRecentAlarms(new ArrayList<DashBoardVO.AlarmVO>());
+        //3. 알림 (최근 5건)
+        dashboard.setRecentAlarms(loadAlarms(userNum));
 
         // DB 조회
         loadUserAndClub(userNum, dashboard);
@@ -65,7 +66,13 @@ public class DashBoardDAO {
 
         return dashboard;
     }
-
+    
+    /**
+     * 대시보드 최근 알림만 조회
+     */
+    public List<AlarmVO> getRecentAlarms(int userNum)throws Exception{
+    	return loadAlarms(userNum);
+    }
 
     /** 회원 정보 + 내 클럽 (welcome banner + 하단 통계 일부) */
     private void loadUserAndClub(int userNum, DashBoardVO d) throws Exception {
@@ -183,7 +190,7 @@ public class DashBoardDAO {
     }
 
 
-    /** 알림 최근 4건 */
+    /** 알림 최근 5건 */
     private List<AlarmVO> loadAlarms(int userNum) throws Exception {
         Connection conn = null;
         PreparedStatement pstmt = null;
@@ -193,11 +200,10 @@ public class DashBoardDAO {
         try {
             conn = DBUtil.getConnection();
             String sql =
-                "SELECT * FROM ( " +
-                "  SELECT notification_num, title, content, is_read, created_at " +
-                "    FROM notification WHERE user_num = ? " +
-                "   ORDER BY created_at DESC " +
-                ") WHERE ROWNUM <= 4";
+                """
+            		SELECT * FROM (SELECT notification_num, title, content, is_read, created_at, TO_CHAR(created_at, 'MM/DD HH24:MI') AS time_label FROM notification
+            		WHERE user_num = ? ORDER BY created_at DESC) WHERE ROWNUM <= 5
+            		""";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, userNum);
@@ -208,9 +214,10 @@ public class DashBoardDAO {
                 a.setNotificationNum(rs.getInt("notification_num"));
                 a.setEmText(rs.getString("title"));
                 a.setBodyText(rs.getString("content"));
+                // DB : is_read = 0 안 읽음, is_read = 1 읽음
                 a.setUnread(rs.getInt("is_read") == 0);
-                // 시간 표시는 깡통 단계라 임시
-                a.setTimeLabel(rs.getInt("is_read") == 0 ? "방금 전" : "어제");
+                // 날짜/시간 형식으로 표시
+                a.setTimeLabel(rs.getString("time_label"));
                 list.add(a);
             }
         } finally {

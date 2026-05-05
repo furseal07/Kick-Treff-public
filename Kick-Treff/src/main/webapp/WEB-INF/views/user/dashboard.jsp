@@ -281,36 +281,54 @@
       </div>
     </div>
 
-    <%-- 최근 알림 --%>
-    <div class="mini-panel">
-      <div class="mp-title">최근 알림</div>
-      <c:choose>
-        <c:when test="${empty dashboard.recentAlarms}">
-          <div class="bs-empty">
-            <div class="bs-empty-icon">🔔</div>
-            <div class="bs-empty-msg">새로운 알림이 없습니다</div>
-          </div>
-        </c:when>
-        <c:otherwise>
-          <div class="alarm-list">
-            <c:forEach var="a" items="${dashboard.recentAlarms}">
-              <div class="alarm-item">
-                <div class="alarm-dot ${a.unread ? 'new' : 'old'}"></div>
-                <div class="alarm-content">
-                  <div class="alarm-text">
-                    <c:if test="${not empty a.emText}">
-                      <span class="em"><c:out value="${a.emText}"/></span>
-                    </c:if>
-                    <c:out value=" ${a.bodyText}"/>
-                  </div>
-                  <div class="alarm-time"><c:out value="${a.timeLabel}"/></div>
-                </div>
-              </div>
-            </c:forEach>
-          </div>
-        </c:otherwise>
-      </c:choose>
-    </div>
+	<%-- 최근 알림 --%>
+	<div class="mini-panel">
+	
+	  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+	    <div class="mp-title">최근 알림</div>
+	
+	    <%-- 알림 전체 페이지가 아직 없으면 href="#"로 임시 처리 --%>
+	    <a class="panel-more" href="#">전체 알림 보기 →</a>
+	  </div>
+	
+	  <c:choose>
+	    <c:when test="${empty dashboard.recentAlarms}">
+	      <div class="bs-empty">
+	        <div class="bs-empty-icon">🔔</div>
+	        <div class="bs-empty-msg">새로운 알림이 없습니다</div>
+	      </div>
+	    </c:when>
+	
+	    <c:otherwise>
+	      <div class="alarm-list">
+	
+	        <%-- 0번부터 4번까지 = 최대 5건 출력 --%>
+	        <c:forEach var="a" items="${dashboard.recentAlarms}" end="4">
+	          <div class="alarm-item">
+	            <div class="alarm-dot ${a.unread ? 'new' : 'old'}"></div>
+	
+	            <div class="alarm-content">
+	              <div class="alarm-text">
+	                <c:if test="${not empty a.emText}">
+	                  <span class="em">
+	                    <c:out value="${a.emText}" />
+	                  </span>
+	                </c:if>
+	
+	                <c:out value=" ${a.bodyText}" />
+	              </div>
+	
+	              <div class="alarm-time">
+	                <c:out value="${a.timeLabel}" />
+	              </div>
+	            </div>
+	          </div>
+	        </c:forEach>
+	
+	      </div>
+	    </c:otherwise>
+	  </c:choose>
+	</div>
 
   </section>
 
