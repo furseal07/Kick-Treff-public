@@ -3,10 +3,10 @@
     <Resource name="jdbc/FREEPDB1"
               auth="Container"
               type="javax.sql.DataSource"
-              username="system"
-              password="a1234"
+              username="kicktreff"
+              password="1234"
               driverClassName="oracle.jdbc.OracleDriver"
-              url="jdbc:oracle:thin:@localhost:1521/FREEPDB1"
+              url="jdbc:oracle:thin:@localhost:1521/XEPDB1"
               maxTotal="20"
               maxIdle="10" />
 </Context>
