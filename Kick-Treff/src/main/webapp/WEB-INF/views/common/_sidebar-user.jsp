@@ -56,7 +56,7 @@
         <a class="sb-item ${activeSide eq 'club-list'    ? 'on' : ''}" href="${ctx}/team">
           <span class="sb-dot"></span>클럽 목록
         </a>
-        <a class="sb-item ${activeSide eq 'club-create'  ? 'on' : ''}" href="${ctx}/team/create">
+        <a class="sb-item ${activeSide eq 'club-create'  ? 'on' : ''}" href="${pageContext.request.contextPath}/user/team/createForm.do">
           <span class="sb-dot"></span>클럽 생성
         </a>
         <a class="sb-item ${activeSide eq 'club-my-apps' ? 'on' : ''}" href="${ctx}/team/my-applications">
