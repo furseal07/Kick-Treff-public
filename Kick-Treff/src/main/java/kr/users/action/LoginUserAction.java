@@ -13,6 +13,7 @@ public class LoginUserAction implements Action {
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 	
+		
 		String id = request.getParameter("login_id");
 		String passwd = request.getParameter("passwd");
 		
@@ -35,9 +36,11 @@ public class LoginUserAction implements Action {
 		{
 			  if (vo.getStatus() == 2 || vo.getStatus() == 3) {
 		            request.setAttribute("status", vo.getStatus());
+		            //마지막 로그인 시간 갱신
 		            return "users/login.jsp"; // 
 		        }
 			HttpSession session = request.getSession();
+			 dao.updateLastLogin(vo.getUser_num());
 			session.setAttribute("loginUser", vo);
 			return "redirect:/main/main.do";
 			
