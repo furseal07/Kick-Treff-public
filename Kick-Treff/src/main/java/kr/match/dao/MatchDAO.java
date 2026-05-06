@@ -30,7 +30,7 @@ public class MatchDAO {
 	    Connection conn = null;
 	    PreparedStatement pstmt1 = null;
 	    PreparedStatement pstmt2 = null;
-	    PreparedStatement pstmt3 = null;
+	    PreparedStatement pstmt3 = null;				
 	    PreparedStatement pstmt4 = null;
 	    ResultSet rs = null;
 
