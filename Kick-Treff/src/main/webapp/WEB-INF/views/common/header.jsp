@@ -75,7 +75,7 @@
         <%-- 비로그인 상태 --%>
         <c:otherwise>
           <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/login">로그인</a>
-          <a class="bs-btn bs-btn-primary bs-btn-sm"      href="${ctx}/signup">회원가입</a>
+          <a class="bs-btn bs-btn-primary bs-btn-sm"      href="${pageContext.request.contextPath}/users/registerUserForm.do"">회원가입</a>
         </c:otherwise>
       </c:choose>
     </div>
