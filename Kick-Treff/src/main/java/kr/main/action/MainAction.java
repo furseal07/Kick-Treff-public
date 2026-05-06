@@ -1,15 +1,138 @@
 package kr.main.action;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
 
-public class MainAction implements Action{
+/**
+ * 메인 페이지 (랜딩)
+ *
+ * URL:  /com/main.do
+ * View: /WEB-INF/views/com/main.jsp
+ *
+ * 깡통 단계:
+ *   - 모든 데이터 더미 (Map / List<Map>)
+ *   - 다양한 도메인 데이터를 한 번에 모아서 보여줌
+ *   - VO/DAO 없음
+ *
+ * 섹션:
+ *   1. HERO        — 큰 제목 + 지난 매치 결과 + 통계 카운터
+ *   2. RANKING     — TOP 10 (개인/팀, 골/어시/MOM 탭)
+ *   3. SCHEDULE    — 날짜별 경기 일정
+ *
+ * TODO (통합 후):
+ *   - 매치 도메인 DAO 호출 (지난 매치, 경기 일정)
+ *   - 회원 도메인 DAO 호출 (랭킹, 플레이어 수)
+ *   - 클럽 도메인 DAO 호출 (등록 팀 수)
+ */
+public class MainAction implements Action {
 
-	@Override
-	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		//JSP 경로 반환
-		return "main/main.jsp";
-	}
+    @Override
+    public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
+        // ═══════════════════════════════════════════════
+        // 1. HERO — 지난 매치 결과
+        // ═══════════════════════════════════════════════
+        Map<String, Object> heroLastMatch = new HashMap<>();
+        heroLastMatch.put("matchNum",     500);
+        heroLastMatch.put("homeClubName", "마포 FC");
+        heroLastMatch.put("homeLogo",     "🔵");
+        heroLastMatch.put("awayClubName", "강남 UTD");
+        heroLastMatch.put("awayLogo",     "🟢");
+        heroLastMatch.put("homeScore",    3);
+        heroLastMatch.put("awayScore",    1);
+        heroLastMatch.put("dateLabel",    "06.02 (월) 14:00");
+        heroLastMatch.put("venueLabel",   "월드컵경기장");
+        request.setAttribute("heroLastMatch", heroLastMatch);
+
+        // 통계 카운터
+        request.setAttribute("totalClubCount", 247);
+        request.setAttribute("totalUserCount", "1,842");
+
+        // ═══════════════════════════════════════════════
+        // 2. RANKING — TOP 10 (개인 - 골 기준)
+        // ═══════════════════════════════════════════════
+        List<Map<String, Object>> rankingGoal = new ArrayList<>();
+        rankingGoal.add(player(1, "축구왕최강자",  "서울FC",   23));
+        rankingGoal.add(player(2, "골든숙박지성",  "마포 FC",  19));
+        rankingGoal.add(player(3, "스트라이커이등","번개풋살", 15));
+        rankingGoal.add(player(4, "번개학김태양",  "번개풋살", 13));
+        rankingGoal.add(player(5, "장중영청가문대","강남UTD",  11));
+        rankingGoal.add(player(6, "한맘한맘지성",  "한강FC",   10));
+        rankingGoal.add(player(7, "오른발오상진",  "독수리FC",  9));
+        rankingGoal.add(player(8, "남다른남도철",  "마포킥킥",  8));
+        rankingGoal.add(player(9, "왕이윤석인",   "레드스타",  7));
+        rankingGoal.add(player(10,"류현진류현진",  "마포 FC",   7));
+        request.setAttribute("rankingGoal", rankingGoal);
+
+        // ═══════════════════════════════════════════════
+        // 3. SCHEDULE — 날짜별 경기 일정
+        // ═══════════════════════════════════════════════
+        // 날짜 탭 (오늘 기준 1주일)
+        List<String> dateTabs = new ArrayList<>();
+        dateTabs.add("4/26");
+        dateTabs.add("4/27");
+        dateTabs.add("4/28");
+        dateTabs.add("4/29");
+        dateTabs.add("4/30");
+        dateTabs.add("5/1");
+        dateTabs.add("5/2");
+        request.setAttribute("dateTabs", dateTabs);
+        request.setAttribute("activeDate", "4/26");
+
+        // 시간대별로 그룹핑된 매치
+        Map<String, List<Map<String, Object>>> scheduleByTime = new LinkedHashMap<>();
+
+        List<Map<String, Object>> time17 = new ArrayList<>();
+        time17.add(scheduleMatch(601, "LV.1", "서울 FC",   "🔵", "강남 UTD",  "🟢", "3:1", "done"));
+        time17.add(scheduleMatch(602, "LV.2", "번개풋살", "⚡", "독수리FC", "🦅", "2:0", "done"));
+        scheduleByTime.put("17:00", time17);
+
+        List<Map<String, Object>> time15 = new ArrayList<>();
+        time15.add(scheduleMatch(603, "LV.1", "마포킥킥", "🟠", "한강 FC",   "🔴", "1:1", "done"));
+        time15.add(scheduleMatch(604, "LV.3", "레드스타", "⭐", "강남 UTD",  "🟢", "1:3", "done"));
+        scheduleByTime.put("15:00", time15);
+
+        List<Map<String, Object>> time14 = new ArrayList<>();
+        time14.add(scheduleMatch(605, "LV.1", "번개풋살", "⚡", "서울 FC",   "🔵", "0:2", "done"));
+        time14.add(scheduleMatch(606, "LV.2", "마포킥킥", "🟠", "독수리FC", "🦅", "3:1", "done"));
+        scheduleByTime.put("14:00", time14);
+
+        request.setAttribute("scheduleByTime", scheduleByTime);
+
+        return "main/main.jsp";
+    }
+
+
+    // ═══ 헬퍼 ═══
+    private static Map<String, Object> player(int rank, String nickname, String clubName, int score) {
+        Map<String, Object> m = new HashMap<>();
+        m.put("rank",     rank);
+        m.put("nickname", nickname);
+        m.put("clubName", clubName);
+        m.put("score",    score);
+        return m;
+    }
+
+    private static Map<String, Object> scheduleMatch(int matchNum, String level,
+                                                     String homeClub, String homeLogo,
+                                                     String awayClub, String awayLogo,
+                                                     String score, String status) {
+        Map<String, Object> m = new HashMap<>();
+        m.put("matchNum", matchNum);
+        m.put("level",    level);
+        m.put("homeClub", homeClub);
+        m.put("homeLogo", homeLogo);
+        m.put("awayClub", awayClub);
+        m.put("awayLogo", awayLogo);
+        m.put("score",    score);
+        m.put("status",   status);  // done/upcoming/live
+        return m;
+    }
 }
