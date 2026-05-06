@@ -1,7 +1,7 @@
 package kr.team.vo;
 
 import java.sql.Date;
-
+ 
 public class ClubVO {
 
     private int clubNum;
