@@ -227,4 +227,34 @@ public class UsersDAO {
 			}		
 			return exist;
 		}
+		
+		
+		//마지막 로그인 시간 갱신
+		public void updateLastLogin(long user_num)throws Exception
+		{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			String sql = null;
+			
+			try
+			{
+				conn = DBUtil.getConnection();
+				sql = "update users set last_login_at=sysdate where user_num =?";
+				
+				pstmt = conn.prepareStatement(sql);
+				pstmt.setLong(1, user_num);
+				
+				pstmt.executeUpdate();
+			}
+			catch(Exception e)
+			{
+				throw new Exception(e);
+			}
+			finally
+			
+			{
+				DBUtil.executeClose(null, pstmt, conn);
+			}
+		}
+		
 } 
