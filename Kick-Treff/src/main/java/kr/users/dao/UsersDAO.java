@@ -1,0 +1,158 @@
+package kr.users.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+import kr.users.vo.UsersVO;
+import kr.util.DBUtil;
+
+public class UsersDAO {
+
+	//Singleton 패턴
+	private static UsersDAO instance = new UsersDAO();
+
+	public static UsersDAO getInstance() 
+	{
+		return instance;
+	}
+
+	public UsersDAO()
+	{
+
+	}
+	//회원 가입
+	public void insertUser(UsersVO user, int mainPosition, int[] subPositions)
+	        throws Exception {
+
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+
+	    String sql = null;
+	    long user_num = 0;
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        conn.setAutoCommit(false);
+
+	        // 1. PK 생성
+	        sql = "select users_seq.nextval from dual";
+	        pstmt = conn.prepareStatement(sql);
+	        rs = pstmt.executeQuery();
+
+	        if (rs.next()) {
+	            user_num = rs.getLong(1);
+	        }
+
+	        // 2. 사용자 insert
+	        sql = """
+	            insert into users 
+	            (user_num, login_id, passwd, name, nickname, email, phone, gender, birth_date, zipcode, address_basic, address_detail, created_at)
+	            values (?,?,?,?,?,?,?,?,?,?,?,?,sysdate)
+	        """;
+
+	        pstmt = conn.prepareStatement(sql);
+
+	        int cnt = 0;
+	        pstmt.setLong(++cnt, user_num);
+	        pstmt.setString(++cnt, user.getLogin_id());
+	        pstmt.setString(++cnt, user.getPasswd());
+	        pstmt.setString(++cnt, user.getName());
+	        pstmt.setString(++cnt, user.getNickname());
+	        pstmt.setString(++cnt, user.getEmail());
+	        pstmt.setString(++cnt, user.getPhone());
+	        pstmt.setInt(++cnt, user.getGender());
+	        pstmt.setDate(++cnt, user.getBirth_date());
+	        pstmt.setString(++cnt, user.getZipcode());
+	        pstmt.setString(++cnt, user.getAddress_basic());
+	        pstmt.setString(++cnt, user.getAddress_detail());
+
+	        pstmt.executeUpdate();
+
+
+	        sql = """
+	            insert into user_position
+	            (position_num, user_num, position, is_primary, created_at)
+	            values (user_position_seq.nextval, ?, ?, 1, sysdate)
+	        """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, user_num);
+	        pstmt.setInt(2, mainPosition);
+	        pstmt.executeUpdate();
+
+	        // 4. 부 포지션 (선택)
+	        if (subPositions != null && subPositions.length > 0) {
+
+	            sql = """
+	                insert into user_position
+	                (position_num, user_num, position, is_primary, created_at)
+	                values (user_position_seq.nextval, ?, ?, 2, sysdate)
+	            """;
+
+	            pstmt = conn.prepareStatement(sql);
+
+	            for (int sub : subPositions) {
+
+	                // 주 포지션과 중복 방지
+	                if (sub == mainPosition) continue;
+
+	                pstmt.setLong(1, user_num);
+	                pstmt.setInt(2, sub);
+	                pstmt.executeUpdate();
+	            }
+	        }
+
+	        conn.commit();
+
+	    } catch (Exception e) {
+	        if (conn != null) conn.rollback();
+	        throw e;
+
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+	}
+	
+	//ID 중복 체크,로그인 처리
+		public UsersVO checkMember(String id)
+				                    throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			UsersVO user = null;
+			String sql = null;
+			
+			try {
+				//커넥션풀로부터 커넥션 할당
+				conn = DBUtil.getConnection();
+				//SQL문 작성
+				sql = """
+						SELECT * from users 
+						WHERE login_id=?
+						""";
+				//PreparedStatement 객체 생성
+				pstmt = conn.prepareStatement(sql);
+				//?에 데이터 바인딩
+				pstmt.setString(1, id);
+				//SQL문 실행
+				rs = pstmt.executeQuery();
+				if(rs.next()) {
+					user = new UsersVO();
+					user.setUser_num(rs.getLong("user_num"));
+					user.setLogin_id(rs.getString("login_id"));
+					user.setRole(rs.getInt("role"));;
+					user.setPasswd(rs.getString("passwd"));
+					user.setProfile_image(rs.getString("profile_image"));
+					//회원탈퇴시 필요
+					user.setEmail(rs.getString("email"));
+				}
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}		
+			return user;
+		}
+}
