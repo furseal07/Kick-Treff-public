@@ -165,7 +165,6 @@ $(function(){
 		}
 		
 		
-		
 		$('.input-check[required]').each(function(index,item){
 			if($(item).val().trim()==''){
 				$('#msg_' + $(item).attr('id')).css('color','red')
@@ -182,6 +181,15 @@ $(function(){
 				$('#id').val('');
 				isValid = false;
 			}
+			
+			if($(item).attr('id') == 'email' 
+				   && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test($('#email').val())){
+				    
+				    $('#msg_email').css('color','red')
+				                   .text('올바른 이메일 형식이 아닙니다.');
+				    $('#email').focus();
+				    isValid = false;
+				}
 			
 			if($(item).attr('id') == 'id' 
 					            && idChecked == 0 && nickChecked == 0 && emailChecked == 0){

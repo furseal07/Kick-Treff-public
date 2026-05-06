@@ -40,10 +40,10 @@
         아마추어 축구의 모든 것을 하나의 플랫폼에서.
       </p>
       <div class="mp-hero-ctas">
-        <a class="mp-btn-start" href="${ctx}/com/signupForm.do">
+        <a class="mp-btn-start" href="${ctx}/matchList.do">
           ▶ &nbsp;시작하기
         </a>
-        <a class="mp-btn-about" href="${ctx}/com/about.do">
+        <a class="mp-btn-about" href="${ctx}/about.do">
           서비스 소개
         </a>
       </div>
@@ -125,7 +125,7 @@
       <%-- 랭킹 리스트 --%>
       <div class="mp-rk-list">
         <c:forEach var="p" items="${rankingGoal}">
-          <a class="mp-rk-item" href="${ctx}/com/user/profile.do?nickname=${p.nickname}">
+          <a class="mp-rk-item" href="${ctx}/user/profile.do?nickname=${p.nickname}">
             <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
               <c:choose>
                 <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
@@ -143,7 +143,7 @@
         </c:forEach>
       </div>
 
-      <a class="mp-rk-more" href="${ctx}/com/rank/list.do">
+      <a class="mp-rk-more" href="${ctx}/rank/list.do">
         전체 랭킹 보기 →
       </a>
     </div>
@@ -179,7 +179,7 @@
                 <div class="mp-sc-time"><c:out value="${entry.key}"/></div>
                 <div class="mp-sc-matches">
                   <c:forEach var="m" items="${entry.value}">
-                    <a class="mp-sc-match" href="${ctx}/com/match/detail.do?matchNum=${m.matchNum}">
+                    <a class="mp-sc-match" href="${ctx}/match/detail.do?matchNum=${m.matchNum}">
                       <span class="mp-sc-level"><c:out value="${m.level}"/></span>
                       <div class="mp-sc-team home">
                         <span class="mp-sc-logo"><c:out value="${m.homeLogo}"/></span>
@@ -209,7 +209,7 @@
         </c:otherwise>
       </c:choose>
 
-      <a class="mp-sc-more" href="${ctx}/com/match/list.do">
+      <a class="mp-sc-more" href="${ctx}/match/list.do">
         전체 경기 보기 →
       </a>
     </div>
