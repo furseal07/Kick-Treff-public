@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/user/team/create.do");
+			                  +"/com/match/list.do");
 %>
