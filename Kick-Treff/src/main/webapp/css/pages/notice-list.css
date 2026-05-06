@@ -1,0 +1,327 @@
+@charset "UTF-8";
+/* ══════════════════════════════════════════════════════════════
+   COM-NOTICE-LIST · notice-list.css
+   공지사항 목록 (일반 사용자용)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════════════════════════
+   검색바
+   ══════════════════════════════════════════════════════════════ */
+.nl-search {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black-90);
+}
+
+.nl-search-type {
+  width: 130px;
+  height: 46px;
+  background: var(--bs-black-80);
+  border: none;
+  border-right: 1px solid var(--bs-border);
+  color: var(--bs-white);
+  font-family: var(--bs-font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 0 14px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+.nl-search-input {
+  flex: 1;
+  height: 46px;
+  background: transparent;
+  border: none;
+  color: var(--bs-white);
+  font-family: var(--bs-font-body);
+  font-size: 14px;
+  padding: 0 16px;
+  outline: none;
+}
+.nl-search-input::placeholder {
+  color: var(--bs-black-40);
+}
+
+.nl-search-btn {
+  height: 46px;
+  background: var(--bs-lime);
+  border: none;
+  color: var(--bs-black);
+  font-family: var(--bs-font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0 24px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+.nl-search-btn:hover {
+  background: #d8ff3c;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   결과 메타 (총 N건 + 정렬)
+   ══════════════════════════════════════════════════════════════ */
+.nl-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.nl-count {
+  font-family: var(--bs-font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--bs-gray-80);
+}
+.nl-count .hl {
+  color: var(--bs-lime);
+  font-weight: 700;
+}
+
+.nl-sort-select {
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 6px 28px 6px 12px;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   리스트 (테이블 형식)
+   ══════════════════════════════════════════════════════════════ */
+.nl-table {
+  border-top: 2px solid var(--bs-lime);
+  margin-bottom: 32px;
+}
+
+.nl-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px 100px;
+  align-items: center;
+  border-bottom: 1px solid var(--bs-border);
+  text-decoration: none;
+  transition: background 0.12s;
+}
+
+.nl-row-head {
+  background: var(--bs-black-80);
+  height: 44px;
+}
+.nl-row-head .nl-col {
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-gray-80);
+  font-weight: 600;
+}
+
+/* 일반 행 */
+.nl-row:not(.nl-row-head) {
+  height: 56px;
+  cursor: pointer;
+}
+.nl-row:not(.nl-row-head):hover {
+  background: var(--bs-black-90);
+}
+
+/* 핀(공지) 강조 */
+.nl-row.pinned {
+  background: rgba(201,255,0,0.04);
+  border-left: 3px solid var(--bs-lime);
+}
+.nl-row.pinned:hover {
+  background: rgba(201,255,0,0.08);
+}
+
+/* 컬럼 공통 */
+.nl-col {
+  padding: 0 16px;
+}
+
+/* No. */
+.nl-col-num {
+  font-family: var(--bs-font-mono);
+  font-size: 13px;
+  color: var(--bs-black-40);
+  text-align: center;
+}
+.nl-row.pinned .nl-col-num {
+  color: var(--bs-lime);
+}
+.nl-pin-icon {
+  font-size: 16px;
+}
+
+/* 제목 */
+.nl-col-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nl-pin-tag {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-lime);
+  background: rgba(201,255,0,0.1);
+  border: 1px solid rgba(201,255,0,0.3);
+  padding: 2px 8px;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.nl-title-text {
+  font-size: 14px;
+  color: var(--bs-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.nl-row:not(.nl-row-head):hover .nl-title-text {
+  color: var(--bs-lime);
+}
+.nl-row.pinned .nl-title-text {
+  font-weight: 700;
+}
+
+/* 작성일 */
+.nl-col-date {
+  font-family: var(--bs-font-mono);
+  font-size: 12px;
+  color: var(--bs-black-40);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* 조회 */
+.nl-col-views {
+  font-family: var(--bs-font-mono);
+  font-size: 12px;
+  color: var(--bs-black-40);
+  text-align: center;
+}
+
+/* 빈 상태 */
+.nl-empty {
+  padding: 80px 20px;
+  text-align: center;
+  background: var(--bs-black-90);
+  border-bottom: 1px solid var(--bs-border);
+}
+.nl-empty-icon {
+  font-size: 48px;
+  margin-bottom: 14px;
+  opacity: 0.5;
+}
+.nl-empty-msg {
+  font-family: var(--bs-font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--bs-black-40);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   페이징
+   ══════════════════════════════════════════════════════════════ */
+.nl-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+.nl-page-btn,
+.nl-page-num {
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.12s;
+  padding: 0 10px;
+}
+
+.nl-page-btn:hover,
+.nl-page-num:hover {
+  border-color: var(--bs-lime);
+  color: var(--bs-lime);
+}
+
+.nl-page-num.active {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+  font-weight: 700;
+}
+
+.nl-page-btn {
+  font-size: 16px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   모바일
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .nl-search {
+    flex-wrap: wrap;
+  }
+  .nl-search-type {
+    width: 50%;
+  }
+  .nl-search-btn {
+    width: 50%;
+  }
+  .nl-search-input {
+    width: 100%;
+    border-top: 1px solid var(--bs-border);
+  }
+
+  .nl-row {
+    grid-template-columns: 50px 1fr 80px;
+  }
+  .nl-col-views {
+    display: none;
+  }
+  .nl-row-head .nl-col-views {
+    display: none;
+  }
+}

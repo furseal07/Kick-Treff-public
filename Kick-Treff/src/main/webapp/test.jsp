@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/com/loginForm.do");
+			                  +"/com/notice/list.do");
 %>
