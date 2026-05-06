@@ -144,6 +144,7 @@ public class UsersDAO {
 					user.setLogin_id(rs.getString("login_id"));
 					user.setRole(rs.getInt("role"));;
 					user.setPasswd(rs.getString("passwd"));
+					user.setStatus(rs.getInt("status"));
 					user.setProfile_image(rs.getString("profile_image"));
 					//회원탈퇴시 필요
 					user.setEmail(rs.getString("email"));
