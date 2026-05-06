@@ -71,14 +71,14 @@
           </a>
           <%-- 로그인 시 "내 대시보드" 빠른 진입 (네비 우측에 작은 버튼) --%>
           <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/dashboard">내 대시보드</a>
-          <!--<c:if test="${not empty sessionScope.loginUser.tierLabel}">
+          <%--<c:if test="${not empty sessionScope.loginUser.tierLabel}">
              <span class="tier-badge tier-${fn:toLowerCase(sessionScope.loginUser.tierLabel)}">
               ${sessionScope.loginUser.tierLabel} 
-            </span> -->
-          </c:if>
-          <a class="bs-nav-avatar" href="${ctx}/mypage" title="마이페이지">
+            </span>
+          </c:if> --%>
+          <span class="bs-nav-avatar" href="${ctx}/mypage" title="마이페이지">
             <c:out value="${fn:substring(sessionScope.loginUser.nickname, 0, 1)}"/>
-          </a>
+          </span>
         </c:when>
         <c:otherwise>
           <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/users/loginUserForm.do">로그인</a>
