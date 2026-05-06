@@ -1,23 +1,46 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%--
-  ════════════════════════════════════════════════════════════════
-   COM-MATCH-LIST · com/match/list.jsp
-   매치 목록 (일반 사용자용, 풍폭 그리드)
-   URL: /com/match/list.do
 
-   레이아웃:
-     좌측: 필터 패널 (종목/상태/지역/날짜/티어)
-     우측: 검색바 + 적용필터 + Featured + 매치카드 그리드 + 페이징
+<script>
+	window.onload = function(){
+		const areaData = {
+				"서울특별시": ["강남구","마포구","양천구"],
+				"경기도": ["수원시","안양시","성남시"]
+		};
+		
+		const sido = document.querySelector('#sido');
+		const gungu = document.querySelector('#gungu');
+		
+		sido.addEventListener('change',function(){
+			const selectedSido = this.value;
+					
+			 // 기존 option 제거
+	        sigungu.innerHTML =
+	            '<option value="">시/군/구 전체</option>';
 
-   ※ 일반 layout.css 사용 (kt-main 풀폭). 페이지 내부에서 자체 2단 그리드.
+	        // 선택 안했으면 종료
+	        if(!selectedSido) return;
 
-   TODO (매치 도메인 담당자):
-     - 필터/검색 파라미터 처리
-     - 카드 신청/상세 액션
-  ════════════════════════════════════════════════════════════════
---%>
+	        // 지역 데이터 가져오기
+	        const areas = areaData[selectedSido];
+
+	        // option 추가
+	        areas.forEach(function(area){
+
+	            const option = document.createElement('option');
+
+	            option.value = area;
+	            option.textContent = area;
+
+	            gungu.appendChild(option);
+	            
+	        });
+		});
+		
+	};
+</script>
+
 <c:set var="pageTitle" value="매치 찾기" />
 <c:set var="activeNav" value="match" />
 <c:set var="pageCss"   value="match-list.css" />
@@ -28,14 +51,20 @@
 
   <%-- ══ LEFT: 필터 패널 ══ --%>
   <aside class="ml-sidebar">
-
+  <form id="filterForm" method="get" action="${ctx}/com/match/list.do">
+	<input type="hidden" id="sType" name="sType" value="${param.sType}">
+    <input type="hidden" id="status" name="status" value="${param.status}">
+    <input type="hidden" id="resDate" name="resDate" value="${param.resDate}">
+    <input type="hidden" id="tier" name="tier" value="${param.tier}">
+    
+    
     <%-- 종목 --%>
     <div class="ml-fg">
       <div class="ml-fg-label">종목 <span class="ml-dot">●</span></div>
       <div class="ml-sport-toggle">
-        <button class="ml-sp-btn on">전체</button>
-        <button class="ml-sp-btn">⚽ 축구</button>
-        <button class="ml-sp-btn">🥅 풋살</button>
+        <button type="button" class="ml-sp-btn btn-filter ${empty param.sType ? 'on' : ''}" data-target="sType" data-val="">전체</button>
+  		<button type="button" class="ml-sp-btn btn-filter ${param.sType == '1' ? 'on' : ''}" data-target="sType" data-val="1">⚽ 축구</button>
+  		<button type="button" class="ml-sp-btn btn-filter ${param.sType == '2' ? 'on' : ''}" data-target="sType" data-val="2">🥅 풋살</button>
       </div>
     </div>
 
@@ -43,25 +72,20 @@
     <div class="ml-fg">
       <div class="ml-fg-label">매치 상태</div>
       <div class="ml-status-list">
-        <button class="ml-st-btn on">
+        <button type="button" class="ml-st-btn btn-filter ${empty param.status ? 'on' : '' }" data-target="status" data-val="1">
           <span class="ml-st-dot blue"></span>
           <span class="ml-st-label">모집중</span>
           <span class="ml-st-cnt">${statusCounts.recruiting}</span>
         </button>
-        <button class="ml-st-btn">
+        <button type="button" class="ml-st-btn btn-filter ${empty param.status == '1' ? 'on' : '' }" data-target="status" data-val="2">
           <span class="ml-st-dot green"></span>
           <span class="ml-st-label">확정됨</span>
           <span class="ml-st-cnt">${statusCounts.confirmed}</span>
         </button>
-        <button class="ml-st-btn">
+        <button type="button" class="ml-st-btn btn-filter ${empty param.status == '2' ? 'on' : '' }" data-target="status" data-val="3">
           <span class="ml-st-dot gray"></span>
           <span class="ml-st-label">종료</span>
           <span class="ml-st-cnt">${statusCounts.done}</span>
-        </button>
-        <button class="ml-st-btn">
-          <span class="ml-st-dot red"></span>
-          <span class="ml-st-label">취소됨</span>
-          <span class="ml-st-cnt">${statusCounts.cancelled}</span>
         </button>
       </div>
     </div>
@@ -69,17 +93,13 @@
     <%-- 지역 --%>
     <div class="ml-fg">
       <div class="ml-fg-label">지역</div>
-      <select class="ml-f-sel">
-        <option>시/도 전체</option>
-        <option selected>서울특별시</option>
-        <option>경기도</option>
-        <option>인천광역시</option>
+      <select class="ml-f-sel" id="sido" name="sido">
+        <option value="" selected>시/도 전체</option>
+        <option value="서울특별시">서울특별시</option>
+        <option value="경기도">경기도</option>
       </select>
-      <select class="ml-f-sel">
-        <option>시/군/구 전체</option>
-        <option>강남구</option>
-        <option>마포구</option>
-        <option>송파구</option>
+      <select class="ml-f-sel" id="gungu" name="gungu">
+        <option value="">시/군/구 전체</option>
       </select>
     </div>
 
@@ -87,10 +107,9 @@
     <div class="ml-fg">
       <div class="ml-fg-label">날짜</div>
       <div class="ml-date-pills">
-        <button class="ml-dp on">오늘</button>
-        <button class="ml-dp">이번 주</button>
-        <button class="ml-dp">이번 달</button>
-        <button class="ml-dp">직접 선택</button>
+        <button type="button" class="ml-dp on">오늘</button>
+        <button type="button" class="ml-dp">이번 주</button>
+        <button type="button" class="ml-dp">이번 달</button>
       </div>
     </div>
 
@@ -98,18 +117,19 @@
     <div class="ml-fg">
       <div class="ml-fg-label">티어 제한</div>
       <div class="ml-tier-chips">
-        <button class="ml-tc">제한 없음</button>
-        <button class="ml-tc bronze on">Bronze</button>
-        <button class="ml-tc silver on">Silver</button>
-        <button class="ml-tc gold">Gold</button>
-        <button class="ml-tc platinum">Platinum</button>
-        <button class="ml-tc diamond">Diamond</button>
+        <button type="button" class="ml-tc btn-filter ${empty param.tier ? 'on' : ''}" data-target="tier" data-val="">제한 없음</button>
+  		<button type="button" class="ml-tc bronze btn-filter ${param.tier == '1' ? 'on' : ''}" data-target="tier" data-val="1">Bronze</button>
+  		<button type="button" class="ml-tc silver btn-filter ${param.tier == '2' ? 'on' : ''}" data-target="tier" data-val="2">Silver</button>
+        <button type="button" class="ml-tc silver btn-filter ${param.tier == '3' ? 'on' : ''}" data-target="tier" data-val="3">Gold</button>
+        <button type="button" class="ml-tc silver btn-filter ${param.tier == '4' ? 'on' : ''}" data-target="tier" data-val="4">Platinum</button>
+        <button type="button" class="ml-tc silver btn-filter ${param.tier == '5' ? 'on' : ''}" data-target="tier" data-val="5">Diamond</button>
       </div>
     </div>
 
     <button class="ml-reset-btn">
       <span>↺</span> 필터 초기화
     </button>
+    </form>
   </aside>
 
   <%-- ══ RIGHT: MAIN ══ --%>
@@ -338,13 +358,7 @@
 
     <%-- 페이징 --%>
     <div class="ml-pagination">
-      <a class="ml-page-btn" href="#">‹</a>
-      <a class="ml-page-num active" href="#">1</a>
-      <a class="ml-page-num" href="#">2</a>
-      <a class="ml-page-num" href="#">3</a>
-      <a class="ml-page-num" href="#">4</a>
-      <a class="ml-page-num" href="#">5</a>
-      <a class="ml-page-btn" href="#">›</a>
+      ${page }
     </div>
 
   </main>
