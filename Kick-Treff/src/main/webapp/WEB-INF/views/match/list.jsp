@@ -16,7 +16,7 @@
 			const selectedSido = this.value;
 					
 			 // 기존 option 제거
-	        sigungu.innerHTML =
+	        gungu.innerHTML =
 	            '<option value="">시/군/구 전체</option>';
 
 	        // 선택 안했으면 종료
@@ -107,9 +107,10 @@
     <div class="ml-fg">
       <div class="ml-fg-label">날짜</div>
       <div class="ml-date-pills">
-        <button type="button" class="ml-dp on">오늘</button>
-        <button type="button" class="ml-dp">이번 주</button>
-        <button type="button" class="ml-dp">이번 달</button>
+      	<button type="button" class="ml-dp ${empty param.resDate ? 'on' : '' }" data-value="">전체</button>
+        <button type="button" class="ml-dp ${ param.resDate == '1' ? 'on' : '' }" data-value="1">오늘</button>
+        <button type="button" class="ml-dp ${ param.resDate == '2' ? 'on' : '' }" data-value="2">이번 주</button>
+        <button type="button" class="ml-dp ${ param.resDate == '3' ? 'on' : '' }" data-value="3">이번 달</button>
       </div>
     </div>
 
