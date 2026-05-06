@@ -1,731 +1,776 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%--
+  ════════════════════════════════════════════════════════════════
+   COM-AUTH-SIGNUP · registerUserForm.jsp
+   회원가입 페이지 (URL: /users/registerUserForm.do)
 
-<%-- 페이지 메타 정보 --%>
-<c:set var="pageTitle" value="페이지 제목" />
-<c:set var="activeNav" value="match" />  <%-- home/about/match/team/rank/community --%>
+   기존 RegisterUserAction 파라미터 유지:
+   id, passwd, name, nickname, year, month, day, gender,
+   phone, email, zipcode, address1, address2, mainPosition, subPositions
+  ════════════════════════════════════════════════════════════════
+--%>
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>회원가입 · KICK-TREFF</title>
 
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/layout.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/components.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/base.css">
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/JW.css">
-<script type="text/javascript" src="${pageContext.request.contextPath}/js/jquery-3.7.1.min.js"></script>
-<script type="text/javascript">
-$(function(){
-	let idChecked = 0;
-	let nickChecked = 0;
-	let emailChecked =0;
-	
-	//아이디 중복 체크
-	$('#id_check').click(function(){
-		if(!/^[A-Za-z0-9]{4,12}$/.test($('#id').val())){
-			$('#msg_id').css('color','red')
-			            .text('영문 또는 숫자,4자~12자 사용');
-			$('#id').val('').focus();
-			return;
-		}
-		//서버와 통신
-		$.ajax({
-			url:'checkId.do',
-			type:'post',
-			data:{id:$('#id').val()},
-			dataType:'json',
-			success:function(param){
-				if(param.result == 'notFound'){
-					idChecked = 1;
-					$('#msg_id').css('color','#FFF')
-					            .text('등록 가능');
-				}else if(param.result == 'duplicated'){
-					idChecked = 0;
-					$('#msg_id').css('color','red')
-					            .text('중복된 ID');
-					$('#id').val('').focus();
-				}else{
-					idChecked = 0;
-					alert('아이디 중복 체크 오류 발생');
-				}
-			},
-			error:function(){
-				idChecked = 0;
-				alert('네트워크 오류 발생');
-			}
-		});
-	});
-	
-	//닉네임 중복 체크
-	$('#nickname_check').click(function(){
-		$.ajax({
-			url:'checkNickname.do',
-			type:'post',
-			data:{nickname:$('#nickname').val()},
-			dataType:'json',
-			success:function(param){
-				if(param.result == 'notFound'){
-					nickChecked = 1;
-					$('#msg_nickname').css('color','#FFF')
-					            .text('등록 가능');
-				}else if(param.result == 'duplicated'){
-					nickChecked = 0;
-					$('#msg_nickname').css('color','red')
-					            .text('중복된 닉네임');
-					$('#nickname').val('').focus();
-				}else{
-					nickChecked = 0;
-					alert('닉네임 중복 체크 오류 발생');
-				}
-			},
-			error:function(){
-				nickChecked = 0;
-				alert('네트워크 오류 발생');
-			}
-		});
-		
-		
-	})
-	//이메일 중복 체크
-		$('#email_check').click(function(){
-		$.ajax({
-			url:'checkEmail.do',
-			type:'post',
-			data:{email:$('#email').val()},
-			dataType:'json',
-			success:function(param){
-				if(param.result == 'notFound'){
-					emailChecked = 1;
-					$('#msg_email').css('color','#FFF')
-					            .text('사용가능');
-				}else if(param.result == 'duplicated'){
-					emailChecked = 0;
-					$('#msg_email').css('color','red')
-					            .text('해당 이메일로 등록된 계정이 이미 존재합니다');
-					$('#email').val('').focus();
-				}else{
-					emailChecked = 0;
-					alert('이메일 중복 체크 오류 발생');
-				}
-			},
-			error:function(){
-				emailChecked = 0;
-				alert('네트워크 오류 발생');
-			}
-		});
-		
-		
-	});
-	
-	
-	
-	
-	
-	
-	
-	//입력창에 입력할 때 초기화
-	$('.input-check').on('input',function(){
-		if($(this).attr('id') == 'id'){
-			idChecked = 0;
-		}
-		$('#msg_' + $(this).attr('id')).text('');
-	});
-	
-	//입력한 데이터 전송
-	$('#register_form').submit(function(event){
-		let isValid = true;
-		//모든 에러 텍스트 초기화
-		$('span[id^=msg]').text('');
-		
-		//비밀번호 2차 체크
-		if($('#passwd').val() != $('#passwd2').val())
-			{ 
-			$('#msg_passwd').css('color','red')
-					            .text('두 비밀번호가 다릅니다.')
-			$('#passwd').focus();
-			isValid = false;
-			
-			}
-		
-		if(!main){
-		    alert('주 포지션을 선택하세요');
-		    isValid = false;
-		}
-		
-		let requiredChecks = document.querySelectorAll('.required-check');
-		let allChecked = true;
-		
-		requiredChecks.forEach(chk => {
-		    if (!chk.classList.contains('active')) {
-		        allChecked = false;
-		    }
-		});
+<link rel="stylesheet" href="${ctx}/css/base.css">
+<link rel="stylesheet" href="${ctx}/css/pages/signup.css">
+</head>
 
-		if (!allChecked) {
-		    alert('필수 약관에 동의해야 합니다.');
-		    isValid = false;
-		}
-		
-		
-		
-		$('.input-check[required]').each(function(index,item){
-			if($(item).val().trim()==''){
-				$('#msg_' + $(item).attr('id')).css('color','red')
-				                               .text('필수 입력');
-				//반복은 처리하고 submit를 되지 않도록 처리
-				isValid = false;
-			}
-			
-			if($(item).attr('id') == 'id' 
-				&& !/^[A-Za-z0-9]{4,12}$/.test($('#id').val())){
-				$('#msg_' + $(item).attr('id')).css('color','red')
-				                               .text(
-				                       '영문 또는 숫자,4자~12자 사용');
-				$('#id').val('');
-				isValid = false;
-			}
-			
-			if($(item).attr('id') == 'id' 
-					            && idChecked == 0 && nickChecked == 0 && emailChecked == 0){
-				$('#msg_' + $(item).attr('id')).css('color','red')
-				                               .text('중복 체크 필수');
-				isValid = false;
-			}
-			
-			if($(item).attr('id') == 'zipcode'
-					 && !/^[0-9]{5}$/.test($('#zipcode').val())){
-				$('#msg_' + $(item).attr('id')).css('color','red')
-				                               .text('입력 필수(숫자5자리)');
-				$('#zipcode').val('');
-				isValid = false;
-			}		
-		});//end of each
-		$('#mainPosition').val(main);
-		$('#subPositions').val(subs.join(','));
-		//하나라도 유효하지 않으면 submit 막기
-		if(!isValid){
-			event.preventDefault();
-		}	
-		
-	});//end of submit
-});
-</script>
+<body class="signup-body">
 
-
-  <%-- 페이지 헤더 (큰 제목) --%>
-  <div class="pg-header">
-    <div class="pg-eyebrow">신규 회원가입</div>
-    <h1 class="pg-title">JOIN
-    <br>
-    Kick
-    <span class="invert">-Treff</span></h1>
-    <p class="pg-desc">지금 가입하고 팀을 찾거나 직접 창단하세요.</p>
+<header class="signup-nav">
+  <a class="signup-nav-logo" href="${ctx}/main/main.do">
+    <span class="signup-wordmark">KICK<span class="lime">-</span>TREFF</span>
+  </a>
+  <nav class="signup-nav-links">
+    <a class="signup-nl" href="${ctx}/main/main.do">홈</a>
+    <a class="signup-nl" href="${ctx}/about.do">서비스 소개</a>
+    <a class="signup-nl" href="${ctx}/com/match/list.do">매치</a>
+    <a class="signup-nl" href="${ctx}/team/list.do">팀</a>
+    <a class="signup-nl" href="${ctx}/rank/list.do">랭킹</a>
+    <a class="signup-nl" href="${ctx}/community/list.do">커뮤니티</a>
+  </nav>
+  <div class="signup-nav-right">
+    <a class="signup-btn-login" href="${ctx}/users/loginUserForm.do">로그인</a>
+    <a class="signup-btn-join" href="${ctx}/users/registerUserForm.do">회원가입</a>
   </div>
+</header>
 
-  <%-- 본문 --%>
-  <div class="kt-shell">
-  
-  <aside class="kt-sidebar">
+<div class="signup-ticker-wrap">
+  <div class="signup-ticker-inner">
+    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">서울FC 3:1 강남UTD</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">이번주 MOM</span><span class="t-val">⚽ 축구왕최강자 · 서울FC · 득표 12회</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">이달의 명예회원</span><span class="t-val">★ 매너왕박지성 · 강남UTD · 매너점수 38</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">번개풋살 2:0 독수리FC</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">마포킥킥 1:1 한강FC</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">서울FC 3:1 강남UTD</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">이번주 MOM</span><span class="t-val">⚽ 축구왕최강자 · 서울FC · 득표 12회</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">이달의 명예회원</span><span class="t-val">★ 매너왕박지성 · 강남UTD · 매너점수 38</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">번개풋살 2:0 독수리FC</span></div><div class="t-div"></div>
+    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">마포킥킥 1:1 한강FC</span></div>
+  </div>
+</div>
 
-    <div class="sb-group-title">MAIN</div>
+<div class="signup-page">
 
-    <div class="sb-item on">Dashboard</div>
-    <div class="sb-item">Matches</div>
-    <div class="sb-item">Teams</div>
+  <aside class="signup-left-panel">
+    <div>
+      <div class="signup-left-eyebrow">신규 회원가입</div>
+      <div class="signup-left-title">JOIN<br>KICK<span class="inv">-TREFF</span></div>
+      <p class="signup-left-desc">지금 가입하고 팀을 찾거나<br>직접 창단하세요.</p>
 
-    <div class="sb-group-title">COMMUNITY</div>
-
-    <div class="sb-item">Posts</div>
-    <div class="sb-item">Chat</div>
-
+      <div class="field-index" id="fieldIndex">
+        <div class="fi-item active" data-target="name"><div class="fi-num">01</div><span class="fi-name">이름</span><span class="fi-req">필수</span></div>
+        <div class="fi-item active" data-target="birth"><div class="fi-num">02</div><span class="fi-name">생년월일</span><span class="fi-req">필수</span></div>
+        <div class="fi-item active" data-target="gender"><div class="fi-num">03</div><span class="fi-name">성별</span><span class="fi-req">필수</span></div>
+        <div class="fi-item active" data-target="id"><div class="fi-num">04</div><span class="fi-name">아이디</span><span class="fi-req">필수</span></div>
+        <div class="fi-item" data-target="nickname"><div class="fi-num">05</div><span class="fi-name">닉네임</span><span class="fi-req">필수</span></div>
+        <div class="fi-item" data-target="passwd"><div class="fi-num">06</div><span class="fi-name">비밀번호</span><span class="fi-req">필수</span></div>
+        <div class="fi-item" data-target="email"><div class="fi-num">07</div><span class="fi-name">이메일</span><span class="fi-req">필수</span></div>
+        <div class="fi-item" data-target="phone"><div class="fi-num">08</div><span class="fi-name">전화번호</span><span class="fi-req">필수</span></div>
+        <div class="fi-item" data-target="zipcode"><div class="fi-num">09</div><span class="fi-name">주소</span><span class="fi-req">필수</span></div>
+        <div class="fi-item" data-target="mainPosition"><div class="fi-num">10</div><span class="fi-name">포지션</span><span class="fi-req">필수</span></div>
+        <div class="fi-item" data-target="terms"><div class="fi-num">11</div><span class="fi-name">약관 동의</span><span class="fi-req">필수</span></div>
+      </div>
+    </div>
+    <div class="signup-left-bottom">
+      <p>이미 계정이 있으신가요?&nbsp;&nbsp;<a class="signup-left-link" href="${ctx}/users/loginUserForm.do">로그인 →</a></p>
+    </div>
   </aside>
-  
-    <main class="kt-shell-main">
-  	<div class="section-header">
-  <div class="section-title">01 기본정보</div>
+
+  <main class="signup-right-panel">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-text">입력 진행률</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+
+    <c:if test="${not empty errorMsg}">
+      <div class="form-global-error">✕ <c:out value="${errorMsg}" /></div>
+    </c:if>
+
+    <form id="register_form" class="signup-form" action="${ctx}/users/registerUser.do" method="post" novalidate>
+      <input type="hidden" name="mainPosition" id="mainPosition" value="">
+      <input type="hidden" name="subPositions" id="subPositions" value="">
+
+      <div class="sec-header">
+        <span class="sec-num">01</span>
+        <span class="sec-title">기본 정보</span>
+        <span class="sec-badge">BASIC INFO</span>
+      </div>
+
+      <div class="form-row" id="row-name">
+        <div class="row-label-wrap">
+          <div class="row-label">이름 <span class="row-req">필수</span></div>
+          <div class="row-label-desc">실명을 입력하세요<br>가입 후 변경 제한</div>
+        </div>
+        <div class="row-input-wrap">
+          <input class="f-input input-check" type="text" id="name" name="name" maxlength="50" placeholder="홍길동" required>
+          <div class="f-feedback f-hint" id="msg_name">본인 확인에 사용됩니다.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-birth">
+        <div class="row-label-wrap">
+          <div class="row-label">생년월일 <span class="row-req">필수</span></div>
+          <div class="row-label-desc">YYYY / MM / DD</div>
+        </div>
+        <div class="row-input-wrap">
+          <div class="birth-row">
+            <select class="f-select input-check" id="year" name="year" required>
+              <option value="">년도</option>
+              <% for (int y = 2012; y >= 1950; y--) { %>
+                <option value="<%= y %>"><%= y %></option>
+              <% } %>
+            </select>
+            <select class="f-select input-check" id="month" name="month" required>
+              <option value="">월</option>
+              <% for (int m = 1; m <= 12; m++) { String v = String.format("%02d", m); %>
+                <option value="<%= v %>"><%= v %></option>
+              <% } %>
+            </select>
+            <select class="f-select input-check" id="day" name="day" required>
+              <option value="">일</option>
+              <% for (int d = 1; d <= 31; d++) { String v = String.format("%02d", d); %>
+                <option value="<%= v %>"><%= v %></option>
+              <% } %>
+            </select>
+          </div>
+          <div class="f-feedback f-hint" id="msg_birth">만 14세 미만은 가입이 제한됩니다.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-gender">
+        <div class="row-label-wrap">
+          <div class="row-label">성별 <span class="row-req">필수</span></div>
+        </div>
+        <div class="row-input-wrap">
+          <input type="hidden" name="gender" id="gender" value="">
+          <div class="gender-row">
+            <button type="button" class="gender-btn" data-gender="1">남성</button>
+            <button type="button" class="gender-btn" data-gender="2">여성</button>
+          </div>
+          <div class="f-feedback f-hint" id="msg_gender">성별을 선택하세요.</div>
+        </div>
+      </div>
+
+      <div class="form-row active-row" id="row-id">
+        <div class="row-label-wrap">
+          <div class="row-label">아이디 <span class="row-req">필수</span></div>
+          <div class="row-label-desc">영문·숫자 허용<br>4~20자 · 수정 불가</div>
+        </div>
+        <div class="row-input-wrap">
+          <div class="input-btn-row">
+            <input class="f-input input-check" type="text" id="id" name="id" maxlength="20" placeholder="kick_player99" autocomplete="off" required>
+            <button type="button" class="action-btn" id="id_check">중복 확인</button>
+          </div>
+          <div class="f-feedback f-hint" id="msg_id">아이디 중복 확인이 필요합니다.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-nickname">
+        <div class="row-label-wrap">
+          <div class="row-label">닉네임 <span class="row-req">필수</span></div>
+          <div class="row-label-desc">2~20자<br>한글·영문·숫자 허용</div>
+        </div>
+        <div class="row-input-wrap">
+          <div class="input-btn-row">
+            <input class="f-input input-check" type="text" id="nickname" name="nickname" maxlength="30" placeholder="축구왕" autocomplete="off" required>
+            <button type="button" class="action-btn" id="nickname_check">중복 확인</button>
+          </div>
+          <div class="f-feedback f-hint" id="msg_nickname">닉네임 중복 확인이 필요합니다.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-passwd">
+        <div class="row-label-wrap">
+          <div class="row-label">비밀번호 <span class="row-req">필수</span></div>
+          <div class="row-label-desc">최소 8자<br>영문+숫자+특수문자</div>
+        </div>
+        <div class="row-input-wrap">
+          <input class="f-input input-check" type="password" id="passwd" name="passwd" maxlength="50" placeholder="비밀번호 입력" required>
+          <div class="pw-strength-wrap">
+            <div class="pw-bars"><div class="pw-bar" id="pwBar1"></div><div class="pw-bar" id="pwBar2"></div><div class="pw-bar" id="pwBar3"></div><div class="pw-bar" id="pwBar4"></div></div>
+            <div class="pw-label" id="pwLabel">비밀번호를 입력하세요</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-passwd2">
+        <div class="row-label-wrap">
+          <div class="row-label">비밀번호 확인 <span class="row-req">필수</span></div>
+        </div>
+        <div class="row-input-wrap">
+          <input class="f-input input-check" type="password" id="passwd2" name="passwd2" maxlength="50" placeholder="비밀번호 재입력" required>
+          <div class="f-feedback f-hint" id="msg_passwd2">위 비밀번호와 동일하게 입력하세요.</div>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <span class="sec-num">02</span>
+        <span class="sec-title">연락처</span>
+        <span class="sec-badge">CONTACT</span>
+      </div>
+
+      <div class="form-row" id="row-email">
+        <div class="row-label-wrap">
+          <div class="row-label">이메일 <span class="row-req">필수</span></div>
+          <div class="row-label-desc">비밀번호 찾기에 사용</div>
+        </div>
+        <div class="row-input-wrap">
+          <div class="input-btn-row">
+            <input class="f-input input-check" type="email" id="email" name="email" maxlength="100" placeholder="example@email.com" autocomplete="off" required>
+            <button type="button" class="action-btn" id="email_check">중복 확인</button>
+          </div>
+          <div class="f-feedback f-hint" id="msg_email">이메일 중복 확인이 필요합니다.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-phone">
+        <div class="row-label-wrap">
+          <div class="row-label">전화번호 <span class="row-req">필수</span></div>
+          <div class="row-label-desc">숫자만 입력 가능<br>자동 형식 적용</div>
+        </div>
+        <div class="row-input-wrap">
+          <input class="f-input input-check" type="tel" id="phone" name="phone" maxlength="15" placeholder="010-0000-0000" required>
+          <div class="f-feedback f-hint" id="msg_phone">ID/PW 찾기 본인 확인에 사용됩니다.</div>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <span class="sec-num">03</span>
+        <span class="sec-title">주소</span>
+        <span class="sec-badge">ADDRESS</span>
+      </div>
+
+      <div class="form-row" id="row-zipcode">
+        <div class="row-label-wrap">
+          <div class="row-label">우편번호 <span class="row-req">필수</span></div>
+          <div class="row-label-desc">경기 매칭 지역 필터에 활용</div>
+        </div>
+        <div class="row-input-wrap">
+          <div class="addr-search-row">
+            <input class="f-input input-check" type="text" id="zipcode" name="zipcode" maxlength="5" placeholder="우편번호" required>
+            <button type="button" class="action-btn" id="findZipBtn">🔍 주소 찾기</button>
+          </div>
+          <div class="f-feedback f-hint" id="msg_zipcode">숫자 5자리 우편번호를 입력하세요.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-address1">
+        <div class="row-label-wrap">
+          <div class="row-label">기본 주소 <span class="row-req">필수</span></div>
+        </div>
+        <div class="row-input-wrap">
+          <input class="f-input input-check" type="text" id="address1" name="address1" maxlength="200" placeholder="기본 주소" required>
+          <div class="f-feedback f-hint" id="msg_address1">주소 찾기 또는 직접 입력이 가능합니다.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-address2">
+        <div class="row-label-wrap">
+          <div class="row-label">상세 주소 <span class="row-req">필수</span></div>
+        </div>
+        <div class="row-input-wrap">
+          <input class="f-input input-check" type="text" id="address2" name="address2" maxlength="400" placeholder="상세 주소 입력" required>
+          <div class="f-feedback f-hint" id="msg_address2">동·호수 등 상세 주소를 입력하세요.</div>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <span class="sec-num">04</span>
+        <span class="sec-title">포지션</span>
+        <span class="sec-badge">POSITION</span>
+      </div>
+
+      <div class="form-row" id="row-mainPosition">
+        <div class="row-label-wrap">
+          <div class="row-label">주 포지션 <span class="row-req">1개 필수</span></div>
+          <div class="row-label-desc">프로필 메인 표시</div>
+        </div>
+        <div class="row-input-wrap">
+          <div class="pos-pills-row" id="mainPosGroup">
+            <button type="button" class="pos-pill" data-pos="1"><span class="p-code">GK</span><span class="p-name">골키퍼</span></button>
+            <button type="button" class="pos-pill" data-pos="2"><span class="p-code">DF</span><span class="p-name">수비수</span></button>
+            <button type="button" class="pos-pill" data-pos="3"><span class="p-code">MF</span><span class="p-name">미드필더</span></button>
+            <button type="button" class="pos-pill" data-pos="4"><span class="p-code">FW</span><span class="p-name">공격수</span></button>
+          </div>
+          <div class="f-feedback f-hint" id="msg_mainPosition">주 포지션을 1개 선택하세요.</div>
+        </div>
+      </div>
+
+      <div class="form-row" id="row-subPositions">
+        <div class="row-label-wrap">
+          <div class="row-label">부 포지션 <span class="row-opt">최대 3개</span></div>
+          <div class="row-label-desc">주 포지션과 중복 불가</div>
+        </div>
+        <div class="row-input-wrap">
+          <div class="pos-pills-row" id="subPosGroup">
+            <button type="button" class="pos-pill" data-pos="1"><span class="p-code">GK</span><span class="p-name">골키퍼</span></button>
+            <button type="button" class="pos-pill" data-pos="2"><span class="p-code">DF</span><span class="p-name">수비수</span></button>
+            <button type="button" class="pos-pill" data-pos="3"><span class="p-code">MF</span><span class="p-name">미드필더</span></button>
+            <button type="button" class="pos-pill" data-pos="4"><span class="p-code">FW</span><span class="p-name">공격수</span></button>
+          </div>
+          <div class="pos-tip" id="msg_subPositions">부 포지션은 선택 사항입니다. 최대 3개까지 선택할 수 있습니다.</div>
+        </div>
+      </div>
+
+      <div class="sec-header">
+        <span class="sec-num">05</span>
+        <span class="sec-title">약관 동의</span>
+        <span class="sec-badge">TERMS</span>
+      </div>
+
+      <div class="agree-wrap" id="row-terms">
+        <label class="agree-all" for="agreeAll">
+          <input class="agree-check" type="checkbox" id="agreeAll">
+          <span class="chk-box"><span class="chk-icon">✓</span></span>
+          <span class="agree-all-label">전체 동의</span>
+          <span class="agree-sub">필수 · 선택 항목 포함</span>
+        </label>
+        <div>
+          <label class="agree-item" for="agreeService">
+            <input class="agree-check required-agree" type="checkbox" id="agreeService" name="agreeService" value="Y">
+            <span class="chk-box"><span class="chk-icon">✓</span></span>
+            <span class="agree-text">서비스 이용약관에 동의합니다</span>
+            <span class="a-req">필수</span><span class="a-arrow">→</span>
+          </label>
+          <label class="agree-item" for="agreePrivacy">
+            <input class="agree-check required-agree" type="checkbox" id="agreePrivacy" name="agreePrivacy" value="Y">
+            <span class="chk-box"><span class="chk-icon">✓</span></span>
+            <span class="agree-text">개인정보 수집 및 이용에 동의합니다</span>
+            <span class="a-req">필수</span><span class="a-arrow">→</span>
+          </label>
+          <label class="agree-item" for="agreeMarketing">
+            <input class="agree-check" type="checkbox" id="agreeMarketing" name="agreeMarketing" value="Y">
+            <span class="chk-box"><span class="chk-icon">✓</span></span>
+            <span class="agree-text">마케팅 및 이벤트 알림 수신에 동의합니다</span>
+            <span class="a-opt">선택</span><span class="a-arrow">→</span>
+          </label>
+        </div>
+      </div>
+      <div class="f-feedback f-hint" id="msg_terms" style="max-width:860px;margin:-20px 0 28px;">필수 약관 2개에 동의해야 가입이 가능합니다.</div>
+
+      <div class="submit-section">
+        <div class="submit-row">
+          <a class="btn-back" href="${ctx}/main/main.do">← 이전</a>
+          <button type="submit" class="btn-submit">▶ &nbsp;회원가입 완료</button>
+        </div>
+        <div class="submit-note">
+          <span class="lime">*</span> 필수 항목을 모두 입력해야 가입이 완료됩니다.&nbsp;&nbsp;·&nbsp;&nbsp;
+          초기 계정 상태 <span class="grn">ACTIVE</span>, 권한 <span class="grn">USR</span>.&nbsp;&nbsp;·&nbsp;&nbsp;
+          티어는 팀간 매치 5경기 완료 후 자동 산정됩니다.
+        </div>
+      </div>
+    </form>
+  </main>
 </div>
-  	<form id="register_form" action="registerUser.do"
-		       method="post">
-			<ul>
-				<li>
-					<label for="name">이름</label>
-					<input type="text" name="name" id="name"
-					  maxlength="10" class="input-check bs-input" required>
-					<span id="msg_name"></span>  
-				</li>
-				<li>
-					<label for="birth_date">생년월일</label>
-					<select name="year" class="bs-select input-check" required>
-					<option value="">년도 선택</option>
-					<%
-						int startYear = 1950;
-						int currentYear = 2026;	
-					
-						for (int year = currentYear; year >= startYear; year--)
-						{
-							
-					
-					%>
-						<option value="<%=year%>"><%=year %></option>
-					<%
-						}
-					%> 
-					</select>
-					<select name="month" class="bs-select input-check" required>
-					<option value="">월 선택</option>
-					<%
-					
-						for (int m=1; m <=12; m++)
-						{
-							String value = String.format("%02d", m);
-					
-					%>
-						<option value="<%=value%>"><%=value %></option>
-					<%
-						}
-					%> 
-					</select>
-					
-					<select name="day" class="bs-select input-check" required>
-					<option value="">일 선택</option>
-					<%
-					
-						for (int m=1; m <=31; m++)
-						{
-							String value = String.format("%02d", m);
-					
-					%>
-						<option value="<%=value%>"><%=value %></option>
-					<%
-						}
-					%> 
-					</select>
-				</li>
-				
-				<li>
-				<div class="gender-section">
-  				<label>성별 <span class="required">필수</span></label>
 
-  				<div class="gender-group">
-    			<div class="gender-btn selected" data-gender="1">남성</div>
-   				 <div class="gender-btn" data-gender="2">여성</div>
-  				</div>
-				</div>
-
-				<input type="hidden" name="gender" id="gender">
-				
-				
-				</li>
-				<li>
-					<label for="id">아이디</label>
-					<input type="text" name="id" id="id"
-					  maxlength="12" autocomplete="off"
-					  class="input-check bs-input" required>
-					<input type="button" value="중복 확인"
-					    id="id_check">
-					<span id="msg_id"></span>
-					<div class="form-notice">*영문 또는 숫자(4자~12자)</div>      
-				</li>
-			<li>
-					<label for="nickname">닉네임</label>
-					<input type="text" name="nickname" id="nickname"
-					  maxlength="12" autocomplete="off"
-					  class="input-check bs-input" required>
-					<input type="button" value="중복 확인"
-					    id="nickname_check">
-					<span id="msg_nickname"></span>  
-				</li>
-			
-				<li>
-					<label for="passwd">비밀번호</label>
-					<input type="password" name="passwd" id="passwd"
-					  maxlength="12" class="input-check bs-input" required>
-					<span id="msg_passwd"></span>  
-				</li>
-					<li>
-					<label for="passwd2">비밀번호 확인</label>
-					<input type="password" name="passwd2" id="passwd2"
-					  maxlength="12" class="input-check bs-input" placeholder="비밀번호 입력" required>
-					<span id="msg_passwd"></span>  
-				</li>
-				</ul>
-				
-				<div class="section-header">
-  				<div class="section-title">02 연락처</div>
-				</div>
-				<ul>
-				<li>
-					<label for="phone">전화번호</label>
-					<input type="text" name="phone" id="phone"
-					  maxlength="15" class="input-check bs-input" required>
-				</li>
-				<li>
-					<label for="email">이메일</label>
-					<input type="email" name="email" id="email"
-					  maxlength="50" class="input-check bs-input" required>
-					  <input type="button" value="중복 확인"
-					    id="email_check">
-					<span id="msg_email"></span>  
-				</li>
-			</ul>	
-				<div class="section-header">
- 				 <div class="section-title">03 주소</div>
-				</div>
-				<ul>
-				<li>
-					<label for="zipcode">우편번호</label>
-					<input type="text" name="zipcode" id="zipcode"
-					  maxlength="5" autocomplete="off" 
-					  class="input-check bs-input" required>
-					<input type="button" onclick="execDaumPostcode()"
-					                    value="우편번호 찾기">  
-					<span id="msg_zipcode"></span>  
-				</li>
-				<li>
-					<label for="address1">주소</label>
-					<input type="text" name="address1" id="address1"
-					  maxlength="50" class="input-check bs-input" required>
-					<span id="msg_address1"></span>  
-				</li>
-				<li>
-					<label for="address2">나머지 주소</label>
-					<input type="text" name="address2" id="address2"
-					  maxlength="30" class="input-check bs-input">
-					<span id="msg_address2"></span>  
-				</li>
-				</ul>
-				<div class="section-header">
-  <div class="section-title">04 포지션</div>
-</div>
-	<ul>
-				<li>
-					<label for="main position">주 포지션</label>
-					<!-- 주 포지션 -->
-<div class="section">
-  <div class="label">
-    <div>
-      주 포지션 <span class="badge">1개 필수</span>
-    </div>
-    <p>가장 잘하는 포지션<br>프로필에 메인으로 표시</p>
-  </div>
-
-  <div class="pos-grid main-grid">
-    <div class="pos-pill" data-pos="1">
-      <strong>GK</strong><small>골키퍼</small>
-      <div class="mark">주</div>
-    </div>
-    <div class="pos-pill" data-pos="2">
-      <strong>DF</strong><small>수비수</small>
-      <div class="mark">주</div>
-    </div>
-    <div class="pos-pill" data-pos="3">
-      <strong>MF</strong><small>미드필더</small>
-      <div class="mark">주</div>
-    </div>
-    <div class="pos-pill" data-pos="4">
-      <strong>FW</strong><small>공격수</small>
-      <div class="mark">주</div>
-    </div>
-  </div>
-  <input type="hidden" name="mainPosition" id="mainPosition">
-</div>
-		
-				</li>
-				
-				<li>
-				<!-- 부 포지션 -->
-<div class="section">
-  <div class="label">
-    <div>
-      부 포지션 <span class="badge">최대 3개</span>
-    </div>
-    <p>주 포지션 외 선택 가능<br>(중복 불가)</p>
-  </div>
-
-  <div class="pos-grid sub-grid">
-    <div class="pos-pill" data-pos="1"><strong>GK</strong><div class="mark">부</div></div>
-    <div class="pos-pill" data-pos="2"><strong>DF</strong><div class="mark">부</div></div>
-    <div class="pos-pill" data-pos="3"><strong>MF</strong><div class="mark">부</div></div>
-    <div class="pos-pill" data-pos="4"><strong>FW</strong><div class="mark">부</div></div>
-  </div>
-</div>
-		<input type="hidden" name="subPositions" id="subPositions">		
-				
-				
-</li>
-</ul>
-
-<ul>
-<li>
-<div class="agree-box">
-
-  <!-- 전체 동의 -->
-  <div class="agree-row agree-all">
-    <div class="left">
-      <div class="check" id="checkAll"></div>
-      <div class="label">전체 동의</div>
-    </div>
-    <div class="arrow">필수 + 선택 항목 포함</div>
-  </div>
-
-  <!-- 필수 -->
-  <div class="agree-row">
-    <div class="left">
-      <div class="check sub-check required-check"></div>
-      <div class="label">서비스 이용약관에 동의합니다</div>
-    </div>
-    <div>
-      <span class="tag required">필수</span>
-      <span class="arrow">›</span>
-    </div>
-  </div>
-
-  <div class="agree-row">
-    <div class="left">
-      <div class="check sub-check required-check"></div>
-      <div class="label">개인정보 수집 및 이용에 동의합니다</div>
-    </div>
-    <div>
-      <span class="tag required">필수</span>
-      <span class="arrow">›</span>
-    </div>
-  </div>
-
-  <!-- 선택 -->
-  <div class="agree-row">
-    <div class="left">
-      <div class="check sub-check"></div>
-      <div class="label">마케팅 및 이벤트 알림 수신에 동의합니다</div>
-    </div>
-    <div>
-      <span class="tag">선택</span>
-      <span class="arrow">›</span>
-    </div>
-  </div>
-
-</div>
-
-</li>
-</ul>
-
-			<div class="align-center">
-				<input type="submit" value="등록">
-				<input type="button" value="홈으로"
-				  onclick="location.href='${pageContext.request.contextPath}/main/main.do'">
-			</div>      
-		</form>
-		<!-- 우편번호 처리 시작 -->	
-<!-- iOS에서는 position:fixed 버그가 있음, 적용하는 사이트에 맞게 position:absolute 등을 이용하여 top,left값 조정 필요 -->
-<div id="layer" style="display:none;position:fixed;overflow:hidden;z-index:1;-webkit-overflow-scrolling:touch;">
-<img src="//t1.daumcdn.net/postcode/resource/images/close.png" id="btnCloseLayer" style="cursor:pointer;position:absolute;right:-3px;top:-3px;z-index:1" onclick="closeDaumPostcode()" alt="닫기 버튼">
-</div>
-
-<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script>
-    // 우편번호 찾기 화면을 넣을 element
-    var element_layer = document.getElementById('layer');
+(function() {
+  const ctx = '${ctx}';
+  const form = document.getElementById('register_form');
 
-    function closeDaumPostcode() {
-        // iframe을 넣은 element를 안보이게 한다.
-        element_layer.style.display = 'none';
-    }
+  const state = {
+    idChecked: false,
+    checkedId: '',
+    nicknameChecked: false,
+    checkedNickname: '',
+    emailChecked: false,
+    checkedEmail: '',
+    mainPosition: '',
+    subPositions: []
+  };
 
-    function execDaumPostcode() {
-        new daum.Postcode({
-            oncomplete: function(data) {
-                // 검색결과 항목을 클릭했을때 실행할 코드를 작성하는 부분.
+  function $(id) { return document.getElementById(id); }
 
-                // 각 주소의 노출 규칙에 따라 주소를 조합한다.
-                // 내려오는 변수가 값이 없는 경우엔 공백('')값을 가지므로, 이를 참고하여 분기 한다.
-                var addr = ''; // 주소 변수
-                var extraAddr = ''; // 참고항목 변수
+  function setFeedback(id, message, type) {
+    const el = $('msg_' + id);
+    if (!el) return;
+    el.textContent = message;
+    el.className = 'f-feedback ' + (type === 'ok' ? 'f-ok' : type === 'err' ? 'f-err' : type === 'warn' ? 'f-warn' : 'f-hint');
+  }
 
-                //사용자가 선택한 주소 타입에 따라 해당 주소 값을 가져온다.
-                if (data.userSelectedType === 'R') { // 사용자가 도로명 주소를 선택했을 경우
-                    addr = data.roadAddress;
-                } else { // 사용자가 지번 주소를 선택했을 경우(J)
-                    addr = data.jibunAddress;
-                }
+  function setInputState(input, type) {
+    if (!input) return;
+    input.classList.remove('ok', 'error');
+    if (type === 'ok') input.classList.add('ok');
+    if (type === 'err') input.classList.add('error');
+  }
 
-                // 사용자가 선택한 주소가 도로명 타입일때 참고항목을 조합한다.
-                if(data.userSelectedType === 'R'){
-                    // 법정동명이 있을 경우 추가한다. (법정리는 제외)
-                    // 법정동의 경우 마지막 문자가 "동/로/가"로 끝난다.
-                    if(data.bname !== '' && /[동|로|가]$/g.test(data.bname)){
-                        extraAddr += data.bname;
-                    }
-                    // 건물명이 있고, 공동주택일 경우 추가한다.
-                    if(data.buildingName !== '' && data.apartment === 'Y'){
-                        extraAddr += (extraAddr !== '' ? ', ' + data.buildingName : data.buildingName);
-                    }
-                    // 표시할 참고항목이 있을 경우, 괄호까지 추가한 최종 문자열을 만든다.
-                    if(extraAddr !== ''){
-                        extraAddr = ' (' + extraAddr + ')';
-                    }
-                    //(주의)address1에 참고항목이 보여지도록 수정
-                    // 조합된 참고항목을 해당 필드에 넣는다.
-                    //(수정) document.getElementById("address2").value = extraAddr;
-                
-                } 
-                //(수정) else {
-                //(수정)    document.getElementById("address2").value = '';
-                //(수정) }
+  function validId(value) { return /^[A-Za-z0-9_]{4,20}$/.test(value); }
+  function validNickname(value) { return /^[가-힣A-Za-z0-9]{2,20}$/.test(value); }
+  function validEmail(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value); }
+  function validPhone(value) { return /^010-?\d{4}-?\d{4}$/.test(value); }
+  function validPassword(value) { return /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,50}$/.test(value); }
 
-                // 우편번호와 주소 정보를 해당 필드에 넣는다.
-                document.getElementById('zipcode').value = data.zonecode;
-                //(수정) + extraAddr를 추가해서 address1에 참고항목이 보여지도록 수정
-                document.getElementById("address1").value = addr + extraAddr;
-                // 커서를 상세주소 필드로 이동한다.
-                document.getElementById("address2").focus();
-                
-                //주소 안내 메시지 초기화
-                document.getElementById('zipcode').dispatchEvent(new Event('input'));
-                document.getElementById('address1').dispatchEvent(new Event('input'));
+  function postCheck(url, data) {
+    return fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'},
+      body: new URLSearchParams(data).toString()
+    }).then(function(response) {
+      if (!response.ok) throw new Error('network');
+      return response.json();
+    });
+  }
 
-                // iframe을 넣은 element를 안보이게 한다.
-                // (autoClose:false 기능을 이용한다면, 아래 코드를 제거해야 화면에서 사라지지 않는다.)
-                element_layer.style.display = 'none';
-            },
-            width : '100%',
-            height : '100%',
-            maxSuggestItems : 5
-        }).embed(element_layer);
+  function bindDuplicateCheck(buttonId, inputId, url, paramName, validator, okText, duplicatedText, stateKey, checkedKey) {
+    const btn = $(buttonId);
+    const input = $(inputId);
+    if (!btn || !input) return;
 
-        // iframe을 넣은 element를 보이게 한다.
-        element_layer.style.display = 'block';
+    input.addEventListener('input', function() {
+      state[stateKey] = false;
+      state[checkedKey] = '';
+      btn.classList.remove('done', 'active');
+      btn.textContent = '중복 확인';
+      setInputState(input, '');
+      setFeedback(inputId, '중복 확인이 필요합니다.', 'hint');
+      updateProgress();
+    });
 
-        // iframe을 넣은 element의 위치를 화면의 가운데로 이동시킨다.
-        initLayerPosition();
-    }
+    btn.addEventListener('click', function() {
+      const value = input.value.trim();
+      const validateMsg = validator(value);
+      if (validateMsg) {
+        state[stateKey] = false;
+        state[checkedKey] = '';
+        setInputState(input, 'err');
+        setFeedback(inputId, validateMsg, 'err');
+        input.focus();
+        updateProgress();
+        return;
+      }
 
-    // 브라우저의 크기 변경에 따라 레이어를 가운데로 이동시키고자 하실때에는
-    // resize이벤트나, orientationchange이벤트를 이용하여 값이 변경될때마다 아래 함수를 실행 시켜 주시거나,
-    // 직접 element_layer의 top,left값을 수정해 주시면 됩니다.
-    function initLayerPosition(){
-        var width = 300; //우편번호서비스가 들어갈 element의 width
-        var height = 400; //우편번호서비스가 들어갈 element의 height
-        var borderWidth = 5; //샘플에서 사용하는 border의 두께
+      btn.disabled = true;
+      btn.textContent = '확인중...';
 
-        // 위에서 선언한 값들을 실제 element에 넣는다.
-        element_layer.style.width = width + 'px';
-        element_layer.style.height = height + 'px';
-        element_layer.style.border = borderWidth + 'px solid';
-        // 실행되는 순간의 화면 너비와 높이 값을 가져와서 중앙에 뜰 수 있도록 위치를 계산한다.
-        element_layer.style.left = (((window.innerWidth || document.documentElement.clientWidth) - width)/2 - borderWidth) + 'px';
-        element_layer.style.top = (((window.innerHeight || document.documentElement.clientHeight) - height)/2 - borderWidth) + 'px';
-    }
-</script>
-<!-- 우편번호 처리 끝 -->	
-		</main>
-</div>
-		
-<script>
-const mainPills = document.querySelectorAll(".main-grid .pos-pill");
-const subPills = document.querySelectorAll(".sub-grid .pos-pill");
+      const data = {};
+      data[paramName] = value;
 
-let main = null;
-let subs = [];
+      postCheck(url, data).then(function(param) {
+        if (param.result === 'notFound') {
+          state[stateKey] = true;
+          state[checkedKey] = value;
+          setInputState(input, 'ok');
+          btn.classList.add('done', 'active');
+          btn.textContent = '확인 완료';
+          setFeedback(inputId, okText, 'ok');
+        } else if (param.result === 'duplicated') {
+          state[stateKey] = false;
+          state[checkedKey] = '';
+          setInputState(input, 'err');
+          btn.classList.remove('done', 'active');
+          btn.textContent = '중복 확인';
+          setFeedback(inputId, duplicatedText, 'err');
+          input.focus();
+        } else {
+          state[stateKey] = false;
+          state[checkedKey] = '';
+          setInputState(input, 'err');
+          setFeedback(inputId, '중복 확인 중 오류가 발생했습니다.', 'err');
+        }
+      }).catch(function() {
+        state[stateKey] = false;
+        state[checkedKey] = '';
+        setInputState(input, 'err');
+        setFeedback(inputId, '네트워크 오류가 발생했습니다.', 'err');
+      }).finally(function() {
+        btn.disabled = false;
+        if (!state[stateKey]) btn.textContent = '중복 확인';
+        updateProgress();
+      });
+    });
+  }
 
-// 주 포지션
-mainPills.forEach(pill => {
-  pill.addEventListener("click", () => {
-    mainPills.forEach(p => p.classList.remove("selected", "main"));
+  bindDuplicateCheck(
+    'id_check', 'id', ctx + '/users/checkId.do', 'id',
+    function(value) {
+      if (value.length === 0) return '아이디를 입력하세요.';
+      if (!validId(value)) return '아이디는 영문, 숫자, _ 조합 4~20자입니다.';
+      return null;
+    },
+    '✓ 사용 가능한 아이디입니다.',
+    '✕ 이미 사용 중인 아이디입니다.',
+    'idChecked', 'checkedId'
+  );
 
-    pill.classList.add("selected", "main");
-    main = pill.dataset.pos;
+  bindDuplicateCheck(
+    'nickname_check', 'nickname', ctx + '/users/checkNickname.do', 'nickname',
+    function(value) {
+      if (value.length === 0) return '닉네임을 입력하세요.';
+      if (!validNickname(value)) return '닉네임은 한글, 영문, 숫자 2~20자입니다.';
+      return null;
+    },
+    '✓ 사용 가능한 닉네임입니다.',
+    '✕ 이미 사용 중인 닉네임입니다.',
+    'nicknameChecked', 'checkedNickname'
+  );
 
-    updateSubDisabled();
+  bindDuplicateCheck(
+    'email_check', 'email', ctx + '/users/checkEmail.do', 'email',
+    function(value) {
+      if (value.length === 0) return '이메일을 입력하세요.';
+      if (!validEmail(value)) return '이메일 형식이 올바르지 않습니다.';
+      return null;
+    },
+    '✓ 사용 가능한 이메일입니다.',
+    '✕ 해당 이메일로 등록된 계정이 이미 존재합니다.',
+    'emailChecked', 'checkedEmail'
+  );
+
+  document.querySelectorAll('.gender-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const gender = btn.dataset.gender;
+      $('gender').value = gender;
+      document.querySelectorAll('.gender-btn').forEach(function(b) {
+        b.classList.remove('selected-m', 'selected-f', 'selected-n');
+      });
+      btn.classList.add(gender === '1' ? 'selected-m' : 'selected-f');
+      setFeedback('gender', '✓ 성별이 선택되었습니다.', 'ok');
+      updateProgress();
+    });
   });
-});
 
-// 부 포지션
-subPills.forEach(pill => {
-  pill.addEventListener("click", () => {
-    const val = pill.dataset.pos;
+  function updatePasswordStrength() {
+    const pw = $('passwd').value;
+    const bars = [$('pwBar1'), $('pwBar2'), $('pwBar3'), $('pwBar4')];
+    bars.forEach(function(bar) { bar.className = 'pw-bar'; });
+    const label = $('pwLabel');
 
-    if (subs.includes(val)) {
-      subs = subs.filter(v => v !== val);
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (/[A-Za-z]/.test(pw)) score++;
+    if (/\d/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+    if (pw.length === 0) {
+      label.className = 'pw-label';
+      label.textContent = '비밀번호를 입력하세요';
+      setInputState($('passwd'), '');
+      return;
+    }
+
+    const cls = score <= 2 ? 'w' : score === 3 ? 'm' : 's';
+    for (let i = 0; i < score; i++) bars[i].classList.add(cls);
+    label.className = 'pw-label ' + cls;
+
+    if (score <= 2) label.textContent = '약함 — 영문, 숫자, 특수문자를 조합하세요';
+    else if (score === 3) label.textContent = '보통 — 한 가지 조건을 더 추가하세요';
+    else label.textContent = '강력 — 사용 가능한 비밀번호입니다';
+
+    setInputState($('passwd'), validPassword(pw) ? 'ok' : 'err');
+  }
+
+  $('passwd').addEventListener('input', function() {
+    updatePasswordStrength();
+    checkPasswordConfirm();
+    updateProgress();
+  });
+  $('passwd2').addEventListener('input', function() {
+    checkPasswordConfirm();
+    updateProgress();
+  });
+
+  function checkPasswordConfirm() {
+    const pw = $('passwd').value;
+    const pw2 = $('passwd2').value;
+    if (pw2.length === 0) {
+      setInputState($('passwd2'), '');
+      setFeedback('passwd2', '위 비밀번호와 동일하게 입력하세요.', 'hint');
+      return false;
+    }
+    if (pw === pw2) {
+      setInputState($('passwd2'), 'ok');
+      setFeedback('passwd2', '✓ 비밀번호가 일치합니다.', 'ok');
+      return true;
+    }
+    setInputState($('passwd2'), 'err');
+    setFeedback('passwd2', '✕ 비밀번호가 일치하지 않습니다.', 'err');
+    return false;
+  }
+
+  $('phone').addEventListener('input', function() {
+    let v = this.value.replace(/[^0-9]/g, '').slice(0, 11);
+    if (v.length > 7) v = v.replace(/(\d{3})(\d{4})(\d{0,4})/, '$1-$2-$3');
+    else if (v.length > 3) v = v.replace(/(\d{3})(\d{0,4})/, '$1-$2');
+    this.value = v;
+    setInputState(this, validPhone(v) ? 'ok' : '');
+    updateProgress();
+  });
+
+  $('findZipBtn').addEventListener('click', function() {
+    alert('주소 검색 API가 연결되기 전까지 우편번호와 주소를 직접 입력하세요.');
+    $('zipcode').focus();
+  });
+
+  document.querySelectorAll('#mainPosGroup .pos-pill').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      state.mainPosition = btn.dataset.pos;
+      $('mainPosition').value = state.mainPosition;
+      document.querySelectorAll('#mainPosGroup .pos-pill').forEach(function(b) { b.classList.remove('selected-pri'); });
+      btn.classList.add('selected-pri');
+      setFeedback('mainPosition', '✓ 주 포지션이 선택되었습니다.', 'ok');
+      syncSubPositionDisabled();
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll('#subPosGroup .pos-pill').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const pos = btn.dataset.pos;
+      if (pos === state.mainPosition) return;
+      const exists = state.subPositions.indexOf(pos) >= 0;
+      if (exists) {
+        state.subPositions = state.subPositions.filter(function(p) { return p !== pos; });
+        btn.classList.remove('selected-sec');
+      } else {
+        if (state.subPositions.length >= 3) {
+          $('msg_subPositions').textContent = '부 포지션은 최대 3개까지 선택할 수 있습니다.';
+          return;
+        }
+        state.subPositions.push(pos);
+        btn.classList.add('selected-sec');
+      }
+      $('subPositions').value = state.subPositions.join(',');
+      updateProgress();
+    });
+  });
+
+  function syncSubPositionDisabled() {
+    state.subPositions = state.subPositions.filter(function(p) { return p !== state.mainPosition; });
+    $('subPositions').value = state.subPositions.join(',');
+    document.querySelectorAll('#subPosGroup .pos-pill').forEach(function(btn) {
+      btn.classList.toggle('disabled', btn.dataset.pos === state.mainPosition);
+      if (btn.dataset.pos === state.mainPosition) btn.classList.remove('selected-sec');
+    });
+  }
+
+  const agreeAll = $('agreeAll');
+  agreeAll.addEventListener('change', function() {
+    document.querySelectorAll('.agree-check').forEach(function(chk) {
+      if (chk !== agreeAll) chk.checked = agreeAll.checked;
+    });
+    updateTermsMessage();
+    updateProgress();
+  });
+  document.querySelectorAll('.agree-check').forEach(function(chk) {
+    if (chk === agreeAll) return;
+    chk.addEventListener('change', function() {
+      const all = Array.from(document.querySelectorAll('.agree-check')).filter(function(c) { return c !== agreeAll; });
+      agreeAll.checked = all.every(function(c) { return c.checked; });
+      updateTermsMessage();
+      updateProgress();
+    });
+  });
+
+  function requiredTermsOk() {
+    return Array.from(document.querySelectorAll('.required-agree')).every(function(chk) { return chk.checked; });
+  }
+  function updateTermsMessage() {
+    if (requiredTermsOk()) {
+      $('msg_terms').textContent = '✓ 필수 약관 동의가 완료되었습니다.';
+      $('msg_terms').className = 'f-feedback f-ok';
     } else {
-      if (subs.length >= 3) return;
-      subs.push(val);
+      $('msg_terms').textContent = '필수 약관 2개에 동의해야 가입이 가능합니다.';
+      $('msg_terms').className = 'f-feedback f-hint';
+    }
+  }
+
+  function isFilled(id) {
+    const el = $(id);
+    return el && el.value && el.value.trim().length > 0;
+  }
+
+  function updateProgress() {
+    const checks = [
+      isFilled('name'),
+      isFilled('year') && isFilled('month') && isFilled('day'),
+      isFilled('gender'),
+      state.idChecked && state.checkedId === $('id').value.trim(),
+      state.nicknameChecked && state.checkedNickname === $('nickname').value.trim(),
+      validPassword($('passwd').value) && $('passwd').value === $('passwd2').value,
+      state.emailChecked && state.checkedEmail === $('email').value.trim(),
+      validPhone($('phone').value),
+      /^[0-9]{5}$/.test($('zipcode').value.trim()) && isFilled('address1') && isFilled('address2'),
+      isFilled('mainPosition'),
+      requiredTermsOk()
+    ];
+    const done = checks.filter(Boolean).length;
+    const pct = Math.round(done / checks.length * 100);
+    $('progressPct').textContent = pct + '%';
+    $('progressFill').style.width = pct + '%';
+
+    document.querySelectorAll('.fi-item').forEach(function(item, idx) {
+      item.classList.toggle('done', checks[idx]);
+      item.classList.toggle('active', !checks[idx] && idx <= done);
+      const num = item.querySelector('.fi-num');
+      if (checks[idx]) num.textContent = '✓';
+      else num.textContent = String(idx + 1).padStart(2, '0');
+    });
+  }
+
+  document.querySelectorAll('.input-check, .f-select').forEach(function(el) {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+
+  form.addEventListener('submit', function(event) {
+    let valid = true;
+
+    function fail(id, message) {
+      setFeedback(id, message, 'err');
+      const input = $(id);
+      if (input) setInputState(input, 'err');
+      if (valid && input) input.focus();
+      valid = false;
     }
 
-    renderSubs();
-  });
-});
+    if (!isFilled('name')) fail('name', '이름을 입력하세요.');
+    if (!isFilled('year') || !isFilled('month') || !isFilled('day')) fail('birth', '생년월일을 모두 선택하세요.');
+    if (!isFilled('gender')) fail('gender', '성별을 선택하세요.');
+    if (!state.idChecked || state.checkedId !== $('id').value.trim()) fail('id', '아이디 중복 확인을 완료하세요.');
+    if (!state.nicknameChecked || state.checkedNickname !== $('nickname').value.trim()) fail('nickname', '닉네임 중복 확인을 완료하세요.');
+    if (!validPassword($('passwd').value)) fail('passwd', '비밀번호는 최소 8자, 영문+숫자+특수문자 조합이어야 합니다.');
+    if ($('passwd').value !== $('passwd2').value) fail('passwd2', '비밀번호가 일치하지 않습니다.');
+    if (!state.emailChecked || state.checkedEmail !== $('email').value.trim()) fail('email', '이메일 중복 확인을 완료하세요.');
+    if (!validPhone($('phone').value)) fail('phone', '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678');
+    if (!/^[0-9]{5}$/.test($('zipcode').value.trim())) fail('zipcode', '우편번호는 숫자 5자리입니다.');
+    if (!isFilled('address1')) fail('address1', '기본 주소를 입력하세요.');
+    if (!isFilled('address2')) fail('address2', '상세 주소를 입력하세요.');
+    if (!isFilled('mainPosition')) fail('mainPosition', '주 포지션을 선택하세요.');
+    if (!requiredTermsOk()) {
+      $('msg_terms').textContent = '필수 약관에 동의해야 가입할 수 있습니다.';
+      $('msg_terms').className = 'f-feedback f-err';
+      valid = false;
+    }
 
-function renderSubs() {
-  subPills.forEach(p => {
-    const val = p.dataset.pos;
-    const selected = subs.includes(val);
+    $('subPositions').value = state.subPositions.join(',');
 
-    p.classList.toggle("selected", selected);
-    p.classList.toggle("sub", selected);
-  });
-
-}
-
-function updateSubDisabled() {
-  subPills.forEach(p => {
-    const val = p.dataset.pos;
-
-    if (val === main) {
-      p.classList.add("disabled");
-      subs = subs.filter(v => v !== val);
-    } else {
-      p.classList.remove("disabled");
+    if (!valid) {
+      event.preventDefault();
+      updateProgress();
     }
   });
 
-  renderSubs();
-}
+  updateProgress();
+})();
 </script>
-<script>
-const checkAll = document.getElementById("checkAll");
-const subs2 = document.querySelectorAll(".sub-check");
-
-// 전체 동의 클릭
-checkAll.addEventListener("click", () => {
-  const isActive = checkAll.classList.toggle("active");
-
-  subs2.forEach(chk => {
-    chk.classList.toggle("active", isActive);
-  });
-});
-
-// 개별 클릭
-subs2.forEach(chk => {
-  chk.addEventListener("click", () => {
-    chk.classList.toggle("active");
-
-    // 전체 체크 상태 갱신
-    const allChecked = [...subs2].every(c => c.classList.contains("active"));
-    checkAll.classList.toggle("active", allChecked);
-  });
-});
-</script>
-			
- <script>
- 
- const genderBtns = document.querySelectorAll(".gender-btn");
- const genderInput = document.getElementById("gender");
-
- // 초기값 (남성 선택 상태라면)
- genderInput.value = "1";
-
- genderBtns.forEach(btn => {
-   btn.addEventListener("click", () => {
-
-     // 기존 선택 제거
-     genderBtns.forEach(b => b.classList.remove("selected"));
-
-     // 선택
-     btn.classList.add("selected");
-
-     // 값 저장
-     genderInput.value = btn.dataset.gender;
-   });
- });
- 
- </script>
-
-<%@ include file="/WEB-INF/views/common/footer.jsp" %>
-//
+</body>
+</html>
