@@ -21,6 +21,7 @@
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <c:if test="${empty pageTitle}"><c:set var="pageTitle" value="KICK-TREFF" /></c:if>
 
+<c:set var="hasSidebar" value="${not empty useSidebar}" />
 <!DOCTYPE html>
 <html lang="ko">
 <head>

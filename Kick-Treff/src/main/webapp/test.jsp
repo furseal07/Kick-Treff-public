@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/com/match/list.do");
+			                  +"/user/dashboard.do");
 %>

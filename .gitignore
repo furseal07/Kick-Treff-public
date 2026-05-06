@@ -23,3 +23,5 @@
 hs_err_pid*
 replay_pid*
 META-INF/context.xml
+src/main/java/kr/util/DBUtil.java
+src/main/webapp/META-INF/context.xml

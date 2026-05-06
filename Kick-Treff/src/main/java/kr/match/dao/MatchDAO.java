@@ -138,7 +138,7 @@ public class MatchDAO {
 	        		select count(*)
 	        		from matches m
 	        		join stadium_reservations r using(res_num)
-	        		join stadium s using(stadium_num)
+	        		join stadiums s using(stadium_num)
 	        		""" + sub_sql;
 	        
 	        pstmt = conn.prepareStatement(sql);
@@ -461,6 +461,67 @@ public class MatchDAO {
 	}
 	
 	//매치 취소
+	public void deleteMatch(long match_num) throws Exception{
+		Connection conn  = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+		PreparedStatement pstmt3 = null;
+		PreparedStatement pstmt4 = null;
+		ResultSet rs = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+			
+			sql = """
+					select res_num from matches where match_num = ?
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			rs= pstmt.executeQuery();
+			long res_num = 0;
+			
+			if(rs.next()) {
+				res_num = rs.getLong(1);
+			}
+			
+			
+			
+			sql = """
+					update match_applications set status = 2 where match_num = ?
+					""";
+			pstmt2 = conn.prepareStatement(sql);
+			pstmt2.setLong(1, match_num);
+			pstmt2.executeUpdate();
+			
+			
+			
+			sql = """
+					delete from matches where match_num = ?
+					""";
+			pstmt3 = conn.prepareStatement(sql);
+			pstmt3.setLong(1, match_num);
+			pstmt3.executeUpdate();
+			
+			
+			
+			sql = """
+					delete from stadium_reservations where res_num = ?
+					""";
+			pstmt3.setLong(1, res_num);
+			pstmt3.executeUpdate();
+			conn.commit();
+		}catch(Exception e) {
+			conn.rollback();
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt4, null);
+			DBUtil.executeClose(null, pstmt3, null);
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+	}
 	
 	
 	
