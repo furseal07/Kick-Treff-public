@@ -16,6 +16,7 @@
 $(function(){
 	let idChecked = 0;
 	let nickChecked = 0;
+	let emailChecked =0;
 	
 	//아이디 중복 체크
 	$('#id_check').click(function(){
@@ -92,21 +93,21 @@ $(function(){
 			dataType:'json',
 			success:function(param){
 				if(param.result == 'notFound'){
-					nickChecked = 1;
+					emailChecked = 1;
 					$('#msg_email').css('color','#FFF')
 					            .text('사용가능');
 				}else if(param.result == 'duplicated'){
-					nickChecked = 0;
+					emailChecked = 0;
 					$('#msg_email').css('color','red')
 					            .text('해당 이메일로 등록된 계정이 이미 존재합니다');
 					$('#email').val('').focus();
 				}else{
-					nickChecked = 0;
+					emailChecked = 0;
 					alert('이메일 중복 체크 오류 발생');
 				}
 			},
 			error:function(){
-				nickChecked = 0;
+				emailChecked = 0;
 				alert('네트워크 오류 발생');
 			}
 		});
@@ -133,6 +134,25 @@ $(function(){
 		let isValid = true;
 		//모든 에러 텍스트 초기화
 		$('span[id^=msg]').text('');
+		
+		//비밀번호 2차 체크
+		if($('#passwd').val() != $('#passwd2').val())
+			{ 
+			$('#msg_passwd').css('color','red')
+					            .text('두 비밀번호가 다릅니다.')
+			$('#passwd').focus();
+			isValid = false;
+			
+			}
+		
+		if(!main){
+		    alert('주 포지션을 선택하세요');
+		    isValid = false;
+		}
+		
+		
+		
+		
 		$('.input-check[required]').each(function(index,item){
 			if($(item).val().trim()==''){
 				$('#msg_' + $(item).attr('id')).css('color','red')
@@ -151,7 +171,7 @@ $(function(){
 			}
 			
 			if($(item).attr('id') == 'id' 
-					            && idChecked == 0 && nickChecked == 0){
+					            && idChecked == 0 && nickChecked == 0 && emailChecked == 0){
 				$('#msg_' + $(item).attr('id')).css('color','red')
 				                               .text('중복 체크 필수');
 				isValid = false;
@@ -311,7 +331,7 @@ $(function(){
 					<label for="passwd2">비밀번호 확인</label>
 					<input type="password" name="passwd2" id="passwd2"
 					  maxlength="12" class="input-check bs-input" placeholder="비밀번호 입력" required>
-					<span id="msg_passwd2"></span>  
+					<span id="msg_passwd"></span>  
 				</li>
 				</ul>
 				

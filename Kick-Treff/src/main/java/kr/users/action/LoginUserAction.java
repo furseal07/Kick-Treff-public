@@ -33,6 +33,10 @@ public class LoginUserAction implements Action {
 		//로그인 성공
 		if (check)
 		{
+			  if (vo.getStatus() == 2 || vo.getStatus() == 3) {
+		            request.setAttribute("status", vo.getStatus());
+		            return "users/login.jsp"; // 
+		        }
 			HttpSession session = request.getSession();
 			session.setAttribute("loginUser", vo);
 			return "redirect:/main/main.do";
