@@ -1,0 +1,68 @@
+package kr.cs.vo;
+
+import java.sql.Date;
+
+public class InquiryVO {
+
+	private int inquiry_num;
+	private int user_num;
+	private String title;
+	private String content;
+	private String answer;
+	private int status;
+	private Date created_at;
+	private Date answered_at;
+	
+	
+	
+	public String getTitle() {
+		return title;
+	}
+	public void setTitle(String title) {
+		this.title = title;
+	}
+	public int getInquiry_num() {
+		return inquiry_num;
+	}
+	public void setInquiry_num(int inquiry_num) {
+		this.inquiry_num = inquiry_num;
+	}
+	public int getUser_num() {
+		return user_num;
+	}
+	public void setUser_num(int user_num) {
+		this.user_num = user_num;
+	}
+	public String getContent() {
+		return content;
+	}
+	public void setContent(String content) {
+		this.content = content;
+	}
+	public String getAnswer() {
+		return answer;
+	}
+	public void setAnswer(String answer) {
+		this.answer = answer;
+	}
+	public int getStatus() {
+		return status;
+	}
+	public void setStatus(int status) {
+		this.status = status;
+	}
+	public Date getCreated_at() {
+		return created_at;
+	}
+	public void setCreated_at(Date created_at) {
+		this.created_at = created_at;
+	}
+	public Date getAnswered_at() {
+		return answered_at;
+	}
+	public void setAnswered_at(Date answered_at) {
+		this.answered_at = answered_at;
+	}
+	
+	
+}

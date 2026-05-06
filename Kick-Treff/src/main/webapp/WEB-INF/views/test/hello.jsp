@@ -4,6 +4,10 @@
 <c:set var="pageTitle" value="레이아웃 테스트" />
 <c:set var="activeNav" value="home" />
 
+<%-- 사용자 대시보드 --%>
+<c:set var="useSidebar" value="user" />     <%-- user/ref/admin 셋 중 하나 --%>
+<c:set var="activeSide" value="dashboard" />
+
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
   <%-- 페이지 헤더 (큰 제목) --%>

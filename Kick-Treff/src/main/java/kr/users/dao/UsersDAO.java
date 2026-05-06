@@ -155,4 +155,75 @@ public class UsersDAO {
 			}		
 			return user;
 		}
+		
+		
+		//nickname 중복 체크
+		public boolean checkNick(String nickname)throws Exception
+		{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			boolean exist = false;
+			String sql = null;
+			
+			try {
+				//커넥션풀로부터 커넥션 할당
+				conn = DBUtil.getConnection();
+				//SQL문 작성
+				sql = """
+						SELECT * from users 
+						WHERE nickname=?
+						""";
+				//PreparedStatement 객체 생성
+				pstmt = conn.prepareStatement(sql);
+				//?에 데이터 바인딩
+				pstmt.setString(1, nickname);
+				//SQL문 실행
+				rs = pstmt.executeQuery();
+				if(rs.next()) {
+					exist = true;
+				
+				}
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}		
+			return exist;
+		}
+		
+		//email 중복 체크
+		public boolean checkEmail(String email)throws Exception
+		{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			boolean exist = false;
+			String sql = null;
+			
+			try {
+				//커넥션풀로부터 커넥션 할당
+				conn = DBUtil.getConnection();
+				//SQL문 작성
+				sql = """
+						SELECT * from users 
+						WHERE email=?
+						""";
+				//PreparedStatement 객체 생성
+				pstmt = conn.prepareStatement(sql);
+				//?에 데이터 바인딩
+				pstmt.setString(1, email);
+				//SQL문 실행
+				rs = pstmt.executeQuery();
+				if(rs.next()) {
+					exist = true;
+				
+				}
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}		
+			return exist;
+		}
 }

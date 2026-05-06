@@ -37,7 +37,7 @@ public class DBUtil {
 		Context initCtx = new InitialContext();
 		DataSource ds = 
 				(DataSource)initCtx.lookup(
-						 "java:comp/env/jdbc/xe");
+						 "java:comp/env/jdbc/XEPDB1");
 		return ds.getConnection();
 	}
 	
@@ -50,7 +50,5 @@ public class DBUtil {
 		if(conn!=null)try {conn.close();}catch(SQLException e) {}
 	}
 }
-
-
 
 

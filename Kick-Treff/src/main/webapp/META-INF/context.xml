@@ -5,13 +5,13 @@
 	maxTotal : 커넥션 풀에서 생성되는 최대 커넥션 숫자 
 	maxIdle : 커넥션 풀 유지를 위해 최대 대기 커넥션 숫자
 	-->
-    <Resource name="jdbc/xe"
+    <Resource name="jdbc/XEPDB1"
               auth="Container"
               type="javax.sql.DataSource"
               username="user04"
               password="a1234"
               driverClassName="oracle.jdbc.OracleDriver"
-              url="jdbc:oracle:thin:@localhost:1521:xe"
+              url="jdbc:oracle:thin:@localhost:1521/XEPDB1"
               maxTotal="20"
               maxIdle="10" />
 </Context>

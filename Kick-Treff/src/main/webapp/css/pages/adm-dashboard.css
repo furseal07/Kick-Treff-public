@@ -1,0 +1,369 @@
+@charset "UTF-8";
+/* ══════════════════════════════════════════════════════════════
+   ADM-MAIN-DASHBOARD · adm-dashboard.css
+   관리자 대시보드 전용
+   ══════════════════════════════════════════════════════════════ */
+
+/* welcome-banner는 dashboard.css와 공유. 여기 안 적음 */
+
+/* ── 섹션 헤더 공통 ── */
+.adm-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+  margin-top: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.adm-section-title {
+  font-family: var(--bs-font-display);
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.adm-section-title::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 18px;
+  background: var(--bs-lime);
+  flex-shrink: 0;
+}
+
+.adm-section-sub {
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  color: var(--bs-black-40);
+  letter-spacing: 1px;
+}
+
+.adm-section-more {
+  margin-left: auto;
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-lime);
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.adm-section-more:hover { opacity: 0.7; }
+
+/* ══════════════════════════════════════════════════════════════
+   1. 처리 대기 (빨간 강조)
+   ══════════════════════════════════════════════════════════════ */
+.adm-pending-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .adm-pending-grid { grid-template-columns: 1fr; }
+}
+
+.adm-pending-card {
+  background: rgba(255,51,51,0.05);
+  border: 1px solid rgba(255,51,51,0.3);
+  border-left: 4px solid var(--bs-red);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.adm-pending-card:hover {
+  background: rgba(255,51,51,0.1);
+  border-color: var(--bs-red);
+}
+
+.adm-pc-icon {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.adm-pc-body {
+  flex: 1;
+}
+
+.adm-pc-label {
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-gray-80);
+  margin-bottom: 6px;
+}
+
+.adm-pc-count {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.adm-pc-count .num {
+  font-family: var(--bs-font-display);
+  font-size: 36px;
+  color: var(--bs-red);
+  line-height: 1;
+}
+.adm-pc-count .unit {
+  font-family: var(--bs-font-mono);
+  font-size: 13px;
+  color: var(--bs-red);
+}
+
+.adm-pc-action {
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  font-weight: 600;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. 운영 통계 5분할
+   ══════════════════════════════════════════════════════════════ */
+.adm-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--bs-border);
+  border: 1px solid var(--bs-border);
+}
+@media (max-width: 1100px) {
+  .adm-stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .adm-stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.adm-stat-card {
+  background: var(--bs-black-90);
+  padding: 18px 20px;
+}
+
+.adm-stat-label {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-black-40);
+  margin-bottom: 8px;
+}
+
+.adm-stat-value {
+  font-family: var(--bs-font-display);
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: var(--bs-white);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.adm-stat-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.adm-stat-change {
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.adm-stat-change.up   { color: var(--bs-lime); }
+.adm-stat-change.down { color: var(--bs-red); }
+
+.adm-stat-period {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: var(--bs-black-40);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. 2분할 그리드 (신규 회원 + 최근 매치)
+   ══════════════════════════════════════════════════════════════ */
+.adm-grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 768px) {
+  .adm-grid-2col { grid-template-columns: 1fr; }
+}
+
+/* ── 패널 공통 ── */
+.adm-panel {
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+}
+
+.adm-panel-head {
+  background: var(--bs-black);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--bs-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adm-panel-title {
+  font-family: var(--bs-font-display);
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.adm-panel-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: var(--bs-lime);
+  flex-shrink: 0;
+}
+
+.adm-panel-more {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-lime);
+  text-decoration: none;
+}
+.adm-panel-more:hover { opacity: 0.7; }
+
+.adm-panel-body { padding: 16px 20px; }
+
+/* ── 리스트 공통 ── */
+.adm-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bs-border);
+  text-decoration: none;
+  transition: background 0.12s;
+}
+.adm-list-item:first-child { padding-top: 0; }
+.adm-list-item:last-child  { padding-bottom: 0; border-bottom: none; }
+.adm-list-item:hover { margin: 0 -20px; padding: 12px 20px; background: var(--bs-black-80); }
+.adm-list-item:first-child:hover { padding-top: 12px; }
+.adm-list-item:last-child:hover  { padding-bottom: 12px; }
+
+.adm-list-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.adm-list-icon.lime {
+  background: rgba(201,255,0,0.1);
+  border-color: rgba(201,255,0,0.3);
+}
+
+.adm-list-body { flex: 1; min-width: 0; }
+.adm-list-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bs-white);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-list-item:hover .adm-list-title { color: var(--bs-lime); }
+.adm-list-sub {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-black-40);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.adm-list-meta {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-black-40);
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 최근 공지사항
+   ══════════════════════════════════════════════════════════════ */
+.adm-notice-section { margin-top: 16px; }
+
+.adm-notice-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-notice-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--bs-border);
+  text-decoration: none;
+  transition: background 0.12s;
+}
+.adm-notice-item:first-child { padding-top: 0; }
+.adm-notice-item:last-child  { padding-bottom: 0; border-bottom: none; }
+.adm-notice-item:hover { margin: 0 -20px; padding: 11px 20px; background: var(--bs-black-80); }
+.adm-notice-item:first-child:hover { padding-top: 11px; }
+.adm-notice-item:last-child:hover  { padding-bottom: 11px; }
+
+.adm-notice-tag {
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-lime);
+  background: rgba(201,255,0,0.1);
+  border: 1px solid rgba(201,255,0,0.3);
+  padding: 2px 8px;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.adm-notice-title {
+  flex: 1;
+  font-size: 13px;
+  color: var(--bs-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adm-notice-item:hover .adm-notice-title { color: var(--bs-lime); }
+
+.adm-notice-date {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-black-40);
+  flex-shrink: 0;
+}

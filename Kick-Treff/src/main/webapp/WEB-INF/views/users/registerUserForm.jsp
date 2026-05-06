@@ -53,7 +53,7 @@ $(function(){
 		});
 	});
 	
-	
+	//닉네임 중복 체크
 	$('#nickname_check').click(function(){
 		$.ajax({
 			url:'checkNickname.do',
@@ -62,28 +62,57 @@ $(function(){
 			dataType:'json',
 			success:function(param){
 				if(param.result == 'notFound'){
-					idChecked = 1;
-					$('#msg_id').css('color','#FFF')
+					nickChecked = 1;
+					$('#msg_nickname').css('color','#FFF')
 					            .text('등록 가능');
 				}else if(param.result == 'duplicated'){
-					idChecked = 0;
-					$('#msg_id').css('color','red')
+					nickChecked = 0;
+					$('#msg_nickname').css('color','red')
 					            .text('중복된 닉네임');
-					$('#id').val('').focus();
+					$('#nickname').val('').focus();
 				}else{
-					idChecked = 0;
+					nickChecked = 0;
 					alert('닉네임 중복 체크 오류 발생');
 				}
 			},
 			error:function(){
-				idChecked = 0;
+				nickChecked = 0;
 				alert('네트워크 오류 발생');
 			}
 		});
 		
 		
 	})
-	
+	//이메일 중복 체크
+		$('#email_check').click(function(){
+		$.ajax({
+			url:'checkEmail.do',
+			type:'post',
+			data:{email:$('#email').val()},
+			dataType:'json',
+			success:function(param){
+				if(param.result == 'notFound'){
+					nickChecked = 1;
+					$('#msg_email').css('color','#FFF')
+					            .text('사용가능');
+				}else if(param.result == 'duplicated'){
+					nickChecked = 0;
+					$('#msg_email').css('color','red')
+					            .text('해당 이메일로 등록된 계정이 이미 존재합니다');
+					$('#email').val('').focus();
+				}else{
+					nickChecked = 0;
+					alert('이메일 중복 체크 오류 발생');
+				}
+			},
+			error:function(){
+				nickChecked = 0;
+				alert('네트워크 오류 발생');
+			}
+		});
+		
+		
+	});
 	
 	
 	
@@ -122,7 +151,7 @@ $(function(){
 			}
 			
 			if($(item).attr('id') == 'id' 
-					            && idChecked == 0){
+					            && idChecked == 0 && nickChecked == 0){
 				$('#msg_' + $(item).attr('id')).css('color','red')
 				                               .text('중복 체크 필수');
 				isValid = false;
@@ -294,12 +323,13 @@ $(function(){
 					<label for="phone">전화번호</label>
 					<input type="text" name="phone" id="phone"
 					  maxlength="15" class="input-check bs-input" required>
-					<span id="msg_phone"></span>  
 				</li>
 				<li>
 					<label for="email">이메일</label>
 					<input type="email" name="email" id="email"
 					  maxlength="50" class="input-check bs-input" required>
+					  <input type="button" value="중복 확인"
+					    id="email_check">
 					<span id="msg_email"></span>  
 				</li>
 			</ul>	

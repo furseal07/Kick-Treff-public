@@ -1,0 +1,144 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%--
+═══════════════════════════════════════════════════════════════════
+  사용자 대시보드 사이드바
+  - 사용자(USR) + 클럽장(LDR) 공통
+  - 클럽장이면 '클럽 운영' 메뉴 추가 노출
+═══════════════════════════════════════════════════════════════════ --%>
+<c:set var="ctx"      value="${pageContext.request.contextPath}" />
+<c:set var="userRole" value="${sessionScope.loginUser.roleLabel}" />
+<c:set var="hasClub"  value="${not empty sessionScope.loginUser.myClubNum}" />
+
+<aside class="kt-sidebar">
+
+  <%-- 내 클럽 --%>
+  <c:choose>
+    <c:when test="${userRole eq 'LDR'}">
+      <div class="sb-section">
+        <div class="sb-group-title">내 클럽 운영</div>
+        <a class="sb-item ${activeSide eq 'club-info'    ? 'on' : ''}" href="${ctx}/team/my">
+          <span class="sb-dot"></span>클럽 정보
+        </a>
+        <a class="sb-item ${activeSide eq 'club-edit'    ? 'on' : ''}" href="${ctx}/team/edit">
+          <span class="sb-dot"></span>클럽 정보 수정
+        </a>
+        <a class="sb-item ${activeSide eq 'club-joins'   ? 'on' : ''}" href="${ctx}/team/joins">
+          <span class="sb-dot"></span>가입 신청 관리
+          <c:if test="${not empty pendingJoinCount and pendingJoinCount > 0}">
+            <span class="sb-badge">${pendingJoinCount}</span>
+          </c:if>
+        </a>
+        <a class="sb-item ${activeSide eq 'club-members' ? 'on' : ''}" href="${ctx}/team/members">
+          <span class="sb-dot"></span>클럽 선수 관리
+        </a>
+        <a class="sb-item ${activeSide eq 'club-disband' ? 'on' : ''}" href="${ctx}/team/disband">
+          <span class="sb-dot"></span>클럽 해체
+        </a>
+      </div>
+      <div class="sb-divider"></div>
+    </c:when>
+    <c:when test="${hasClub}">
+      <div class="sb-section">
+        <div class="sb-group-title">내 클럽</div>
+        <a class="sb-item ${activeSide eq 'club-info'  ? 'on' : ''}" href="${ctx}/team/my">
+          <span class="sb-dot"></span>클럽 정보
+        </a>
+        <a class="sb-item ${activeSide eq 'club-leave' ? 'on' : ''}" href="${ctx}/team/leave">
+          <span class="sb-dot"></span>클럽 탈퇴
+        </a>
+      </div>
+      <div class="sb-divider"></div>
+    </c:when>
+    <c:otherwise>
+      <div class="sb-section">
+        <div class="sb-group-title">클럽 가입</div>
+        <a class="sb-item ${activeSide eq 'club-list'    ? 'on' : ''}" href="${ctx}/team">
+          <span class="sb-dot"></span>클럽 목록
+        </a>
+        <a class="sb-item ${activeSide eq 'club-create'  ? 'on' : ''}" href="${pageContext.request.contextPath}/user/team/createForm.do">
+          <span class="sb-dot"></span>클럽 생성
+        </a>
+        <a class="sb-item ${activeSide eq 'club-my-apps' ? 'on' : ''}" href="${ctx}/team/my-applications">
+          <span class="sb-dot"></span>내 가입 신청 조회
+        </a>
+      </div>
+      <div class="sb-divider"></div>
+    </c:otherwise>
+  </c:choose>
+
+  <%-- 매치/경기 --%>
+  <div class="sb-section">
+    <div class="sb-group-title">매치 · 경기</div>
+    <a class="sb-item ${activeSide eq 'match-list'   ? 'on' : ''}" href="${ctx}/match">
+      <span class="sb-dot"></span>경기 목록
+    </a>
+    <a class="sb-item ${activeSide eq 'my-matches'   ? 'on' : ''}" href="${ctx}/match/my">
+      <span class="sb-dot"></span>내 경기 목록
+    </a>
+    <a class="sb-item ${activeSide eq 'stadium-list' ? 'on' : ''}" href="${ctx}/stadium">
+      <span class="sb-dot"></span>구장 목록
+    </a>
+  </div>
+  <div class="sb-divider"></div>
+
+  <%-- 선수/채팅 --%>
+  <div class="sb-section">
+    <div class="sb-group-title">선수 · 채팅</div>
+    <a class="sb-item ${activeSide eq 'player-find' ? 'on' : ''}" href="${ctx}/player">
+      <span class="sb-dot"></span>선수 찾기
+    </a>
+    <a class="sb-item ${activeSide eq 'chat-list'   ? 'on' : ''}" href="${ctx}/chat">
+      <span class="sb-dot"></span>채팅 목록
+      <c:if test="${not empty unreadChatCount and unreadChatCount > 0}">
+        <span class="sb-badge">${unreadChatCount}</span>
+      </c:if>
+    </a>
+  </div>
+  <div class="sb-divider"></div>
+
+  <%-- 포인트 샵 --%>
+  <div class="sb-section">
+    <div class="sb-group-title">포인트 샵</div>
+    <a class="sb-item ${activeSide eq 'shop'         ? 'on' : ''}" href="${ctx}/shop">
+      <span class="sb-dot"></span>상점
+    </a>
+    <a class="sb-item ${activeSide eq 'my-items'     ? 'on' : ''}" href="${ctx}/shop/my-items">
+      <span class="sb-dot"></span>내 아이템
+    </a>
+    <a class="sb-item ${activeSide eq 'point-charge' ? 'on' : ''}" href="${ctx}/shop/charge">
+      <span class="sb-dot"></span>충전소
+    </a>
+  </div>
+  <div class="sb-divider"></div>
+
+  <%-- 고객센터 --%>
+  <div class="sb-section">
+    <div class="sb-group-title">고객센터</div>
+    <a class="sb-item ${activeSide eq 'cs-faq'     ? 'on' : ''}" href="${ctx}/cs/faq">
+      <span class="sb-dot"></span>FAQ
+    </a>
+    <a class="sb-item ${activeSide eq 'cs-inquiry' ? 'on' : ''}" href="${ctx}/cs/inquiry">
+      <span class="sb-dot"></span>문의하기
+    </a>
+    <a class="sb-item ${activeSide eq 'cs-my'      ? 'on' : ''}" href="${ctx}/cs/my">
+      <span class="sb-dot"></span>내 문의내역
+      <c:if test="${not empty answeredInquiryCount and answeredInquiryCount > 0}">
+        <span class="sb-badge red">${answeredInquiryCount}</span>
+      </c:if>
+    </a>
+  </div>
+  <div class="sb-divider"></div>
+
+  <%-- 알림 --%>
+  <div class="sb-section">
+    <div class="sb-group-title">알림</div>
+    <a class="sb-item ${activeSide eq 'notifications' ? 'on' : ''}" href="${ctx}/notifications">
+      <span class="sb-dot"></span>내 알림
+      <c:if test="${not empty unreadNotiCount and unreadNotiCount > 0}">
+        <span class="sb-badge">${unreadNotiCount}</span>
+      </c:if>
+    </a>
+  </div>
+
+</aside>

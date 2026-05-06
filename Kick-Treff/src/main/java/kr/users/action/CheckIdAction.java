@@ -24,7 +24,6 @@ public class CheckIdAction implements Action{
 		Map<String,String> mapAjax = 
 				          new HashMap<String,String>();
 		
-		System.out.println("reached!");
 		if(user!=null) {//중복
 			mapAjax.put("result", "duplicated");
 		}else {//미중복
