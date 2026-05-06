@@ -20,7 +20,6 @@
 ═══════════════════════════════════════════════════════════════════ --%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <c:if test="${empty pageTitle}"><c:set var="pageTitle" value="KICK-TREFF" /></c:if>
-<c:set var="hasSidebar" value="${not empty useSidebar}" />
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -72,19 +71,19 @@
           </a>
           <%-- 로그인 시 "내 대시보드" 빠른 진입 (네비 우측에 작은 버튼) --%>
           <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/dashboard">내 대시보드</a>
-          <c:if test="${not empty sessionScope.loginUser.tierLabel}">
-            <span class="tier-badge tier-${fn:toLowerCase(sessionScope.loginUser.tierLabel)}">
-              ${sessionScope.loginUser.tierLabel}
-            </span>
+          <!--<c:if test="${not empty sessionScope.loginUser.tierLabel}">
+             <span class="tier-badge tier-${fn:toLowerCase(sessionScope.loginUser.tierLabel)}">
+              ${sessionScope.loginUser.tierLabel} 
+            </span> -->
           </c:if>
           <a class="bs-nav-avatar" href="${ctx}/mypage" title="마이페이지">
             <c:out value="${fn:substring(sessionScope.loginUser.nickname, 0, 1)}"/>
           </a>
         </c:when>
         <c:otherwise>
-          <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/login">로그인</a>
+          <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/users/loginUserForm.do">로그인</a>
         
-          <a class="bs-btn bs-btn-primary bs-btn-sm"   href="${pageContext.request.contextPath}/users/registerUserForm.do">회원가입</a>
+          <a class="bs-btn bs-btn-primary bs-btn-sm"   href="${ctx}/users/registerUserForm.do">회원가입</a>
         
         </c:otherwise>
       </c:choose>

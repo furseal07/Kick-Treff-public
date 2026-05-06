@@ -1,0 +1,151 @@
+package kr.match.vo;
+
+import java.sql.Date;
+
+public class MatchListVO {
+	//matches
+	private long match_num;		//매치 고유 번호
+	private long user_num;		//개설자 회원 번호
+	private long res_num;		//구장 예약 번호
+	private String match_title;	//매치 제목
+	private int status;			//매치 상태 (1:모집중 2:모집마감 3:경기 완료 4:취소
+	private long home_num;		//방장의 팀 번호
+	private long away_num;		//상대 팀 번호
+	private int pnum;			//모집 인원
+	private int tier;			//티어
+	private long ref_num;		//심판 고유 번호
+	
+	//stadium_reservation
+	private Date res_date;		//예약 날짜
+	private String res_time;	//예약 시간
+	
+	//stadium
+	private int s_type;			//축구/풋살
+	private String stadiumName;	//구장 이름	name
+	private String address;		//구장 주소
+	
+	//clubs
+	private String home_name;	//홈 팀 이름
+	private String away_name;	//상대 팀 이름
+	private String home_photo;	//홈 클럽 사진
+	private String away_photo;	//어웨이 클럽 사진
+	
+	
+	
+	
+	public String getAddress() {
+		return address;
+	}
+	public void setAddress(String address) {
+		this.address = address;
+	}
+	public long getMatch_num() {
+		return match_num;
+	}
+	public void setMatch_num(long match_num) {
+		this.match_num = match_num;
+	}
+	public long getUser_num() {
+		return user_num;
+	}
+	public void setUser_num(long user_num) {
+		this.user_num = user_num;
+	}
+	public long getRes_num() {
+		return res_num;
+	}
+	public void setRes_num(long res_num) {
+		this.res_num = res_num;
+	}
+	public String getMatch_title() {
+		return match_title;
+	}
+	public void setMatch_title(String match_title) {
+		this.match_title = match_title;
+	}
+	public int getStatus() {
+		return status;
+	}
+	public void setStatus(int status) {
+		this.status = status;
+	}
+	public long getHome_num() {
+		return home_num;
+	}
+	public void setHome_num(long home_num) {
+		this.home_num = home_num;
+	}
+	public long getAway_num() {
+		return away_num;
+	}
+	public void setAway_num(long away_num) {
+		this.away_num = away_num;
+	}
+	public int getPnum() {
+		return pnum;
+	}
+	public void setPnum(int pnum) {
+		this.pnum = pnum;
+	}
+	public int getTier() {
+		return tier;
+	}
+	public void setTier(int tier) {
+		this.tier = tier;
+	}
+	public long getRef_num() {
+		return ref_num;
+	}
+	public void setRef_num(long ref_num) {
+		this.ref_num = ref_num;
+	}
+	public Date getRes_date() {
+		return res_date;
+	}
+	public void setRes_date(Date res_date) {
+		this.res_date = res_date;
+	}
+	public String getRes_time() {
+		return res_time;
+	}
+	public void setRes_time(String res_time) {
+		this.res_time = res_time;
+	}
+	public int getS_type() {
+		return s_type;
+	}
+	public void setS_type(int s_type) {
+		this.s_type = s_type;
+	}
+	public String getStadiumName() {
+		return stadiumName;
+	}
+	public void setStadiumName(String stadiumName) {
+		this.stadiumName = stadiumName;
+	}
+	public String getHome_name() {
+		return home_name;
+	}
+	public void setHome_name(String home_name) {
+		this.home_name = home_name;
+	}
+	public String getAway_name() {
+		return away_name;
+	}
+	public void setAway_name(String away_name) {
+		this.away_name = away_name;
+	}
+	public String getHome_photo() {
+		return home_photo;
+	}
+	public void setHome_photo(String home_photo) {
+		this.home_photo = home_photo;
+	}
+	public String getAway_photo() {
+		return away_photo;
+	}
+	public void setAway_photo(String away_photo) {
+		this.away_photo = away_photo;
+	}	
+	
+}
