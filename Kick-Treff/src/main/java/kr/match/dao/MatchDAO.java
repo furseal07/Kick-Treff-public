@@ -392,8 +392,76 @@ public class MatchDAO {
 	}
 	
 	//매치 수정
+	public void updateMatch(MatchesVO match,long stadium_num,String res_date,String res_time) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+		PreparedStatement pstmt3 = null;
+		ResultSet rs = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			conn.setAutoCommit(false);
+			
+			sql = """
+					select res_num from matches where match_num = ?
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match.getRes_num());
+			rs=pstmt.executeQuery();
+			long res_num = 0;
+			
+			
+			if(rs.next()) {
+				res_num = rs.getLong(1);
+			}
+			
+			pstmt2 = conn.prepareStatement("""
+	                UPDATE stadium_reservations
+	                SET stadium_num = ?,
+	                    res_date = TO_DATE(?, 'YYYY-MM-DD'),
+	                    res_time = ?
+	                WHERE res_num = ?
+	                """);
+			
+	        pstmt2.setLong(1, stadium_num);
+	        pstmt2.setString(2, res_date);
+	        pstmt2.setString(3, res_time);
+	        pstmt2.setLong(4, res_num);
+	        pstmt2.executeUpdate();
+	        
+	        pstmt3 = conn.prepareStatement("""
+	                UPDATE matches
+	                SET match_title = ?,
+	                    pnum = ?,
+	                    tier = ?
+	                WHERE match_num = ?
+	                AND status = 1
+	                """);
+	        
+	        pstmt3.setString(1, match.getMatch_title());
+	        pstmt3.setInt(2, match.getPnum());
+	        pstmt3.setInt(3, match.getTier());
+	        pstmt3.setLong(4, match.getMatch_num());
+	        pstmt3.executeUpdate();
+			
+			
+			conn.commit();
+		}catch(Exception e) {
+			conn.rollback();
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt3, null);
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+	}
 	
 	//매치 취소
+	
 	
 	
 
