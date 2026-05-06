@@ -1,21 +1,221 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>메인</title>
-</head>
-<body>
-<div class="page-main">
-	<jsp:include page="/WEB-INF/views/common/header.jsp"/>
-	<div class="content-main">
-		<h4>메인 페이지</h4>
-	</div>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%--
+  ════════════════════════════════════════════════════════════════
+   COM-MAIN · com/main.jsp
+   메인 페이지 (랜딩, 풀폭 1280)
+   URL: /com/main.do
+
+   섹션:
+     1. HERO        — 큰 제목 + 지난 매치 결과 + 통계 (좌:타이틀 / 우:위젯)
+     2. RANKING     — TOP 10 + 경기 일정 (좌 30 / 우 70)
+  ════════════════════════════════════════════════════════════════
+--%>
+<c:set var="pageTitle" value="홈" />
+<c:set var="activeNav" value="home" />
+<c:set var="pageCss"   value="main.css" />
+
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
+
+<div class="mp-page">
+
+  <%-- ══════════════════════════════════════════════════════════════
+       1. HERO 영역
+       ══════════════════════════════════════════════════════════════ --%>
+  <section class="mp-hero">
+    <%-- 좌측: 빅 타이틀 + CTA --%>
+    <div class="mp-hero-left">
+      <div class="mp-hero-eyebrow">
+        <span class="dash"></span>
+        아마추어 · 축구 · 풋살 플랫폼
+      </div>
+      <h1 class="mp-hero-title">
+        <span class="mp-line"><span class="hl">FOOTBALL</span></span>
+        <span class="mp-line"><span class="hl">MATCHING</span></span>
+        <span class="mp-line">PLATFORM</span>
+      </h1>
+      <p class="mp-hero-desc">
+        팀 생성부터 매칭, 경기 기록, 랭킹까지.<br>
+        아마추어 축구의 모든 것을 하나의 플랫폼에서.
+      </p>
+      <div class="mp-hero-ctas">
+        <a class="mp-btn-start" href="${ctx}/com/signupForm.do">
+          ▶ &nbsp;시작하기
+        </a>
+        <a class="mp-btn-about" href="${ctx}/com/about.do">
+          서비스 소개
+        </a>
+      </div>
+    </div>
+
+    <%-- 우측: 지난 매치 위젯 + 통계 --%>
+    <div class="mp-hero-right">
+
+      <%-- 지난 MATCH 결과 --%>
+      <div class="mp-last-match">
+        <div class="mp-lm-header">
+          <span class="mp-lm-icon">🏆</span>
+          <span class="mp-lm-title">지난 MATCH 결과</span>
+        </div>
+        <div class="mp-lm-body">
+          <div class="mp-lm-team">
+            <div class="mp-lm-tn"><c:out value="${heroLastMatch.homeClubName}"/></div>
+            <div class="mp-lm-logo"><c:out value="${heroLastMatch.homeLogo}"/></div>
+          </div>
+          <div class="mp-lm-score">
+            <span class="mp-lm-num">${heroLastMatch.homeScore}</span>
+            <span class="mp-lm-sep">:</span>
+            <span class="mp-lm-num">${heroLastMatch.awayScore}</span>
+          </div>
+          <div class="mp-lm-team">
+            <div class="mp-lm-tn"><c:out value="${heroLastMatch.awayClubName}"/></div>
+            <div class="mp-lm-logo"><c:out value="${heroLastMatch.awayLogo}"/></div>
+          </div>
+        </div>
+        <div class="mp-lm-footer">
+          <c:out value="${heroLastMatch.dateLabel}"/> ·
+          <c:out value="${heroLastMatch.venueLabel}"/>
+        </div>
+      </div>
+
+      <%-- 통계 카운터 (2분할) --%>
+      <div class="mp-stats">
+        <div class="mp-stat-card">
+          <div class="mp-stat-value">${totalClubCount}</div>
+          <div class="mp-stat-label">등록 팀</div>
+        </div>
+        <div class="mp-stat-card">
+          <div class="mp-stat-value">${totalUserCount}</div>
+          <div class="mp-stat-label">플레이어</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <%-- ══════════════════════════════════════════════════════════════
+       2. RANKING + SCHEDULE 영역 (좌 30 / 우 70)
+       ══════════════════════════════════════════════════════════════ --%>
+  <section class="mp-grid">
+
+    <%-- ─ 좌측: TOP 10 RANKING ─ --%>
+    <div class="mp-panel mp-ranking">
+      <div class="mp-panel-head">
+        <div class="mp-panel-title">
+          <span class="mp-rk-icon">🔥</span>
+          TOP 10 <span class="mp-panel-sub">RANKING</span>
+        </div>
+      </div>
+
+      <%-- 개인/팀 탭 --%>
+      <div class="mp-rk-tabs">
+        <button class="mp-rk-tab on">개인</button>
+        <button class="mp-rk-tab">팀</button>
+      </div>
+
+      <%-- 골/어시/MOM 탭 --%>
+      <div class="mp-rk-stat-tabs">
+        <button class="mp-rk-stab on">골</button>
+        <button class="mp-rk-stab">어시</button>
+        <button class="mp-rk-stab">MOM</button>
+      </div>
+
+      <%-- 랭킹 리스트 --%>
+      <div class="mp-rk-list">
+        <c:forEach var="p" items="${rankingGoal}">
+          <a class="mp-rk-item" href="${ctx}/com/user/profile.do?nickname=${p.nickname}">
+            <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+              <c:choose>
+                <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
+                <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
+                <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
+                <c:otherwise>${p.rank}</c:otherwise>
+              </c:choose>
+            </div>
+            <div class="mp-rk-info">
+              <div class="mp-rk-name"><c:out value="${p.nickname}"/></div>
+              <div class="mp-rk-club"><c:out value="${p.clubName}"/></div>
+            </div>
+            <div class="mp-rk-score">${p.score}</div>
+          </a>
+        </c:forEach>
+      </div>
+
+      <a class="mp-rk-more" href="${ctx}/com/rank/list.do">
+        전체 랭킹 보기 →
+      </a>
+    </div>
+
+
+    <%-- ─ 우측: 경기 일정 ─ --%>
+    <div class="mp-panel mp-schedule">
+      <div class="mp-panel-head">
+        <div class="mp-panel-title">경기 일정</div>
+      </div>
+
+      <%-- 날짜 탭 --%>
+      <div class="mp-sc-date-tabs">
+        <c:forEach var="d" items="${dateTabs}">
+          <button class="mp-sc-dtab ${d eq activeDate ? 'on' : ''}">
+            <c:out value="${d}"/>
+          </button>
+        </c:forEach>
+      </div>
+
+      <%-- 시간대별 매치 --%>
+      <c:choose>
+        <c:when test="${empty scheduleByTime}">
+          <div class="mp-empty">
+            <div class="mp-empty-icon">⚽</div>
+            <div class="mp-empty-msg">예정된 경기가 없습니다</div>
+          </div>
+        </c:when>
+        <c:otherwise>
+          <div class="mp-sc-list">
+            <c:forEach var="entry" items="${scheduleByTime}">
+              <div class="mp-sc-time-group">
+                <div class="mp-sc-time"><c:out value="${entry.key}"/></div>
+                <div class="mp-sc-matches">
+                  <c:forEach var="m" items="${entry.value}">
+                    <a class="mp-sc-match" href="${ctx}/com/match/detail.do?matchNum=${m.matchNum}">
+                      <span class="mp-sc-level"><c:out value="${m.level}"/></span>
+                      <div class="mp-sc-team home">
+                        <span class="mp-sc-logo"><c:out value="${m.homeLogo}"/></span>
+                        <span class="mp-sc-tn"><c:out value="${m.homeClub}"/></span>
+                      </div>
+                      <div class="mp-sc-vs">vs</div>
+                      <div class="mp-sc-team away">
+                        <span class="mp-sc-logo"><c:out value="${m.awayLogo}"/></span>
+                        <span class="mp-sc-tn"><c:out value="${m.awayClub}"/></span>
+                      </div>
+                      <div class="mp-sc-score">
+                        <c:out value="${m.score}"/>
+                      </div>
+                      <div class="mp-sc-status ${m.status}">
+                        <c:choose>
+                          <c:when test="${m.status eq 'done'}">종료</c:when>
+                          <c:when test="${m.status eq 'live'}">진행중</c:when>
+                          <c:when test="${m.status eq 'upcoming'}">예정</c:when>
+                        </c:choose>
+                      </div>
+                    </a>
+                  </c:forEach>
+                </div>
+              </div>
+            </c:forEach>
+          </div>
+        </c:otherwise>
+      </c:choose>
+
+      <a class="mp-sc-more" href="${ctx}/com/match/list.do">
+        전체 경기 보기 →
+      </a>
+    </div>
+
+  </section>
+
 </div>
-</body>
-</html>
 
-
-
-
+<%@ include file="/WEB-INF/views/common/footer.jsp" %>

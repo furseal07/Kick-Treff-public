@@ -150,6 +150,19 @@ $(function(){
 		    isValid = false;
 		}
 		
+		let requiredChecks = document.querySelectorAll('.required-check');
+		let allChecked = true;
+		
+		requiredChecks.forEach(chk => {
+		    if (!chk.classList.contains('active')) {
+		        allChecked = false;
+		    }
+		});
+
+		if (!allChecked) {
+		    alert('필수 약관에 동의해야 합니다.');
+		    isValid = false;
+		}
 		
 		
 		
@@ -456,7 +469,7 @@ $(function(){
   <!-- 필수 -->
   <div class="agree-row">
     <div class="left">
-      <div class="check sub-check"></div>
+      <div class="check sub-check required-check"></div>
       <div class="label">서비스 이용약관에 동의합니다</div>
     </div>
     <div>
@@ -467,7 +480,7 @@ $(function(){
 
   <div class="agree-row">
     <div class="left">
-      <div class="check sub-check"></div>
+      <div class="check sub-check required-check"></div>
       <div class="label">개인정보 수집 및 이용에 동의합니다</div>
     </div>
     <div>

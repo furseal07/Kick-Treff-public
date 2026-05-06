@@ -1,7 +1,7 @@
 package kr.team.vo;
 
 import java.sql.Date;
- 
+
 public class ClubVO {
 
     private int clubNum;
@@ -13,10 +13,10 @@ public class ClubVO {
     private int maxNumber;
     private Date createdAt;
     private String photo;
-    private int status; 
+    private int status;
     private Date updatedAt;
 
-    // 화면 출력용 확장 필드 
+    // 화면 출력용 확장 필드
     private String leaderNickname;
     private int memberCount;
 
