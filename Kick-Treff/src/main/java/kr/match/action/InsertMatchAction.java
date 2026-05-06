@@ -6,6 +6,8 @@ import jakarta.servlet.http.HttpSession;
 import kr.controller.Action;
 import kr.match.dao.MatchDAO;
 import kr.match.vo.MatchesVO;
+import kr.users.dao.UsersDAO;
+import kr.users.vo.UsersVO;
 
 public class InsertMatchAction implements Action{
 
@@ -17,7 +19,9 @@ public class InsertMatchAction implements Action{
 		if(user_num==null) {//로그인이 되지 않은 경우
 			return "redirect:/member/loginForm.do";
 		}
-		
+		//
+		//UsersDAO dao = UsersDAO.getInstance();
+		//UsersVO user = dao.
 		if(true) {	//클럽 팀장인지 확인
 			
 		}
