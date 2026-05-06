@@ -229,3 +229,69 @@
     width: 100%;
   }
 }
+/* ── 클럽명 중복확인 ── */
+.cc-name-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.cc-name-row .cc-input {
+  flex: 1;
+}
+
+.cc-btn-check {
+  height: 42px;
+  min-width: 110px;
+  padding: 0 16px;
+  background: var(--bs-white);
+  border-color: var(--bs-white);
+  color: var(--bs-black);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cc-btn-check:hover {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+}
+
+.cc-btn-check:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cc-msg {
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  color: var(--bs-gray-80);
+  margin-top: 7px;
+  letter-spacing: 0.3px;
+}
+
+.cc-msg.ok {
+  color: var(--bs-lime);
+}
+
+.cc-msg.err {
+  color: var(--bs-red);
+}
+
+.cc-input.success {
+  border-bottom-color: var(--bs-lime);
+}
+
+.cc-input.error {
+  border-bottom-color: var(--bs-red);
+}
+
+@media (max-width: 768px) {
+  .cc-name-row {
+    flex-direction: column;
+  }
+
+  .cc-btn-check {
+    width: 100%;
+  }
+}
