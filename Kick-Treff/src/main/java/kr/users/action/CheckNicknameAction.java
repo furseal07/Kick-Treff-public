@@ -34,3 +34,4 @@ public class CheckNicknameAction implements Action {
 	}
 
 }
+

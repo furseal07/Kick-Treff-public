@@ -35,3 +35,4 @@ public class CheckEmailAction implements Action {
 	}
 
 }
+
