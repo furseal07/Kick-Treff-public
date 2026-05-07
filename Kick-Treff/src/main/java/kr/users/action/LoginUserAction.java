@@ -41,6 +41,10 @@ public class LoginUserAction implements Action {
 		        }
 			HttpSession session = request.getSession();
 			 dao.updateLastLogin(vo.getUser_num());
+			
+			session.setAttribute("user_num", vo.getUser_num());
+			session.setAttribute("user_id", vo.getLogin_id());
+			session.setAttribute("user_status", vo.getStatus());
 			session.setAttribute("loginUser", vo);
 			return "redirect:/main/main.do";
 			
