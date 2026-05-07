@@ -8,7 +8,6 @@ window.onload = function () {
     const areaData = {
         "서울특별시": ["강남구", "마포구", "양천구", "송파구", "강서구"],
         "경기도": ["수원시", "안양시", "성남시", "고양시", "부천시"],
-        "인천광역시": ["남동구", "부평구", "연수구", "계양구"]
     };
 
     const sido = document.querySelector('#sido');
@@ -66,47 +65,24 @@ window.onload = function () {
         gungu.innerHTML = '<option value="">시/군/구 전체</option>';
         filterForm.submit();
     });
+    
+ // 모든 구장 카드를 찾아서 클릭 이벤트를 달아줍니다.
+    const stadiumCards = document.querySelectorAll('.stadium-card');
 
-    // 구장 카드 선택
-    document.querySelectorAll('.stadium-card').forEach(function (card) {
-        card.addEventListener('click', function () {
-
-            document.querySelectorAll('.stadium-card').forEach(function (item) {
-                item.classList.remove('selected');
-            });
-
-            this.classList.add('selected');
-
-            const stadiumNum = this.dataset.stadiumNum;
-            const name = this.dataset.name;
-            const address = this.dataset.address;
-            const phone = this.dataset.phone;
-            const fee = this.dataset.fee;
-            const type = this.dataset.type;
-            const openTime = this.dataset.openTime;
-            const closeTime = this.dataset.closeTime;
-            const photo = this.dataset.photo;
-            const descri = this.dataset.descri;
-
-            document.querySelector('#selectedStadiumNum').value = stadiumNum;
-
-            document.querySelector('#selectedPanel').classList.remove('empty');
-            document.querySelector('#selectedName').textContent = name;
-            document.querySelector('#selectedAddress').textContent = address;
-            document.querySelector('#selectedPhone').textContent = phone;
-            document.querySelector('#selectedFee').textContent = Number(fee).toLocaleString() + '원';
-            document.querySelector('#selectedType').textContent = type === '1' ? '축구' : '풋살';
-            document.querySelector('#selectedTime').textContent = openTime + ':00 ~ ' + closeTime + ':00';
-            document.querySelector('#selectedDesc').textContent = descri || '등록된 구장 소개가 없습니다.';
-
-            const selectedImg = document.querySelector('#selectedImage');
-
-            if (photo) {
-                selectedImg.innerHTML =
-                    '<img src="${ctx}/upload/' + photo + '" alt="구장 사진">';
-            } else {
-                selectedImg.innerHTML = '<div class="selected-no-img">NO IMAGE</div>';
-            }
+    stadiumCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // 1. 클릭한 카드에 숨겨둔 데이터(명찰)들을 꺼내옵니다.
+            const name = this.dataset.name;       // data-name 값
+            const address = this.dataset.address; // data-address 값
+            const fee = this.dataset.fee;         // data-fee 값
+            
+            // 2. 맨 위쪽 '선택된 구장 정보' 영역의 글자를 싹 바꿔치기합니다.
+            document.getElementById('selectedName').innerText = name;
+            document.getElementById('selectedAddress').innerText = address;
+            document.getElementById('selectedFee').innerText = fee + "원";
+            
+            // 3. 나중에 폼을 전송할 때 쓰기 위해 숨겨진 input에도 번호를 넣어줍니다.
+            document.getElementById('selectedStadiumNum').value = this.dataset.stadiumNum;
         });
     });
 };
@@ -121,7 +97,7 @@ window.onload = function () {
 <div class="mc-page">
 
   <aside class="mc-sidebar">
-    <form id="filterForm" method="get" action="${ctx}/usr/match/createForm.do">
+    <form id="filterForm" method="get" action="${ctx}/com/match/matchCreateForm.do">
       <input type="hidden" id="region" name="region" value="${param.region}">
 
       <div class="mc-side-title">

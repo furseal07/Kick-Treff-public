@@ -6,6 +6,8 @@ import jakarta.servlet.http.HttpSession;
 import kr.controller.Action;
 import kr.match.dao.MatchDAO;
 import kr.match.vo.MatchesVO;
+import kr.team.dao.ClubDAO;
+import kr.team.vo.ClubMembersVO;
 import kr.users.dao.UsersDAO;
 import kr.users.vo.UsersVO;
 
@@ -19,11 +21,12 @@ public class InsertMatchAction implements Action{
 		if(user_num==null) {//로그인이 되지 않은 경우
 			return "redirect:/member/loginForm.do";
 		}
-		//
-		//UsersDAO dao = UsersDAO.getInstance();
-		//UsersVO user = dao.
-		if(true) {	//클럽 팀장인지 확인
-			
+		ClubDAO clubDAO = ClubDAO.getInstance();
+		ClubMembersVO clubmem = clubDAO.getMyClubNum(user_num);
+		Long club_num = clubmem.getClub_num();
+		Integer role = clubmem.getRole();
+		if(club_num == null || role != 1) {	//클럽 팀장인지 확인
+			return "redirect:/match/lisd.do";
 		}
 		
 		//폼에서 값받기

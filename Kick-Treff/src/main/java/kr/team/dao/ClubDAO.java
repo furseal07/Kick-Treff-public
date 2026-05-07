@@ -78,6 +78,7 @@ public class ClubDAO {
     		pstmt = conn.prepareStatement(sql);
     		pstmt.setLong(1, user_num);
     		rs = pstmt.executeQuery();
+    		clubMember = new ClubMembersVO();
     		if(rs.next()) {
     			clubMember.setClub_num(rs.getLong("club_num"));
     			clubMember.setRole(rs.getInt("role"));

@@ -222,7 +222,7 @@ function clearFilter(targetId) {
         <h1 class="ml-page-title">매치 찾기</h1>
       </div>
       <div class="ml-top-right">
-        <a class="ml-btn-create" href="${ctx}/usr/match/createForm.do">+ 매치 개설</a>
+        <a class="ml-btn-create" href="${ctx}/com/match/matchCreateForm.do">+ 매치 개설</a>
       </div>
     </div>
 
