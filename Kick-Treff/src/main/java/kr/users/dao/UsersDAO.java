@@ -3,6 +3,7 @@ package kr.users.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.List;
 
 import kr.users.vo.UsersVO;
 import kr.util.DBUtil;
@@ -257,6 +258,15 @@ public class UsersDAO {
 			}
 		}
 		
+		//top 10 유저 랭킹 가져오기
 		
+		public List<UsersVO> getTopten (String search) throws Exception
+		{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			List<UsersVO> list = null;
+			String sql = null;
+			return list;
+		}
 		
 } 
