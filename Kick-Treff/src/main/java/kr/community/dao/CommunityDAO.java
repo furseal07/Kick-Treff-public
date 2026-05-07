@@ -77,7 +77,7 @@ public class CommunityDAO {
 					
 				list.add(board);
 				}
-				
+			
 						 
 				
 			}catch(Exception e) {

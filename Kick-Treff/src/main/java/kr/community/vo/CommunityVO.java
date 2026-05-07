@@ -4,7 +4,7 @@ import java.sql.Date;
 
 public class CommunityVO {
 
-	
+	         
 		private long board_num;
 		private long user_num;
 		private Long club_num;
