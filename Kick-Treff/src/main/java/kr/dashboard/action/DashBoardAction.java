@@ -7,12 +7,15 @@ import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
 import kr.dashboard.dao.DashBoardDAO;
 import kr.dashboard.vo.DashBoardVO;
+import kr.util.AuthUtil;
 
 public class DashBoardAction implements Action {
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-
+        if (!AuthUtil.isLogin(request)) {
+            return AuthUtil.loginRequired(request);
+        }
         // 로그인 기능 연결 전 테스트용 사용자 번호
         int userNum = 1001;
 

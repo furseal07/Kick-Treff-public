@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/users/findAccountForm.do");
+			                  +"/user/dashboard.do");
 %>
