@@ -131,7 +131,7 @@ public class MatchDAO {
 	        	if (resDate.equals("1")) {
 					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM-DD') = TO_CHAR(SYSDATE, 'YYYY-MM-DD') ";
 				} else if (resDate.equals("2")) {
-					sub_sql += " AND r.res_date BETWEEN TRUNC(SYSDATE, 'IW') AND TRUNC(SYSDATE, 'IW') + 6 ";
+					sub_sql += " AND r.res_date BETWEEN TRUNC(SYSDATE, 'IW') AND TRUNC(SYSDATE, 'IW') + 7 ";
 				} else if (resDate.equals("3")) {
 					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM') ";
 				}
@@ -202,7 +202,7 @@ public class MatchDAO {
 	        	if (resDate.equals("1")) {
 					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM-DD') = TO_CHAR(SYSDATE, 'YYYY-MM-DD') ";
 				} else if (resDate.equals("2")) {
-					sub_sql += " AND r.res_date BETWEEN TRUNC(SYSDATE, 'IW') AND TRUNC(SYSDATE, 'IW') + 6 ";
+					sub_sql += " AND r.res_date BETWEEN TRUNC(SYSDATE, 'IW') AND TRUNC(SYSDATE, 'IW') + 7 ";
 				} else if (resDate.equals("3")) {
 					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM') ";
 				}
@@ -241,7 +241,7 @@ public class MatchDAO {
 	            pstmt.setInt(++cnt, Integer.parseInt(sType));
 	        }
 	        if (region != null && !"".equals(region.trim())) {
-	            pstmt.setString(++cnt, region);
+	            pstmt.setString(++cnt, region.trim());
 	        }
 	        if (tier != null && !"".equals(tier.trim())) {
 	            pstmt.setInt(++cnt, Integer.parseInt(tier));
@@ -296,7 +296,7 @@ public class MatchDAO {
 			
 			sql = """
 					select
-					m.match_num,m.match_title,m.stauts,m.tier,m.pnum,
+					m.match_num,m.match_title,m.status,m.tier,m.pnum,m.user_num,
 					m.home_num, m.away_num,
 					r.res_date, r.res_time,
 					s.name as stadium_name,
@@ -327,6 +327,7 @@ public class MatchDAO {
 			if(rs.next()) {
 				detail = new MatchDetailVO();
 	            detail.setMatch_num(rs.getLong("match_num"));
+	            detail.setUser_num(rs.getLong("user_num"));
 	            detail.setMatch_title(rs.getString("match_title"));
 	            detail.setStatus(rs.getInt("status"));
 	            detail.setTier(rs.getInt("tier"));
@@ -382,7 +383,7 @@ public class MatchDAO {
 					   JOIN users u ON a.user_num = u.user_num
 					   WHERE a.match_num = ?
 					   and a.club_num = ?
-					   AND a.status = 3
+					   AND a.status = 2
 					""";
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, match_num);

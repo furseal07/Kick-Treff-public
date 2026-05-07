@@ -35,37 +35,86 @@ window.onload = function () {
     const sido  = document.querySelector('#sido');
     const gungu = document.querySelector('#gungu');
 
-    sido.addEventListener('change', function () {
-        const selectedSido = this.value;
+    function fillGungu(sidoVal, selectGungu) {
         gungu.innerHTML = '<option value="">시/군/구 전체</option>';
-        if (!selectedSido) return;
+        if (!sidoVal || !areaData[sidoVal]) return;
 
-        (areaData[selectedSido] || []).forEach(function (area) {
+        areaData[sidoVal].forEach(function (area) {
             const opt = document.createElement('option');
-            opt.value = area;
+            opt.value       = area;
             opt.textContent = area;
+            if (area === selectGungu) opt.selected = true;
             gungu.appendChild(opt);
         });
+    }
+    
+    const savedSido  = document.getElementById('sido_val').value;
+    const savedGungu = document.getElementById('gungu_val').value;
+    
+    if (savedSido) {
+        sido.value = savedSido;
+        fillGungu(savedSido, savedGungu);
+    }
+    
+    sido.addEventListener('change', function () {
+        const selectedSido = this.value;
 
-        // hidden region에 값 세팅 후 제출
+        fillGungu(selectedSido, '');
+
+        // region = 시도값 (구군 미선택 상태)
         document.getElementById('region').value = selectedSido;
         document.getElementById('filterForm').submit();
     });
-
+    
+    
     gungu.addEventListener('change', function () {
+        const selectedGungu = this.value;
+
+        // 구군 선택했으면 구군값, 아니면 시도값
         document.getElementById('region').value =
-            this.value || sido.value;
+            selectedGungu ? selectedGungu : sido.value;
+
         document.getElementById('filterForm').submit();
     });
+
+        
 
     // ── 필터 초기화 ───────────────────────────────
     document.querySelector('.ml-reset-btn').addEventListener('click', function () {
         ['sType', 'status', 'region', 'resDate', 'tier'].forEach(function (id) {
             document.getElementById(id).value = '';
         });
+        sido.value = '';
+        gungu.innerHTML = '<option value="">시/군/구 전체</option>';
         document.getElementById('filterForm').submit();
     });
 };
+
+function clearFilter(targetId) {
+    // sido 클릭 시 region, gungu도 같이 초기화
+    if (targetId === 'sido') {
+        document.getElementById('region').value = '';
+        document.getElementById('sido').value   = '';
+        document.getElementById('gungu').innerHTML =
+            '<option value="">시/군/구 전체</option>';
+        document.getElementById('filterForm').submit();
+        return;
+    }
+
+    // gungu 클릭 시 region을 시도값으로 되돌림
+    if (targetId === 'gungu') {
+        const sidoVal = document.getElementById('sido').value;
+        document.getElementById('region').value = sidoVal;
+        document.getElementById('gungu').value  = '';
+        document.getElementById('filterForm').submit();
+        return;
+    }
+
+    // 나머지 필터
+    const input = document.getElementById(targetId);
+    if (input) input.value = '';
+    document.getElementById('filterForm').submit();
+}
 </script>
 
 <c:set var="pageTitle" value="매치 찾기" />
@@ -81,7 +130,7 @@ window.onload = function () {
   <form id="filterForm" method="get" action="${ctx}/com/match/list.do">
 	<input type="hidden" id="sType" name="sType" value="${param.sType}">
     <input type="hidden" id="status" name="status" value="${param.status}">
-    <input type="hidden" id="region" name="region" value="${param.region }">
+    <input type="hidden" id="region" name="region" value="${param.region}">
     <input type="hidden" id="resDate" name="resDate" value="${param.resDate}">
     <input type="hidden" id="tier" name="tier" value="${param.tier}">
     
@@ -123,13 +172,15 @@ window.onload = function () {
     <div class="ml-fg">
       <div class="ml-fg-label">지역</div>
       <select class="ml-f-sel" id="sido" name="sido">
-        <option value="" selected>시/도 전체</option>
-        <option value="서울특별시">서울특별시</option>
-        <option value="경기도">경기도</option>
+        <option value="">시/도 전체</option>
+        <option value="서울특별시" ${param.sido == '서울특별시' ? 'selected' : '' }>서울특별시</option>
+        <option value="경기도" ${param.sido == '경기도' ? 'selected' : '' }>경기도</option>
       </select>
       <select class="ml-f-sel" id="gungu" name="gungu">
         <option value="">시/군/구 전체</option>
       </select>
+      <input type="hidden" id="sido_val"  value="${param.sido}">
+  	  <input type="hidden" id="gungu_val" value="${param.gungu}">
     </div>
 	
     <%-- 날짜 --%>
@@ -366,6 +417,12 @@ window.onload = function () {
                     <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">신청하기</a>
                     <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
                   </c:when>
+                  <c:when test="${m.status == 2}">
+                    <span class="ml-mc-slots">
+                      총 모집인원: <span class="avail">${m.pnum}</span>명
+                    </span>
+                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
+                  </c:when>
                   <c:otherwise>
                     <span class="ml-mc-slots">인원 마감됨</span>
                     <a class="ml-mc-cta sec" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">결과 보기</a>
@@ -388,16 +445,3 @@ window.onload = function () {
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
 
-<script>
-	function clearFilter(targetId){
-		const input = document.getElementById(targetId);
-		if(input) input.value='';
-		
-		if(targetId == 'sido'){
-			const gungu = document.querySelector('#gungu');
-			if(gungu) gungu.value='';
-		}
-		
-		document.querySelector('#filterForm').submit();
-	}
-</script>

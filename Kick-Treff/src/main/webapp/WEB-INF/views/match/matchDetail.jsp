@@ -1,0 +1,400 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
+<c:set var="pageTitle" value="매치 상세" />
+<c:set var="activeNav" value="match" />
+<c:set var="pageCss" value="match-detail.css" />
+
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
+
+<div class="md-page">
+
+  <div class="md-top">
+    <a href="${ctx}/com/match/list.do" class="md-back">← 매치 목록</a>
+  </div>
+
+  <section class="md-hero">
+
+    <div class="md-hero-left">
+      <div class="md-eyebrow">
+        <c:choose>
+          <c:when test="${detail.s_type == 1}">⚽ FOOTBALL MATCH</c:when>
+          <c:when test="${detail.s_type == 2}">🥅 FUTSAL MATCH</c:when>
+        </c:choose>
+      </div>
+
+      <h1 class="md-title">
+        <c:out value="${detail.match_title}" />
+      </h1>
+
+      <div class="md-badges">
+        <c:choose>
+          <c:when test="${detail.status == 1}">
+            <span class="md-badge status-recruiting">모집중</span>
+          </c:when>
+          <c:when test="${detail.status == 2}">
+            <span class="md-badge status-confirmed">확정</span>
+          </c:when>
+          <c:when test="${detail.status == 3}">
+            <span class="md-badge status-done">종료</span>
+          </c:when>
+          <c:otherwise>
+            <span class="md-badge status-cancelled">취소</span>
+          </c:otherwise>
+        </c:choose>
+
+        <c:choose>
+          <c:when test="${detail.tier == 1}">
+            <span class="md-badge tier-bronze">Bronze</span>
+          </c:when>
+          <c:when test="${detail.tier == 2}">
+            <span class="md-badge tier-silver">Silver</span>
+          </c:when>
+          <c:when test="${detail.tier == 3}">
+            <span class="md-badge tier-gold">Gold</span>
+          </c:when>
+          <c:when test="${detail.tier == 4}">
+            <span class="md-badge tier-platinum">Platinum</span>
+          </c:when>
+          <c:when test="${detail.tier == 5}">
+            <span class="md-badge tier-diamond">Diamond</span>
+          </c:when>
+        </c:choose>
+      </div>
+
+      <div class="md-meta-grid">
+        <div class="md-meta-card">
+          <span class="md-meta-label">날짜</span>
+          <strong>
+            <fmt:formatDate value="${detail.res_date}" pattern="yyyy.MM.dd" />
+          </strong>
+        </div>
+
+        <div class="md-meta-card">
+          <span class="md-meta-label">시간</span>
+          <strong><c:out value="${detail.res_time}" /></strong>
+        </div>
+
+        <div class="md-meta-card">
+          <span class="md-meta-label">모집 인원</span>
+          <strong>${detail.pnum}명</strong>
+        </div>
+
+        <div class="md-meta-card">
+          <span class="md-meta-label">개설자</span>
+          <strong><c:out value="${detail.host_nickname}" /></strong>
+        </div>
+      </div>
+    </div>
+
+<div class="md-score-card">
+  <div class="md-score-label">MATCH UP</div>
+
+  <div class="md-teams">
+
+    <%-- 홈팀 --%>
+    <div class="md-team">
+      <div class="md-logo">
+        <c:choose>
+          <c:when test="${not empty detail.home_photo}">
+            <img src="${ctx}/upload/${detail.home_photo}" alt="홈팀 로고">
+          </c:when>
+          <c:otherwise>
+            <span>H</span>
+          </c:otherwise>
+        </c:choose>
+      </div>
+
+      <div class="md-team-name">
+        <c:out value="${detail.home_name}" />
+      </div>
+    </div>
+
+    <%-- VS 또는 점수 --%>
+    <div class="md-vs-box">
+      <c:choose>
+        <c:when test="${detail.status == 3}">
+          <div class="md-result-label">RESULT</div>
+          <div class="md-score">
+            ${detail.home_score}
+            <span>:</span>
+            ${detail.away_score}
+          </div>
+        </c:when>
+        <c:otherwise>
+          <div class="md-vs">VS</div>
+        </c:otherwise>
+      </c:choose>
+    </div>
+
+    <%-- 어웨이팀 --%>
+    <div class="md-team">
+      <div class="md-logo ${empty detail.away_name ? 'empty' : ''}">
+        <c:choose>
+          <c:when test="${not empty detail.away_photo}">
+            <img src="${ctx}/upload/${detail.away_photo}" alt="어웨이팀 로고">
+          </c:when>
+          <c:otherwise>
+            <span>A</span>
+          </c:otherwise>
+        </c:choose>
+      </div>
+
+      <div class="md-team-name ${empty detail.away_name ? 'empty' : ''}">
+        <c:choose>
+          <c:when test="${empty detail.away_name}">
+            상대팀 모집중
+          </c:when>
+          <c:otherwise>
+            <c:out value="${detail.away_name}" />
+          </c:otherwise>
+        </c:choose>
+      </div>
+    </div>
+
+  </div>
+
+  <%-- 경기 종료일 때만 결과 박스 출력 --%>
+  <c:if test="${detail.status == 3}">
+    <div class="md-result-box">
+      <div class="md-result-title">경기 결과</div>
+
+      <div class="md-result-score-row">
+        <div class="md-result-team">
+          <span class="team-name">
+            <c:out value="${detail.home_name}" />
+          </span>
+          <strong>${detail.home_score}</strong>
+        </div>
+
+        <div class="md-result-vs">:</div>
+
+        <div class="md-result-team">
+          <span class="team-name">
+            <c:choose>
+              <c:when test="${empty detail.away_name}">
+                상대팀
+              </c:when>
+              <c:otherwise>
+                <c:out value="${detail.away_name}" />
+              </c:otherwise>
+            </c:choose>
+          </span>
+          <strong>${detail.away_score}</strong>
+        </div>
+      </div>
+
+      <c:choose>
+        <c:when test="${not empty detail.win_name}">
+          <div class="md-winner">
+            🏆 승리팀 <strong><c:out value="${detail.win_name}" /></strong>
+          </div>
+        </c:when>
+        <c:otherwise>
+          <div class="md-draw">
+            🤝 무승부
+          </div>
+        </c:otherwise>
+      </c:choose>
+    </div>
+  </c:if>
+
+  <div class="md-actions">
+    <c:choose>
+      <c:when test="${detail.status == 1}">
+        <a href="${ctx}/usr/match/apply.do?match_num=${detail.match_num}" class="md-btn primary">
+          매치 신청하기
+        </a>
+      </c:when>
+      <c:otherwise>
+        <button type="button" class="md-btn disabled">신청 불가</button>
+      </c:otherwise>
+    </c:choose>
+
+    <a href="${ctx}/com/match/list.do" class="md-btn outline">목록으로</a>
+  </div>
+</div>
+
+  </section>
+
+  <section class="md-content">
+
+    <div class="md-main-col">
+
+      <div class="md-panel">
+        <div class="md-panel-head">
+          <h2>구장 정보</h2>
+          <span>STADIUM</span>
+        </div>
+
+        <div class="md-info-list">
+          <div class="md-info-row">
+            <span>구장명</span>
+            <strong><c:out value="${detail.stadium_name}" /></strong>
+          </div>
+
+          <div class="md-info-row">
+            <span>주소</span>
+            <strong><c:out value="${detail.address}" /></strong>
+          </div>
+
+          <div class="md-info-row">
+            <span>연락처</span>
+            <strong><c:out value="${detail.stadium_phone}" /></strong>
+          </div>
+
+          <div class="md-info-row">
+            <span>대관료</span>
+            <strong>
+              <fmt:formatNumber value="${detail.stadium_fee}" pattern="#,###" />원
+            </strong>
+          </div>
+
+          <div class="md-info-row">
+            <span>종목</span>
+            <strong>
+              <c:choose>
+                <c:when test="${detail.s_type == 1}">축구</c:when>
+                <c:when test="${detail.s_type == 2}">풋살</c:when>
+              </c:choose>
+            </strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="md-panel">
+        <div class="md-panel-head">
+          <h2>참가 인원</h2>
+          <span>ROSTER</span>
+        </div>
+
+        <div class="md-roster-wrap">
+
+          <div class="md-roster-box">
+            <div class="md-roster-title">
+              <span>HOME</span>
+              <strong><c:out value="${detail.home_name}" /></strong>
+            </div>
+
+            <c:choose>
+              <c:when test="${empty homeList}">
+                <div class="md-empty">아직 확정된 참가자가 없습니다.</div>
+              </c:when>
+              <c:otherwise>
+                <div class="md-player-list">
+                  <c:forEach var="p" items="${homeList}">
+                    <div class="md-player">
+                      <div class="md-player-img">
+                        <c:choose>
+                          <c:when test="${not empty p.profile_image}">
+                            <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
+                          </c:when>
+                          <c:otherwise>
+                            <span>U</span>
+                          </c:otherwise>
+                        </c:choose>
+                      </div>
+                      <div class="md-player-name">
+                        <c:out value="${p.nickname}" />
+                      </div>
+                    </div>
+                  </c:forEach>
+                </div>
+              </c:otherwise>
+            </c:choose>
+          </div>
+
+          <div class="md-roster-box">
+            <div class="md-roster-title">
+              <span>AWAY</span>
+              <strong>
+                <c:choose>
+                  <c:when test="${empty detail.away_name}">상대팀 모집중</c:when>
+                  <c:otherwise><c:out value="${detail.away_name}" /></c:otherwise>
+                </c:choose>
+              </strong>
+            </div>
+
+            <c:choose>
+              <c:when test="${empty detail.away_name}">
+                <div class="md-empty">아직 상대팀이 확정되지 않았습니다.</div>
+              </c:when>
+              <c:when test="${empty awayList}">
+                <div class="md-empty">아직 확정된 참가자가 없습니다.</div>
+              </c:when>
+              <c:otherwise>
+                <div class="md-player-list">
+                  <c:forEach var="p" items="${awayList}">
+                    <div class="md-player">
+                      <div class="md-player-img">
+                        <c:choose>
+                          <c:when test="${not empty p.profile_image}">
+                            <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
+                          </c:when>
+                          <c:otherwise>
+                            <span>U</span>
+                          </c:otherwise>
+                        </c:choose>
+                      </div>
+                      <div class="md-player-name">
+                        <c:out value="${p.nickname}" />
+                      </div>
+                    </div>
+                  </c:forEach>
+                </div>
+              </c:otherwise>
+            </c:choose>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="md-side-col">
+
+      <div class="md-side-card">
+        <div class="md-side-title">심판 정보</div>
+
+        <c:choose>
+          <c:when test="${not empty detail.ref_nickname}">
+            <div class="md-ref-name">
+              <span>REF</span>
+              <strong><c:out value="${detail.ref_nickname}" /></strong>
+            </div>
+          </c:when>
+          <c:otherwise>
+            <div class="md-empty small">배정된 심판이 없습니다.</div>
+          </c:otherwise>
+        </c:choose>
+      </div>
+
+      <div class="md-side-card">
+        <div class="md-side-title">경기 상태</div>
+
+        <div class="md-status-flow">
+          <div class="md-flow-item ${detail.status == 1 ? 'on' : ''}">
+            <span></span>
+            모집중
+          </div>
+          <div class="md-flow-item ${detail.status == 2 ? 'on' : ''}">
+            <span></span>
+            확정
+          </div>
+          <div class="md-flow-item ${detail.status == 3 ? 'on' : ''}">
+            <span></span>
+            종료
+          </div>
+        </div>
+      </div>
+
+      
+
+    </aside>
+
+  </section>
+
+</div>
+
+<%@ include file="/WEB-INF/views/common/footer.jsp" %>

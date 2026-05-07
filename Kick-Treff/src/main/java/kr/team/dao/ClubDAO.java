@@ -3,7 +3,9 @@ package kr.team.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.List;
 
+import kr.team.vo.ClubMembersVO;
 import kr.team.vo.ClubVO;
 import kr.util.DBUtil;
 
@@ -16,7 +18,7 @@ public class ClubDAO {
     }
 
     private ClubDAO() {}
-
+    
     /**
      * 현재 사용자가 정상 소속 클럽을 가지고 있는지 확인.
      *
@@ -57,6 +59,38 @@ public class ClubDAO {
             DBUtil.executeClose(rs, pstmt, conn);
         }
     }
+    
+    /*
+     * 내 클럽 번호/역할 가져오기
+     */
+    public ClubMembersVO getMyClubNum(long user_num) throws Exception{
+    	Connection conn = null;
+    	PreparedStatement pstmt = null;
+    	ResultSet rs = null;
+    	ClubMembersVO clubMember = null;
+    	String sql = null;
+    	
+    	try {
+    		conn = DBUtil.getConnection();
+    		
+    		sql = "select * from club_members where user_num = ?";
+    		
+    		pstmt = conn.prepareStatement(sql);
+    		pstmt.setLong(1, user_num);
+    		rs = pstmt.executeQuery();
+    		if(rs.next()) {
+    			clubMember.setClub_num(rs.getLong("club_num"));
+    			clubMember.setRole(rs.getInt("role"));
+    		}
+    		
+    	}catch(Exception e) {
+    		throw new Exception(e);
+    	}finally {
+    		DBUtil.executeClose(rs, pstmt, conn);
+    	}
+    	return clubMember;
+    }
+    
 
     /**
      * 클럽명 중복 확인.
