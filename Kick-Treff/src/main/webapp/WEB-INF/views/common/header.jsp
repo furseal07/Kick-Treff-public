@@ -90,7 +90,6 @@
           <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/users/loginUserForm.do">로그인</a>
         
           <a class="bs-btn bs-btn-primary bs-btn-sm"   href="${ctx}/users/registerUserForm.do">회원가입</a>
-        
         </c:otherwise>
       </c:choose>
     </div>
