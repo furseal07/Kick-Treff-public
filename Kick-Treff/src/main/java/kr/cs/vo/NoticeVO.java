@@ -27,7 +27,7 @@ public class NoticeVO {
 	public void setContent(String content) {
 		this.content = content;
 	}
-	public Date getCreate_at() {
+	public Date getCreated_at() {
 		return created_at;
 	}
 	public void setCreated_at(Date create_at) {
