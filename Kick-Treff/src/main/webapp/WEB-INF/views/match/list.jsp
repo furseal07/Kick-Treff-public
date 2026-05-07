@@ -4,6 +4,8 @@
 
 <script>
 	window.onload = function(){
+		const filterForm = document.querySelector('#filterForm');
+		
 		const areaData = {
 				"서울특별시": ["강남구","마포구","양천구"],
 				"경기도": ["수원시","안양시","성남시"]
@@ -54,6 +56,7 @@
   <form id="filterForm" method="get" action="${ctx}/com/match/list.do">
 	<input type="hidden" id="sType" name="sType" value="${param.sType}">
     <input type="hidden" id="status" name="status" value="${param.status}">
+    <input type="hidden" id="region" name="region" value="${param.region }">
     <input type="hidden" id="resDate" name="resDate" value="${param.resDate}">
     <input type="hidden" id="tier" name="tier" value="${param.tier}">
     
@@ -77,12 +80,12 @@
           <span class="ml-st-label">모집중</span>
           <span class="ml-st-cnt">${statusCounts.recruiting}</span>
         </button>
-        <button type="button" class="ml-st-btn btn-filter ${empty param.status == '1' ? 'on' : '' }" data-target="status" data-val="2">
+        <button type="button" class="ml-st-btn btn-filter ${param.status == '1' ? 'on' : '' }" data-target="status" data-val="2">
           <span class="ml-st-dot green"></span>
           <span class="ml-st-label">확정됨</span>
           <span class="ml-st-cnt">${statusCounts.confirmed}</span>
         </button>
-        <button type="button" class="ml-st-btn btn-filter ${empty param.status == '2' ? 'on' : '' }" data-target="status" data-val="3">
+        <button type="button" class="ml-st-btn btn-filter ${param.status == '2' ? 'on' : '' }" data-target="status" data-val="3">
           <span class="ml-st-dot gray"></span>
           <span class="ml-st-label">종료</span>
           <span class="ml-st-cnt">${statusCounts.done}</span>
@@ -107,10 +110,10 @@
     <div class="ml-fg">
       <div class="ml-fg-label">날짜</div>
       <div class="ml-date-pills">
-      	<button type="button" class="ml-dp ${empty param.resDate ? 'on' : '' }" data-value="">전체</button>
-        <button type="button" class="ml-dp ${ param.resDate == '1' ? 'on' : '' }" data-value="1">오늘</button>
-        <button type="button" class="ml-dp ${ param.resDate == '2' ? 'on' : '' }" data-value="2">이번 주</button>
-        <button type="button" class="ml-dp ${ param.resDate == '3' ? 'on' : '' }" data-value="3">이번 달</button>
+      	<button type="button" class="ml-dp btn-filter ${empty param.resDate ? 'on' : '' }" data-target="resDate" data-val="">전체</button>
+        <button type="button" class="ml-dp btn-filter ${ param.resDate == '1' ? 'on' : '' }" data-target="resDate" data-val="1">오늘</button>
+        <button type="button" class="ml-dp btn-filter ${ param.resDate == '2' ? 'on' : '' }" data-target="resDate" data-val="2">이번 주</button>
+        <button type="button" class="ml-dp btn-filter ${ param.resDate == '3' ? 'on' : '' }" data-target="resDate" data-val="3">이번 달</button>
       </div>
     </div>
 
@@ -140,16 +143,8 @@
     <div class="ml-top-bar">
       <div class="ml-top-left">
         <h1 class="ml-page-title">매치 찾기</h1>
-        <div class="ml-result-cnt">
-          <span class="n">${totalCount}</span>건의 매치
-        </div>
       </div>
       <div class="ml-top-right">
-        <select class="ml-sort-sel">
-          <option>경기 일자 가까운 순</option>
-          <option>최신 등록순</option>
-          <option>모집 마감 임박순</option>
-        </select>
         <a class="ml-btn-create" href="${ctx}/usr/match/createForm.do">+ 매치 개설</a>
       </div>
     </div>
@@ -173,70 +168,10 @@
       <button class="ml-af-tag">오늘 <span class="ml-af-rm">✕</span></button>
     </div>
 
-    <%-- ══ FEATURED 매치 ══ --%>
-    <c:if test="${not empty featured}">
-      <div class="ml-feat-card">
-        <div class="ml-fl">
-          <div class="ml-f-ey">이번 주 주목 매치</div>
-          <div class="ml-f-teams">
-            <div class="ml-f-team">
-              <div class="ml-f-logo"><c:out value="${featured.homeClubLogo}"/></div>
-              <div class="ml-f-tn"><c:out value="${featured.homeClubName}"/></div>
-            </div>
-            <div class="ml-f-vs">VS</div>
-            <div class="ml-f-team">
-              <div class="ml-f-logo ${empty featured.awayClubName ? 'empty' : ''}">
-                <c:out value="${featured.awayClubLogo}"/>
-              </div>
-              <div class="ml-f-tn ${empty featured.awayClubName ? 'empty' : ''}">
-                <c:choose>
-                  <c:when test="${empty featured.awayClubName}">상대팀<br>모집중</c:when>
-                  <c:otherwise><c:out value="${featured.awayClubName}"/></c:otherwise>
-                </c:choose>
-              </div>
-            </div>
-          </div>
-          <div class="ml-f-meta">
-            <div class="ml-f-mi">📅 <span class="v"><c:out value="${featured.dateLabel}"/></span></div>
-            <div class="ml-f-mi">📍 <span class="v"><c:out value="${featured.venueLabel}"/></span></div>
-            <div class="ml-f-mi">⚽ <span class="v"><c:out value="${featured.playFormat}"/></span></div>
-            <div class="ml-f-mi">티어 <span class="v tier-${featured.tierClass}">
-              <c:out value="${featured.tierLabel}"/>
-            </span></div>
-          </div>
-        </div>
-        <div class="ml-fr">
-          <div class="ml-f-stats">
-            <div class="ml-f-stat">
-              <div class="ml-f-sv lime">${featured.confirmedCount}</div>
-              <div class="ml-f-sl">참여 확정</div>
-            </div>
-            <div class="ml-f-stat">
-              <div class="ml-f-sv">${featured.teamSize}</div>
-              <div class="ml-f-sl">팀당 인원</div>
-            </div>
-            <div class="ml-f-stat">
-              <div class="ml-f-sv amber">${featured.availableCount}</div>
-              <div class="ml-f-sl">남은 자리</div>
-            </div>
-          </div>
-          <div class="ml-f-btns">
-            <a class="ml-btn-apply"
-               href="${ctx}/usr/match/apply.do?matchNum=${featured.matchNum}">
-              ▶ 매치 신청하기
-            </a>
-            <a class="ml-btn-detail"
-               href="${ctx}/com/match/detail.do?matchNum=${featured.matchNum}">
-              상세 보기
-            </a>
-          </div>
-        </div>
-      </div>
-    </c:if>
-
+  	<div id="matchListArea">
     <%-- ══ MATCH GRID ══ --%>
     <c:choose>
-      <c:when test="${empty matches}">
+      <c:when test="${empty list}">
         <div class="ml-empty">
           <div class="ml-empty-icon">⚽</div>
           <div class="ml-empty-msg">조건에 맞는 매치가 없습니다</div>
@@ -244,111 +179,97 @@
       </c:when>
       <c:otherwise>
         <div class="ml-mgrid">
-          <c:forEach var="m" items="${matches}">
-            <div class="ml-mc ${m.status}">
+          <c:forEach var="m" items="${list}">
+            <div class="ml-mc">
               <%-- 카드 헤더 --%>
               <div class="ml-mc-h">
-                <span class="ml-mc-sport"><c:out value="${m.sport}"/></span>
-                <span class="ml-mc-bdg b-${m.status}">
-                  <span class="ml-mc-dot"></span>
+                <span class="ml-mc-sport">
                   <c:choose>
-                    <c:when test="${m.status eq 'recruiting'}">모집중</c:when>
-                    <c:when test="${m.status eq 'confirmed'}">확정</c:when>
-                    <c:when test="${m.status eq 'done'}">종료</c:when>
-                    <c:when test="${m.status eq 'cancelled'}">취소</c:when>
+                    <c:when test="${m.s_type == 1}">⚽ 축구</c:when>
+                    <c:when test="${m.s_type == 2}">🥅 풋살</c:when>
                   </c:choose>
                 </span>
+                
+                <%-- 매치 상태 (1:모집중, 2:모집마감, 3:종료, 4:취소) --%>
+                <c:choose>
+                  <c:when test="${m.status == 1}">
+                    <span class="ml-mc-bdg b-recruiting"><span class="ml-mc-dot"></span>모집중</span>
+                  </c:when>
+                  <c:when test="${m.status == 2}">
+                    <span class="ml-mc-bdg b-confirmed"><span class="ml-mc-dot"></span>확정</span>
+                  </c:when>
+                  <c:when test="${m.status == 3}">
+                    <span class="ml-mc-bdg b-done"><span class="ml-mc-dot"></span>종료</span>
+                  </c:when>
+                </c:choose>
               </div>
 
               <%-- 카드 본문 --%>
               <div class="ml-mc-b">
-                <%-- 티어 또는 결과 --%>
+                <%-- 티어 --%>
                 <div class="ml-mc-tier-row">
                   <c:choose>
-                    <c:when test="${not empty m.scoreLabel}">
-                      <span class="ml-mc-score">${m.scoreLabel}</span>
-                    </c:when>
-                    <c:otherwise>
-                      <span class="ml-mc-tier tier-${m.tierClass}">
-                        <c:out value="${m.tierLabel}"/>
-                      </span>
-                    </c:otherwise>
+                    <c:when test="${m.tier == 1}"><span class="ml-mc-tier tier-bronze">Bronze</span></c:when>
+                    <c:when test="${m.tier == 2}"><span class="ml-mc-tier tier-silver">Silver</span></c:when>
+                    <c:when test="${m.tier == 3}"><span class="ml-mc-tier tier-gold">Gold</span></c:when>
+                    <c:when test="${m.tier == 4}"><span class="ml-mc-tier tier-platinum">Platinum</span></c:when>
+                    <c:when test="${m.tier == 5}"><span class="ml-mc-tier tier-diamond">Diamond</span></c:when>
                   </c:choose>
                 </div>
 
                 <%-- 팀 vs 팀 --%>
                 <div class="ml-mc-teams">
                   <div class="ml-mc-team">
-                    <div class="ml-mc-logo"><c:out value="${m.homeClubLogo}"/></div>
-                    <div class="ml-mc-tn"><c:out value="${m.homeClubName}"/></div>
+                    <div class="ml-mc-logo">
+                        <c:if test="${not empty m.home_photo}">
+                            <img src="${ctx}/upload/${m.home_photo}" style="width:100%; border-radius:50%;">
+                        </c:if>
+                    </div>
+                    <div class="ml-mc-tn"><c:out value="${m.home_name}"/></div>
                   </div>
                   <div class="ml-mc-vs">VS</div>
                   <div class="ml-mc-team">
-                    <div class="ml-mc-logo ${empty m.awayClubName ? 'empty' : ''}">
-                      <c:out value="${m.awayClubLogo}"/>
+                    <div class="ml-mc-logo ${empty m.away_name ? 'empty' : ''}">
+                        <c:if test="${not empty m.away_photo}">
+                            <img src="${ctx}/upload/${m.away_photo}" style="width:100%; border-radius:50%;">
+                        </c:if>
                     </div>
-                    <div class="ml-mc-tn ${empty m.awayClubName ? 'empty' : ''}">
+                    <div class="ml-mc-tn ${empty m.away_name ? 'empty' : ''}">
                       <c:choose>
-                        <c:when test="${empty m.awayClubName}">모집중</c:when>
-                        <c:otherwise><c:out value="${m.awayClubName}"/></c:otherwise>
+                        <c:when test="${empty m.away_name}">모집중</c:when>
+                        <c:otherwise><c:out value="${m.away_name}"/></c:otherwise>
                       </c:choose>
                     </div>
                   </div>
                 </div>
 
-                <%-- 메타 --%>
+                <%-- 메타 (날짜, 구장) --%>
                 <div class="ml-mc-meta">
                   <div class="ml-mc-mr">
                     <span class="ml-mc-icon">📅</span>
-                    <span class="ml-mc-mt"><span class="hi"><c:out value="${m.dateLabel}"/></span></span>
+                    <span class="ml-mc-mt"><span class="hi">${m.res_date} ${m.res_time}</span></span>
                   </div>
                   <div class="ml-mc-mr">
                     <span class="ml-mc-icon">📍</span>
-                    <span class="ml-mc-mt"><c:out value="${m.venueLabel}"/></span>
+                    <span class="ml-mc-mt"><c:out value="${m.stadiumName}"/></span>
                   </div>
-                  <c:if test="${not empty m.extraLabel}">
-                    <div class="ml-mc-mr">
-                      <span class="ml-mc-mt extra"><c:out value="${m.extraLabel}"/></span>
-                    </div>
-                  </c:if>
                 </div>
               </div>
 
-              <%-- 카드 푸터 --%>
+              <%-- 카드 푸터 (버튼 영역) --%>
               <div class="ml-mc-f">
                 <c:choose>
-                  <c:when test="${m.status eq 'recruiting'}">
+                  <c:when test="${m.status == 1}">
                     <span class="ml-mc-slots">
-                      <span class="avail">${m.slotLabel}</span> 참여 확정
+                      총 모집인원: <span class="avail">${m.pnum}</span>명
                     </span>
-                    <a class="ml-mc-cta pri"
-                       href="${ctx}/usr/match/apply.do?matchNum=${m.matchNum}">
-                      신청하기
-                    </a>
+                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">신청하기</a>
+                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
                   </c:when>
-                  <c:when test="${m.status eq 'confirmed'}">
-                    <span class="ml-mc-slots">
-                      <span class="avail">${m.slotLabel}</span> 인원 확정
-                    </span>
-                    <a class="ml-mc-cta sec"
-                       href="${ctx}/com/match/detail.do?matchNum=${m.matchNum}">
-                      상세 보기
-                    </a>
-                  </c:when>
-                  <c:when test="${m.status eq 'done'}">
-                    <span class="ml-mc-slots">경기 결과 등록 완료</span>
-                    <a class="ml-mc-cta sec"
-                       href="${ctx}/com/match/detail.do?matchNum=${m.matchNum}">
-                      결과 보기
-                    </a>
-                  </c:when>
-                  <c:when test="${m.status eq 'cancelled'}">
-                    <span class="ml-mc-slots cancelled-msg">매치가 취소되었습니다</span>
-                    <a class="ml-mc-cta dis"
-                       href="${ctx}/com/match/detail.do?matchNum=${m.matchNum}">
-                      상세
-                    </a>
-                  </c:when>
+                  <c:otherwise>
+                    <span class="ml-mc-slots">인원 마감됨</span>
+                    <a class="ml-mc-cta sec" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">결과 보기</a>
+                  </c:otherwise>
                 </c:choose>
               </div>
             </div>
@@ -361,7 +282,7 @@
     <div class="ml-pagination">
       ${page }
     </div>
-
+	</div>
   </main>
 </div>
 

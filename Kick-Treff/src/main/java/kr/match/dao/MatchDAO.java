@@ -109,7 +109,7 @@ public class MatchDAO {
 	
 	
 	//매치 총레코드수(검색 레코드 수)
-	public int getMatchCount(String sType,String region,String resDate,String tier) throws Exception{
+	public int getMatchCount(String sType,String status,String region,String resDate,String tier) throws Exception{
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
@@ -128,10 +128,19 @@ public class MatchDAO {
 	            sub_sql += " AND s.address LIKE '%' || ? || '%' ";
 	        }
 	        if (resDate != null && !"".equals(resDate.trim())) {
-	            sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM-DD') = ? ";
+	        	if (resDate.equals("1")) {
+					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM-DD') = TO_CHAR(SYSDATE, 'YYYY-MM-DD') ";
+				} else if (resDate.equals("2")) {
+					sub_sql += " AND r.res_date BETWEEN TRUNC(SYSDATE, 'IW') AND TRUNC(SYSDATE, 'IW') + 6 ";
+				} else if (resDate.equals("3")) {
+					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM') ";
+				}
 	        }
 	        if (tier != null && !"".equals(tier.trim())) {
 	            sub_sql += " AND m.tier = ? ";
+	        }
+	        if(status != null && !"".equals(status.trim())) {
+	        	sub_sql += " and m.status = ? ";
 	        }
 	        
 	        sql = """
@@ -149,11 +158,11 @@ public class MatchDAO {
 	        if (region != null && !"".equals(region.trim())) {
 	            pstmt.setString(++cnt, region);
 	        }
-	        if (resDate != null && !"".equals(resDate.trim())) {
-	            pstmt.setString(++cnt, resDate); 
-	        }
 	        if (tier != null && !"".equals(tier.trim())) {
 	            pstmt.setInt(++cnt, Integer.parseInt(tier));
+	        }
+	        if(status != null && !"".equals(status.trim())) {
+	        	pstmt.setInt(++cnt,Integer.parseInt(status));
 	        }
 	        
 	        rs = pstmt.executeQuery();
@@ -171,7 +180,7 @@ public class MatchDAO {
 	}
 	
 	//매치 조회(검색/필터)
-	public List<MatchListVO> getListMatch(int start, int end, String sType,String region,String resDate,String tier) throws Exception{
+	public List<MatchListVO> getListMatch(int start, int end, String sType,String status,String region,String resDate,String tier) throws Exception{
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
@@ -190,10 +199,19 @@ public class MatchDAO {
 	            sub_sql += " AND s.address LIKE '%' || ? || '%' ";
 	        }
 	        if (resDate != null && !"".equals(resDate.trim())) {
-	            sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM-DD') = ? ";
+	        	if (resDate.equals("1")) {
+					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM-DD') = TO_CHAR(SYSDATE, 'YYYY-MM-DD') ";
+				} else if (resDate.equals("2")) {
+					sub_sql += " AND r.res_date BETWEEN TRUNC(SYSDATE, 'IW') AND TRUNC(SYSDATE, 'IW') + 6 ";
+				} else if (resDate.equals("3")) {
+					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM') ";
+				}
 	        }
 	        if (tier != null && !"".equals(tier.trim())) {
 	            sub_sql += " AND m.tier = ? ";
+	        }
+	        if(status != null && !"".equals(status.trim())) {
+	        	sub_sql += " and m.status = ? ";
 	        }
 	        
 			sql = """
@@ -225,11 +243,11 @@ public class MatchDAO {
 	        if (region != null && !"".equals(region.trim())) {
 	            pstmt.setString(++cnt, region);
 	        }
-	        if (resDate != null && !"".equals(resDate.trim())) {
-	            pstmt.setString(++cnt, resDate); // YYYY-MM-DD 형태의 문자열 세팅
-	        }
 	        if (tier != null && !"".equals(tier.trim())) {
 	            pstmt.setInt(++cnt, Integer.parseInt(tier));
+	        }
+	        if(status != null && !"".equals(status.trim())) {
+	        	pstmt.setInt(++cnt,Integer.parseInt(status));
 	        }
 	        
 			pstmt.setInt(++cnt, start - 1);

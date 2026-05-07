@@ -18,12 +18,13 @@ public class ListAction implements Action {
 		if(pageNum == null) pageNum="1";
 		
 		String sType = request.getParameter("sType");
+		String status = request.getParameter("status");
 		String region = request.getParameter("region");
 		String resDate = request.getParameter("resDate");
 		String tier = request.getParameter("tier");
 		
 		MatchDAO dao = MatchDAO.getInstance();
-		int count = dao.getMatchCount(sType, region, resDate, tier);
+		int count = dao.getMatchCount(sType,status, region, resDate, tier);
 		
 		String addKey = "";
 		if (sType != null && !"".equals(sType)) addKey += "&sType=" + sType;
@@ -35,7 +36,7 @@ public class ListAction implements Action {
 				
 		List<MatchListVO> list = null;
 		if(count > 0 ) {
-			list = dao.getListMatch(page.getStartRow(), page.getEndRow(), sType, region, resDate, tier);
+			list = dao.getListMatch(page.getStartRow(), page.getEndRow(), sType,status, region, resDate, tier);
 		}
 		
 		request.setAttribute("count", count);
