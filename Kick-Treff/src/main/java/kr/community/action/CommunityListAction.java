@@ -11,5 +11,5 @@ public class CommunityListAction implements Action{
 		// TODO Auto-generated method stub
 		return "community/list.jsp";
 	}
-
+    
 }

@@ -10,6 +10,8 @@ import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
+import kr.cs.dao.NoticeDAO;
+import kr.cs.vo.NoticeVO;
 
 /**
  * 공지사항 목록 (일반 사용자용)
@@ -38,19 +40,11 @@ public class NoticeListAction implements Action {
         // String keyword    = request.getParameter("keyword");
         // int currentPage   = ... ;
 
-        // ── 더미 데이터 8건 ──
-        List<Map<String, Object>> notices = new ArrayList<>();
-        notices.add(notice(8, true,  "2026 시즌 정기전 일정 안내",        daysFromNow(0),   234));
-        notices.add(notice(7, true,  "매너점수 정책 변경 안내",            daysFromNow(-3),  156));
-        notices.add(notice(6, false, "포인트 충전 시스템 점검 공지",        daysFromNow(-7),  89));
-        notices.add(notice(5, false, "신고 처리 기준 업데이트",             daysFromNow(-14), 142));
-        notices.add(notice(4, false, "심판 등록 가이드 변경 안내",          daysFromNow(-21), 67));
-        notices.add(notice(3, false, "5월 어플리케이션 업데이트 안내",      daysFromNow(-28), 198));
-        notices.add(notice(2, false, "구장 예약 정책 개선 공지",            daysFromNow(-35), 113));
-        notices.add(notice(1, false, "KICK-TREFF 베타 서비스 오픈 안내",    daysFromNow(-60), 521));
+    	NoticeDAO dao = NoticeDAO.getInstance();
+		List<NoticeVO> list = dao.getNoticeList(1, 10);
 
-        request.setAttribute("notices",     notices);
-        request.setAttribute("totalCount",  8);
+        request.setAttribute("notices", list);
+        request.setAttribute("totalCount",  list.size());
 
         // 페이징 (깡통은 1페이지 고정)
         request.setAttribute("currentPage", 1);
