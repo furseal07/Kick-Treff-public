@@ -17,7 +17,7 @@ public class DashBoardAction implements Action {
             return AuthUtil.loginRequired(request);
         }
         // 로그인 기능 연결 전 테스트용 사용자 번호
-        /*int userNum = 1001;
+        int userNum = 1001;
 
         DashBoardDAO dao = DashBoardDAO.getInstance();
         DashBoardVO dashboard = dao.getDashboard(userNum);
@@ -49,7 +49,7 @@ public class DashBoardAction implements Action {
         dashboard.setMomCount(0);
         dashboard.setTierProgressNote("경기 데이터 연결 전입니다.");
 
-        request.setAttribute("dashboard", dashboard);*/
+        request.setAttribute("dashboard", dashboard);
 
         return "user/dashboard.jsp";
     }
