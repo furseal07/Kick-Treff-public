@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/admin/noticeUpdateForm.do");
+			                  +"/cs/myInquiryList.do");
 %>

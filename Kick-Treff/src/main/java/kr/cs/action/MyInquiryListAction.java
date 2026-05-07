@@ -13,7 +13,7 @@ public class MyInquiryListAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		HttpSession session = request.getSession();
+/*		HttpSession session = request.getSession();
 		Integer user_num = (Integer)session.getAttribute("user_num");
 		
 		if(user_num == null) {
@@ -23,9 +23,9 @@ public class MyInquiryListAction implements Action{
 		InquiryDAO dao =InquiryDAO.getInstance();
 		List<InquiryVO> list = dao.getMyInquiry(user_num);
 		
-		request.setAttribute("list", list);
+		request.setAttribute("list", list);*/
 		
-		return "/WEB-INF/views/cs/myInquiryList.jsp";
+		return "cs/myInquiryList.jsp";
 	}
 
 }
