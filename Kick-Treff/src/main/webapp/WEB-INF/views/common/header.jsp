@@ -81,10 +81,11 @@
           <a class="bs-nav-avatar" href="${ctx}/mypage" title="마이페이지">
             </span>
           </c:if> --%>
-          <span class="bs-nav-avatar" href="${ctx}/mypage" title="마이페이지">
-
-            <c:out value="${fn:substring(sessionScope.loginUser.nickname, 0, 1)}"/>
-          </span>
+          
+          <%--원래있던 마이페이지를 로그아웃으로 변경 --%>
+          <a class="bs-nav-avatar" href="${ctx}/users/logoutUser.do" title="로그아웃">
+			⏻
+          </a>
         </c:when>
         <c:otherwise>
           <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/users/loginUserForm.do">로그인</a>
