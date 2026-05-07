@@ -6,9 +6,39 @@
   - 사용자(USR) + 클럽장(LDR) 공통
   - 클럽장이면 '클럽 운영' 메뉴 추가 노출
 ═══════════════════════════════════════════════════════════════════ --%>
-<c:set var="ctx"      value="${pageContext.request.contextPath}" />
-<c:set var="userRole" value="${sessionScope.loginUser.roleLabel}" />
-<c:set var="hasClub"  value="${not empty sessionScope.loginUser.myClubNum}" />
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+
+<%-- 
+  sessionScope.loginUser는 UsersVO.
+  현재 UsersVO에는 roleLabel, myClubNum getter가 없으므로
+  숫자 role 값과 별도 session 속성으로 처리한다.
+
+  USERS.role 기준:
+  1 = 일반 사용자
+  3 = 심판
+  9 = 관리자
+--%>
+<c:set var="userRole" value="USR" />
+
+<c:if test="${not empty sessionScope.loginUser}">
+  <c:choose>
+    <c:when test="${sessionScope.loginUser.role == 9}">
+      <c:set var="userRole" value="ADM" />
+    </c:when>
+    <c:when test="${sessionScope.loginUser.role == 3}">
+      <c:set var="userRole" value="REF" />
+    </c:when>
+    <c:otherwise>
+      <c:set var="userRole" value="USR" />
+    </c:otherwise>
+  </c:choose>
+</c:if>
+
+<%-- 
+  myClubNum도 UsersVO에 없을 수 있으므로 loginUser.myClubNum을 직접 읽지 않는다.
+  나중에 로그인 처리 시 session.setAttribute("myClubNum", 값)으로 넣으면 자동 반영된다.
+--%>
+<c:set var="hasClub" value="${not empty sessionScope.myClubNum and sessionScope.myClubNum > 0}" />
 
 <aside class="kt-sidebar">
 
