@@ -19,6 +19,7 @@
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="club-create" />
 <c:set var="pageCss" value="club-create.css" />
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp"%>
 
@@ -51,7 +52,7 @@
 		</div>
 	</div>
 </c:if>
-<form class="cc-form" method="post" action="${ctx}/usr/team/create.do">
+<form class="cc-form" method="post" action="${ctx}/user/team/create.do">
 
 	<%-- ══ 기본 정보 ══ --%>
 	<section class="cc-panel">
@@ -62,9 +63,20 @@
 
 			<div class="cc-field">
 				<label class="cc-label" for="name"> 클럽명 <span class="cc-req">*</span>
-				</label> <input class="cc-input" type="text" id="name" name="name"
-					placeholder="클럽명을 입력하세요" maxlength="50" required>
-				<div class="cc-help">2~50자 이내</div>
+				</label>
+
+				<div class="cc-name-row">
+					<input class="cc-input" type="text" id="name" name="name"
+						placeholder="클럽명을 입력하세요" maxlength="50" value="${club.name}"
+						autocomplete="off" required>
+
+					<button type="button" class="cc-btn cc-btn-check"
+						id="clubNameCheckBtn">중복확인</button>
+				</div>
+
+				<div id="clubNameMsg" class="cc-msg">클럽명 중복확인을 해주세요.</div>
+
+				<div class="cc-help">2~50자 이내, 한글/영문/숫자/공백/-/_ 사용 가능</div>
 			</div>
 
 			<div class="cc-field">
@@ -151,5 +163,155 @@
 		<li>클럽명은 다른 클럽과 중복될 수 없습니다.</li>
 	</ul>
 </div>
+<script>
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.cc-form');
+    const nameInput = document.getElementById('name');
+    const checkBtn = document.getElementById('clubNameCheckBtn');
+    const msg = document.getElementById('clubNameMsg');
 
+    let clubNameChecked = false;
+    let checkedClubName = '';
+
+    function setMessage(text, type) {
+      msg.textContent = text;
+      msg.className = 'cc-msg';
+
+      if (type) {
+        msg.classList.add(type);
+      }
+    }
+
+    function validateClubName(name) {
+      if (name.length === 0) {
+        return '클럽명을 입력하세요.';
+      }
+
+      if (name.length < 2 || name.length > 50) {
+        return '클럽명은 2자 이상 50자 이하로 입력하세요.';
+      }
+
+      if (!/^[가-힣a-zA-Z0-9 _-]+$/.test(name)) {
+        return '클럽명은 한글, 영문, 숫자, 공백, -, _ 만 사용할 수 있습니다.';
+      }
+
+      return null;
+    }
+
+    nameInput.addEventListener('input', function() {
+      clubNameChecked = false;
+      checkedClubName = '';
+
+      nameInput.classList.remove('success');
+      nameInput.classList.remove('error');
+
+      setMessage('클럽명 중복확인을 해주세요.', '');
+    });
+
+    checkBtn.addEventListener('click', function() {
+      const name = nameInput.value.trim();
+      const error = validateClubName(name);
+
+      if (error) {
+        clubNameChecked = false;
+        checkedClubName = '';
+
+        nameInput.classList.remove('success');
+        nameInput.classList.add('error');
+
+        setMessage(error, 'err');
+        nameInput.focus();
+        return;
+      }
+
+      checkBtn.disabled = true;
+      checkBtn.textContent = '확인중...';
+
+      fetch('${ctx}/user/team/createForm.do?mode=checkName', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+        },
+        body: 'name=' + encodeURIComponent(name)
+      })
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error('network');
+        }
+        return response.json();
+      })
+      .then(function(param) {
+        if (param.result === 'notFound') {
+          clubNameChecked = true;
+          checkedClubName = name;
+
+          nameInput.classList.remove('error');
+          nameInput.classList.add('success');
+
+          setMessage(param.message || '사용 가능한 클럽명입니다.', 'ok');
+
+        } else if (param.result === 'duplicated') {
+          clubNameChecked = false;
+          checkedClubName = '';
+
+          nameInput.classList.remove('success');
+          nameInput.classList.add('error');
+
+          setMessage(param.message || '이미 사용 중인 클럽명입니다.', 'err');
+          nameInput.focus();
+
+        } else {
+          clubNameChecked = false;
+          checkedClubName = '';
+
+          nameInput.classList.remove('success');
+          nameInput.classList.add('error');
+
+          setMessage(param.message || '클럽명 중복확인 중 오류가 발생했습니다.', 'err');
+        }
+      })
+      .catch(function() {
+        clubNameChecked = false;
+        checkedClubName = '';
+
+        nameInput.classList.remove('success');
+        nameInput.classList.add('error');
+
+        setMessage('네트워크 오류가 발생했습니다. 다시 시도해주세요.', 'err');
+      })
+      .finally(function() {
+        checkBtn.disabled = false;
+        checkBtn.textContent = '중복확인';
+      });
+    });
+
+    form.addEventListener('submit', function(event) {
+      const name = nameInput.value.trim();
+      const error = validateClubName(name);
+
+      if (error) {
+        event.preventDefault();
+
+        nameInput.classList.remove('success');
+        nameInput.classList.add('error');
+
+        setMessage(error, 'err');
+        nameInput.focus();
+        return;
+      }
+
+      if (!clubNameChecked || checkedClubName !== name) {
+        event.preventDefault();
+
+        nameInput.classList.remove('success');
+        nameInput.classList.add('error');
+
+        setMessage('클럽명 중복확인을 완료해야 합니다.', 'err');
+        nameInput.focus();
+      }
+    });
+  });
+})();
+</script>
 <%@ include file="/WEB-INF/views/common/footer.jsp"%>

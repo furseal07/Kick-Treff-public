@@ -1,36 +1,66 @@
 package kr.team.action;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import kr.controller.Action;
 
-/**
- * 클럽 생성 폼 보여주기 (GET)
- *
- * URL:  /usr/team/createForm.do
- * View: /WEB-INF/views/usr/team/createForm.jsp
- *
- * 깡통 단계: 폼 화면만 출력. 제출(POST) 처리는 별도 Action에서.
- *
- * TODO (POST 구현 시):
- *   - ClubCreateAction.java 새로 만들기 (URL: /usr/team/create.do)
- *   - 1팀 정책 체크: 이미 클럽 소속이면 폼 진입 차단
- *   - 로그인 체크
- */
+import kr.controller.Action;
+import kr.team.dao.ClubDAO;
+import kr.util.StringUtil;
+
 public class ClubCreateFormAction implements Action {
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
-        // TODO: 로그인 체크
-        // HttpSession session = request.getSession();
-        // if (session.getAttribute("user_num") == null) {
-        //     return "redirect:/com/login.do";
-        // }
+        request.setCharacterEncoding("UTF-8");
 
-        // TODO: 1팀 정책 체크
-        // 이미 어딘가 클럽 소속이면 클럽 생성 못 하게 막아야 함
+        String mode = request.getParameter("mode");
+
+        if ("checkName".equals(mode)) {
+            return checkClubName(request);
+        }
 
         return "user/team/createForm.jsp";
+    }
+
+    private String checkClubName(HttpServletRequest request) throws Exception {
+        String name = request.getParameter("name");
+        name = name == null ? "" : name.trim();
+
+        Map<String, String> mapAjax = new HashMap<String, String>();
+
+        if (name.length() == 0) {
+            mapAjax.put("result", "invalid");
+            mapAjax.put("message", "클럽명을 입력하세요.");
+            return StringUtil.parseJSON(request, mapAjax);
+        }
+
+        if (name.length() < 2 || name.length() > 50) {
+            mapAjax.put("result", "invalid");
+            mapAjax.put("message", "클럽명은 2자 이상 50자 이하로 입력하세요.");
+            return StringUtil.parseJSON(request, mapAjax);
+        }
+
+        if (!name.matches("^[가-힣a-zA-Z0-9 _-]+$")) {
+            mapAjax.put("result", "invalid");
+            mapAjax.put("message", "클럽명은 한글, 영문, 숫자, 공백, -, _ 만 사용할 수 있습니다.");
+            return StringUtil.parseJSON(request, mapAjax);
+        }
+
+        ClubDAO dao = ClubDAO.getInstance();
+        boolean duplicated = dao.isClubNameDuplicated(name);
+
+        if (duplicated) {
+            mapAjax.put("result", "duplicated");
+            mapAjax.put("message", "이미 사용 중인 클럽명입니다.");
+        } else {
+            mapAjax.put("result", "notFound");
+            mapAjax.put("message", "사용 가능한 클럽명입니다.");
+        }
+
+        return StringUtil.parseJSON(request, mapAjax);
     }
 }
