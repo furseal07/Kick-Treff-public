@@ -13,7 +13,7 @@
 <c:set var="activeSide" value="dashboard" />
 <c:set var="pageCss"    value="dashboard.css" />
 
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
 
   <%-- ══ WELCOME BANNER ══ --%>
   <section class="welcome-banner">
