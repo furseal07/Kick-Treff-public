@@ -3,6 +3,13 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <script>
+
+window.goToBooking = function(){
+	const stadiumNum = document.getElementById('selectedStadiumNum').value;
+	if (!stadiumNum) return;
+	location.href = '${ctx}/com/match/matchReservation.do?stadium_num='+stadiumNum;
+};
+
 window.onload = function () {
 
     const areaData = {
@@ -75,16 +82,37 @@ window.onload = function () {
             const name = this.dataset.name;       // data-name 값
             const address = this.dataset.address; // data-address 값
             const fee = this.dataset.fee;         // data-fee 값
+            const phone = this.dataset.phone;
+            const s_stype = this.dataset.type == '1' ? '축구' : '풋살';
+            const open_time = this.dataset.openTime;
+            const close_time = this.dataset.closeTime;
+            const photo = this.dataset.photo;
             
             // 2. 맨 위쪽 '선택된 구장 정보' 영역의 글자를 싹 바꿔치기합니다.
             document.getElementById('selectedName').innerText = name;
             document.getElementById('selectedAddress').innerText = address;
             document.getElementById('selectedFee').innerText = fee + "원";
+            document.getElementById('selectedPhone').innerText = phone;
+            document.getElementById('selectedType').innerText = s_stype;
+            document.getElementById('selectedTime').innerText = open_time + ':00 ~' + close_time + ':00';
+        	
             
             // 3. 나중에 폼을 전송할 때 쓰기 위해 숨겨진 input에도 번호를 넣어줍니다.
             document.getElementById('selectedStadiumNum').value = this.dataset.stadiumNum;
+            document.getElementById('applyBtnWrap').classList.remove('hidden');
+            
+            const selectedImage = document.getElementById('selectedImage');
+
+            if (photo && photo.trim() !== '') {
+                selectedImage.innerHTML =
+                    '<img src="${ctx}/upload/' + photo + '" alt="구장 사진">';
+            } else {
+                selectedImage.innerHTML =
+                    '<div class="selected-no-img">NO IMAGE</div>';
+            }
         });
     });
+    
 };
 </script>
 
@@ -177,12 +205,22 @@ window.onload = function () {
           </div>
 
           <div>
-            <span>대관료</span>
-            <strong id="selectedFee">-</strong>
-          </div>
-        </div>
-      </div>
-    </section>
+			  <span>대관료</span>
+			  <strong id="selectedFee">-</strong>
+			</div>
+			</div>
+			
+			 <%-- 신청하기 버튼 - 구장 선택 전엔 숨김 --%>
+		    <div id="applyBtnWrap" class="mc-apply-wrap hidden">
+		      <button type="button" id="showBookingBtn" class="mc-apply-btn"
+		              onclick="goToBooking()">
+		        <span class="mc-apply-btn-text">이 구장으로 매치 개설하기</span>
+		        <span class="mc-apply-btn-arrow">→</span>
+		      </button>
+		    </div>
+		
+		  </div>
+		</section>
 
     <%-- 나중에 예약 시간/매치 개설 form에서 사용할 값 --%>
     <input type="hidden" id="selectedStadiumNum" name="stadium_num">

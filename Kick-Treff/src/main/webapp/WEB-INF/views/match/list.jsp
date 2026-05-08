@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <script>
 window.onload = function () {
@@ -398,7 +399,9 @@ function clearFilter(targetId) {
                 <div class="ml-mc-meta">
                   <div class="ml-mc-mr">
                     <span class="ml-mc-icon">📅</span>
-                    <span class="ml-mc-mt"><span class="hi">${m.res_date} ${m.res_time}</span></span>
+                    <span class="ml-mc-mt"><span class="hi">날짜 ${m.res_date} / 
+                    시간 ${fn:substring(m.res_time,0,2)}:00 ~ ${fn:substring(m.res_time,2,4)}:00
+                    </span></span>
                   </div>
                   <div class="ml-mc-mr">
                     <span class="ml-mc-icon">📍</span>

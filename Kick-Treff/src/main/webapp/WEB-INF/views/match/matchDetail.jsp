@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <c:set var="pageTitle" value="매치 상세" />
 <c:set var="activeNav" value="match" />
@@ -73,7 +74,10 @@
 
         <div class="md-meta-card">
           <span class="md-meta-label">시간</span>
-          <strong><c:out value="${detail.res_time}" /></strong>
+          <strong>
+          <c:out value="${fn:substring(detail.res_time,0,2)}"/>:00~
+          <c:out value="${fn:substring(detail.res_time,2,4)}" />:00
+          </strong>
         </div>
 
         <div class="md-meta-card">
