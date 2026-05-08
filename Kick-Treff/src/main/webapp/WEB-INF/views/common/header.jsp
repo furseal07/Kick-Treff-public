@@ -58,8 +58,8 @@
     </a>
     <nav class="bs-nav-links">
       <a class="bs-nav-link ${activeNav eq 'home'      ? 'active' : ''}" href="${ctx}/">홈</a>
-      <a class="bs-nav-link ${activeNav eq 'about'     ? 'active' : ''}" href="${ctx}/about.do">서비스 소개</a>
-      <a class="bs-nav-link ${activeNav eq 'match'     ? 'active' : ''}" href="${ctx}/match">매치</a>
+      <a class="bs-nav-link ${activeNav eq 'about'     ? 'active' : ''}" href="${ctx}/com/about.do">서비스 소개</a>
+      <a class="bs-nav-link ${activeNav eq 'match'     ? 'active' : ''}" href="${ctx}/com/match/list.do">매치</a>
       <a class="bs-nav-link ${activeNav eq 'team'      ? 'active' : ''}" href="${ctx}/team">팀</a>
       <a class="bs-nav-link ${activeNav eq 'rank'      ? 'active' : ''}" href="${ctx}/rank">랭킹</a>
       <a class="bs-nav-link ${activeNav eq 'community' ? 'active' : ''}" href="${ctx}/community">커뮤니티</a>
