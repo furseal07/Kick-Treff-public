@@ -26,7 +26,7 @@
         <div class="bs-footer-tagline">Football Matching Platform</div>
       </div>
       <div class="bs-footer-links">
-        <a class="bs-footer-link" href="${ctx}/about">서비스 소개</a>
+        <a class="bs-footer-link" href="${ctx}/about.do">서비스 소개</a>
         <a class="bs-footer-link" href="${ctx}/terms">이용약관</a>
         <a class="bs-footer-link" href="${ctx}/privacy">개인정보처리방침</a>
         <a class="bs-footer-link" href="${ctx}/cs">고객센터</a>
