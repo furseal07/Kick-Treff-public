@@ -72,7 +72,7 @@
           </a>
           <%-- 로그인 시 "내 대시보드" 빠른 진입 (네비 우측에 작은 버튼) --%>
           <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/user/dashboard.do">내 대시보드</a>
-          <a class="bs-btn bs-btn-outline-red bs-btn-xs" href="${ctx}/user/dashboard.do">로그아웃</a>
+          <a class="bs-btn bs-btn-outline-red bs-btn-xs" href="${ctx}/user/logout.do">로그아웃</a>
 
           <%--<c:if test="${not empty sessionScope.loginUser.tierLabel}">
              <span class="tier-badge tier-${fn:toLowerCase(sessionScope.loginUser.tierLabel)}">
