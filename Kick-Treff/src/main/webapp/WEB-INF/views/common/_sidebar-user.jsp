@@ -97,7 +97,7 @@
       <div class="sb-section">
         <div class="sb-group-title">클럽 가입</div>
         <a class="sb-item ${activeSide eq 'club-list'    ? 'on' : ''}" href="${ctx}/team">
-          <span class="sb-dot"></span>클럽 목록
+          <span class="sb-dot"></span>클럽 찾기
         </a>
         <a class="sb-item ${activeSide eq 'club-create'  ? 'on' : ''}" href="${pageContext.request.contextPath}/user/team/createForm.do">
           <span class="sb-dot"></span>클럽 생성
