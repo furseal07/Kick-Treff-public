@@ -7,10 +7,6 @@ public class AuthUtil {
 
     private AuthUtil() {}
 
-    /**
-     * 로그인 여부 확인
-     * 로그인 성공 시 session에 loginUser를 저장한다는 기준
-     */
     public static boolean isLogin(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
 
@@ -18,25 +14,44 @@ public class AuthUtil {
             return false;
         }
 
-        return session.getAttribute("loginUser") != null;
+        return session.getAttribute("user_num") != null;
     }
 
-    /**
-     * 로그인 필요 페이지에 비로그인 접근 시 공통 처리
-     */
+    public static int getLoginUserNum(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+
+        if (session == null) {
+            return 0;
+        }
+
+        Object value = session.getAttribute("user_num");
+
+        if (value instanceof Long) {
+            return ((Long)value).intValue();
+        }
+
+        if (value instanceof Integer) {
+            return ((Integer)value).intValue();
+        }
+
+        if (value instanceof String) {
+            try {
+                return Integer.parseInt((String)value);
+            } catch (NumberFormatException e) {
+                return 0;
+            }
+        }
+
+        return 0;
+    }
+
     public static String loginRequired(HttpServletRequest request) {
         HttpSession session = request.getSession();
 
-        String contextPath = request.getContextPath(); // /Kick-Treff
-        String requestUri = request.getRequestURI();   // /Kick-Treff/user/dashboard.do
+        String contextPath = request.getContextPath();
+        String requestUri = request.getRequestURI();
         String queryString = request.getQueryString();
 
-        /*
-         * redirect:/... 방식과 맞추기 위해 contextPath를 제거하고 저장한다.
-         * 예:
-         * requestUri = /Kick-Treff/user/dashboard.do
-         * returnUrl  = /user/dashboard.do
-         */
         String returnUrl = requestUri.substring(contextPath.length());
 
         if (queryString != null && queryString.length() > 0) {
@@ -46,7 +61,7 @@ public class AuthUtil {
         session.setAttribute("returnUrl", returnUrl);
 
         request.setAttribute("alertMsg", "로그인 후 이용 가능합니다.");
-        request.setAttribute("redirectUrl", contextPath + "/users/loginForm.do");
+        request.setAttribute("redirectUrl", contextPath + "/users/loginUserForm.do");
 
         return "common/alert.jsp";
     }
