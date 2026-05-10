@@ -48,10 +48,10 @@
        href="${ctx}/user/mypage.do">
       <span class="sb-dot"></span>마이페이지
     </a>
-    <a class="sb-item ${activeSide eq 'mypage-stats' ? 'on' : ''}"
+<%--     <a class="sb-item ${activeSide eq 'mypage-stats' ? 'on' : ''}"
        href="${ctx}/user/mypage/stats.do">
       <span class="sb-dot"></span>개인 스탯
-    </a>
+    </a>--%>
   </div>
   <div class="sb-divider"></div>	
   
