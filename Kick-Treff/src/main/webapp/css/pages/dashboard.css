@@ -618,3 +618,137 @@
   color: var(--bs-black-40);
   margin-top: 2px;
 }
+/* ─────────────────────────────
+   Welcome Banner - User Profile FIX
+   ───────────────────────────── */
+
+.welcome-banner .wb-left.wb-user-profile {
+  padding: 28px 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-direction: row !important;
+  min-width: 0 !important;
+  position: relative;
+}
+
+.welcome-banner .wb-left.wb-user-profile::before {
+  z-index: 0;
+}
+
+.welcome-banner .wb-profile-row {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 22px;
+  min-width: 0;
+}
+
+.welcome-banner .wb-avatar-link {
+  width: 92px !important;
+  height: 92px !important;
+  min-width: 92px !important;
+  max-width: 92px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--bs-border-hi);
+  background: var(--bs-black-80);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  text-decoration: none;
+  position: relative;
+  box-shadow:
+    0 0 0 4px rgba(201,255,0,0.04),
+    inset 0 0 0 1px rgba(255,255,255,0.03);
+  flex-shrink: 0;
+}
+
+.welcome-banner .wb-avatar-link::after {
+  content: 'MY';
+  position: absolute;
+  right: -1px;
+  bottom: 8px;
+  height: 18px;
+  min-width: 28px;
+  padding: 0 6px;
+  background: var(--bs-lime);
+  color: var(--bs-black);
+  font-family: var(--bs-font-mono);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-banner .wb-avatar-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+}
+
+.welcome-banner .wb-avatar-default {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(201,255,0,0.18), transparent 42%),
+    var(--bs-black-80);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--bs-font-display);
+  font-size: 38px;
+  line-height: 1;
+  color: var(--bs-lime);
+}
+
+.welcome-banner .wb-avatar-caption {
+  display: none !important;
+}
+
+.welcome-banner .wb-user-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.welcome-banner .wb-user-copy .wb-name {
+  margin-bottom: 14px;
+}
+
+.welcome-banner .wb-avatar-link:hover {
+  border-color: var(--bs-lime);
+  box-shadow:
+    0 0 0 4px rgba(201,255,0,0.09),
+    0 0 24px rgba(201,255,0,0.08);
+}
+
+@media (max-width: 900px) {
+  .welcome-banner .wb-profile-row {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 16px;
+  }
+
+  .welcome-banner .wb-avatar-link {
+    width: 68px !important;
+    height: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+  }
+
+  .welcome-banner .wb-avatar-default {
+    font-size: 28px;
+  }
+}

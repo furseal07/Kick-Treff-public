@@ -10,6 +10,7 @@ public class DashBoardVO {
 
     // ── welcome banner ──
     private String   nickname;
+    private String   profileImage; 
     private String   tierLabel;       // BRONZE/SILVER/GOLD/PLATINUM/DIAMOND/UNRANKED
     private String   primaryPosition; // GK/DF/MF/FW
     private MyClubVO myClub;          // null 가능 (미소속)
@@ -420,6 +421,14 @@ public class DashBoardVO {
 
 	public void setRecentAlarms(List<AlarmVO> recentAlarms) {
 		this.recentAlarms = recentAlarms;
+	}
+
+	public String getProfileImage() {
+		return profileImage;
+	}
+
+	public void setProfileImage(String profileImage) {
+		this.profileImage = profileImage;
 	}
     
     

@@ -17,31 +17,78 @@
 
   <%-- ══ WELCOME BANNER ══ --%>
   <section class="welcome-banner">
-    <div class="wb-left">
-      <div class="wb-greet">환영합니다</div>
-      <div class="wb-name">
-        <span class="hl"><c:out value="${dashboard.nickname}"/></span> 님
-      </div>
-      <div class="wb-tags">
-        <c:if test="${not empty dashboard.tierLabel}">
-          <div class="wb-tag tier-${fn:toLowerCase(dashboard.tierLabel)}">
-            <span class="icon">🏅</span> <c:out value="${dashboard.tierLabel}"/>
-          </div>
-          <div class="wb-sep">/</div>
-        </c:if>
-        <c:if test="${not empty dashboard.primaryPosition}">
-          <div class="wb-tag">
-            <span class="icon">🦺</span> 주포지션: <c:out value="${dashboard.primaryPosition}"/>
-          </div>
-        </c:if>
-        <c:if test="${not empty dashboard.myClub}">
-          <div class="wb-sep">/</div>
-          <div class="wb-tag">
-            <span class="icon">⚽</span> <c:out value="${dashboard.myClub.clubName}"/>
-          </div>
-        </c:if>
-      </div>
-    </div>
+    <div class="wb-left wb-user-profile">
+	  <div class="wb-profile-row">
+	    <a class="wb-avatar-link"
+	       href="${ctx}/user/mypage.do"
+	       title="마이페이지로 이동"
+	       aria-label="마이페이지로 이동">
+	      <c:choose>
+	        <c:when test="${not empty dashboard.profileImage}">
+	          <c:choose>
+	            <c:when test="${fn:startsWith(dashboard.profileImage, '/')}">
+	              <img class="wb-avatar-img"
+	                   src="${ctx}${dashboard.profileImage}"
+	                   alt="프로필 이미지">
+	            </c:when>
+	            <c:otherwise>
+	              <img class="wb-avatar-img"
+	                   src="${ctx}/${dashboard.profileImage}"
+	                   alt="프로필 이미지">
+	            </c:otherwise>
+	          </c:choose>
+	        </c:when>
+	
+	        <c:otherwise>
+	          <div class="wb-avatar-default">
+	            <c:choose>
+	              <c:when test="${not empty dashboard.nickname}">
+	                <c:out value="${fn:substring(dashboard.nickname, 0, 1)}"/>
+	              </c:when>
+	              <c:otherwise>U</c:otherwise>
+	            </c:choose>
+	          </div>
+	        </c:otherwise>
+	      </c:choose>
+	
+	    </a>
+	
+	    <div class="wb-user-copy">
+	      <div class="wb-greet">환영합니다</div>
+	
+	      <div class="wb-name">
+	        <span class="hl"><c:out value="${dashboard.nickname}"/></span> 님
+	      </div>
+	
+	      <div class="wb-tags">
+	        <c:if test="${not empty dashboard.tierLabel}">
+	          <div class="wb-tag tier-${fn:toLowerCase(dashboard.tierLabel)}">
+	            <span class="icon">🏅</span>
+	            <c:out value="${dashboard.tierLabel}"/>
+	          </div>
+	          <div class="wb-sep">/</div>
+	        </c:if>
+	
+	        <c:if test="${not empty dashboard.primaryPosition}">
+	          <div class="wb-tag">
+	            <span class="icon">🦺</span>
+	            주포지션: <c:out value="${dashboard.primaryPosition}"/>
+	          </div>
+	        </c:if>
+	
+	        <c:if test="${not empty dashboard.myClub}">
+	          <div class="wb-sep">/</div>
+	          <div class="wb-tag">
+	            <span class="icon">⚽</span>
+	            <c:out value="${dashboard.myClub.clubName}"/>
+	          </div>
+	        </c:if>
+	      </div>
+	    </div>
+	
+	  </div>
+	
+	</div>
     <c:choose>
       <c:when test="${not empty dashboard.myClub}">
         <a class="wb-right" href="${ctx}/com/team/detail.do?clubNum=${dashboard.myClub.clubNum}">
