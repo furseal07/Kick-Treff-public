@@ -8,146 +8,402 @@ import java.util.List;
 
 import kr.dashboard.vo.DashBoardVO;
 import kr.dashboard.vo.DashBoardVO.AlarmVO;
+import kr.dashboard.vo.DashBoardVO.ChatItemVO;
+import kr.dashboard.vo.DashBoardVO.MatchItemVO;
 import kr.dashboard.vo.DashBoardVO.MyClubVO;
 import kr.dashboard.vo.DashBoardVO.MyPostVO;
 import kr.util.DBUtil;
 
-/**
- * 사용자 대시보드 DAO (깡통 버전)
- *
- * - 회원/클럽/게시글/알림 만 DB에서 가져옴
- * - 매치/채팅 등은 Action에서 더미로 채움 (다른 팀원 도메인이라 미정)
- */
 public class DashBoardDAO {
 
-    // 싱글턴 패턴
-    private DashBoardDAO() {}
     private static DashBoardDAO instance = new DashBoardDAO();
-    public static DashBoardDAO getInstance() { 
-    	return instance; 
-    	}
 
-    /**
-     * 대시보드용 데이터 한 번에 조회
-     * @param userNum 로그인 사용자 user_num
-     */
+    public static DashBoardDAO getInstance() {
+        return instance;
+    }
+
+    private DashBoardDAO() {}
+
     public DashBoardVO getDashboard(int userNum) throws Exception {
-        DashBoardVO dashboard = new DashBoardVO();
+        DashBoardVO d = new DashBoardVO();
 
-        // 기본값
-        dashboard.setNickname("KICKER");
-        dashboard.setTierLabel("UNRANKED");
-        dashboard.setPrimaryPosition("미설정");
-        dashboard.setMyClub(null);
+        setEmptyValue(d);
 
-        dashboard.setPlayedCount(0);
-        dashboard.setWinCount(0);
-        dashboard.setDrawCount(0);
-        dashboard.setLoseCount(0);
-        dashboard.setWinRate(0);
-        dashboard.setGoalCount(0);
-        dashboard.setAssistCount(0);
-        dashboard.setMomCount(0);
+        loadUserAndClub(userNum, d);
+        loadPerformance(userNum, d);
 
-        dashboard.setMannerScore(0);
-        dashboard.setPointBalance(0);
-        dashboard.setTierProgressNote("경기 데이터 연결 전입니다.");
+        d.setMatches(loadUpcomingMatches(userNum));
+        d.setMyPosts(loadMyPosts(userNum));
+        d.setRecentAlarms(loadAlarms(userNum));
+        d.setChats(new ArrayList<ChatItemVO>());
 
-        dashboard.setMatches(new ArrayList<DashBoardVO.MatchItemVO>());
-        dashboard.setChats(new ArrayList<DashBoardVO.ChatItemVO>());
-        dashboard.setMyPosts(new ArrayList<DashBoardVO.MyPostVO>());
-        //3. 알림 (최근 5건)
-        dashboard.setRecentAlarms(loadAlarms(userNum));
-
-        // DB 조회
-        loadUserAndClub(userNum, dashboard);
-        dashboard.setMyPosts(loadMyPosts(userNum));
-        dashboard.setRecentAlarms(loadAlarms(userNum));
-
-        return dashboard;
+        return d;
     }
-    
+
     /**
-     * 대시보드 최근 알림만 조회
+     * DB 데이터가 없는 경우의 안전 기본값.
+     * 이 값은 화면용 fallback이고, 실제 데이터가 있으면 아래 조회 메서드에서 덮어쓴다.
      */
-    public List<AlarmVO> getRecentAlarms(int userNum)throws Exception{
-    	return loadAlarms(userNum);
+    private void setEmptyValue(DashBoardVO d) {
+        d.setNickname("KICKER");
+        d.setTierLabel("UNRANKED");
+        d.setPrimaryPosition("미설정");
+        d.setMyClub(null);
+
+        d.setPlayedCount(0);
+        d.setWinCount(0);
+        d.setDrawCount(0);
+        d.setLoseCount(0);
+        d.setWinRate(0);
+        d.setGoalCount(0);
+        d.setAssistCount(0);
+        d.setMomCount(0);
+        d.setMannerScore(0);
+        d.setPointBalance(0);
+        d.setTierProgressNote("경기 데이터가 없습니다.");
+
+        d.setMatches(new ArrayList<MatchItemVO>());
+        d.setChats(new ArrayList<ChatItemVO>());
+        d.setMyPosts(new ArrayList<MyPostVO>());
+        d.setRecentAlarms(new ArrayList<AlarmVO>());
     }
 
-    /** 회원 정보 + 내 클럽 (welcome banner + 하단 통계 일부) */
+    /**
+     * 회원 기본 정보 + 주 포지션 + 소속 클럽 조회
+     */
     private void loadUserAndClub(int userNum, DashBoardVO d) throws Exception {
         Connection conn = null;
         PreparedStatement pstmt = null;
         ResultSet rs = null;
+        String sql = null;
 
         try {
             conn = DBUtil.getConnection();
 
-            // USERS와 clubs를 LEFT JOIN (소속 없을 수도 있으니까 LEFT)
-            String sql =
-                "SELECT u.nickname, u.tier_score, u.point_balance, " +
-                "       c.club_num, c.name AS club_name, c.region, " +
-                "       cm.role AS member_role " +
-                "  FROM USERS u " +
-                "  LEFT JOIN clubs_member cm ON cm.user_num = u.user_num AND cm.status = 1 " +
-                "  LEFT JOIN clubs c ON c.club_num = cm.clubs_num " +
-                " WHERE u.user_num = ?";
+            sql ="""
+            		SELECT u.nickname, u.tier_score, u.point_balance, up.position AS primary_position, c.club_num, c.name AS club_name, c.region, cm.role AS member_role 
+            		FROM USERS u 
+            		LEFT JOIN User_Position up ON up.user_num = u.user_num AND up.is_primary = 1 
+            		LEFT JOIN clubs_member cm ON cm.user_num = u.user_num AND cm.status = 1 
+            		LEFT JOIN clubs c ON c.club_num = cm.clubs_num AND c.status <> 3 
+            		WHERE u.user_num = ? AND u.status = 1
+            				""";
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                String nickname = rs.getString("nickname");
+
+                if (nickname != null && nickname.trim().length() > 0) {
+                    d.setNickname(nickname);
+                }
+
+                int tierScore = rs.getInt("tier_score");
+                d.setTierLabel(tierScoreToLabel(tierScore));
+
+                d.setPointBalance(rs.getInt("point_balance"));
+
+                int position = rs.getInt("primary_position");
+
+                if (!rs.wasNull()) {
+                    d.setPrimaryPosition(positionToLabel(position));
+                }
+
+                int clubNum = rs.getInt("club_num");
+
+                if (!rs.wasNull()) {
+                    MyClubVO club = new MyClubVO();
+
+                    club.setClubNum(clubNum);
+                    club.setClubName(rs.getString("club_name"));
+                    club.setRegion(rs.getString("region"));
+
+                    int memberRole = rs.getInt("member_role");
+                    club.setRoleLabel(memberRole == 2 ? "CAPTAIN" : "MEMBER");
+
+                    d.setMyClub(club);
+                }
+            }
+
+        }catch(Exception e) { 
+        	throw new Exception(e);
+        }finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    /**
+     * 내 성과 요약.
+     *
+     * playedCount / 승무패:
+     * - match_attendance 기준으로 사용자가 참여한 완료 경기 집계
+     *
+     * goal / assist:
+     * - match_player_records 기준 합산
+     *
+     * mom:
+     * - mom_votes에서 target_user_num이 나인 경우 개수
+     *
+     * mannerScore:
+     * - manner_votes에서 target_user_id가 나인 경우 개수
+     */
+    private void loadPerformance(int userNum, DashBoardVO d) throws Exception {
+        loadWinDrawLose(userNum, d);
+        loadGoalAssist(userNum, d);
+        loadMomCount(userNum, d);
+        loadMannerScore(userNum, d);
+
+        if (d.getPlayedCount() > 0) {
+            int winRate = (int)Math.round((d.getWinCount() * 100.0) / d.getPlayedCount());
+            d.setWinRate(winRate);
+            d.setTierProgressNote("완료 경기 기준으로 집계되었습니다.");
+        } else {
+            d.setWinRate(0);
+            d.setTierProgressNote("완료된 경기 기록이 없습니다.");
+        }
+    }
+
+    private void loadWinDrawLose(int userNum, DashBoardVO d) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        String sql = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            sql = "SELECT COUNT(*) AS played_count, " +
+                    "       NVL(SUM(CASE WHEN mr.win_club = ma.club_num THEN 1 ELSE 0 END), 0) AS win_count, " +
+                    "       NVL(SUM(CASE WHEN mr.home_score = mr.away_score THEN 1 ELSE 0 END), 0) AS draw_count, " +
+                    "       NVL(SUM(CASE WHEN mr.home_score <> mr.away_score " +
+                    "                 AND (mr.win_club IS NULL OR mr.win_club <> ma.club_num) THEN 1 ELSE 0 END), 0) AS lose_count " +
+                    "  FROM match_attendance ma " +
+                    "  JOIN matches m ON m.match_num = ma.match_num " +
+                    "  JOIN match_results mr ON mr.match_num = m.match_num " +
+                    " WHERE ma.user_num = ? " +
+                    "   AND ma.status = 2 " +
+                    "   AND m.status = 3";
+            
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                d.setPlayedCount(rs.getInt("played_count"));
+                d.setWinCount(rs.getInt("win_count"));
+                d.setDrawCount(rs.getInt("draw_count"));
+                d.setLoseCount(rs.getInt("lose_count"));
+            }
+        }catch(Exception e) { 
+        	throw new Exception(e);
+        }finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    private void loadGoalAssist(int userNum, DashBoardVO d) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        String sql = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            sql ="""
+            		SELECT NVL(SUM(goal), 0) AS goal_count, NVL(SUM(assist), 0) AS assist_count 
+            		FROM match_player_records 
+            		WHERE user_num = ?
+            		""";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, userNum);
             rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                d.setNickname(rs.getString("nickname"));
-
-                // 티어 점수 → 라벨 변환 (간단 매핑)
-                int tierScore = rs.getInt("tier_score");
-                d.setTierLabel(tierScoreToLabel(tierScore));
-
-                // 매너점수, 포인트 (깡통이라 임시로 매너점수=38 고정, 포인트는 실제값)
-                d.setMannerScore(38);
-                d.setPointBalance(rs.getInt("point_balance"));
-
-                // 주포지션은 깡통 단계라 일단 고정
-                d.setPrimaryPosition("MF");
-
-                // 내 클럽
-                int clubNum = rs.getInt("club_num");
-                if (!rs.wasNull()) {
-                    MyClubVO club = new MyClubVO();
-                    club.setClubNum(clubNum);
-                    club.setClubName(rs.getString("club_name"));
-                    club.setRegion(rs.getString("region"));
-                    // 클럽 내 역할: 1=일반, 2=클럽장 (예시 코드)
-                    int memberRole = rs.getInt("member_role");
-                    club.setRoleLabel(memberRole == 2 ? "CAPTAIN" : "MEMBER");
-                    d.setMyClub(club);
-                }
+                d.setGoalCount(rs.getInt("goal_count"));
+                d.setAssistCount(rs.getInt("assist_count"));
             }
+        }catch(Exception e) { 
+        	throw new Exception(e);
+        }finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+    
+    /**
+     * MOM 선정 횟수.
+     *
+     * 단순 득표수가 아니라,
+     * 경기별 최다 득표자 1명을 MOM으로 선정한 뒤
+     * 그 선수가 로그인 사용자인 경기 수를 센다.
+     *
+     * mom_votes
+     * - match_num: 경기 번호
+     * - user_num: 투표한 사용자
+     * - target_user_num: 투표 받은 사용자
+     *
+     * matches.status
+     * - 3 = 경기 완료
+     */
+    private void loadMomCount(int userNum, DashBoardVO d) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        String sql = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            sql ="SELECT COUNT(*) " +
+                    "  FROM ( " +
+                    "        SELECT match_num, target_user_num " +
+                    "          FROM ( " +
+                    "                SELECT v.match_num, " +
+                    "                       v.target_user_num, " +
+                    "                       v.vote_count, " +
+                    "                       ROW_NUMBER() OVER ( " +
+                    "                           PARTITION BY v.match_num " +
+                    "                           ORDER BY v.vote_count DESC, v.target_user_num ASC " +
+                    "                       ) AS rn " +
+                    "                  FROM ( " +
+                    "                        SELECT mv.match_num, " +
+                    "                               mv.target_user_num, " +
+                    "                               COUNT(*) AS vote_count " +
+                    "                          FROM mom_votes mv " +
+                    "                          JOIN matches m " +
+                    "                            ON m.match_num = mv.match_num " +
+                    "                         WHERE m.status = 3 " +
+                    "                         GROUP BY mv.match_num, mv.target_user_num " +
+                    "                       ) v " +
+                    "               ) " +
+                    "         WHERE rn = 1 " +
+                    "           AND target_user_num = ? " +
+                    "       )";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                d.setMomCount(rs.getInt(1));
+            }
+        }catch(Exception e) { 
+        	throw new Exception(e);
         } finally {
             DBUtil.executeClose(rs, pstmt, conn);
         }
     }
 
+    private void loadMannerScore(int userNum, DashBoardVO d) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        String sql = null;
 
-    /** 내가 쓴 게시글 최근 5건 */
+        try {
+            conn = DBUtil.getConnection();
+
+            sql = """
+            		SELECT COUNT(*) FROM manner_votes WHERE target_user_id = ?
+            		""";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                d.setMannerScore(rs.getInt(1));
+            }
+        }catch(Exception e) { 
+        	throw new Exception(e);
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    /**
+     * 예정 경기 5건.
+     */
+    private List<MatchItemVO> loadUpcomingMatches(int userNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        List<MatchItemVO> list = new ArrayList<MatchItemVO>();
+        String sql = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            sql ="SELECT * FROM ( " +
+                    "  SELECT m.match_num, " +
+                    "         sr.res_date, " +
+                    "         sr.res_time, " +
+                    "         s.name AS stadium_name, " +
+                    "         hc.name AS home_name, " +
+                    "         ac.name AS away_name " +
+                    "    FROM match_attendance ma " +
+                    "    JOIN matches m ON m.match_num = ma.match_num " +
+                    "    JOIN stadium_reservations sr ON sr.res_num = m.res_num " +
+                    "    JOIN stadiums s ON s.stadium_num = sr.stadium_num " +
+                    "    JOIN clubs hc ON hc.club_num = m.home_num " +
+                    "    LEFT JOIN clubs ac ON ac.club_num = m.away_num " +
+                    "   WHERE ma.user_num = ? " +
+                    "     AND ma.status <> 3 " +
+                    "     AND m.status = 2 " +
+                    "     AND sr.res_date >= TRUNC(SYSDATE) " +
+                    "   ORDER BY sr.res_date ASC, sr.res_time ASC " +
+                    ") WHERE ROWNUM <= 5";
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                MatchItemVO match = new MatchItemVO();
+
+                match.setMatchNum(rs.getInt("match_num"));
+                match.setMatchDate(rs.getDate("res_date"));
+                match.setWeekday("");
+                match.setTimeLabel(rs.getString("res_time"));
+
+                String homeName = rs.getString("home_name");
+                String awayName = rs.getString("away_name");
+
+                if (awayName == null || awayName.trim().length() == 0) {
+                    awayName = "상대 모집중";
+                }
+
+                match.setTeamsLine(homeName + " vs " + awayName);
+                match.setVenue(rs.getString("stadium_name"));
+                match.setStatus("UPCOMING");
+                match.setScoreLabel("");
+
+                list.add(match);
+            }
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return list;
+    }
+
     private List<MyPostVO> loadMyPosts(int userNum) throws Exception {
         Connection conn = null;
         PreparedStatement pstmt = null;
         ResultSet rs = null;
         List<MyPostVO> list = new ArrayList<MyPostVO>();
+        String sql = null;
 
         try {
             conn = DBUtil.getConnection();
 
-            String sql =
-                "SELECT * FROM ( " +
-                "  SELECT board_num, club_num, category, title, created_at " +
-                "    FROM post " +
-                "   WHERE user_num = ? " +
-                "     AND category IN (1, 2, 3) " +
-                "   ORDER BY created_at DESC " +
-                ") WHERE ROWNUM <= 5";
+            sql ="""
+            		SELECT * FROM (SELECT board_num, club_num, category, title, created_at FROM post 
+            							  WHERE user_num = ? ORDER BY created_at DESC, board_num DESC 
+            					  ) WHERE ROWNUM <= 5
+            		""";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, userNum);
@@ -177,11 +433,19 @@ public class DashBoardDAO {
                     }
                 } else {
                     p.setCategory("FREE");
-                    p.setCategoryLabel("자유게시판");
+
+                    if (cat == 2) {
+                        p.setCategoryLabel("정보");
+                    } else if (cat == 3) {
+                        p.setCategoryLabel("경기 후기");
+                    } else {
+                        p.setCategoryLabel("자유게시판");
+                    }
                 }
 
                 list.add(p);
             }
+
         } finally {
             DBUtil.executeClose(rs, pstmt, conn);
         }
@@ -189,21 +453,26 @@ public class DashBoardDAO {
         return list;
     }
 
-
-    /** 알림 최근 5건 */
     private List<AlarmVO> loadAlarms(int userNum) throws Exception {
         Connection conn = null;
         PreparedStatement pstmt = null;
         ResultSet rs = null;
-        List<AlarmVO> list = new ArrayList<>();
+        List<AlarmVO> list = new ArrayList<AlarmVO>();
 
         try {
             conn = DBUtil.getConnection();
+
             String sql =
-                """
-            		SELECT * FROM (SELECT notification_num, title, content, is_read, created_at, TO_CHAR(created_at, 'MM/DD HH24:MI') AS time_label FROM notification
-            		WHERE user_num = ? ORDER BY created_at DESC) WHERE ROWNUM <= 5
-            		""";
+                "SELECT * FROM ( " +
+                "  SELECT notification_num, " +
+                "         title, " +
+                "         content, " +
+                "         is_read, " +
+                "         TO_CHAR(created_at, 'MM/DD HH24:MI') AS time_label " +
+                "    FROM notification " +
+                "   WHERE user_num = ? " +
+                "   ORDER BY created_at DESC, notification_num DESC " +
+                ") WHERE ROWNUM <= 5";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, userNum);
@@ -211,29 +480,61 @@ public class DashBoardDAO {
 
             while (rs.next()) {
                 AlarmVO a = new AlarmVO();
+
                 a.setNotificationNum(rs.getInt("notification_num"));
                 a.setEmText(rs.getString("title"));
                 a.setBodyText(rs.getString("content"));
-                // DB : is_read = 0 안 읽음, is_read = 1 읽음
                 a.setUnread(rs.getInt("is_read") == 0);
-                // 날짜/시간 형식으로 표시
                 a.setTimeLabel(rs.getString("time_label"));
+
                 list.add(a);
             }
+
         } finally {
             DBUtil.executeClose(rs, pstmt, conn);
         }
+
         return list;
     }
 
-
-    /** 티어 점수 → 라벨 (임시 임계값) */
+    //티어 스코어를 티어 등급으로 변환
     private String tierScoreToLabel(int score) {
-        if (score >= 200) return "DIAMOND";
-        if (score >= 150) return "PLATINUM";
-        if (score >= 100) return "GOLD";
-        if (score >= 50)  return "SILVER";
-        if (score >= 1)   return "BRONZE";
+        if (score >= 300) {
+            return "DIAMOND";
+        }
+
+        if (score >= 100) {
+            return "PLATINUM";
+        }
+
+        if (score >= 16) {
+            return "GOLD";
+        }
+
+        if (score >= 6) {
+            return "SILVER";
+        }
+
+        if (score >= 1) {
+            return "BRONZE";
+        }
+
         return "UNRANKED";
+    }
+    
+    //포지션
+    private String positionToLabel(int position) {
+        switch (position) {
+            case 1:
+                return "GK";
+            case 2:
+                return "DF";
+            case 3:
+                return "MF";
+            case 4:
+                return "FW";
+            default:
+                return "미설정";
+        }
     }
 }
