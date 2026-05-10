@@ -151,7 +151,7 @@
             <th>제목</th>
             <th class="cm-th-author">작성자</th>
             <th class="cm-th-cnt">조회</th>
-            <th class="cm-th-cnt">댓글</th>
+          
             <th class="cm-th-date">날짜</th>
           </tr>
         </thead>
@@ -160,9 +160,27 @@
           <%-- 컨트롤러에서 postList를 넘긴 경우 --%>
           <c:if test="${not empty postList}">
             <c:forEach var="post" items="${postList}" varStatus="st">
-              <tr onclick="location.href='${ctx}/community/detail.do?boardNum=${post.boardNum}'">
-                <td class="cm-td-num"><span class="cm-post-num"><c:out value="${post.boardNum}" /></span></td>
-                <td><span class="cm-cat cm-cat-all"><c:out value="${post.categoryLabel}" default="자유" /></span></td>
+              <tr onclick="location.href='${ctx}/community/detail.do?boardNum=${post.board_num}'">
+                <td class="cm-td-num"><span class="cm-post-num"><c:out value="${post.board_num}" /></span></td>
+                <td>
+			  	  <c:choose>
+			        <c:when test="${post.category == 0}">
+			            <span class="cm-cat cm-cat-free">자유</span>
+			        </c:when>
+			        <c:when test="${post.category == 1}">
+			            <span class="cm-cat cm-cat-recruit">팀원 모집</span>
+			        </c:when>
+			        <c:when test="${post.category == 2}">
+			            <span class="cm-cat cm-cat-info">정보</span>
+			        </c:when>
+			        <c:when test="${post.category == 3}">
+			            <span class="cm-cat cm-cat-review">경기 후기</span>
+			        </c:when>
+			        <c:otherwise>
+			            <span class="cm-cat cm-cat-free">자유</span>
+			        </c:otherwise>
+			    </c:choose>
+				</td>
                 <td>
                   <div class="cm-title-cell">
                     <span class="cm-post-title"><c:out value="${post.title}" /></span>
@@ -171,13 +189,13 @@
                 </td>
                 <td>
                   <div class="cm-author">
-                    <span class="cm-author-av"><c:out value="${fn:substring(post.writerNickname,0,1)}" /></span>
-                    <span class="cm-author-name"><c:out value="${post.writerNickname}" /></span>
+                   
+                    <span class="cm-author-name"><c:out value="${post.nickname}" /></span>
                   </div>
                 </td>
-                <td class="cm-cnt"><c:out value="${post.viewCount}" /></td>
-                <td class="cm-cnt hi"><c:out value="${post.commentCount}" /></td>
-                <td class="cm-date"><fmt:formatDate value="${post.createdAt}" pattern="MM.dd" /></td>
+                <td class="cm-cnt"><c:out value="${post.view_count}" /></td>
+               
+                <td class="cm-date"><fmt:formatDate value="${post.created_at}" pattern="MM.dd" /></td>
               </tr>
             </c:forEach>
           </c:if>

@@ -56,28 +56,40 @@ public class CommunityDAO {
 			
 			try {
 				conn = DBUtil.getConnection();
-				sql = "SELECT * FROM post WHERE club_num IS NULL ORDER BY post_num DESC"
-						+ " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
-				
-				
-				pstmt = conn.prepareStatement(sql);
-				pstmt.setInt(1, start - 1);
-				pstmt.setInt(2, end - start + 1);
-				
-				rs = pstmt.executeQuery();
-				
-				list = new ArrayList<CommunityVO>();
-				while(rs.next()) {
-				CommunityVO board = new CommunityVO();
-				board.setBoard_num(rs.getInt("board_num"));
-				board.setTitle(rs.getString("title"));
-				board.setContent(rs.getString("content"));
-				board.setCreated_at(rs.getDate("create_at"));
-				board.setUpdated_at(rs.getDate("updated_at"));
-					
-				list.add(board);
-				}
-			
+				sql = "SELECT p.board_num, p.user_num, p.club_num, p.category, "
+					    + "p.title, p.content, p.view_count, p.created_at, p.updated_at, "
+					    + "u.nickname "
+					    + "FROM post p "
+					    + "JOIN users u ON p.user_num = u.user_num "
+					    + "WHERE p.club_num IS NULL "
+					    + "ORDER BY p.board_num DESC "
+					    + "OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
+
+					pstmt = conn.prepareStatement(sql);
+					pstmt.setInt(1, start - 1);
+					pstmt.setInt(2, end - start + 1);
+
+					rs = pstmt.executeQuery();
+
+					list = new ArrayList<CommunityVO>();
+
+					while (rs.next()) {
+					    CommunityVO board = new CommunityVO();
+
+					    board.setBoard_num(rs.getInt("board_num"));
+					    board.setUser_num(rs.getLong("user_num"));
+					    board.setCategory(rs.getInt("category"));
+					    board.setTitle(rs.getString("title"));
+					    board.setContent(rs.getString("content"));
+					    board.setView_count(rs.getInt("view_count"));
+					    board.setCreated_at(rs.getDate("created_at"));
+					    board.setUpdated_at(rs.getDate("updated_at"));
+
+					    // USERS 테이블에서 가져온 닉네임
+					    board.setNickname(rs.getString("nickname"));
+
+					    list.add(board);
+					}
 						 
 				
 			}catch(Exception e) {
