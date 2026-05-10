@@ -26,6 +26,12 @@ public class DashBoardAction implements Action {
 
         DashBoardVO dashboard = DashBoardDAO.getInstance().getDashboard(userNum);
 
+        if (dashboard == null) {
+            request.setAttribute("alertMsg", "회원 정보를 찾을 수 없습니다. 다시 로그인해주세요.");
+            request.setAttribute("redirectUrl", request.getContextPath() + "/users/loginUserForm.do");
+            return "common/alert.jsp";
+        }
+        
         HttpSession session = request.getSession(false);
 
         if (session != null) {
