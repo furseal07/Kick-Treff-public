@@ -89,5 +89,28 @@ public class CommunityDAO {
 			return list;
 		}
 	
-	
+	//게시글 작성
+		public void insertBoard(CommunityVO board) throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			String sql = null;
+			
+			try {
+				conn = DBUtil.getConnection();
+				sql = "INSERT INTO post (board_num, user_num, club_num,category,title,content"
+						+ " ,view_count,created_at) VALUES (post_seq.nextval,?,NULL,?,?,?,0,SYSDATE)";
+				
+				pstmt = conn.prepareStatement(sql);
+				pstmt.setLong(1, board.getUser_num());
+				pstmt.setInt(2,board.getCategory());
+				pstmt.setString(3, board.getTitle());
+				pstmt.setString(4, board.getContent());
+				pstmt.executeUpdate();
+				
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(null, pstmt, conn);
+			}
+		}
 }

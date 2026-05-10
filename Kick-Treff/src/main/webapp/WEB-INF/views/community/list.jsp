@@ -117,7 +117,7 @@
             <option value="comment" ${currentSort eq 'comment' ? 'selected' : ''}>댓글순</option>
           </select>
         </form>
-        <a class="cm-btn-write" href="${ctx}/community/writeForm.do">+ 글쓰기</a>
+        <a class="cm-btn-write" href="${ctx}/com/community/writeForm.do">+ 글쓰기</a>
       </div>
     </div>
 
