@@ -41,11 +41,6 @@
       </p>
       <div class="mp-hero-ctas">
 
-        <a class="mp-btn-start" href="${ctx}/matchList.do">
-          ▶ &nbsp;시작하기
-        </a>
-        <a class="mp-btn-about" href="${ctx}/about.do">
-
         <c:choose>
         	<%-- 비로그인 상태 --%>
         	<c:when test="${empty sessionScope.loginUser}">
