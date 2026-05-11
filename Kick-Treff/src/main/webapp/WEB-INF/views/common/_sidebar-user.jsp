@@ -39,6 +39,7 @@
   나중에 로그인 처리 시 session.setAttribute("myClubNum", 값)으로 넣으면 자동 반영된다.
 --%>
 <c:set var="hasClub" value="${not empty sessionScope.myClubNum and sessionScope.myClubNum > 0}" />
+<c:set var="activeSide" value="notification" />
 
 <aside class="kt-sidebar">
   <%-- 마이페이지 --%>
@@ -176,7 +177,7 @@
   <%-- 알림 --%>
   <div class="sb-section">
     <div class="sb-group-title">알림</div>
-    <a class="sb-item ${activeSide eq 'notifications' ? 'on' : ''}" href="${ctx}/notifications">
+    <a class="sb-item ${activeSide eq 'notifications' ? 'on' : ''}" href="${ctx}/user/notification/list.do">
       <span class="sb-dot"></span>내 알림
       <c:if test="${not empty unreadNotiCount and unreadNotiCount > 0}">
         <span class="sb-badge">${unreadNotiCount}</span>

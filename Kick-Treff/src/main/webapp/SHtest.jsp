@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/com/community/writeForm.do");
+			                  +"/user/notification/list.do");
 %>

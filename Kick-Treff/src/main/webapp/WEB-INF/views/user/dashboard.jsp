@@ -335,7 +335,7 @@
 	    <div class="mp-title">최근 알림</div>
 	
 	    <%-- 알림 전체 페이지가 아직 없으면 href="#"로 임시 처리 --%>
-	    <a class="panel-more" href="#">전체 알림 보기 →</a>
+	    <a class="panel-more" href="${ctx}/user/notification/list.do">전체 알림 보기 →</a>
 	  </div>
 	
 	  <c:choose>
