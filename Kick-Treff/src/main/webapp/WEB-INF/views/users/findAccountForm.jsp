@@ -322,6 +322,9 @@ $(function(){
         <form class="fa-form reset" method="post" action="${ctx}/users/resetPassword.do" data-form-type="reset">
           <input type="hidden" name="resetKey" value="<c:out value='${resetKey}'/>">
           <input type="hidden" name="login_id" id="id_field" value="${verifiedLoginId}">
+           <input type="hidden"
+             name="is_logged"
+             value="0">
 
           <div class="fa-reset-head">
             <div class="fa-reset-title">새 비밀번호 설정</div>
