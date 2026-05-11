@@ -1,5 +1,7 @@
 package kr.main.action;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -9,6 +11,8 @@ import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
+import kr.team.dao.ClubDAO;
+import kr.users.dao.UsersDAO;
 
 /**
  * 메인 페이지 (랜딩)
@@ -50,10 +54,16 @@ public class MainAction implements Action {
         heroLastMatch.put("dateLabel",    "06.02 (월) 14:00");
         heroLastMatch.put("venueLabel",   "월드컵경기장");
         request.setAttribute("heroLastMatch", heroLastMatch);
-
+        
+        UsersDAO dao = UsersDAO.getInstance();
+        ClubDAO dao2 = ClubDAO.getInstance();
+        
         // 통계 카운터
-        request.setAttribute("totalClubCount", 247);
-        request.setAttribute("totalUserCount", "1,842");
+        
+        //나중에 수정 필요
+        request.setAttribute("totalClubCount", dao2.getClubStatusCount(1));
+        
+        request.setAttribute("totalUserCount", dao.getTotalPlayer() );
 
         // ═══════════════════════════════════════════════
         // 2. RANKING — TOP 10 (개인 - 골 기준)
@@ -75,16 +85,19 @@ public class MainAction implements Action {
         // 3. SCHEDULE — 날짜별 경기 일정
         // ═══════════════════════════════════════════════
         // 날짜 탭 (오늘 기준 1주일)
-        List<String> dateTabs = new ArrayList<>();
-        dateTabs.add("4/26");
-        dateTabs.add("4/27");
-        dateTabs.add("4/28");
-        dateTabs.add("4/29");
-        dateTabs.add("4/30");
-        dateTabs.add("5/1");
-        dateTabs.add("5/2");
-        request.setAttribute("dateTabs", dateTabs);
-        request.setAttribute("activeDate", "4/26");
+       LocalDate today = LocalDate.now();
+       DateTimeFormatter formatter = DateTimeFormatter.ofPattern("M/d");
+       
+       List<String> dateTabs = new ArrayList<>();
+       
+       for (int r = 0; r < 7; r++)
+       {
+    	   dateTabs.add(today.plusDays(r).format(formatter));
+       }
+       
+       request.setAttribute("dateTabs", dateTabs);
+       
+       request.setAttribute("activeDate", today.format(formatter));
 
         // 시간대별로 그룹핑된 매치
         Map<String, List<Map<String, Object>>> scheduleByTime = new LinkedHashMap<>();

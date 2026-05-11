@@ -379,4 +379,39 @@ public class UsersDAO {
 			
 		}
 		
+		
+		//전체 유저 가져오기(심판, 정지, 관리자 제외)
+		
+		public int getTotalPlayer() throws Exception
+		{
+			int total = 0;
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			String sql = null;
+			
+			try
+			{
+				conn = DBUtil.getConnection();
+				sql = "select count(*) from users where role not in (3,9) and status != 3";
+				pstmt = conn.prepareStatement(sql);
+				rs = pstmt.executeQuery();
+				
+				if(rs.next())
+				{
+					total = rs.getInt(1);
+				}
+			}
+			catch(Exception e)
+			{
+				throw new Exception(e);
+			}
+			finally
+			{
+				DBUtil.executeClose(rs, pstmt, conn);
+			}
+			
+			return total;
+		}
+		
 } 
