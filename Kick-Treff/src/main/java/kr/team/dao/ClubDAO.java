@@ -861,14 +861,14 @@ public class ClubDAO {
     	try {
     		conn = DBUtil.getConnection();
     		
-    		sql = "select * from club_members where user_num = ?";
+    		sql = "select * from clubs_member where user_num = ?";
     		
     		pstmt = conn.prepareStatement(sql);
     		pstmt.setLong(1, user_num);
     		rs = pstmt.executeQuery();
     		clubMember = new ClubMembersVO();
     		if(rs.next()) {
-    			clubMember.setClub_num(rs.getLong("club_num"));
+    			clubMember.setClub_num(rs.getLong("clubs_num"));
     			clubMember.setRole(rs.getInt("role"));
     		}
     		
@@ -878,6 +878,38 @@ public class ClubDAO {
     		DBUtil.executeClose(rs, pstmt, conn);
     	}
     	return clubMember;
+    }
+    
+    public int getMyClubRole(int userNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql =
+                "SELECT cm.role " +
+                "  FROM clubs_member cm " +
+                "  JOIN clubs c ON c.club_num = cm.clubs_num " +
+                " WHERE cm.user_num = ? " +
+                "   AND cm.status = 1 " +
+                "   AND c.status <> 3 " +
+                "   AND ROWNUM = 1";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt("role");
+            }
+
+            return 0;
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
     }
 
     /* =========================================================

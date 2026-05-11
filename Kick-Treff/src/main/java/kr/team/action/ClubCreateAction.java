@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.Part;
 
 import kr.controller.Action;
@@ -79,7 +80,23 @@ public class ClubCreateAction implements Action {
 
             int clubNum = dao.insertClub(club);
 
-            return "redirect:/com/team/detail.do?club_num=" + clubNum;
+            /*
+             * 클럽 생성자는 clubs_member.role = 2, 즉 팀장.
+             * 생성 직후 사용자 사이드바가 LDR 메뉴를 보여주도록 세션을 즉시 갱신한다.
+             */
+            HttpSession session = request.getSession(false);
+
+            if (session != null) {
+                session.setAttribute("myClubNum", clubNum);
+                session.setAttribute("clubRole", 2);
+                session.setAttribute("isClubLeader", Boolean.TRUE);
+            }
+
+            /*
+             * 대시보드 내부 흐름을 유지하려면 /user/team/detail.do 추천.
+             * 공개 상세로 보내면 대시보드 사이드바가 안 보일 수 있음.
+             */
+            return "redirect:/user/team/detail.do?club_num=" + clubNum;
 
             /*
              * 팀 상세 페이지가 아직 없으면 임시로 아래 사용 가능.

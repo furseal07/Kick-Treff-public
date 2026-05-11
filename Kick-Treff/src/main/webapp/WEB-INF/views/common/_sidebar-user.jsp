@@ -34,12 +34,19 @@
   </c:choose>
 </c:if>
 
+<%--
+  클럽장 여부는 USERS.role이 아니라 clubs_member.role 기준.
+  sessionScope.clubRole = 2 또는 sessionScope.isClubLeader = true이면 LDR.
+--%>
+<c:if test="${sessionScope.clubRole == 2 or sessionScope.isClubLeader eq true}">
+  <c:set var="userRole" value="LDR" />
+</c:if>
+
 <%-- 
   myClubNum도 UsersVO에 없을 수 있으므로 loginUser.myClubNum을 직접 읽지 않는다.
   나중에 로그인 처리 시 session.setAttribute("myClubNum", 값)으로 넣으면 자동 반영된다.
 --%>
 <c:set var="hasClub" value="${not empty sessionScope.myClubNum and sessionScope.myClubNum > 0}" />
-<c:set var="activeSide" value="notification" />
 
 <aside class="kt-sidebar">
   <%-- 마이페이지 --%>
