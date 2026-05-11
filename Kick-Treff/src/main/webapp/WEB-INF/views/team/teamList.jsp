@@ -34,7 +34,6 @@
 <c:set var="ticker"     value="true" />
 <c:set var="pageCss"    value="team-list.css" />
 <%-- 필터 파라미터 기본값 처리 --%>
-<c:set var="pStype"    value="${param.sType}"   />
 <c:set var="pStatus"   value="${param.status}"  />
 <c:set var="pSido"     value="${param.sido}"    />
 <c:set var="pSigungu"  value="${param.sigungu}" />
@@ -51,19 +50,6 @@
 
   <%-- ─ 필터 사이드바 ─ --%>
   <aside class="team-sidebar">
-
-    <%-- 종목 --%>
-    <div class="fg">
-      <div class="fg-label">종목 <span class="dot">●</span></div>
-      <div class="sport-toggle">
-        <button type="button" class="sp-btn ${empty pStype ? 'on' : ''}"
-                onclick="setFilter('sType','')">전체</button>
-        <button type="button" class="sp-btn ${pStype eq '1' ? 'on' : ''}"
-                onclick="setFilter('sType','1')">⚽ 축구</button>
-        <button type="button" class="sp-btn ${pStype eq '2' ? 'on' : ''}"
-                onclick="setFilter('sType','2')">🥅 풋살</button>
-      </div>
-    </div>
 
     <%-- 모집 상태 --%>
     <c:set var="statusToggle1" value="${pStatus eq '1' ? '' : '1'}" />
@@ -188,7 +174,6 @@
     <%-- 검색바 --%>
     <form method="get" action="${ctx}/com/team/list.do" id="searchForm">
       <%-- 현재 필터값 hidden으로 유지 --%>
-      <input type="hidden" name="sType"   value="${pStype}"   />
       <input type="hidden" name="status"  value="${pStatus}"  />
       <input type="hidden" name="sido"    value="${pSido}"    />
       <input type="hidden" name="sigungu" value="${pSigungu}" />
@@ -206,16 +191,6 @@
     <%-- 적용된 필터 --%>
 	<div class="team-af-row">
 	  <span class="team-af-lbl">적용된 필터</span>
-	
-	  <c:if test="${not empty pStype}">
-	    <button type="button" class="team-af-tag" onclick="setFilter('sType','')">
-	      <c:choose>
-	        <c:when test="${pStype eq '1'}">⚽ 축구</c:when>
-	        <c:when test="${pStype eq '2'}">🥅 풋살</c:when>
-	      </c:choose>
-	      <span class="team-af-rm">✕</span>
-	    </button>
-	  </c:if>
 	
 	  <c:if test="${not empty pStatus}">
 	    <button type="button" class="team-af-tag" onclick="setFilter('status','')">
@@ -270,8 +245,17 @@
           <div class="mtb-logo">
             <c:choose>
               <c:when test="${not empty myClub.photo}">
-                <img src="${myClub.photo}" alt="${myClub.name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
-              </c:when>
+				  <c:choose>
+				    <c:when test="${fn:startsWith(myClub.photo, '/')}">
+				      <img src="${ctx}${myClub.photo}" alt="${myClub.name}"
+				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+				    </c:when>
+				    <c:otherwise>
+				      <img src="${ctx}/${myClub.photo}" alt="${myClub.name}"
+				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+				    </c:otherwise>
+				  </c:choose>
+				</c:when>
               <c:otherwise>🔵</c:otherwise>
             </c:choose>
           </div>
@@ -342,13 +326,7 @@
 
               <%-- 카드 헤더: 종목 + 모집상태 --%>
               <div class="tc-head">
-                <span class="tc-sport">
-                  <c:choose>
-                    <c:when test="${club.s_type eq 1}">⚽ 축구</c:when>
-                    <c:when test="${club.s_type eq 2}">🥅 풋살</c:when>
-                    <c:otherwise>⚽ 축구</c:otherwise>
-                  </c:choose>
-                </span>
+              	<span class="tc-sport">🏟 클럽</span>
                 <c:choose>
                   <c:when test="${club.status eq 1}">
                     <span class="rec-bdg bdg-open">
@@ -441,27 +419,37 @@
               <div class="tc-foot">
                 <span class="tc-founded">창단 ${club.created_at}</span>
                 <c:choose>
-                  <%-- 이미 소속팀 있거나 내 팀이면 상세 보기 --%>
-                  <c:when test="${not empty myClub or club.club_num eq myClub.club_num}">
-                    <button type="button" class="tc-cta out"
-                            onclick="event.preventDefault();location.href='${ctx}/com/team/detail.do?club_num=${club.club_num}'">
-                      상세 보기
-                    </button>
-                  </c:when>
-                  <%-- 모집중이고 소속팀 없으면 가입 신청 --%>
-                  <c:when test="${club.status eq 1 and empty myClub}">
-                    <button type="button" class="tc-cta pri"
-                            onclick="event.preventDefault();applyClub(${club.club_num})">
-                      가입 신청
-                    </button>
-                  </c:when>
-                  <c:otherwise>
-                    <button type="button" class="tc-cta out"
-                            onclick="event.preventDefault();location.href='${ctx}/com/team/detail.do?club_num=${club.club_num}'">
-                      상세 보기
-                    </button>
-                  </c:otherwise>
-                </c:choose>
+				  <%-- 내 팀 --%>
+				  <c:when test="${not empty myClub and club.club_num eq myClub.club_num}">
+				    <button type="button" class="tc-cta out"
+				            onclick="event.preventDefault();location.href='${ctx}/com/team/detail.do?club_num=${club.club_num}'">
+				      내 팀 보기
+				    </button>
+				  </c:when>
+				
+				  <%-- 이미 다른 팀 소속 --%>
+				  <c:when test="${not empty myClub}">
+				    <button type="button" class="tc-cta out"
+				            onclick="event.preventDefault();location.href='${ctx}/com/team/detail.do?club_num=${club.club_num}'">
+				      상세 보기
+				    </button>
+				  </c:when>
+				
+				  <%-- 무소속 + 모집중 --%>
+				  <c:when test="${club.status eq 1 and empty myClub}">
+				    <button type="button" class="tc-cta pri"
+				            onclick="event.preventDefault();applyClub(${club.club_num})">
+				      가입 신청
+				    </button>
+				  </c:when>
+				
+				  <c:otherwise>
+				    <button type="button" class="tc-cta out"
+				            onclick="event.preventDefault();location.href='${ctx}/com/team/detail.do?club_num=${club.club_num}'">
+				      상세 보기
+				    </button>
+				  </c:otherwise>
+				</c:choose>
               </div>
 
             </a><%-- /team-card --%>

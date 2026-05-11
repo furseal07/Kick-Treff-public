@@ -1,6 +1,8 @@
 package kr.team.vo;
 
 import java.sql.Date;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ClubVO {
 
@@ -19,6 +21,10 @@ public class ClubVO {
     // 화면 출력용 확장 필드
     private String leaderNickname;
     private int memberCount;
+    private int win;
+    private int draw;
+    private int loss;
+    private List<ClubMemberBriefVO> memberList = new ArrayList<ClubMemberBriefVO>();
 
     public int getClubNum() {
         return clubNum;
@@ -123,4 +129,66 @@ public class ClubVO {
 	public void setMemberCount(int memberCount) {
 		this.memberCount = memberCount;
 	}
+
+    public int getWin() {
+        return win;
+    }
+
+    public void setWin(int win) {
+        this.win = win;
+    }
+
+    public int getDraw() {
+        return draw;
+    }
+
+    public void setDraw(int draw) {
+        this.draw = draw;
+    }
+
+    public int getLoss() {
+        return loss;
+    }
+
+    public void setLoss(int loss) {
+        this.loss = loss;
+    }
+
+    public List<ClubMemberBriefVO> getMemberList() {
+        return memberList;
+    }
+
+    public void setMemberList(List<ClubMemberBriefVO> memberList) {
+        this.memberList = memberList;
+    }
+
+    /* =========================================================
+       JSP 호환용 snake_case getter
+       teamList.jsp가 ${club.club_num}, ${club.tier_score} 형태를 쓰고 있음
+       ========================================================= */
+
+    public int getClub_num() {
+        return clubNum;
+    }
+
+    public int getUser_num() {
+        return userNum;
+    }
+
+    public int getTier_score() {
+        return tierScore;
+    }
+
+    public int getMax_number() {
+        return maxNumber;
+    }
+
+    public Date getCreated_at() {
+        return createdAt;
+    }
+
+    public Date getUpdated_at() {
+        return updatedAt;
+    }
+
 }
