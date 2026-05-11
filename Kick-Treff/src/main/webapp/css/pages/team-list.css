@@ -928,3 +928,35 @@
     width: 100%;
   }
 }
+/* ─────────────────────────────
+   Dashboard embedded team finder
+   ───────────────────────────── */
+
+.team-page.team-page-dashboard {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 28px 32px 64px;
+  box-sizing: border-box;
+}
+
+.team-page.team-page-dashboard .team-main {
+  min-width: 0;
+}
+
+.team-page.team-page-dashboard .team-sidebar {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+}
+
+@media (max-width: 1200px) {
+  .team-page.team-page-dashboard {
+    grid-template-columns: 1fr;
+    padding: 22px 18px 48px;
+  }
+
+  .team-page.team-page-dashboard .team-sidebar {
+    position: static;
+  }
+}

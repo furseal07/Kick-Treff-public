@@ -187,7 +187,7 @@
               <div class="empty-title">소속 클럽 없음</div>
               <div class="empty-desc">클럽을 찾거나 새 클럽을 생성해보세요.</div>
               <div class="empty-actions">
-                <a href="${ctx}/com/team/list.do">클럽 찾기</a>
+                <a href="${ctx}/user/team/list.do">클럽 찾기</a>
                 <a href="${ctx}/user/team/createForm.do">클럽 생성</a>
               </div>
             </div>

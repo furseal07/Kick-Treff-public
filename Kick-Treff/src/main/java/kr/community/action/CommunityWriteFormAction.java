@@ -15,7 +15,7 @@ public class CommunityWriteFormAction implements Action{
         }
         
         
-		return "community/writeForm.jsp";
+		return "community/communityWriteForm.jsp";
 	}
 
 }

@@ -3,9 +3,14 @@ package kr.team.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import kr.team.vo.ClubMemberBriefVO;
 import kr.team.vo.ClubMembersVO;
+import kr.team.vo.ClubSearchVO;
 import kr.team.vo.ClubVO;
 import kr.util.DBUtil;
 
@@ -18,7 +23,11 @@ public class ClubDAO {
     }
 
     private ClubDAO() {}
-    
+
+    /* =========================================================
+       클럽 생성 / 중복체크
+       ========================================================= */
+
     /**
      * 현재 사용자가 정상 소속 클럽을 가지고 있는지 확인.
      *
@@ -26,6 +35,8 @@ public class ClubDAO {
      * 1 = 정상
      *
      * clubs.status
+     * 1 = 모집중
+     * 2 = 모집마감
      * 3 = 해체
      */
     public int getMyActiveClubNum(int userNum) throws Exception {
@@ -59,39 +70,6 @@ public class ClubDAO {
             DBUtil.executeClose(rs, pstmt, conn);
         }
     }
-    
-    /*
-     * 내 클럽 번호/역할 가져오기
-     */
-    public ClubMembersVO getMyClubNum(long user_num) throws Exception{
-    	Connection conn = null;
-    	PreparedStatement pstmt = null;
-    	ResultSet rs = null;
-    	ClubMembersVO clubMember = null;
-    	String sql = null;
-    	
-    	try {
-    		conn = DBUtil.getConnection();
-    		
-    		sql = "select * from club_members where user_num = ?";
-    		
-    		pstmt = conn.prepareStatement(sql);
-    		pstmt.setLong(1, user_num);
-    		rs = pstmt.executeQuery();
-    		clubMember = new ClubMembersVO();
-    		if(rs.next()) {
-    			clubMember.setClub_num(rs.getLong("club_num"));
-    			clubMember.setRole(rs.getInt("role"));
-    		}
-    		
-    	}catch(Exception e) {
-    		throw new Exception(e);
-    	}finally {
-    		DBUtil.executeClose(rs, pstmt, conn);
-    	}
-    	return clubMember;
-    }
-    
 
     /**
      * 클럽명 중복 확인.
@@ -104,7 +82,10 @@ public class ClubDAO {
         try {
             conn = DBUtil.getConnection();
 
-            String sql = "SELECT COUNT(*) FROM clubs WHERE name = ?";
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM clubs " +
+                " WHERE name = ?";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, name);
@@ -125,7 +106,7 @@ public class ClubDAO {
      * 클럽 생성.
      *
      * 처리 순서:
-     * 1. 생성자가 이미 소속 클럽이 있는지 확인
+     * 1. 이미 소속팀이 있는지 확인
      * 2. 클럽명 중복 확인
      * 3. clubs_seq.nextval 조회
      * 4. clubs insert
@@ -145,17 +126,14 @@ public class ClubDAO {
             conn = DBUtil.getConnection();
             conn.setAutoCommit(false);
 
-            // 1. 1인 1팀 정책 재검증
             if (getMyActiveClubNum(conn, club.getUserNum()) > 0) {
                 throw new IllegalStateException("ALREADY_HAS_CLUB");
             }
 
-            // 2. 클럽명 중복 재검증
             if (isClubNameDuplicated(conn, club.getName())) {
                 throw new IllegalStateException("DUPLICATED_CLUB_NAME");
             }
 
-            // 3. 클럽 번호 생성
             String seqSql = "SELECT clubs_seq.NEXTVAL FROM dual";
             pstmt = conn.prepareStatement(seqSql);
             rs = pstmt.executeQuery();
@@ -169,7 +147,6 @@ public class ClubDAO {
             rs = null;
             pstmt = null;
 
-            // 4. clubs insert
             String insertClubSql =
                 "INSERT INTO clubs ( " +
                 "    club_num, user_num, name, region, tier_score, " +
@@ -187,14 +164,13 @@ public class ClubDAO {
             pstmt.setString(5, club.getDescri());
             pstmt.setInt(6, club.getMaxNumber());
             pstmt.setString(7, club.getPhoto());
-            pstmt.setInt(8, club.getStatus()); // 1=모집중, 2=모집마감
+            pstmt.setInt(8, club.getStatus());
 
             pstmt.executeUpdate();
 
             close(pstmt);
             pstmt = null;
 
-            // 5. 생성자를 팀장으로 clubs_member에 등록
             String insertMemberSql =
                 "INSERT INTO clubs_member ( " +
                 "    clubs_num, user_num, status, role " +
@@ -232,9 +208,6 @@ public class ClubDAO {
         }
     }
 
-    /**
-     * 트랜잭션 내부용 소속 클럽 확인.
-     */
     private int getMyActiveClubNum(Connection conn, int userNum) throws Exception {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
@@ -265,15 +238,15 @@ public class ClubDAO {
         }
     }
 
-    /**
-     * 트랜잭션 내부용 클럽명 중복 확인.
-     */
     private boolean isClubNameDuplicated(Connection conn, String name) throws Exception {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
 
         try {
-            String sql = "SELECT COUNT(*) FROM clubs WHERE name = ?";
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM clubs " +
+                " WHERE name = ?";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, name);
@@ -288,6 +261,622 @@ public class ClubDAO {
         } finally {
             close(rs);
             close(pstmt);
+        }
+    }
+
+    /* =========================================================
+       팀 찾기 목록 / 검색 / 필터 / 페이징
+       ========================================================= */
+
+    public int getClubCount(ClubSearchVO search) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            ArrayList<Object> params = new ArrayList<Object>();
+
+            StringBuilder sql = new StringBuilder();
+            sql.append("SELECT COUNT(*) ");
+            sql.append("  FROM clubs c ");
+            sql.append(" WHERE c.status <> 3 ");
+
+            appendSearchCondition(sql, params, search);
+
+            pstmt = conn.prepareStatement(sql.toString());
+            setParams(pstmt, params);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+
+            return 0;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    public List<ClubVO> getClubList(ClubSearchVO search, int startRow, int endRow) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        List<ClubVO> list = new ArrayList<ClubVO>();
+
+        try {
+            conn = DBUtil.getConnection();
+
+            ArrayList<Object> params = new ArrayList<Object>();
+
+            StringBuilder inner = new StringBuilder();
+            inner.append("SELECT c.club_num, ");
+            inner.append("       c.user_num, ");
+            inner.append("       c.name, ");
+            inner.append("       c.region, ");
+            inner.append("       c.tier_score, ");
+            inner.append("       c.descri, ");
+            inner.append("       c.max_number, ");
+            inner.append("       c.created_at, ");
+            inner.append("       c.photo, ");
+            inner.append("       c.status, ");
+            inner.append("       c.updated_at, ");
+            inner.append("       u.nickname AS leader_nickname, ");
+            inner.append("       (SELECT COUNT(*) ");
+            inner.append("          FROM clubs_member cm ");
+            inner.append("         WHERE cm.clubs_num = c.club_num ");
+            inner.append("           AND cm.status = 1) AS member_count ");
+            inner.append("  FROM clubs c ");
+            inner.append("  JOIN USERS u ON u.user_num = c.user_num ");
+            inner.append(" WHERE c.status <> 3 ");
+
+            appendSearchCondition(inner, params, search);
+
+            inner.append(getOrderBy(search == null ? null : search.getSort()));
+
+            String sql =
+                "SELECT * FROM ( " +
+                "  SELECT a.*, ROWNUM rnum " +
+                "    FROM ( " + inner.toString() + " ) a " +
+                "   WHERE ROWNUM <= ? " +
+                ") WHERE rnum >= ?";
+
+            params.add(endRow);
+            params.add(startRow);
+
+            pstmt = conn.prepareStatement(sql);
+            setParams(pstmt, params);
+
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                ClubVO club = new ClubVO();
+
+                club.setClubNum(rs.getInt("club_num"));
+                club.setUserNum(rs.getInt("user_num"));
+                club.setName(rs.getString("name"));
+                club.setRegion(rs.getString("region"));
+                club.setTierScore(rs.getInt("tier_score"));
+                club.setDescri(rs.getString("descri"));
+                club.setMaxNumber(rs.getInt("max_number"));
+                club.setCreatedAt(rs.getDate("created_at"));
+                club.setPhoto(rs.getString("photo"));
+                club.setStatus(rs.getInt("status"));
+                club.setUpdatedAt(rs.getDate("updated_at"));
+                club.setLeaderNickname(rs.getString("leader_nickname"));
+                club.setMemberCount(rs.getInt("member_count"));
+
+                Map<String, Integer> stat = getClubStat(conn, club.getClubNum());
+                club.setWin(stat.get("win"));
+                club.setDraw(stat.get("draw"));
+                club.setLoss(stat.get("loss"));
+
+                club.setMemberList(getMemberBriefList(conn, club.getClubNum(), 5));
+
+                list.add(club);
+            }
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return list;
+    }
+
+    private void appendSearchCondition(StringBuilder sql, ArrayList<Object> params, ClubSearchVO search) {
+        if (search == null) {
+            return;
+        }
+
+        int status = parseInt(search.getStatus(), 0);
+
+        if (status == 1 || status == 2) {
+            sql.append(" AND c.status = ? ");
+            params.add(status);
+        }
+
+        if (hasText(search.getKeyword())) {
+            sql.append(" AND LOWER(c.name) LIKE LOWER(?) ");
+            params.add("%" + search.getKeyword().trim() + "%");
+        }
+
+        if (hasText(search.getSido())) {
+            sql.append(" AND c.region LIKE ? ");
+            params.add("%" + search.getSido().trim() + "%");
+        }
+
+        if (hasText(search.getSigungu())) {
+            sql.append(" AND c.region LIKE ? ");
+            params.add("%" + search.getSigungu().trim() + "%");
+        }
+
+        int tier = parseInt(search.getTier(), 0);
+
+        /*
+         * tier_score 기준은 대시보드 기준과 맞춤.
+         * 1 = BRONZE   : 1 ~ 5
+         * 2 = SILVER   : 6 ~ 15
+         * 3 = GOLD     : 16 ~ 99
+         * 4 = PLATINUM : 100 ~ 299
+         * 5 = DIAMOND  : 300 이상
+         */
+        if (tier == 1) {
+            sql.append(" AND c.tier_score >= 1 AND c.tier_score < 6 ");
+        } else if (tier == 2) {
+            sql.append(" AND c.tier_score >= 6 AND c.tier_score < 16 ");
+        } else if (tier == 3) {
+            sql.append(" AND c.tier_score >= 16 AND c.tier_score < 100 ");
+        } else if (tier == 4) {
+            sql.append(" AND c.tier_score >= 100 AND c.tier_score < 300 ");
+        } else if (tier == 5) {
+            sql.append(" AND c.tier_score >= 300 ");
+        }
+    }
+
+    private String getOrderBy(String sort) {
+        if ("member".equals(sort)) {
+            return " ORDER BY member_count DESC, c.created_at DESC, c.club_num DESC ";
+        }
+
+        if ("name".equals(sort)) {
+            return " ORDER BY c.name ASC, c.club_num DESC ";
+        }
+
+        return " ORDER BY c.created_at DESC, c.club_num DESC ";
+    }
+
+    private void setParams(PreparedStatement pstmt, ArrayList<Object> params) throws Exception {
+        for (int i = 0; i < params.size(); i++) {
+            Object value = params.get(i);
+
+            if (value instanceof Integer) {
+                pstmt.setInt(i + 1, ((Integer) value).intValue());
+            } else {
+                pstmt.setString(i + 1, String.valueOf(value));
+            }
+        }
+    }
+
+    /* =========================================================
+       내 클럽 / 상태 카운트 / 지역 목록
+       ========================================================= */
+
+    public int getClubStatusCount(int status) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM clubs " +
+                " WHERE status = ?";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, status);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+
+            return 0;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    public ClubVO getMyClub(int userNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql =
+                "SELECT c.club_num, " +
+                "       c.user_num, " +
+                "       c.name, " +
+                "       c.region, " +
+                "       c.tier_score, " +
+                "       c.descri, " +
+                "       c.max_number, " +
+                "       c.created_at, " +
+                "       c.photo, " +
+                "       c.status, " +
+                "       c.updated_at, " +
+                "       cm.role AS member_role " +
+                "  FROM clubs_member cm " +
+                "  JOIN clubs c ON c.club_num = cm.clubs_num " +
+                " WHERE cm.user_num = ? " +
+                "   AND cm.status = 1 " +
+                "   AND c.status <> 3 " +
+                "   AND ROWNUM = 1";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                ClubVO club = new ClubVO();
+
+                club.setClubNum(rs.getInt("club_num"));
+                club.setUserNum(rs.getInt("user_num"));
+                club.setName(rs.getString("name"));
+                club.setRegion(rs.getString("region"));
+                club.setTierScore(rs.getInt("tier_score"));
+                club.setDescri(rs.getString("descri"));
+                club.setMaxNumber(rs.getInt("max_number"));
+                club.setCreatedAt(rs.getDate("created_at"));
+                club.setPhoto(rs.getString("photo"));
+                club.setStatus(rs.getInt("status"));
+                club.setUpdatedAt(rs.getDate("updated_at"));
+
+                int memberRole = rs.getInt("member_role");
+                club.setLeaderNickname(memberRole == 2 ? "CAPTAIN" : "MEMBER");
+
+                club.setMemberCount(getClubMemberCount(conn, club.getClubNum()));
+
+                Map<String, Integer> stat = getClubStat(conn, club.getClubNum());
+                club.setWin(stat.get("win"));
+                club.setDraw(stat.get("draw"));
+                club.setLoss(stat.get("loss"));
+
+                club.setMemberList(getMemberBriefList(conn, club.getClubNum(), 5));
+
+                return club;
+            }
+
+            return null;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    public int getClubMemberCount(int clubNum) throws Exception {
+        Connection conn = null;
+
+        try {
+            conn = DBUtil.getConnection();
+            return getClubMemberCount(conn, clubNum);
+        } finally {
+            DBUtil.executeClose(null, null, conn);
+        }
+    }
+
+    private int getClubMemberCount(Connection conn, int clubNum) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM clubs_member " +
+                " WHERE clubs_num = ? " +
+                "   AND status = 1";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+
+            return 0;
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+
+    public List<String> getSigunguList(String sido) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        List<String> list = new ArrayList<String>();
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql;
+
+            if (hasText(sido)) {
+                sql =
+                    "SELECT DISTINCT region " +
+                    "  FROM clubs " +
+                    " WHERE status <> 3 " +
+                    "   AND region LIKE ? " +
+                    " ORDER BY region";
+
+                pstmt = conn.prepareStatement(sql);
+                pstmt.setString(1, "%" + sido.trim() + "%");
+            } else {
+                sql =
+                    "SELECT DISTINCT region " +
+                    "  FROM clubs " +
+                    " WHERE status <> 3 " +
+                    " ORDER BY region";
+
+                pstmt = conn.prepareStatement(sql);
+            }
+
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                list.add(rs.getString("region"));
+            }
+
+            return list;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    /* =========================================================
+       클럽 상세 / 전적 / 멤버
+       ========================================================= */
+
+    public ClubVO getClub(int clubNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql =
+                "SELECT c.club_num, " +
+                "       c.user_num, " +
+                "       c.name, " +
+                "       c.region, " +
+                "       c.tier_score, " +
+                "       c.descri, " +
+                "       c.max_number, " +
+                "       c.created_at, " +
+                "       c.photo, " +
+                "       c.status, " +
+                "       c.updated_at, " +
+                "       u.nickname AS leader_nickname " +
+                "  FROM clubs c " +
+                "  JOIN USERS u ON u.user_num = c.user_num " +
+                " WHERE c.club_num = ? " +
+                "   AND c.status <> 3";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                ClubVO club = new ClubVO();
+
+                club.setClubNum(rs.getInt("club_num"));
+                club.setUserNum(rs.getInt("user_num"));
+                club.setName(rs.getString("name"));
+                club.setRegion(rs.getString("region"));
+                club.setTierScore(rs.getInt("tier_score"));
+                club.setDescri(rs.getString("descri"));
+                club.setMaxNumber(rs.getInt("max_number"));
+                club.setCreatedAt(rs.getDate("created_at"));
+                club.setPhoto(rs.getString("photo"));
+                club.setStatus(rs.getInt("status"));
+                club.setUpdatedAt(rs.getDate("updated_at"));
+                club.setLeaderNickname(rs.getString("leader_nickname"));
+
+                club.setMemberCount(getClubMemberCount(conn, clubNum));
+
+                Map<String, Integer> stat = getClubStat(conn, clubNum);
+                club.setWin(stat.get("win"));
+                club.setDraw(stat.get("draw"));
+                club.setLoss(stat.get("loss"));
+
+                club.setMemberList(getMemberBriefList(conn, clubNum, 5));
+
+                return club;
+            }
+
+            return null;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    public Map<String, Integer> getClubStat(int clubNum) throws Exception {
+        Connection conn = null;
+
+        try {
+            conn = DBUtil.getConnection();
+            return getClubStat(conn, clubNum);
+        } finally {
+            DBUtil.executeClose(null, null, conn);
+        }
+    }
+
+    private Map<String, Integer> getClubStat(Connection conn, int clubNum) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        Map<String, Integer> map = new HashMap<String, Integer>();
+        map.put("win", 0);
+        map.put("draw", 0);
+        map.put("loss", 0);
+        map.put("rate", 0);
+
+        try {
+            String sql =
+                "SELECT COUNT(*) AS played, " +
+                "       NVL(SUM(CASE WHEN mr.home_score = mr.away_score THEN 1 ELSE 0 END), 0) AS draw_count, " +
+                "       NVL(SUM(CASE WHEN mr.win_club = ? THEN 1 ELSE 0 END), 0) AS win_count, " +
+                "       NVL(SUM(CASE WHEN mr.home_score <> mr.away_score " +
+                "                 AND (mr.win_club IS NULL OR mr.win_club <> ?) THEN 1 ELSE 0 END), 0) AS loss_count " +
+                "  FROM matches m " +
+                "  JOIN match_results mr ON mr.match_num = m.match_num " +
+                " WHERE m.status = 3 " +
+                "   AND (m.home_num = ? OR m.away_num = ?)";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, clubNum);
+            pstmt.setInt(3, clubNum);
+            pstmt.setInt(4, clubNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                int played = rs.getInt("played");
+                int win = rs.getInt("win_count");
+                int draw = rs.getInt("draw_count");
+                int loss = rs.getInt("loss_count");
+
+                map.put("win", win);
+                map.put("draw", draw);
+                map.put("loss", loss);
+
+                if (played > 0) {
+                    map.put("rate", (int) Math.round(win * 100.0 / played));
+                }
+            }
+
+            return map;
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+
+    private List<ClubMemberBriefVO> getMemberBriefList(Connection conn, int clubNum, int limit) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        List<ClubMemberBriefVO> list = new ArrayList<ClubMemberBriefVO>();
+
+        try {
+            String sql =
+                "SELECT * FROM ( " +
+                "  SELECT u.user_num, " +
+                "         u.nickname, " +
+                "         u.profile_image, " +
+                "         cm.role " +
+                "    FROM clubs_member cm " +
+                "    JOIN USERS u ON u.user_num = cm.user_num " +
+                "   WHERE cm.clubs_num = ? " +
+                "     AND cm.status = 1 " +
+                "   ORDER BY CASE WHEN cm.role = 2 THEN 0 ELSE 1 END, cm.created_at ASC " +
+                ") WHERE ROWNUM <= ?";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, limit);
+
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                ClubMemberBriefVO member = new ClubMemberBriefVO();
+
+                member.setUserNum(rs.getInt("user_num"));
+                member.setNickname(rs.getString("nickname"));
+                member.setProfileImage(rs.getString("profile_image"));
+                member.setRole(rs.getInt("role"));
+
+                list.add(member);
+            }
+
+            return list;
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+    
+    /*
+     * 내 클럽 번호/역할 가져오기
+     */
+    public ClubMembersVO getMyClubNum(long user_num) throws Exception{
+    	Connection conn = null;
+    	PreparedStatement pstmt = null;
+    	ResultSet rs = null;
+    	ClubMembersVO clubMember = null;
+    	String sql = null;
+    	
+    	try {
+    		conn = DBUtil.getConnection();
+    		
+    		sql = "select * from club_members where user_num = ?";
+    		
+    		pstmt = conn.prepareStatement(sql);
+    		pstmt.setLong(1, user_num);
+    		rs = pstmt.executeQuery();
+    		clubMember = new ClubMembersVO();
+    		if(rs.next()) {
+    			clubMember.setClub_num(rs.getLong("club_num"));
+    			clubMember.setRole(rs.getInt("role"));
+    		}
+    		
+    	}catch(Exception e) {
+    		throw new Exception(e);
+    	}finally {
+    		DBUtil.executeClose(rs, pstmt, conn);
+    	}
+    	return clubMember;
+    }
+
+    /* =========================================================
+       공통 유틸
+       ========================================================= */
+
+    private boolean hasText(String value) {
+        return value != null && value.trim().length() > 0;
+    }
+
+    private int parseInt(String value, int defaultValue) {
+        try {
+            if (value == null || value.trim().length() == 0) {
+                return defaultValue;
+            }
+
+            return Integer.parseInt(value.trim());
+
+        } catch (NumberFormatException e) {
+            return defaultValue;
         }
     }
 
