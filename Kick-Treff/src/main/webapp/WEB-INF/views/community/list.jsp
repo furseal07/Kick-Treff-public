@@ -121,24 +121,40 @@
       </div>
     </div>
 
-    <form class="cm-search" action="${ctx}/community/list.do" method="get">
-      <input type="hidden" name="category" value="${currentCategory}">
-      <input type="hidden" name="sort" value="${currentSort}">
-      <select class="cm-search-select" name="keyfield" aria-label="검색 범위">
-        <option value="title"  ${currentKeyfield eq 'title' ? 'selected' : ''}>제목</option>
-        <option value="writer" ${currentKeyfield eq 'writer' ? 'selected' : ''}>작성자</option>
-        <option value="all"    ${currentKeyfield eq 'all' ? 'selected' : ''}>제목+작성자</option>
-      </select>
-      <div class="cm-search-divider"></div>
-      <input class="cm-search-input" type="text" name="keyword" value="${fn:escapeXml(param.keyword)}" placeholder="제목, 작성자 닉네임으로 검색하세요">
-      <button class="cm-search-btn" type="submit">🔍 검색</button>
-    </form>
+   <form class="cm-search" action="${ctx}/com/community/list.do" method="get">
+  <input type="hidden" name="category" value="${currentCategory}">
+  <input type="hidden" name="sort" value="${currentSort}">
+
+  <select class="cm-search-select" name="keyfield" aria-label="검색 범위">
+    <option value="title"  ${currentKeyfield eq 'title' ? 'selected' : ''}>제목</option>
+    <option value="writer" ${currentKeyfield eq 'writer' ? 'selected' : ''}>작성자</option>
+    <option value="all"    ${currentKeyfield eq 'all' ? 'selected' : ''}>제목+작성자</option>
+  </select>
+
+  <div class="cm-search-divider"></div>
+
+  <input class="cm-search-input" type="text" name="keyword"
+         value="${fn:escapeXml(param.keyword)}"
+         placeholder="제목, 작성자 닉네임으로 검색하세요">
+
+  <button class="cm-search-btn" type="submit">🔍 검색</button>
+</form>
 
     <div class="cm-tabs" role="tablist" aria-label="게시글 카테고리">
-      <a class="cm-tab ${currentCategory eq 'all' ? 'on' : ''}" href="${ctx}/community/list.do?category=all&sort=${currentSort}">전체</a>
-      <a class="cm-tab ${currentCategory eq 'recruit' ? 'on' : ''}" href="${ctx}/community/list.do?category=recruit&sort=${currentSort}">🙋 팀원 모집</a>
-      <a class="cm-tab ${currentCategory eq 'info' ? 'on' : ''}" href="${ctx}/community/list.do?category=info&sort=${currentSort}">💡 정보</a>
-      <a class="cm-tab ${currentCategory eq 'review' ? 'on' : ''}" href="${ctx}/community/list.do?category=review&sort=${currentSort}">🏆 경기 후기</a>
+     <a class="cm-tab ${currentCategory eq 'all' ? 'on' : ''}"
+   href="${ctx}/com/community/list.do?category=all">전체</a>
+   
+   		<a class="cm-tab ${currentCategory eq '0' ? 'on' : ''}"
+  			 href="${ctx}/com/community/list.do?category=0">자유</a>
+
+		<a class="cm-tab ${currentCategory eq '1' ? 'on' : ''}"
+		   href="${ctx}/com/community/list.do?category=1">🙋 팀원 모집</a>
+		
+		<a class="cm-tab ${currentCategory eq '2' ? 'on' : ''}"
+		   href="${ctx}/com/community/list.do?category=2">💡 정보</a>
+		
+		<a class="cm-tab ${currentCategory eq '3' ? 'on' : ''}"
+		   href="${ctx}/com/community/list.do?category=3">🏆 경기 후기</a>
     </div>
 
     <div class="cm-table-wrap">
