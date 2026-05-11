@@ -199,7 +199,7 @@
           비밀번호 정책을 만족해야 합니다.
         </div>
       </div>
-
+ 
       <!-- CONFIRM -->
       <div class="fa-field">
         <label class="fa-label" for="newPasswdCheck">

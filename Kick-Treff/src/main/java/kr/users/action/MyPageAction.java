@@ -53,4 +53,4 @@ public class MyPageAction implements Action {
 
         return "users/myPage.jsp";
     }
-}
+} 
