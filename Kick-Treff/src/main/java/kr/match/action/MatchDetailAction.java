@@ -18,15 +18,19 @@ public class MatchDetailAction implements Action {
 		MatchDAO dao = MatchDAO.getInstance();
 		
 		MatchDetailVO detail = dao.getMatchDetail(match_num);
-		Long home_num = Long.parseLong(request.getParameter("home_num"));
-		Long away_num = Long.parseLong(request.getParameter("away_num"));
+		
+		
+		
+		Long home_num = detail.getHome_num();
+		Long away_num = detail.getAway_num();
+		
 		List<MatchAttendanceVO> homeList = dao.getAttendanceList(match_num, home_num);
 		List<MatchAttendanceVO> awayList = dao.getAttendanceList(match_num, away_num);
 		
 		request.setAttribute("detail", detail);
 		request.setAttribute("homeList", homeList);
 		request.setAttribute("awayList", awayList);
-		return null;
+		return "match/matchDetail.jsp";
 	}
 
 }

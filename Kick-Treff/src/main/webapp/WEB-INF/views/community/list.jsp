@@ -166,8 +166,7 @@
                 <td>
                   <div class="cm-title-cell">
                     <span class="cm-post-title"><c:out value="${post.title}" /></span>
-                    <c:if test="${post.hot}"><span class="cm-hot">HOT</span></c:if>
-                    <c:if test="${post.newPost}"><span class="cm-new">NEW</span></c:if>
+  
                   </div>
                 </td>
                 <td>

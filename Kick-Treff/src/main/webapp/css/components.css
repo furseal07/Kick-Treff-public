@@ -61,6 +61,13 @@
 }
 .bs-btn-outline-white:hover { border-color: var(--bs-white); }
 
+.bs-btn-outline-red {
+  background: transparent;
+  color: var(--bs-red);
+  border: 1.5px solid var(--bs-red);
+}
+.bs-btn-outline-red:hover { border-color: var(--bs-red); }
+
 .bs-btn-ghost {
   background: var(--bs-black-80);
   color: var(--bs-gray-60);

@@ -56,10 +56,9 @@
     <a class="login-nl"     href="${ctx}/rank/list.do">랭킹</a>
     <a class="login-nl"     href="${ctx}/community/list.do">커뮤니티</a>
   </nav>
-  <div class="login-nav-right">
-    <a class="login-btn-login on" href="${ctx}/loginForm.do">로그인</a>
-    <a class="login-btn-join"     href="${ctx}/signupForm.do">회원가입</a>
-  </div>
+	<div class="login-nav-right">
+  <a class="login-btn-join" href="${ctx}/signupForm.do">회원가입</a>
+	</div>
 </header>
 
 <%-- ══════════════════ 티커 ══════════════════ --%>

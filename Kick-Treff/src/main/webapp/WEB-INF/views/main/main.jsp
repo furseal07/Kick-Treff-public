@@ -40,10 +40,28 @@
         아마추어 축구의 모든 것을 하나의 플랫폼에서.
       </p>
       <div class="mp-hero-ctas">
+
         <a class="mp-btn-start" href="${ctx}/matchList.do">
           ▶ &nbsp;시작하기
         </a>
         <a class="mp-btn-about" href="${ctx}/about.do">
+
+        <c:choose>
+        	<%-- 비로그인 상태 --%>
+        	<c:when test="${empty sessionScope.loginUser}">
+        		<a class="mp-btn-start" href="${ctx}/users/loginUserForm.do" onclick="alert('로그인 후 이용 가능합니다.');">
+        			▶ &nbsp;시작하기
+        		</a>
+        	</c:when>
+        	
+        	<%-- 로그인 상태 --%>
+        	<c:otherwise>
+        		<a class="mp-btn-start" href="${ctx}/com/match/list.do">
+        			▶ &nbsp;시작하기
+        		</a>
+        	</c:otherwise>
+        </c:choose>
+        <a class="mp-btn-about" href="${ctx}/com/about.do">
           서비스 소개
         </a>
       </div>

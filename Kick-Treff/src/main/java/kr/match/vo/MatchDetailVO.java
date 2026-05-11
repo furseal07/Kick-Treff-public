@@ -5,6 +5,7 @@ import java.util.List;
 
 public class MatchDetailVO {
 	private long    match_num;
+	private long	user_num;
     private String  match_title;
     private int     status;         // 1:모집중 2:모집마감 3:경기완료 4:취소
     private int     tier;
@@ -43,6 +44,14 @@ public class MatchDetailVO {
     private List<MatchAttendanceVO> awayAttendList;
     
     
+    
+    
+	public long getUser_num() {
+		return user_num;
+	}
+	public void setUser_num(long user_num) {
+		this.user_num = user_num;
+	}
 	public long getMatch_num() {
 		return match_num;
 	}

@@ -11,13 +11,13 @@ public class AdminInquiryDetailAction implements Action {
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
-        int inquiry_num = Integer.parseInt(request.getParameter("inquiry_num"));
+  /*      int inquiry_num = Integer.parseInt(request.getParameter("inquiry_num"));
 
         InquiryDAO dao = InquiryDAO.getInstance();
         InquiryVO inquiry = dao.getInquiry(inquiry_num);
 
-        request.setAttribute("inquiry", inquiry);
+        request.setAttribute("inquiry", inquiry); */
 
-        return "/WEB-INF/views/cs/adminInquiryDetail.jsp";
+        return "cs/adminInquiryDetail.jsp";
     }
 }

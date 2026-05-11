@@ -41,7 +41,20 @@
 <c:set var="hasClub" value="${not empty sessionScope.myClubNum and sessionScope.myClubNum > 0}" />
 
 <aside class="kt-sidebar">
-
+  <%-- 마이페이지 --%>
+  <div class="sb-section">
+    <div class="sb-group-title">마이페이지</div>
+    <a class="sb-item ${activeSide eq 'mypage' ? 'on' : ''}"
+       href="${ctx}/user/mypage.do">
+      <span class="sb-dot"></span>마이페이지
+    </a>
+<%--     <a class="sb-item ${activeSide eq 'mypage-stats' ? 'on' : ''}"
+       href="${ctx}/user/mypage/stats.do">
+      <span class="sb-dot"></span>개인 스탯
+    </a>--%>
+  </div>
+  <div class="sb-divider"></div>	
+  
   <%-- 내 클럽 --%>
   <c:choose>
     <c:when test="${userRole eq 'LDR'}">
@@ -84,7 +97,7 @@
       <div class="sb-section">
         <div class="sb-group-title">클럽 가입</div>
         <a class="sb-item ${activeSide eq 'club-list'    ? 'on' : ''}" href="${ctx}/team">
-          <span class="sb-dot"></span>클럽 목록
+          <span class="sb-dot"></span>클럽 찾기
         </a>
         <a class="sb-item ${activeSide eq 'club-create'  ? 'on' : ''}" href="${pageContext.request.contextPath}/user/team/createForm.do">
           <span class="sb-dot"></span>클럽 생성

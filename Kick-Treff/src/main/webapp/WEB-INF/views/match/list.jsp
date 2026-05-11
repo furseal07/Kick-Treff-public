@@ -1,46 +1,121 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <script>
-	window.onload = function(){
-		const filterForm = document.querySelector('#filterForm');
-		
-		const areaData = {
-				"서울특별시": ["강남구","마포구","양천구"],
-				"경기도": ["수원시","안양시","성남시"]
-		};
-		
-		const sido = document.querySelector('#sido');
-		const gungu = document.querySelector('#gungu');
-		
-		sido.addEventListener('change',function(){
-			const selectedSido = this.value;
-					
-			 // 기존 option 제거
-	        gungu.innerHTML =
-	            '<option value="">시/군/구 전체</option>';
+window.onload = function () {
 
-	        // 선택 안했으면 종료
-	        if(!selectedSido) return;
+    // ── 필터 버튼 클릭 ───────────────────────────
+    document.querySelectorAll('.btn-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const target = this.dataset.target;
+            const val    = this.dataset.val;
 
-	        // 지역 데이터 가져오기
-	        const areas = areaData[selectedSido];
+            // hidden input에 값 세팅
+            document.getElementById(target).value = val;
 
-	        // option 추가
-	        areas.forEach(function(area){
+            // 같은 그룹 버튼 on 클래스 토글
+            const siblings = document.querySelectorAll(
+                '[data-target="' + target + '"]'
+            );
+            siblings.forEach(b => b.classList.remove('on'));
+            this.classList.add('on');
 
-	            const option = document.createElement('option');
+            // 폼 제출
+            document.getElementById('filterForm').submit();
+        });
+    });
 
-	            option.value = area;
-	            option.textContent = area;
+    // ── 시도/구군 연동 ────────────────────────────
+    const areaData = {
+        "서울특별시": ["강남구", "마포구", "양천구"],
+        "경기도":     ["수원시", "안양시", "성남시"]
+    };
 
-	            gungu.appendChild(option);
-	            
-	        });
-		});
-		
-	};
+    const sido  = document.querySelector('#sido');
+    const gungu = document.querySelector('#gungu');
+
+    function fillGungu(sidoVal, selectGungu) {
+        gungu.innerHTML = '<option value="">시/군/구 전체</option>';
+        if (!sidoVal || !areaData[sidoVal]) return;
+
+        areaData[sidoVal].forEach(function (area) {
+            const opt = document.createElement('option');
+            opt.value       = area;
+            opt.textContent = area;
+            if (area === selectGungu) opt.selected = true;
+            gungu.appendChild(opt);
+        });
+    }
+    
+    const savedSido  = document.getElementById('sido_val').value;
+    const savedGungu = document.getElementById('gungu_val').value;
+    
+    if (savedSido) {
+        sido.value = savedSido;
+        fillGungu(savedSido, savedGungu);
+    }
+    
+    sido.addEventListener('change', function () {
+        const selectedSido = this.value;
+
+        fillGungu(selectedSido, '');
+
+        // region = 시도값 (구군 미선택 상태)
+        document.getElementById('region').value = selectedSido;
+        document.getElementById('filterForm').submit();
+    });
+    
+    
+    gungu.addEventListener('change', function () {
+        const selectedGungu = this.value;
+
+        // 구군 선택했으면 구군값, 아니면 시도값
+        document.getElementById('region').value =
+            selectedGungu ? selectedGungu : sido.value;
+
+        document.getElementById('filterForm').submit();
+    });
+
+        
+
+    // ── 필터 초기화 ───────────────────────────────
+    document.querySelector('.ml-reset-btn').addEventListener('click', function () {
+        ['sType', 'status', 'region', 'resDate', 'tier'].forEach(function (id) {
+            document.getElementById(id).value = '';
+        });
+        sido.value = '';
+        gungu.innerHTML = '<option value="">시/군/구 전체</option>';
+        document.getElementById('filterForm').submit();
+    });
+};
+
+function clearFilter(targetId) {
+    // sido 클릭 시 region, gungu도 같이 초기화
+    if (targetId === 'sido') {
+        document.getElementById('region').value = '';
+        document.getElementById('sido').value   = '';
+        document.getElementById('gungu').innerHTML =
+            '<option value="">시/군/구 전체</option>';
+        document.getElementById('filterForm').submit();
+        return;
+    }
+
+    // gungu 클릭 시 region을 시도값으로 되돌림
+    if (targetId === 'gungu') {
+        const sidoVal = document.getElementById('sido').value;
+        document.getElementById('region').value = sidoVal;
+        document.getElementById('gungu').value  = '';
+        document.getElementById('filterForm').submit();
+        return;
+    }
+
+    // 나머지 필터
+    const input = document.getElementById(targetId);
+    if (input) input.value = '';
+    document.getElementById('filterForm').submit();
+}
 </script>
 
 <c:set var="pageTitle" value="매치 찾기" />
@@ -56,7 +131,7 @@
   <form id="filterForm" method="get" action="${ctx}/com/match/list.do">
 	<input type="hidden" id="sType" name="sType" value="${param.sType}">
     <input type="hidden" id="status" name="status" value="${param.status}">
-    <input type="hidden" id="region" name="region" value="${param.region }">
+    <input type="hidden" id="region" name="region" value="${param.region}">
     <input type="hidden" id="resDate" name="resDate" value="${param.resDate}">
     <input type="hidden" id="tier" name="tier" value="${param.tier}">
     
@@ -75,20 +150,21 @@
     <div class="ml-fg">
       <div class="ml-fg-label">매치 상태</div>
       <div class="ml-status-list">
-        <button type="button" class="ml-st-btn btn-filter ${empty param.status ? 'on' : '' }" data-target="status" data-val="1">
+     	 <button type="button" class="ml-st-btn btn-filter ${empty param.status ? 'on' : '' }" data-target="status" data-val="">
+          <span class="ml-st-dot blue"></span>
+          <span class="ml-st-label">전체</span>
+        </button>
+        <button type="button" class="ml-st-btn btn-filter ${param.status == '1' ? 'on' : '' }" data-target="status" data-val="1">
           <span class="ml-st-dot blue"></span>
           <span class="ml-st-label">모집중</span>
-          <span class="ml-st-cnt">${statusCounts.recruiting}</span>
         </button>
-        <button type="button" class="ml-st-btn btn-filter ${param.status == '1' ? 'on' : '' }" data-target="status" data-val="2">
+        <button type="button" class="ml-st-btn btn-filter ${param.status == '2' ? 'on' : '' }" data-target="status" data-val="2">
           <span class="ml-st-dot green"></span>
           <span class="ml-st-label">확정됨</span>
-          <span class="ml-st-cnt">${statusCounts.confirmed}</span>
         </button>
-        <button type="button" class="ml-st-btn btn-filter ${param.status == '2' ? 'on' : '' }" data-target="status" data-val="3">
+        <button type="button" class="ml-st-btn btn-filter ${param.status == '3' ? 'on' : '' }" data-target="status" data-val="3">
           <span class="ml-st-dot gray"></span>
           <span class="ml-st-label">종료</span>
-          <span class="ml-st-cnt">${statusCounts.done}</span>
         </button>
       </div>
     </div>
@@ -97,13 +173,15 @@
     <div class="ml-fg">
       <div class="ml-fg-label">지역</div>
       <select class="ml-f-sel" id="sido" name="sido">
-        <option value="" selected>시/도 전체</option>
-        <option value="서울특별시">서울특별시</option>
-        <option value="경기도">경기도</option>
+        <option value="">시/도 전체</option>
+        <option value="서울특별시" ${param.sido == '서울특별시' ? 'selected' : '' }>서울특별시</option>
+        <option value="경기도" ${param.sido == '경기도' ? 'selected' : '' }>경기도</option>
       </select>
       <select class="ml-f-sel" id="gungu" name="gungu">
         <option value="">시/군/구 전체</option>
       </select>
+      <input type="hidden" id="sido_val"  value="${param.sido}">
+  	  <input type="hidden" id="gungu_val" value="${param.gungu}">
     </div>
 	
     <%-- 날짜 --%>
@@ -145,7 +223,7 @@
         <h1 class="ml-page-title">매치 찾기</h1>
       </div>
       <div class="ml-top-right">
-        <a class="ml-btn-create" href="${ctx}/usr/match/createForm.do">+ 매치 개설</a>
+        <a class="ml-btn-create" href="${ctx}/com/match/matchCreateForm.do">+ 매치 개설</a>
       </div>
     </div>
 
@@ -158,15 +236,89 @@
       <button class="ml-search-btn" type="submit">🔍 &nbsp;검색</button>
     </form>
 
-    <%-- 적용된 필터 --%>
-    <div class="ml-af-row">
-      <span class="ml-af-lbl">적용된 필터</span>
-      <button class="ml-af-tag">서울특별시 <span class="ml-af-rm">✕</span></button>
-      <button class="ml-af-tag">모집중 <span class="ml-af-rm">✕</span></button>
-      <button class="ml-af-tag">Bronze <span class="ml-af-rm">✕</span></button>
-      <button class="ml-af-tag">Silver <span class="ml-af-rm">✕</span></button>
-      <button class="ml-af-tag">오늘 <span class="ml-af-rm">✕</span></button>
-    </div>
+   <%-- 적용된 필터 --%>
+<div class="ml-af-row">
+  <span class="ml-af-lbl">적용된 필터</span>
+
+  <%-- 종목 --%>
+  <c:if test="${not empty param.sType}">
+    <button type="button" class="ml-af-tag"
+            onclick="clearFilter('sType')">
+      <c:choose>
+        <c:when test="${param.sType == '1'}">⚽ 축구</c:when>
+        <c:when test="${param.sType == '2'}">🥅 풋살</c:when>
+      </c:choose>
+      <span class="ml-af-rm">✕</span>
+    </button>
+  </c:if>
+
+  <%-- 매치 상태 --%>
+  <c:if test="${not empty param.status}">
+    <button type="button" class="ml-af-tag"
+            onclick="clearFilter('status')">
+      <c:choose>
+        <c:when test="${param.status == '1'}">모집중</c:when>
+        <c:when test="${param.status == '2'}">확정됨</c:when>
+        <c:when test="${param.status == '3'}">종료</c:when>
+      </c:choose>
+      <span class="ml-af-rm">✕</span>
+    </button>
+  </c:if>
+
+  <%-- 지역 (시도) --%>
+  <c:if test="${not empty param.sido}">
+    <button type="button" class="ml-af-tag"
+            onclick="clearFilter('sido')">
+      ${param.sido}
+      <span class="ml-af-rm">✕</span>
+    </button>
+  </c:if>
+
+  <%-- 지역 (구군) --%>
+  <c:if test="${not empty param.gungu}">
+    <button type="button" class="ml-af-tag"
+            onclick="clearFilter('gungu')">
+      ${param.gungu}
+      <span class="ml-af-rm">✕</span>
+    </button>
+  </c:if>
+
+  <%-- 날짜 --%>
+  <c:if test="${not empty param.resDate}">
+    <button type="button" class="ml-af-tag"
+            onclick="clearFilter('resDate')">
+      <c:choose>
+        <c:when test="${param.resDate == '1'}">오늘</c:when>
+        <c:when test="${param.resDate == '2'}">이번 주</c:when>
+        <c:when test="${param.resDate == '3'}">이번 달</c:when>
+      </c:choose>
+      <span class="ml-af-rm">✕</span>
+    </button>
+  </c:if>
+
+  <%-- 티어 --%>
+  <c:if test="${not empty param.tier}">
+    <button type="button" class="ml-af-tag"
+            onclick="clearFilter('tier')">
+      <c:choose>
+        <c:when test="${param.tier == '1'}">Bronze</c:when>
+        <c:when test="${param.tier == '2'}">Silver</c:when>
+        <c:when test="${param.tier == '3'}">Gold</c:when>
+        <c:when test="${param.tier == '4'}">Platinum</c:when>
+        <c:when test="${param.tier == '5'}">Diamond</c:when>
+      </c:choose>
+      <span class="ml-af-rm">✕</span>
+    </button>
+  </c:if>
+
+  <%-- 아무것도 없으면 안내문구 --%>
+  <c:if test="${empty param.sType && empty param.status
+               && empty param.sido && empty param.gungu
+               && empty param.resDate && empty param.tier}">
+    <span style="font-size:11px; color:#ccc;">없음</span>
+  </c:if>
+
+</div>
 
   	<div id="matchListArea">
     <%-- ══ MATCH GRID ══ --%>
@@ -247,7 +399,9 @@
                 <div class="ml-mc-meta">
                   <div class="ml-mc-mr">
                     <span class="ml-mc-icon">📅</span>
-                    <span class="ml-mc-mt"><span class="hi">${m.res_date} ${m.res_time}</span></span>
+                    <span class="ml-mc-mt"><span class="hi">날짜 ${m.res_date} / 
+                    시간 ${fn:substring(m.res_time,0,2)}:00 ~ ${fn:substring(m.res_time,2,4)}:00
+                    </span></span>
                   </div>
                   <div class="ml-mc-mr">
                     <span class="ml-mc-icon">📍</span>
@@ -264,6 +418,12 @@
                       총 모집인원: <span class="avail">${m.pnum}</span>명
                     </span>
                     <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">신청하기</a>
+                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
+                  </c:when>
+                  <c:when test="${m.status == 2}">
+                    <span class="ml-mc-slots">
+                      총 모집인원: <span class="avail">${m.pnum}</span>명
+                    </span>
                     <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
                   </c:when>
                   <c:otherwise>
@@ -287,3 +447,4 @@
 </div>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
+

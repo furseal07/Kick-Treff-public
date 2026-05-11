@@ -36,9 +36,10 @@ public class DBUtil {
 	                             throws Exception{
 		Context initCtx = new InitialContext();
 		DataSource ds = 
-				(DataSource)initCtx.lookup("java:comp/env/jdbc/XEPDB1");
+				(DataSource)initCtx.lookup(
+						 "java:comp/env/jdbc/XEPDB1");
 		return ds.getConnection();
-	}
+	} 
 	
 	//자원정리
 	public static void executeClose(ResultSet rs,
@@ -49,5 +50,7 @@ public class DBUtil {
 		if(conn!=null)try {conn.close();}catch(SQLException e) {}
 	}
 }
+
+
 
 
