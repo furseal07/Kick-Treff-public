@@ -9,7 +9,7 @@ import kr.controller.Action;
 import kr.stadiums.dao.StadiumsDAO;
 import kr.stadiums.vo.StadiumsVO;
 
-public class MatchReservation implements Action {
+public class MatchReservationAction implements Action {
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -21,11 +21,11 @@ public class MatchReservation implements Action {
 		StadiumsDAO stadiumsDAO = StadiumsDAO.getInstance();
 		StadiumsVO stadium = stadiumsDAO.getStadium(stadium_num);
 		
-		Date res_date = Date.valueOf(request.getParameter("res_date"));
+		//Date res_date = Date.valueOf(request.getParameter("res_date"));
 		
 		request.setAttribute("stadium", stadium);
 		
-		return "match/matchReservationFrom.jsp";
+		return "match/matchReservationForm.jsp";
 	}
 
 }

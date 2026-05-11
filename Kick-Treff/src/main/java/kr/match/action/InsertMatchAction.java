@@ -19,20 +19,20 @@ public class InsertMatchAction implements Action{
 		Long user_num = 
 				(Long)session.getAttribute("user_num");
 		if(user_num==null) {//로그인이 되지 않은 경우
-			return "redirect:/member/loginForm.do";
+			return "redirect:/users/loginUserForm.do";
 		}
 		ClubDAO clubDAO = ClubDAO.getInstance();
 		ClubMembersVO clubmem = clubDAO.getMyClubNum(user_num);
 		Long club_num = clubmem.getClub_num();
 		Integer role = clubmem.getRole();
 		if(club_num == null || role != 1) {	//클럽 팀장인지 확인
-			return "redirect:/match/lisd.do";
+			return "redirect:/com/match/list.do";
 		}
 		
 		//폼에서 값받기
 		long stadium_num = Long.parseLong(request.getParameter("stadium_num"));
 		String res_date = request.getParameter("res_date");
-		String res_time = request.getParameter("res_date");
+		String res_time = request.getParameter("res_time");
 		
 		String match_title = request.getParameter("match_title");
 		int pnum = Integer.parseInt(request.getParameter("pnum"));
@@ -40,7 +40,7 @@ public class InsertMatchAction implements Action{
 		
 		MatchesVO match = new MatchesVO();
 		match.setUser_num(user_num);
-		match.setHome_num(user_num); //클럽 번호
+		match.setHome_num(club_num); //클럽 번호
 		match.setMatch_title(match_title);
 		match.setPnum(pnum);
 		match.setTier(tier);
@@ -49,7 +49,7 @@ public class InsertMatchAction implements Action{
 		dao.insertReservationAndMatch(stadium_num, user_num, res_date, res_time, match);
 		
 		
-		return "redirect:/match/list.do";
+		return "redirect:/com/match/list.do";
 	}
 
 }

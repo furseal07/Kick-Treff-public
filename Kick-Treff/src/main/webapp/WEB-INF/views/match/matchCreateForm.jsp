@@ -2,6 +2,10 @@
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
+<c:set var="pageTitle" value="매치 개설" />
+<c:set var="activeNav" value="match" />
+<c:set var="pageCss" value="match-create.css" />
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 <script>
 
 window.goToBooking = function(){
@@ -116,11 +120,9 @@ window.onload = function () {
 };
 </script>
 
-<c:set var="pageTitle" value="매치 개설" />
-<c:set var="activeNav" value="match" />
-<c:set var="pageCss" value="match-create.css" />
 
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+
+
 
 <div class="mc-page">
 

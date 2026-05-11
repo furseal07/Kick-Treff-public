@@ -65,7 +65,7 @@ public class StadiumsDAO {
 	
 	
 	//stadium_num을 통한 구장 예약 정보 가져오기
-	public List<Stadium_ReservationVO> getStadiumReservationList(long stadium_num,Date res_date) throws Exception{
+	public List<Stadium_ReservationVO> getStadiumReservationList(long stadium_num,String res_date) throws Exception{
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
@@ -75,11 +75,11 @@ public class StadiumsDAO {
 		try {
 			conn = DBUtil.getConnection();
 			
-			sql = "select * from stadium_reservations where stadium_num = ? and res_date = ?";
+			sql = "select * from stadium_reservations where stadium_num = ? and trunc(res_date) = to_date(?,'yyyy-mm-dd')";
 			
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, stadium_num);
-			pstmt.setDate(2, res_date);
+			pstmt.setString(2, res_date);
 			rs = pstmt.executeQuery();
 			stadium_reservationList = new ArrayList<Stadium_ReservationVO>();
 			while(rs.next()) {

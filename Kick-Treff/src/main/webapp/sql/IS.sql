@@ -65,7 +65,7 @@ create table clubs(
 	club_num number primary key not null,
 	user_num number not null,
 	name varchar2(50) unique not null,
-	region varchar2(20) not null,
+	region varchar2(400) not null,		--수정 20 -> 400으로
 	tier_score number(4) default 0 not null,
 	descri varchar2(4000) not null,
 	max_number number(2) not null,
@@ -133,7 +133,7 @@ create table stadium_reservations (
     user_num     number not null,
     res_date     date not null,
     res_time     varchar2(50) not null,
-    status       number(1) not null,
+    status       number(1) not null,			--수정 default 1로
     ref_num      number(2),
     constraint stadium_reservations_pk primary key (res_num),
     constraint stadium_reservations_fk1 foreign key (stadium_num) references stadiums (stadium_num),
