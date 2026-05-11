@@ -89,7 +89,7 @@
                 수정
               </a>
               <a class="anl-action-btn delete"
-                 href="${ctx}/adm/notice/delete.do?noticeNum=${n.notice_num}"
+                 href="${ctx}/adm/notice/delete.do?notice_num=${n.notice_num}"
                  onclick="return confirm('정말 삭제하시겠습니까?');">
                 삭제
               </a>

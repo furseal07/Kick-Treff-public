@@ -13,7 +13,11 @@ public class AdminNoticeDeleteAction implements Action{
 		
 		NoticeDAO dao = NoticeDAO.getInstance();
 		dao.deleteNotice(notice_num);
-		return "redirect:/cs/noticeList.do";
+		request.setAttribute("notice_msg", "삭제가 완료되었습니다.");
+		request.setAttribute("notice_url",
+				request.getContextPath()+"/adm/notice/list.do");
+
+		return "/notice/noticeDelete.jsp";
 	}
 
 }
