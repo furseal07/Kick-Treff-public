@@ -65,7 +65,7 @@
         </button>
         <button type="button" class="st-btn ${pStatus eq '2' ? 'on' : ''}"
                 onclick="setFilter('status', '${statusToggle2}')">
-          <span class="st-dot" style="background:var(--bs-border-strong)"></span>
+          <span class="st-dot" style="background:red"></span>
           <span class="st-lbl">모집마감</span>
           <span class="st-cnt">${closedCount}</span>
         </button>
@@ -513,18 +513,30 @@
 
   /* 특정 파라미터 1개를 바꿔서 페이지 1로 이동 */
   window.setFilter = function(key, value) {
-    var p = getParams();
-    if (value === '' || value === null || value === undefined) {
-      delete p[key];
-    } else {
-      p[key] = value;
-    }
-    p['page'] = '1';
-    var qs = Object.keys(p).map(function(k) {
-      return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]);
-    }).join('&');
-    location.href = '${ctx}/com/team/list.do' + (qs ? '?' + qs : '');
-  };
+	  var p = getParams();
+	
+	  if (value === '' || value === null || value === undefined) {
+	    delete p[key];
+	  } else {
+	    p[key] = value;
+	  }
+	
+	  /*
+	   * 시/도를 바꾸면 기존 시/군/구는 제거해야 한다.
+	   * 안 그러면 서울특별시 + 경기 성남시 같은 조합이 생긴다.
+	   */
+	  if (key === 'sido') {
+	    delete p['sigungu'];
+	  }
+	
+	  p['page'] = '1';
+	
+	  var qs = Object.keys(p).map(function(k) {
+	    return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]);
+	  }).join('&');
+	
+	  location.href = '${ctx}/com/team/list.do' + (qs ? '?' + qs : '');
+	};
 
   /* 필터 전체 초기화 */
   window.resetFilters = function() {

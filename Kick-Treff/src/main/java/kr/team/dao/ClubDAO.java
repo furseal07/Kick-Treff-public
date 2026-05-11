@@ -404,36 +404,55 @@ public class ClubDAO {
             params.add("%" + search.getKeyword().trim() + "%");
         }
 
+        /*
+         * DB region 예시:
+         * 서울 중구, 서울 강남구, 경기 성남시
+         *
+         * JSP sido 값:
+         * 서울특별시, 경기도, 인천광역시
+         *
+         * 그래서 시/도 값은 DB에 맞는 짧은 키워드로 변환해서 검색한다.
+         */
         if (hasText(search.getSido())) {
-            sql.append(" AND c.region LIKE ? ");
-            params.add("%" + search.getSido().trim() + "%");
-        }
+            String sidoKeyword = normalizeSido(search.getSido());
 
-        if (hasText(search.getSigungu())) {
-            sql.append(" AND c.region LIKE ? ");
-            params.add("%" + search.getSigungu().trim() + "%");
+            if (hasText(sidoKeyword)) {
+                sql.append(" AND c.region LIKE ? ");
+                params.add("%" + sidoKeyword + "%");
+            }
         }
-
-        int tier = parseInt(search.getTier(), 0);
 
         /*
-         * tier_score 기준은 대시보드 기준과 맞춤.
-         * 1 = BRONZE   : 1 ~ 5
-         * 2 = SILVER   : 6 ~ 15
-         * 3 = GOLD     : 16 ~ 99
-         * 4 = PLATINUM : 100 ~ 299
-         * 5 = DIAMOND  : 300 이상
+         * sigunguList는 현재 clubs.region 전체 값을 내려준다.
+         * 예: 서울 중구, 서울 강남구
+         * 따라서 선택한 값이 있으면 정확히 해당 region으로 필터링한다.
          */
+        if (hasText(search.getSigungu())) {
+            sql.append(" AND c.region = ? ");
+            params.add(search.getSigungu().trim());
+        }
+
+        /*
+         * 팀 티어 기준은 teamList.jsp의 뱃지 표시 기준과 동일하게 맞춘다.
+         *
+         * 1 = Bronze   : 0 ~ 299
+         * 2 = Silver   : 300 ~ 599
+         * 3 = Gold     : 600 ~ 999
+         * 4 = Platinum : 1000 ~ 1499
+         * 5 = Diamond  : 1500 이상
+         */
+        int tier = parseInt(search.getTier(), 0);
+
         if (tier == 1) {
-            sql.append(" AND c.tier_score >= 1 AND c.tier_score < 6 ");
+            sql.append(" AND c.tier_score < 300 ");
         } else if (tier == 2) {
-            sql.append(" AND c.tier_score >= 6 AND c.tier_score < 16 ");
+            sql.append(" AND c.tier_score >= 300 AND c.tier_score < 600 ");
         } else if (tier == 3) {
-            sql.append(" AND c.tier_score >= 16 AND c.tier_score < 100 ");
+            sql.append(" AND c.tier_score >= 600 AND c.tier_score < 1000 ");
         } else if (tier == 4) {
-            sql.append(" AND c.tier_score >= 100 AND c.tier_score < 300 ");
+            sql.append(" AND c.tier_score >= 1000 AND c.tier_score < 1500 ");
         } else if (tier == 5) {
-            sql.append(" AND c.tier_score >= 300 ");
+            sql.append(" AND c.tier_score >= 1500 ");
         }
     }
 
@@ -616,6 +635,8 @@ public class ClubDAO {
             String sql;
 
             if (hasText(sido)) {
+                String sidoKeyword = normalizeSido(sido);
+
                 sql =
                     "SELECT DISTINCT region " +
                     "  FROM clubs " +
@@ -624,7 +645,7 @@ public class ClubDAO {
                     " ORDER BY region";
 
                 pstmt = conn.prepareStatement(sql);
-                pstmt.setString(1, "%" + sido.trim() + "%");
+                pstmt.setString(1, "%" + sidoKeyword + "%");
             } else {
                 sql =
                     "SELECT DISTINCT region " +
@@ -886,5 +907,83 @@ public class ClubDAO {
                 ac.close();
             } catch (Exception ignored) {}
         }
+    }
+    
+    private String normalizeSido(String sido) {
+        if (sido == null) {
+            return "";
+        }
+
+        sido = sido.trim();
+
+        if ("서울특별시".equals(sido)) {
+            return "서울";
+        }
+
+        if ("경기도".equals(sido)) {
+            return "경기";
+        }
+
+        if ("인천광역시".equals(sido)) {
+            return "인천";
+        }
+
+        if ("부산광역시".equals(sido)) {
+            return "부산";
+        }
+
+        if ("대구광역시".equals(sido)) {
+            return "대구";
+        }
+
+        if ("광주광역시".equals(sido)) {
+            return "광주";
+        }
+
+        if ("대전광역시".equals(sido)) {
+            return "대전";
+        }
+
+        if ("울산광역시".equals(sido)) {
+            return "울산";
+        }
+
+        if ("세종특별자치시".equals(sido)) {
+            return "세종";
+        }
+
+        if ("강원도".equals(sido)) {
+            return "강원";
+        }
+
+        if ("충청북도".equals(sido)) {
+            return "충북";
+        }
+
+        if ("충청남도".equals(sido)) {
+            return "충남";
+        }
+
+        if ("전라북도".equals(sido)) {
+            return "전북";
+        }
+
+        if ("전라남도".equals(sido)) {
+            return "전남";
+        }
+
+        if ("경상북도".equals(sido)) {
+            return "경북";
+        }
+
+        if ("경상남도".equals(sido)) {
+            return "경남";
+        }
+
+        if ("제주특별자치도".equals(sido)) {
+            return "제주";
+        }
+
+        return sido;
     }
 }
