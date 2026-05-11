@@ -1,4 +1,4 @@
-package kr.inquiry.action;
+package kr.cs.action;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -7,25 +7,30 @@ import kr.controller.Action;
 import kr.cs.dao.InquiryDAO;
 import kr.cs.vo.InquiryVO;
 
-public class MyInquiryDetailAction implements Action{
+public class MyInquiryDeleteAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+		
 		HttpSession session = request.getSession();
-		Integer user_num = (Integer)session.getAttribute("user_num"); 
+		Integer user_num = (Integer)session.getAttribute("user_num");
 		
 		if(user_num == null) {
 			return "redirect:/auth/loginForm.do";
 		}
+		
 		int inquiry_num = Integer.parseInt(request.getParameter("inquiry_num"));
 		
 		InquiryDAO dao = InquiryDAO.getInstance();
 		InquiryVO inquiry = dao.getInquiry(inquiry_num);
 		
-		request.setAttribute("inquiry",inquiry);
+		if(inquiry.getUser_num() == user_num) {
+			dao.deleteInquiry(inquiry_num);
+		}
+		
+		return "redirect:/cs/myInquiryList.do";
 		
 		
-		return "/WEB-INF/views/cs/myInquiryDetail.jsp";
 	}
 
 }

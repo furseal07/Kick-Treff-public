@@ -1,4 +1,4 @@
-package kr.inquiry.action;
+package kr.cs.action;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
