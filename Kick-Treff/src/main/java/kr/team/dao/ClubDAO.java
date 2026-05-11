@@ -148,13 +148,13 @@ public class ClubDAO {
             pstmt = null;
 
             String insertClubSql =
-                "INSERT INTO clubs ( " +
-                "    club_num, user_num, name, region, tier_score, " +
-                "    descri, max_number, photo, status " +
-                ") VALUES ( " +
-                "    ?, ?, ?, ?, 0, " +
-                "    ?, ?, ?, ? " +
-                ")";
+            	    "INSERT INTO clubs ( " +
+            	    "    club_num, user_num, name, region, tier_score, " +
+            	    "    descri, max_number, photo, status " +
+            	    ") VALUES ( " +
+            	    "    ?, ?, ?, ?, 0, " +
+            	    "    ?, ?, ?, ? " +
+            	    ")";
 
             pstmt = conn.prepareStatement(insertClubSql);
             pstmt.setInt(1, clubNum);

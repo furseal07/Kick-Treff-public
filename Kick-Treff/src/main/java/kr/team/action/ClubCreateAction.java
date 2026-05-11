@@ -1,12 +1,16 @@
 package kr.team.action;
 
+import java.io.File;
+import java.util.UUID;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 
 import kr.controller.Action;
 import kr.team.dao.ClubDAO;
 import kr.team.vo.ClubVO;
+import kr.util.AuthUtil;
 
 public class ClubCreateAction implements Action {
 
@@ -14,14 +18,12 @@ public class ClubCreateAction implements Action {
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
         request.setCharacterEncoding("UTF-8");
+        
+        if (!AuthUtil.isLogin(request)) {
+            return AuthUtil.loginRequired(request);
+        }
 
-        int userNum = getLoginUserNum(request);
-
-        /*
-         * 로그인 기능 붙기 전 로컬 테스트가 필요하면 임시로 사용.
-         * main에 올릴 때는 반드시 제거.
-         */
-        userNum = 1301;
+        int userNum = AuthUtil.getLoginUserNum(request);
 
         if (userNum <= 0) {
             request.setAttribute("errorMsg", "로그인 후 클럽을 생성할 수 있습니다.");
@@ -29,16 +31,20 @@ public class ClubCreateAction implements Action {
         }
 
         String name = trim(request.getParameter("name"));
-        String region = trim(request.getParameter("region"));
+        String sido = trim(request.getParameter("sido"));
+        String sigungu = trim(request.getParameter("sigungu"));
+
+        String region = "";
+
+        if (sido.length() > 0 && sigungu.length() > 0) {
+            region = sido + " " + sigungu;
+        } else {
+            region = trim(request.getParameter("region"));
+        }
         String descri = trim(request.getParameter("descri"));
         String maxNumberParam = trim(request.getParameter("max_number"));
-        String photo = trim(request.getParameter("photo"));
 
         int maxNumber = parseInt(maxNumberParam, 20);
-
-        if (photo.length() == 0) {
-            photo = null;
-        }
 
         ClubVO club = new ClubVO();
         club.setUserNum(userNum);
@@ -46,7 +52,7 @@ public class ClubCreateAction implements Action {
         club.setRegion(region);
         club.setDescri(descri);
         club.setMaxNumber(maxNumber);
-        club.setPhoto(photo);
+        club.setPhoto(null);
 
         // clubs.status: 1=모집중, 2=모집마감, 3=해체
         club.setStatus(1);
@@ -62,20 +68,38 @@ public class ClubCreateAction implements Action {
 
         ClubDAO dao = ClubDAO.getInstance();
 
+        Part logoPart = request.getPart("clubLogoFile");
+        String savedLogoPath = null;
+
         try {
+            if (logoPart != null && logoPart.getSize() > 0) {
+                savedLogoPath = saveClubLogo(request, logoPart, userNum);
+                club.setPhoto(savedLogoPath);
+            }
+
             int clubNum = dao.insertClub(club);
 
-            /*
-             * 팀 상세 페이지가 아직 없으면 createForm으로 임시 이동.
-             */
-            return "redirect:/user/team/createForm.do?created=1&clubNum=" + clubNum;
+            return "redirect:/com/team/detail.do?club_num=" + clubNum;
 
             /*
-             * 팀 상세 페이지 구현 후에는 이걸 권장.
-             * return "redirect:/com/team/detail.do?clubNum=" + clubNum;
+             * 팀 상세 페이지가 아직 없으면 임시로 아래 사용 가능.
+             * return "redirect:/user/team/createForm.do?created=1&clubNum=" + clubNum;
              */
+
+        } catch (IllegalArgumentException e) {
+            if (savedLogoPath != null) {
+                deleteClubLogoFile(request, savedLogoPath);
+            }
+
+            request.setAttribute("errorMsg", e.getMessage());
+            request.setAttribute("club", club);
+            return "user/team/createForm.jsp";
 
         } catch (IllegalStateException e) {
+            if (savedLogoPath != null) {
+                deleteClubLogoFile(request, savedLogoPath);
+            }
+
             if ("ALREADY_HAS_CLUB".equals(e.getMessage())) {
                 request.setAttribute("errorMsg", "이미 소속된 팀이 있습니다. 기존 팀에서 탈퇴 후 생성 가능합니다.");
             } else if ("DUPLICATED_CLUB_NAME".equals(e.getMessage())) {
@@ -84,39 +108,16 @@ public class ClubCreateAction implements Action {
                 request.setAttribute("errorMsg", "클럽 생성 중 오류가 발생했습니다.");
             }
 
+            request.setAttribute("club", club);
             return "user/team/createForm.jsp";
-        }
-    }
 
-    private int getLoginUserNum(HttpServletRequest request) {
-        HttpSession session = request.getSession(false);
-
-        if (session == null) {
-            return 0;
-        }
-
-        /*
-         * 로그인 담당자 세션명에 맞춰 둘 중 하나를 사용.
-         */
-        Object value = session.getAttribute("user_num");
-
-        if (value == null) {
-            value = session.getAttribute("userNum");
-        }
-
-        if (value instanceof Integer) {
-            return ((Integer)value).intValue();
-        }
-
-        if (value instanceof String) {
-            try {
-                return Integer.parseInt((String)value);
-            } catch (NumberFormatException e) {
-                return 0;
+        } catch (Exception e) {
+            if (savedLogoPath != null) {
+                deleteClubLogoFile(request, savedLogoPath);
             }
-        }
 
-        return 0;
+            throw e;
+        }
     }
 
     private String validateClub(ClubVO club) {
@@ -174,5 +175,117 @@ public class ClubCreateAction implements Action {
 
     private boolean isBlank(String value) {
         return value == null || value.trim().length() == 0;
+    }
+    
+    private String saveClubLogo(HttpServletRequest request, Part part, int userNum) throws Exception {
+        long maxSize = 5 * 1024 * 1024;
+
+        if (part.getSize() > maxSize) {
+            throw new IllegalArgumentException("클럽 로고는 최대 5MB까지 업로드할 수 있습니다.");
+        }
+
+        String submittedFileName = getSubmittedFileName(part);
+
+        if (submittedFileName == null || submittedFileName.length() == 0) {
+            throw new IllegalArgumentException("업로드 파일명이 올바르지 않습니다.");
+        }
+
+        String lowerName = submittedFileName.toLowerCase();
+        String ext;
+
+        if (lowerName.endsWith(".jpg")) {
+            ext = ".jpg";
+        } else if (lowerName.endsWith(".jpeg")) {
+            ext = ".jpeg";
+        } else if (lowerName.endsWith(".png")) {
+            ext = ".png";
+        } else {
+            throw new IllegalArgumentException("JPG, JPEG, PNG 파일만 업로드할 수 있습니다.");
+        }
+
+        String contentType = part.getContentType();
+
+        if (!"image/jpeg".equals(contentType) && !"image/png".equals(contentType)) {
+            throw new IllegalArgumentException("이미지 파일만 업로드할 수 있습니다.");
+        }
+
+        String uploadDirPath = request.getServletContext().getRealPath("/uploads/club");
+
+        if (uploadDirPath == null) {
+            throw new IllegalArgumentException("업로드 경로를 찾을 수 없습니다.");
+        }
+
+        File uploadDir = new File(uploadDirPath);
+
+        if (!uploadDir.exists()) {
+            uploadDir.mkdirs();
+        }
+
+        String fileName =
+            "club_" +
+            userNum +
+            "_" +
+            System.currentTimeMillis() +
+            "_" +
+            UUID.randomUUID().toString().replace("-", "").substring(0, 8) +
+            ext;
+
+        File saveFile = new File(uploadDir, fileName);
+
+        part.write(saveFile.getAbsolutePath());
+
+        return "/uploads/club/" + fileName;
+    }
+
+    private String getSubmittedFileName(Part part) {
+        String header = part.getHeader("content-disposition");
+
+        if (header == null) {
+            return null;
+        }
+
+        String[] tokens = header.split(";");
+
+        for (String token : tokens) {
+            token = token.trim();
+
+            if (token.startsWith("filename")) {
+                String fileName = token.substring(token.indexOf("=") + 1).trim().replace("\"", "");
+
+                fileName = fileName.replace("\\", "/");
+
+                int slashIndex = fileName.lastIndexOf("/");
+
+                if (slashIndex >= 0) {
+                    fileName = fileName.substring(slashIndex + 1);
+                }
+
+                return fileName;
+            }
+        }
+
+        return null;
+    }
+
+    private void deleteClubLogoFile(HttpServletRequest request, String logoPath) {
+        if (logoPath == null || logoPath.trim().length() == 0) {
+            return;
+        }
+
+        if (!logoPath.startsWith("/uploads/club/")) {
+            return;
+        }
+
+        String realPath = request.getServletContext().getRealPath(logoPath);
+
+        if (realPath == null) {
+            return;
+        }
+
+        File file = new File(realPath);
+
+        if (file.exists() && file.isFile()) {
+            file.delete();
+        }
     }
 }

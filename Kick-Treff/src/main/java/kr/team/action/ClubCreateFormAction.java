@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import kr.controller.Action;
 import kr.team.dao.ClubDAO;
+import kr.util.AuthUtil;
 import kr.util.StringUtil;
 
 public class ClubCreateFormAction implements Action {
@@ -19,8 +20,35 @@ public class ClubCreateFormAction implements Action {
 
         String mode = request.getParameter("mode");
 
+        /*
+         * 클럽명 중복확인 AJAX
+         */
         if ("checkName".equals(mode)) {
             return checkClubName(request);
+        }
+
+        /*
+         * 일반 폼 진입은 로그인 필수
+         */
+        if (!AuthUtil.isLogin(request)) {
+            return AuthUtil.loginRequired(request);
+        }
+
+        int userNum = AuthUtil.getLoginUserNum(request);
+
+        if (userNum <= 0) {
+            return AuthUtil.loginRequired(request);
+        }
+
+        /*
+         * 이미 소속 클럽이 있으면 클럽 생성 차단
+         */
+        ClubDAO dao = ClubDAO.getInstance();
+
+        if (dao.getMyActiveClubNum(userNum) > 0) {
+            request.setAttribute("alertMsg", "이미 소속된 팀이 있습니다. 기존 팀에서 탈퇴 후 생성 가능합니다.");
+            request.setAttribute("redirectUrl", request.getContextPath() + "/user/dashboard.do");
+            return "common/alert.jsp";
         }
 
         return "user/team/createForm.jsp";
