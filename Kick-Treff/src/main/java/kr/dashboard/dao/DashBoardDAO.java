@@ -80,14 +80,27 @@ public class DashBoardDAO {
         try {
             conn = DBUtil.getConnection();
 
-            sql ="""
-            		SELECT u.nickname, u.tier_score, u.point_balance, up.position AS primary_position, c.club_num, c.name AS club_name, c.region, cm.role AS member_role 
-            		FROM USERS u 
-            		LEFT JOIN User_Position up ON up.user_num = u.user_num AND up.is_primary = 1 
-            		LEFT JOIN clubs_member cm ON cm.user_num = u.user_num AND cm.status = 1 
-            		LEFT JOIN clubs c ON c.club_num = cm.clubs_num AND c.status <> 3 
-            		WHERE u.user_num = ? AND u.status = 1
-            				""";
+            sql =   "SELECT u.nickname, " +
+            	    "       u.profile_image, " +
+            	    "       u.tier_score, " +
+            	    "       u.point_balance, " +
+            	    "       up.position AS primary_position, " +
+            	    "       c.club_num, " +
+            	    "       c.name AS club_name, " +
+            	    "       c.region, " +
+            	    "       cm.role AS member_role " +
+            	    "  FROM USERS u " +
+            	    "  LEFT JOIN User_Position up " +
+            	    "    ON up.user_num = u.user_num " +
+            	    "   AND up.is_primary = 1 " +
+            	    "  LEFT JOIN clubs_member cm " +
+            	    "    ON cm.user_num = u.user_num " +
+            	    "   AND cm.status = 1 " +
+            	    "  LEFT JOIN clubs c " +
+            	    "    ON c.club_num = cm.clubs_num " +
+            	    "   AND c.status <> 3 " +
+            	    " WHERE u.user_num = ? " +
+            	    "   AND u.status = 1";
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, userNum);
             rs = pstmt.executeQuery();
@@ -98,6 +111,9 @@ public class DashBoardDAO {
                 if (nickname != null && nickname.trim().length() > 0) {
                     d.setNickname(nickname);
                 }
+                
+                d.setNickname(rs.getString("nickname"));
+                d.setProfileImage(rs.getString("profile_image"));
 
                 int tierScore = rs.getInt("tier_score");
                 d.setTierLabel(tierScoreToLabel(tierScore));
@@ -350,7 +366,7 @@ public class DashBoardDAO {
                     "    JOIN clubs hc ON hc.club_num = m.home_num " +
                     "    LEFT JOIN clubs ac ON ac.club_num = m.away_num " +
                     "   WHERE ma.user_num = ? " +
-                    "     AND ma.status <> 3 " +
+                    "     AND ma.status = 2 " +
                     "     AND m.status = 2 " +
                     "     AND sr.res_date >= TRUNC(SYSDATE) " +
                     "   ORDER BY sr.res_date ASC, sr.res_time ASC " +
