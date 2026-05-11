@@ -3,6 +3,7 @@ package kr.users.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.List;
 
 import kr.users.vo.UsersVO;
 import kr.util.DBUtil;
@@ -158,6 +159,96 @@ public class UsersDAO {
 		}
 		
 		
+		//Id 찾기
+				public UsersVO getId(String name, String email, String phone)
+						                    throws Exception{
+					Connection conn = null;
+					PreparedStatement pstmt = null;
+					ResultSet rs = null;
+					UsersVO user = null;
+					String sql = null;
+					
+					try {
+						//커넥션풀로부터 커넥션 할당
+						conn = DBUtil.getConnection();
+						//SQL문 작성
+						sql = """
+								SELECT * from users 
+								WHERE name=? and email=? and phone=?
+								""";
+						//PreparedStatement 객체 생성
+						pstmt = conn.prepareStatement(sql);
+						//?에 데이터 바인딩
+						pstmt.setString(1, name);
+						pstmt.setString(2, email);
+						pstmt.setString(3, phone);
+						//SQL문 실행
+						rs = pstmt.executeQuery();
+						if(rs.next()) {
+							user = new UsersVO();
+							user.setUser_num(rs.getLong("user_num"));
+							user.setLogin_id(rs.getString("login_id"));
+							user.setRole(rs.getInt("role"));;
+							user.setPasswd(rs.getString("passwd"));
+							user.setStatus(rs.getInt("status"));
+							user.setProfile_image(rs.getString("profile_image"));
+							//회원탈퇴시 필요
+							user.setEmail(rs.getString("email"));
+						}
+					}catch(Exception e) {
+						throw new Exception(e);
+					}finally {
+						DBUtil.executeClose(rs, pstmt, conn);
+					}		
+					return user;
+				}
+		
+
+				//Password 찾기
+						public UsersVO getPasswd(String id,String name, String email, String phone)
+								                    throws Exception{
+							Connection conn = null;
+							PreparedStatement pstmt = null;
+							ResultSet rs = null;
+							UsersVO user = null;
+							String sql = null;
+							
+							try {
+								//커넥션풀로부터 커넥션 할당
+								conn = DBUtil.getConnection();
+								//SQL문 작성
+								sql = """
+										SELECT * from users 
+										WHERE login_id= ? and name=? and email=? and phone=?
+										""";
+								//PreparedStatement 객체 생성
+								pstmt = conn.prepareStatement(sql);
+								//?에 데이터 바인딩
+								pstmt.setString(1, id);
+								pstmt.setString(2, name);
+								pstmt.setString(3, email);
+								pstmt.setString(4, phone);
+								//SQL문 실행
+								rs = pstmt.executeQuery();
+								if(rs.next()) {
+									user = new UsersVO();
+									user.setUser_num(rs.getLong("user_num"));
+									user.setLogin_id(rs.getString("login_id"));
+									user.setRole(rs.getInt("role"));;
+									user.setPasswd(rs.getString("passwd"));
+									user.setStatus(rs.getInt("status"));
+									user.setProfile_image(rs.getString("profile_image"));
+									//회원탈퇴시 필요
+									user.setEmail(rs.getString("email"));
+								}
+							}catch(Exception e) {
+								throw new Exception(e);
+							}finally {
+								DBUtil.executeClose(rs, pstmt, conn);
+							}		
+							return user;
+						}
+		
 		//nickname 중복 체크
 		public boolean checkNick(String nickname)throws Exception
 		{
@@ -255,6 +346,37 @@ public class UsersDAO {
 			{
 				DBUtil.executeClose(null, pstmt, conn);
 			}
+		}
+		
+		//top 10 유저 랭킹 가져오기
+		
+		
+		//비밀번호 갱신 메서드
+		
+		public void updatePasswd(String user_id, String newpass)throws Exception
+		{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			String sql = null;
+			
+			try
+			{
+				conn = DBUtil.getConnection();
+				sql = "update users set passwd=? where login_id = ?";
+				pstmt = conn.prepareStatement(sql);
+				pstmt.setString(1,newpass);
+				pstmt.setString(2, user_id);
+				pstmt.executeUpdate();
+			}
+			catch(Exception e)
+			{
+				throw new Exception(e);
+			}
+			finally
+			{
+				DBUtil.executeClose(null, pstmt, conn);
+			}
+			
 		}
 		
 } 

@@ -165,7 +165,7 @@
           </div>
           <span class="check-label">로그인 상태 유지</span>
         </label>
-        <a class="form-forgot" href="${ctx}/findAccount.do">아이디 · 비밀번호 찾기</a>
+		<a class="form-forgot" href="${ctx}/users/findAccountForm.do">아이디 · 비밀번호 찾기</a>
       </div>
 
       <%-- 제출 --%>

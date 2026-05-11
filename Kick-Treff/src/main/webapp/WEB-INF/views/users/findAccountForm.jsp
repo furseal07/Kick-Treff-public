@@ -37,6 +37,46 @@
 
 <link rel="stylesheet" href="${ctx}/css/base.css">
 <link rel="stylesheet" href="${ctx}/css/pages/find-account.css">
+<script type="text/javascript" src="${pageContext.request.contextPath}/js/jquery-3.7.1.min.js"></script>
+<script type="text/javascript">
+$(function(){
+	$('.findId').submit(function(event){
+		event.preventDefault();
+
+		$.ajax({
+			url: 'findId.do',
+			type: 'post',
+			data: {
+				name: $('#findIdName').val(),
+				email: $('#findIdEmail').val(),
+				phone: $('#findIdPhone').val()
+			},
+			dataType:'json',
+
+			success: function(param){
+				if(param.result == "found"){
+					alert("아이디는 " + param.id + "입니다");
+
+					$('#findPwLoginId').val(param.id);
+					$('#id_field').val(param.id);
+					$('#findPwName').val($('#findIdName').val());
+					$('#findPwEmail').val($('#findIdEmail').val());
+					$('#findPwPhone').val($('#findIdPhone').val());
+
+				}else{
+					alert("입력하신 정보에 해당하는 아이디를 찾지 못했습니다.");
+				}
+			},
+
+			error: function(){
+				alert("네트워크 에러 발생");
+			}
+		});
+	});
+});
+	
+
+</script>
 </head>
 
 <body class="find-body">
@@ -154,7 +194,7 @@
 
     <%-- ID FIND FORM --%>
     <section class="fa-panel ${tab eq 'id' ? 'on' : ''}" id="idPanel">
-      <form class="fa-form" method="post" action="${ctx}/users/findId.do" data-form-type="id">
+      <form class="fa-form findId" method="post" action="${ctx}/users/findId.do" data-form-type="id">
         <div class="fa-panel-head">
           <div class="fa-panel-num">01</div>
           <div>
@@ -218,7 +258,7 @@
 
     <%-- PW FIND FORM --%>
     <section class="fa-panel ${tab eq 'pw' ? 'on' : ''}" id="pwPanel">
-      <form class="fa-form" method="post" action="${ctx}/users/findPasswordCheck.do" data-form-type="pw">
+      <form class="fa-form findPw" method="post" action="${ctx}/users/findPasswordCheck.do" data-form-type="pw">
         <div class="fa-panel-head">
           <div class="fa-panel-num">02</div>
           <div>
@@ -281,7 +321,10 @@
       <c:if test="${resetReady eq true}">
         <form class="fa-form reset" method="post" action="${ctx}/users/resetPassword.do" data-form-type="reset">
           <input type="hidden" name="resetKey" value="<c:out value='${resetKey}'/>">
-          <input type="hidden" name="login_id" value="<c:out value='${verifiedLoginId}'/>">
+          <input type="hidden" name="login_id" id="id_field" value="${verifiedLoginId}">
+           <input type="hidden"
+             name="is_logged"
+             value="0">
 
           <div class="fa-reset-head">
             <div class="fa-reset-title">새 비밀번호 설정</div>
@@ -346,7 +389,7 @@
         <div class="fg-desc">보안을 위해 기존 비밀번호는 확인하거나 복호화할 수 없습니다.</div>
       </div>
     </div>
-
+ 
     <div class="fa-guide-card">
       <div class="fg-num">03</div>
       <div class="fg-body">

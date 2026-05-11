@@ -64,7 +64,7 @@
       <span class="ic">✎</span>
       <span>프로필 수정</span>
     </a>
-    <a class="myp-action" href="${ctx}/user/mypage/passwordForm.do">
+    <a class="myp-action" href="${ctx}/users/mypage/passwordForm.do">
       <span class="ic">🔒</span>
       <span>비밀번호 변경</span>
     </a>
