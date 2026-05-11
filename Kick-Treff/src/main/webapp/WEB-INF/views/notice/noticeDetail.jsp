@@ -38,7 +38,7 @@
 
 <br>
 
-<a href="${pageContext.request.contextPath}/cs/noticeList.do">목록으로</a>
+<a href="${pageContext.request.contextPath}/adm/notice/list.do">목록으로</a>
 
 </body>
 </html>

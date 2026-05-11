@@ -15,7 +15,7 @@ public class NoticeDetailAction implements Action {
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 
-        int noticeNum = parseInt(request.getParameter("noticeNum"), 1);
+        int noticeNum = parseInt(request.getParameter("notice_num"), 1);
 
         Map<String, Object> notice = createNotice(
             noticeNum,
@@ -65,7 +65,7 @@ public class NoticeDetailAction implements Action {
         request.setAttribute("nextNotice", nextNotice);
         request.setAttribute("recentNotices", recentNotices);
 
-        return "common/notice/noticeDetail.jsp";
+        return "notice/noticeDetail.jsp";
     }
 
     private Map<String, Object> createNotice(

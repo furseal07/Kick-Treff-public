@@ -8,6 +8,6 @@ public class AdminNoticeWriteFormAction implements Action {
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-        return "cs/noticeWriteForm.jsp";
+        return "notice/noticeWriteForm.jsp";
     }
 }

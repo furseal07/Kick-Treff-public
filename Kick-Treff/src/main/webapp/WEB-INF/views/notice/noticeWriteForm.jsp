@@ -50,15 +50,7 @@
       </p>
     </div>
 
-    <div class="nw-hero-right">
-      <div class="nw-status-card">
-        <div class="nw-status-icon">📢</div>
-        <div>
-          <div class="nw-status-label">PUBLISH MODE</div>
-          <div class="nw-status-value">즉시 게시</div>
-        </div>
-      </div>
-    </div>
+    
   </section>
 
   <c:if test="${not empty errorMsg}">
@@ -81,7 +73,7 @@
     </div>
   </c:if>
 
-  <form class="nw-form" id="noticeWriteForm" method="post" action="${ctx}/admin/noticeWrite.do">
+  <form class="nw-form" id="noticeWriteForm" method="post" action="${ctx}/adm/notice/noticeWrite.do">
 
     <div class="nw-layout">
 
@@ -89,18 +81,12 @@
       <main class="nw-main">
 
         <section class="nw-panel">
-          <div class="nw-panel-head">
-            <div>
-              <div class="nw-panel-kicker">01 · REQUIRED</div>
-              <h2 class="nw-panel-title">기본 정보</h2>
-            </div>
-            <span class="nw-required-badge">필수 입력</span>
-          </div>
+        
 
           <div class="nw-panel-body">
             <div class="nw-field">
               <label class="nw-label" for="title">
-                제목 <span class="nw-req">*</span>
+                제목 <span class="nw-req"></span>
               </label>
               <input class="nw-input"
                      type="text"
@@ -112,14 +98,14 @@
                      autocomplete="off"
                      required>
               <div class="nw-field-bottom">
-                <span class="nw-help">현재 DB 기준 제목은 최대 50자까지 저장됩니다.</span>
+                <span class="nw-help"></span>
                 <span class="nw-count"><span id="titleCount">0</span>/50</span>
               </div>
             </div>
 
             <div class="nw-field">
               <label class="nw-label" for="content">
-                본문 <span class="nw-req">*</span>
+                본문 <span class="nw-req"></span>
               </label>
               <textarea class="nw-textarea"
                         id="content"
@@ -128,55 +114,14 @@
                         placeholder="공지 내용을 입력하세요. 줄바꿈은 상세 화면에서 그대로 표시됩니다."
                         required><c:out value="${notice.content}" /></textarea>
               <div class="nw-field-bottom">
-                <span class="nw-help">시스템 점검 시간, 적용 일자, 사용자 행동 안내를 포함하면 좋아요.</span>
+                <span class="nw-help"></span>
                 <span class="nw-count"><span id="contentCount">0</span>/4000</span>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="nw-panel">
-          <div class="nw-panel-head slim">
-            <div>
-              <div class="nw-panel-kicker">02 · OPTION</div>
-              <h2 class="nw-panel-title">게시 옵션</h2>
-            </div>
-          </div>
-
-          <div class="nw-panel-body compact">
-            <div class="nw-option-grid">
-              <label class="nw-check disabled">
-                <input type="checkbox" name="pinned" value="1" disabled>
-                <span class="nw-check-box"></span>
-                <span class="nw-check-body">
-                  <strong>중요 공지 상단 고정</strong>
-                  <em>현재 notice 테이블에 pinned 컬럼이 없어 화면 표시용입니다.</em>
-                </span>
-              </label>
-
-              <label class="nw-check checked">
-                <input type="checkbox" name="publishNow" value="1" checked disabled>
-                <span class="nw-check-box"></span>
-                <span class="nw-check-body">
-                  <strong>등록 즉시 게시</strong>
-                  <em>예약 게시 기능 없이 등록 즉시 사용자 목록에 노출됩니다.</em>
-                </span>
-              </label>
-            </div>
-
-            <div class="nw-upload-disabled">
-              <div class="nw-upload-icon">🖼</div>
-              <div class="nw-upload-body">
-                <div class="nw-upload-title">첨부 이미지</div>
-                <div class="nw-upload-desc">
-                  요구사항에는 첨부 이미지가 있으나 현재 notice 테이블에는 이미지 컬럼이 없습니다.
-                  DB 컬럼 또는 별도 파일 테이블 추가 후 활성화하세요.
-                </div>
-              </div>
-              <button type="button" class="nw-mini-btn" disabled>준비중</button>
-            </div>
-          </div>
-        </section>
+       
 
         <section class="nw-preview" id="noticePreview" hidden>
           <div class="nw-preview-head">
@@ -190,8 +135,8 @@
 
         <div class="nw-actions">
           <a class="nw-btn ghost" href="${ctx}/adm/notice/list.do">목록</a>
-          <button type="button" class="nw-btn outline" id="previewBtn">미리보기</button>
-          <button type="reset" class="nw-btn muted">초기화</button>
+         
+         
           <button type="submit" class="nw-btn primary">공지 등록 <span>→</span></button>
         </div>
 
@@ -199,35 +144,7 @@
 
       <%-- RIGHT GUIDE --%>
       <aside class="nw-side">
-        <section class="nw-side-card writer">
-          <div class="nw-side-title">작성 정보</div>
-          <div class="nw-writer">
-            <div class="nw-writer-avatar">A</div>
-            <div>
-              <div class="nw-writer-name">
-                <c:choose>
-                  <c:when test="${not empty sessionScope.loginUser.nickname}">
-                    <c:out value="${sessionScope.loginUser.nickname}" />
-                  </c:when>
-                  <c:otherwise>관리자</c:otherwise>
-                </c:choose>
-              </div>
-              <div class="nw-writer-role">KICK-TREFF ADMIN</div>
-            </div>
-          </div>
-          <div class="nw-side-row">
-            <span>상태</span>
-            <strong>즉시 게시</strong>
-          </div>
-          <div class="nw-side-row">
-            <span>댓글</span>
-            <strong>미사용</strong>
-          </div>
-          <div class="nw-side-row">
-            <span>작성일</span>
-            <strong>자동 기록</strong>
-          </div>
-        </section>
+      
 
         <section class="nw-side-card">
           <div class="nw-side-title">작성 가이드</div>

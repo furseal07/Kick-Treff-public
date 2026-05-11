@@ -1,5 +1,7 @@
 package kr.notice.action;
 
+import java.io.PrintWriter;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
@@ -20,8 +22,16 @@ public class AdminNoticeWriteAction implements Action{
 		
 		NoticeDAO dao = NoticeDAO.getInstance();
 		dao.insertNotice(notice);
-		
-		return "redirect:/cs/noticeList.do";
-	}
+		response.setContentType("text/html;charset=utf-8");
 
-}
+		PrintWriter out = response.getWriter();
+
+		out.println("<script>");
+		out.println("alert('공지사항 작성이 완료되었습니다!');");
+		out.println("location.href='" + request.getContextPath() + "/adm/notice/list.do';");
+		out.println("</script>");
+
+		out.close();
+
+		return null;
+}}

@@ -24,7 +24,7 @@ public class AdminNoticeUpdateAction implements Action{
 		dao.updateNotice(notice);
 		
 		
-		return "redirect:/cs/noticeDetail.do?notice_num="+notice_num;
+		return "redirect:/adm/noticeDetail.do?notice_num="+notice_num;
 	}
 
 }

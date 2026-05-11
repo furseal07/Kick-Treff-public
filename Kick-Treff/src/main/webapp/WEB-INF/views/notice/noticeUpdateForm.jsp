@@ -52,8 +52,7 @@
       <div class="nu-kicker">ADM · CS · NOTICE</div>
       <h1 class="nu-title">UPDATE <span>NOTICE</span></h1>
       <p class="nu-desc">
-        등록된 공식 공지사항의 제목과 본문을 수정합니다. 수정 완료 시 최종 수정일이 자동으로 기록되며,
-        사용자 공지 상세 화면에는 “수정됨” 상태로 노출할 수 있습니다.
+       
       </p>
     </div>
 
@@ -61,8 +60,7 @@
       <div class="nu-status-card">
         <div class="nu-status-icon">✎</div>
         <div>
-          <div class="nu-status-label">EDIT MODE</div>
-          <div class="nu-status-value">수정 중</div>
+      
         </div>
       </div>
     </div>
@@ -98,7 +96,7 @@
     </div>
   </c:if>
 
-  <form class="nu-form" id="noticeUpdateForm" method="post" action="${ctx}/admin/noticeUpdate.do">
+  <form class="nu-form" id="noticeUpdateForm" method="post" action="${ctx}/adm/notice/update.do">
     <input type="hidden" name="notice_num" value="${noticeId}">
 
     <div class="nu-layout">
@@ -109,16 +107,16 @@
         <section class="nu-panel">
           <div class="nu-panel-head">
             <div>
-              <div class="nu-panel-kicker">01 · REQUIRED</div>
+            
               <h2 class="nu-panel-title">공지 내용 수정</h2>
             </div>
-            <span class="nu-required-badge">필수 입력</span>
+          
           </div>
 
           <div class="nu-panel-body">
             <div class="nu-field">
               <label class="nu-label" for="title">
-                제목 <span class="nu-req">*</span>
+                제목 <span class="nu-req"></span>
               </label>
               <input class="nu-input"
                      type="text"
@@ -130,14 +128,14 @@
                      autocomplete="off"
                      required>
               <div class="nu-field-bottom">
-                <span class="nu-help">현재 DB 기준 제목은 최대 50자까지 저장됩니다.</span>
+                <span class="nu-help">제목은 최대 50자까지 저장됩니다.</span>
                 <span class="nu-count"><span id="titleCount">0</span>/50</span>
               </div>
             </div>
 
             <div class="nu-field">
               <label class="nu-label" for="content">
-                본문 <span class="nu-req">*</span>
+                본문 <span class="nu-req"></span>
               </label>
               <textarea class="nu-textarea"
                         id="content"
@@ -146,55 +144,14 @@
                         placeholder="수정할 공지 내용을 입력하세요. 줄바꿈은 상세 화면에서 그대로 표시됩니다."
                         required><c:out value="${notice.content}" /></textarea>
               <div class="nu-field-bottom">
-                <span class="nu-help">정책 변경, 점검 시간, 적용 일자 등 핵심 정보를 누락하지 않았는지 확인하세요.</span>
+                <span class="nu-help"></span>
                 <span class="nu-count"><span id="contentCount">0</span>/4000</span>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="nu-panel">
-          <div class="nu-panel-head slim">
-            <div>
-              <div class="nu-panel-kicker">02 · CURRENT DB LIMIT</div>
-              <h2 class="nu-panel-title">게시 옵션</h2>
-            </div>
-          </div>
-
-          <div class="nu-panel-body compact">
-            <div class="nu-option-grid">
-              <label class="nu-check disabled">
-                <input type="checkbox" name="pinned" value="1" disabled>
-                <span class="nu-check-box"></span>
-                <span class="nu-check-body">
-                  <strong>중요 공지 상단 고정</strong>
-                  <em>현재 notice 테이블에 pinned 컬럼이 없어 수정 저장 대상이 아닙니다.</em>
-                </span>
-              </label>
-
-              <label class="nu-check checked">
-                <input type="checkbox" name="publishNow" value="1" checked disabled>
-                <span class="nu-check-box"></span>
-                <span class="nu-check-body">
-                  <strong>게시 상태 유지</strong>
-                  <em>현재 notice 테이블에는 status 컬럼이 없으므로 저장된 공지는 즉시 조회 대상으로 유지됩니다.</em>
-                </span>
-              </label>
-            </div>
-
-            <div class="nu-upload-disabled">
-              <div class="nu-upload-icon">🖼</div>
-              <div class="nu-upload-body">
-                <div class="nu-upload-title">첨부 이미지 수정</div>
-                <div class="nu-upload-desc">
-                  요구사항에는 첨부 이미지 수정이 포함되지만 현재 notice 테이블에는 이미지 컬럼이 없습니다.
-                  DB 컬럼 또는 별도 파일 테이블 추가 후 활성화하세요.
-                </div>
-              </div>
-              <button type="button" class="nu-mini-btn" disabled>준비중</button>
-            </div>
-          </div>
-        </section>
+     
 
         <section class="nu-preview" id="noticePreview" hidden>
           <div class="nu-preview-head">
@@ -208,9 +165,9 @@
 
         <div class="nu-actions">
           <a class="nu-btn ghost" href="${ctx}/adm/notice/list.do">목록</a>
-          <a class="nu-btn ghost" id="cancelBtn" href="${ctx}/cs/noticeDetail.do?notice_num=${noticeId}">취소</a>
-          <button type="button" class="nu-btn outline" id="previewBtn">미리보기</button>
-          <button type="reset" class="nu-btn muted">원본 복구</button>
+        
+          
+         
           <button type="submit" class="nu-btn primary">수정 저장 <span>→</span></button>
         </div>
 
@@ -218,45 +175,7 @@
 
       <%-- RIGHT GUIDE --%>
       <aside class="nu-side">
-        <section class="nu-side-card writer">
-          <div class="nu-side-title">공지 정보</div>
-          <div class="nu-notice-id-card">
-            <div class="nu-notice-id-label">NOTICE NO.</div>
-            <div class="nu-notice-id-value">
-              <c:choose>
-                <c:when test="${not empty noticeId}">#<c:out value="${noticeId}" /></c:when>
-                <c:otherwise>-</c:otherwise>
-              </c:choose>
-            </div>
-          </div>
-
-          <div class="nu-side-row">
-            <span>작성일</span>
-            <strong>
-              <c:choose>
-                <c:when test="${not empty notice.create_at}">
-                  <fmt:formatDate value="${notice.create_at}" pattern="yyyy.MM.dd" />
-                </c:when>
-                <c:otherwise>기록 없음</c:otherwise>
-              </c:choose>
-            </strong>
-          </div>
-          <div class="nu-side-row">
-            <span>최종 수정일</span>
-            <strong>
-              <c:choose>
-                <c:when test="${not empty notice.updated_at}">
-                  <fmt:formatDate value="${notice.updated_at}" pattern="yyyy.MM.dd" />
-                </c:when>
-                <c:otherwise>수정 전</c:otherwise>
-              </c:choose>
-            </strong>
-          </div>
-          <div class="nu-side-row">
-            <span>수정 후</span>
-            <strong>updated_at 자동 기록</strong>
-          </div>
-        </section>
+       
 
         <section class="nu-side-card">
           <div class="nu-side-title">수정 체크리스트</div>

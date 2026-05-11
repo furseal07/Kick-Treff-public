@@ -126,8 +126,8 @@ public class NoticeDAO {
 		String sql = null;
 		try {
 			conn = DBUtil.getConnection();
-			sql = "INSERT INTO notice (notice_num,title,content,create_at)"
-					+ "VALUES (notice_seq.NEXTVAL,?,?,SYSDATE";
+			sql = "INSERT INTO notice (notice_num,title,content,created_at)"
+					+ "VALUES (notice_seq.NEXTVAL,?,?,SYSDATE)";
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setString(1, notice.getTitle());
 			pstmt.setString(2, notice.getContent());
