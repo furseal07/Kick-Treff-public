@@ -57,7 +57,7 @@
     <a class="login-nl"     href="${ctx}/community/list.do">커뮤니티</a>
   </nav>
 	<div class="login-nav-right">
-  <a class="login-btn-join" href="${ctx}/signupForm.do">회원가입</a>
+  <a class="login-btn-join" href="${ctx}/users/registerUserForm.do">회원가입</a>
 	</div>
 </header>
 
@@ -185,7 +185,7 @@
     <%-- 회원가입 안내 --%>
     <div class="form-register">
       처음 오셨나요? &nbsp;
-      <a href="${ctx}/com/signupForm.do">회원가입하기 →</a>
+      <a href="${ctx}/users/registerUserForm.do"">회원가입하기 →</a>
     </div>
 
     <%-- 하단 링크 --%>
