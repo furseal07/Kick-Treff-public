@@ -20,70 +20,116 @@ public class NoticeDAO {
 	
 	
 	//공지사항 전체 개수 조회
-	public int getNoticeCount() throws Exception{
+	public int getNoticeCount(String searchType, String keyword) throws Exception {
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
 		String sql = null;
+		String sub_sql = "";
+		int cnt = 0;
 		int count = 0;
-		
+
 		try {
 			conn = DBUtil.getConnection();
-			sql = "SELECT COUNT(*) FROM notice";
+
+			if(keyword != null && !"".equals(keyword.trim())) {
+				if("title".equals(searchType)) {
+					sub_sql = " WHERE title LIKE '%' || ? || '%' ";
+				} else if("content".equals(searchType)) {
+					sub_sql = " WHERE content LIKE '%' || ? || '%' ";
+				} else {
+					sub_sql = " WHERE title LIKE '%' || ? || '%' OR content LIKE '%' || ? || '%' ";
+				}
+			}
+
+			sql = "SELECT COUNT(*) FROM notice" + sub_sql;
+
 			pstmt = conn.prepareStatement(sql);
+
+			if(keyword != null && !"".equals(keyword.trim())) {
+				if("both".equals(searchType)) {
+					pstmt.setString(++cnt, keyword);
+					pstmt.setString(++cnt, keyword);
+				} else {
+					pstmt.setString(++cnt, keyword);
+				}
+			}
+
 			rs = pstmt.executeQuery();
-			
+
 			if(rs.next()) {
 				count = rs.getInt(1);
 			}
-			
-		}catch(Exception e) {
-			throw new Exception(e);
-		}finally {
+
+		} finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
-	return count;
+
+		return count;
 	}
 	
 	//공지사항 목록
-	public List<NoticeVO> getNoticeList(int start, int end) throws Exception{
-		List<NoticeVO> list = new ArrayList<>();
-		
+	public List<NoticeVO> getNoticeList(int start, int end,
+			String searchType, String keyword) throws Exception {
+
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		ResultSet rs = null;
-		
+		List<NoticeVO> list = null;
+		String sql = null;
+		String sub_sql = "";
+		int cnt = 0;
+
 		try {
 			conn = DBUtil.getConnection();
-			String sql = "SELECT * FROM ("
-					+ "SELECT a.*,ROWNUM rnum FROM ("
-					+ "SELECT * FROM notice ORDER BY notice_num DESC"
-					+ ") a WHERE ROWNUM <= ?"
-					+ ") WHERE rnum >=?";
+
+			if(keyword != null && !"".equals(keyword.trim())) {
+				if("title".equals(searchType)) {
+					sub_sql = " WHERE title LIKE '%' || ? || '%' ";
+				} else if("content".equals(searchType)) {
+					sub_sql = " WHERE content LIKE '%' || ? || '%' ";
+				} else {
+					sub_sql = " WHERE title LIKE '%' || ? || '%' OR content LIKE '%' || ? || '%' ";
+				}
+			}
+
+			sql = "SELECT * FROM notice "
+			    + sub_sql
+			    + " ORDER BY notice_num DESC "
+			    + " OFFSET ? ROWS FETCH NEXT ? ROWS ONLY";
+
 			pstmt = conn.prepareStatement(sql);
-			pstmt.setInt(1,end);
-			pstmt.setInt(2, start);
-			
+
+			if(keyword != null && !"".equals(keyword.trim())) {
+				if("both".equals(searchType)) {
+					pstmt.setString(++cnt, keyword);
+					pstmt.setString(++cnt, keyword);
+				} else {
+					pstmt.setString(++cnt, keyword);
+				}
+			}
+
+			pstmt.setInt(++cnt, start - 1);
+			pstmt.setInt(++cnt, end - start + 1);
+
 			rs = pstmt.executeQuery();
-			
+			list = new ArrayList<NoticeVO>();
+
 			while(rs.next()) {
 				NoticeVO notice = new NoticeVO();
-				
 				notice.setNotice_num(rs.getInt("notice_num"));
 				notice.setTitle(rs.getString("title"));
 				notice.setContent(rs.getString("content"));
 				notice.setCreated_at(rs.getDate("created_at"));
 				notice.setUpdated_at(rs.getDate("updated_at"));
-				
+
 				list.add(notice);
-				
 			}
-			
-		}catch(Exception e) {
-			throw new Exception(e);
-		}finally {
+
+		} finally {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
+
 		return list;
 	}
 	

@@ -50,7 +50,7 @@
 </div>
 
     <c:choose>
-      <c:when test="${empty notices}">
+      <c:when test="${empty list}">
         <div class="anl-empty">
           <div class="anl-empty-icon">📢</div>
           <div class="anl-empty-msg">등록된 공지사항이 없습니다</div>
@@ -59,7 +59,7 @@
       </c:when>
 
       <c:otherwise>
-        <c:forEach var="n" items="${notices}">
+        <c:forEach var="n" items="${list}">
           <div class="anl-row">
             <div class="anl-col anl-col-num">
              
