@@ -84,4 +84,4 @@ public class ModifyPasswordAction implements Action {
 
 		return "common/result_view.jsp";
 	}
-}
+} 
