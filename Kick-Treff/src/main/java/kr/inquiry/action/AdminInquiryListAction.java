@@ -1,4 +1,4 @@
-package kr.cs.action;
+package kr.inquiry.action;
 
 import java.util.List;
 

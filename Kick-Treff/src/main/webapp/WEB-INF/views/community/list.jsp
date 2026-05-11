@@ -117,28 +117,43 @@
             <option value="comment" ${currentSort eq 'comment' ? 'selected' : ''}>댓글순</option>
           </select>
         </form>
-        <a class="cm-btn-write" href="${ctx}/community/writeForm.do">+ 글쓰기</a>
+        <a class="cm-btn-write" href="${ctx}/com/community/writeForm.do">+ 글쓰기</a>
       </div>
     </div>
 
-    <form class="cm-search" action="${ctx}/community/list.do" method="get">
-      <input type="hidden" name="category" value="${currentCategory}">
-      <input type="hidden" name="sort" value="${currentSort}">
-      <select class="cm-search-select" name="keyfield" aria-label="검색 범위">
-        <option value="title"  ${currentKeyfield eq 'title' ? 'selected' : ''}>제목</option>
-        <option value="writer" ${currentKeyfield eq 'writer' ? 'selected' : ''}>작성자</option>
-        <option value="all"    ${currentKeyfield eq 'all' ? 'selected' : ''}>제목+작성자</option>
-      </select>
-      <div class="cm-search-divider"></div>
-      <input class="cm-search-input" type="text" name="keyword" value="${fn:escapeXml(param.keyword)}" placeholder="제목, 작성자 닉네임으로 검색하세요">
-      <button class="cm-search-btn" type="submit">🔍 검색</button>
-    </form>
+   <form class="cm-search" action="${ctx}/com/community/list.do" method="get">
+  <input type="hidden" name="category" value="${currentCategory}">
+  <input type="hidden" name="sort" value="${currentSort}">
 
+  <select class="cm-search-select" name="keyfield" aria-label="검색 범위">
+    <option value="title"  ${currentKeyfield eq 'title' ? 'selected' : ''}>제목</option>
+    <option value="writer" ${currentKeyfield eq 'writer' ? 'selected' : ''}>작성자</option>
+    <option value="all"    ${currentKeyfield eq 'all' ? 'selected' : ''}>제목+작성자</option>
+  </select>
+
+  <div class="cm-search-divider"></div>
+
+  <input class="cm-search-input" type="text" name="keyword"
+         value="${fn:escapeXml(param.keyword)}"
+         placeholder="제목, 작성자 닉네임으로 검색하세요">
+
+  <button class="cm-search-btn" type="submit">🔍 검색</button>
+</form>
     <div class="cm-tabs" role="tablist" aria-label="게시글 카테고리">
-      <a class="cm-tab ${currentCategory eq 'all' ? 'on' : ''}" href="${ctx}/community/list.do?category=all&sort=${currentSort}">전체</a>
-      <a class="cm-tab ${currentCategory eq 'recruit' ? 'on' : ''}" href="${ctx}/community/list.do?category=recruit&sort=${currentSort}">🙋 팀원 모집</a>
-      <a class="cm-tab ${currentCategory eq 'info' ? 'on' : ''}" href="${ctx}/community/list.do?category=info&sort=${currentSort}">💡 정보</a>
-      <a class="cm-tab ${currentCategory eq 'review' ? 'on' : ''}" href="${ctx}/community/list.do?category=review&sort=${currentSort}">🏆 경기 후기</a>
+     <a class="cm-tab ${currentCategory eq 'all' ? 'on' : ''}"
+   href="${ctx}/com/community/list.do?category=all">전체</a>
+   
+   		<a class="cm-tab ${currentCategory eq '0' ? 'on' : ''}"
+  			 href="${ctx}/com/community/list.do?category=0">자유</a>
+
+		<a class="cm-tab ${currentCategory eq '1' ? 'on' : ''}"
+		   href="${ctx}/com/community/list.do?category=1">🙋 팀원 모집</a>
+		
+		<a class="cm-tab ${currentCategory eq '2' ? 'on' : ''}"
+		   href="${ctx}/com/community/list.do?category=2">💡 정보</a>
+		
+		<a class="cm-tab ${currentCategory eq '3' ? 'on' : ''}"
+		   href="${ctx}/com/community/list.do?category=3">🏆 경기 후기</a>
     </div>
 
     <div class="cm-table-wrap">
@@ -151,7 +166,7 @@
             <th>제목</th>
             <th class="cm-th-author">작성자</th>
             <th class="cm-th-cnt">조회</th>
-            <th class="cm-th-cnt">댓글</th>
+          
             <th class="cm-th-date">날짜</th>
           </tr>
         </thead>
@@ -160,9 +175,27 @@
           <%-- 컨트롤러에서 postList를 넘긴 경우 --%>
           <c:if test="${not empty postList}">
             <c:forEach var="post" items="${postList}" varStatus="st">
-              <tr onclick="location.href='${ctx}/community/detail.do?boardNum=${post.boardNum}'">
-                <td class="cm-td-num"><span class="cm-post-num"><c:out value="${post.boardNum}" /></span></td>
-                <td><span class="cm-cat cm-cat-all"><c:out value="${post.categoryLabel}" default="자유" /></span></td>
+              <tr onclick="location.href='${ctx}/community/detail.do?boardNum=${post.board_num}'">
+                <td class="cm-td-num"><span class="cm-post-num"><c:out value="${post.board_num}" /></span></td>
+                <td>
+			  	  <c:choose>
+			        <c:when test="${post.category == 0}">
+			            <span class="cm-cat cm-cat-free">자유</span>
+			        </c:when>
+			        <c:when test="${post.category == 1}">
+			            <span class="cm-cat cm-cat-recruit">팀원 모집</span>
+			        </c:when>
+			        <c:when test="${post.category == 2}">
+			            <span class="cm-cat cm-cat-info">정보</span>
+			        </c:when>
+			        <c:when test="${post.category == 3}">
+			            <span class="cm-cat cm-cat-review">경기 후기</span>
+			        </c:when>
+			        <c:otherwise>
+			            <span class="cm-cat cm-cat-free">자유</span>
+			        </c:otherwise>
+			    </c:choose>
+				</td>
                 <td>
                   <div class="cm-title-cell">
                     <span class="cm-post-title"><c:out value="${post.title}" /></span>
@@ -171,13 +204,13 @@
                 </td>
                 <td>
                   <div class="cm-author">
-                    <span class="cm-author-av"><c:out value="${fn:substring(post.writerNickname,0,1)}" /></span>
-                    <span class="cm-author-name"><c:out value="${post.writerNickname}" /></span>
+                   
+                    <span class="cm-author-name"><c:out value="${post.nickname}" /></span>
                   </div>
                 </td>
-                <td class="cm-cnt"><c:out value="${post.viewCount}" /></td>
-                <td class="cm-cnt hi"><c:out value="${post.commentCount}" /></td>
-                <td class="cm-date"><fmt:formatDate value="${post.createdAt}" pattern="MM.dd" /></td>
+                <td class="cm-cnt"><c:out value="${post.view_count}" /></td>
+               
+                <td class="cm-date"><fmt:formatDate value="${post.created_at}" pattern="MM.dd" /></td>
               </tr>
             </c:forEach>
           </c:if>
