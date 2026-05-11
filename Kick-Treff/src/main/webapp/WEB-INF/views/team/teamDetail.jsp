@@ -1,0 +1,283 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c"  uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+
+<%--
+  ════════════════════════════════════════════════════════════════
+   TEAM-DETAIL · teamDetail.jsp
+   클럽 정보 상세 페이지
+   URL: /com/team/detail.do?club_num=N
+
+   request attributes:
+     - club     : ClubVO
+     - myClub   : ClubVO|null
+     - loggedIn : boolean
+     - isMyClub : boolean
+     - isLeader : boolean
+     - canJoin  : boolean
+  ════════════════════════════════════════════════════════════════
+--%>
+<c:set var="pageTitle" value="클럽 정보" />
+<c:set var="activeNav" value="team" />
+<c:set var="pageCss"   value="team-detail.css" />
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
+
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
+
+<div class="td-page">
+
+  <%-- 상단 이동 --%>
+  <div class="td-topnav">
+    <a class="td-back" href="${ctx}/com/team/list.do">← 클럽 찾기로 돌아가기</a>
+    <div class="td-route">COM · TEAM · DETAIL</div>
+  </div>
+
+  <%-- 히어로 --%>
+  <section class="td-hero">
+    <div class="td-hero-bg"></div>
+
+    <div class="td-logo-wrap">
+      <div class="td-logo">
+        <c:choose>
+          <c:when test="${not empty club.photo}">
+            <c:choose>
+              <c:when test="${fn:startsWith(club.photo, '/')}">
+                <img src="${ctx}${club.photo}" alt="${club.name} 로고">
+              </c:when>
+              <c:otherwise>
+                <img src="${ctx}/${club.photo}" alt="${club.name} 로고">
+              </c:otherwise>
+            </c:choose>
+          </c:when>
+          <c:otherwise>
+            <span>⚽</span>
+          </c:otherwise>
+        </c:choose>
+      </div>
+      <c:choose>
+        <c:when test="${club.status eq 1}">
+          <div class="td-status open"><span></span>모집중</div>
+        </c:when>
+        <c:when test="${club.status eq 2}">
+          <div class="td-status closed"><span></span>모집마감</div>
+        </c:when>
+        <c:otherwise>
+          <div class="td-status closed"><span></span>비활성</div>
+        </c:otherwise>
+      </c:choose>
+    </div>
+
+    <div class="td-hero-main">
+      <div class="td-eyebrow">CLUB PROFILE</div>
+      <h1 class="td-title"><c:out value="${club.name}" /></h1>
+      <div class="td-meta">
+        <span>📍 <c:out value="${club.region}" /></span>
+        <span>👑 <c:out value="${empty club.leaderNickname ? '클럽장' : club.leaderNickname}" /></span>
+        <span>👥 <c:out value="${club.memberCount}" /> / <c:out value="${club.maxNumber}" />명</span>
+        <span>📅 <fmt:formatDate value="${club.createdAt}" pattern="yyyy.MM.dd" /></span>
+      </div>
+      <p class="td-desc">
+        <c:choose>
+          <c:when test="${not empty club.descri}">
+            <c:out value="${club.descri}" />
+          </c:when>
+          <c:otherwise>
+            등록된 클럽 소개가 없습니다.
+          </c:otherwise>
+        </c:choose>
+      </p>
+    </div>
+
+    <div class="td-hero-actions">
+      <c:choose>
+        <c:when test="${isLeader}">
+          <a class="td-btn primary" href="${ctx}/user/team/manage.do?club_num=${club.clubNum}">클럽 관리</a>
+          <a class="td-btn ghost" href="${ctx}/user/dashboard.do">내 대시보드</a>
+        </c:when>
+        <c:when test="${isMyClub}">
+          <a class="td-btn primary" href="${ctx}/user/dashboard.do">내 클럽 대시보드</a>
+          <a class="td-btn ghost" href="${ctx}/com/team/list.do">다른 클럽 보기</a>
+        </c:when>
+        <c:when test="${canJoin}">
+          <button type="button" class="td-btn primary" onclick="applyClub(${club.clubNum})">가입 신청</button>
+          <a class="td-btn ghost" href="${ctx}/com/team/list.do">목록 보기</a>
+        </c:when>
+        <c:when test="${not loggedIn}">
+          <button type="button" class="td-btn primary" onclick="goLogin()">로그인 후 가입 신청</button>
+          <a class="td-btn ghost" href="${ctx}/com/team/list.do">목록 보기</a>
+        </c:when>
+        <c:otherwise>
+          <a class="td-btn ghost" href="${ctx}/com/team/list.do">목록 보기</a>
+        </c:otherwise>
+      </c:choose>
+    </div>
+  </section>
+
+  <%-- 본문 --%>
+  <div class="td-layout">
+
+    <main class="td-main">
+
+      <%-- 핵심 지표 --%>
+      <section class="td-panel">
+        <div class="td-panel-head">
+          <h2>CLUB SUMMARY</h2>
+          <span>클럽 기본 정보</span>
+        </div>
+
+        <div class="td-summary-grid">
+          <div class="td-summary-card">
+            <div class="td-sval"><c:out value="${club.memberCount}" /></div>
+            <div class="td-slabel">MEMBERS</div>
+          </div>
+          <div class="td-summary-card">
+            <div class="td-sval"><c:out value="${club.maxNumber}" /></div>
+            <div class="td-slabel">MAX</div>
+          </div>
+          <div class="td-summary-card">
+            <div class="td-sval"><c:out value="${club.tierScore}" /></div>
+            <div class="td-slabel">TIER SCORE</div>
+          </div>
+          <div class="td-summary-card">
+            <div class="td-sval"><c:out value="${club.win + club.draw + club.loss}" /></div>
+            <div class="td-slabel">MATCHES</div>
+          </div>
+        </div>
+      </section>
+
+      <%-- 전적 --%>
+      <section class="td-panel">
+        <div class="td-panel-head">
+          <h2>CLUB RECORD</h2>
+          <span>완료 경기 기준</span>
+        </div>
+
+        <div class="td-record-row">
+          <div class="td-record-item win">
+            <div class="num"><c:out value="${club.win}" /></div>
+            <div class="lbl">WIN</div>
+          </div>
+          <div class="td-record-item draw">
+            <div class="num"><c:out value="${club.draw}" /></div>
+            <div class="lbl">DRAW</div>
+          </div>
+          <div class="td-record-item loss">
+            <div class="num"><c:out value="${club.loss}" /></div>
+            <div class="lbl">LOSE</div>
+          </div>
+        </div>
+      </section>
+
+      <%-- 클럽 소개 --%>
+      <section class="td-panel">
+        <div class="td-panel-head">
+          <h2>ABOUT CLUB</h2>
+          <span>소개</span>
+        </div>
+
+        <div class="td-content">
+          <c:choose>
+            <c:when test="${not empty club.descri}">
+              <c:out value="${club.descri}" />
+            </c:when>
+            <c:otherwise>
+              아직 작성된 소개가 없습니다.
+            </c:otherwise>
+          </c:choose>
+        </div>
+      </section>
+
+      <%-- 멤버 --%>
+      <section class="td-panel">
+        <div class="td-panel-head">
+          <h2>MEMBERS</h2>
+          <span>활동 멤버</span>
+        </div>
+
+        <c:choose>
+          <c:when test="${empty club.memberList}">
+            <div class="td-empty">등록된 멤버 정보가 없습니다.</div>
+          </c:when>
+          <c:otherwise>
+            <div class="td-members">
+              <c:forEach var="m" items="${club.memberList}">
+                <div class="td-member">
+                  <div class="td-member-avatar ${m.role eq 2 ? 'leader' : ''}">
+                    <c:choose>
+                      <c:when test="${not empty m.profileImage}">
+                        <c:choose>
+                          <c:when test="${fn:startsWith(m.profileImage, '/')}">
+                            <img src="${ctx}${m.profileImage}" alt="${m.nickname}">
+                          </c:when>
+                          <c:otherwise>
+                            <img src="${ctx}/${m.profileImage}" alt="${m.nickname}">
+                          </c:otherwise>
+                        </c:choose>
+                      </c:when>
+                      <c:otherwise>
+                        <span><c:out value="${fn:substring(m.nickname, 0, 1)}" /></span>
+                      </c:otherwise>
+                    </c:choose>
+                  </div>
+                  <div class="td-member-info">
+                    <div class="name"><c:out value="${m.nickname}" /></div>
+                    <div class="role"><c:out value="${m.role eq 2 ? '클럽장' : '팀원'}" /></div>
+                  </div>
+                </div>
+              </c:forEach>
+            </div>
+          </c:otherwise>
+        </c:choose>
+      </section>
+
+    </main>
+
+    <aside class="td-side">
+
+      <section class="td-side-card">
+        <div class="td-side-title">JOIN GUIDE</div>
+        <p>
+          가입 신청은 무소속 로그인 사용자만 가능합니다. 이미 소속 클럽이 있는 경우 새 클럽에 가입 신청할 수 없습니다.
+        </p>
+      </section>
+
+      <section class="td-side-card">
+        <div class="td-side-title">CLUB INFO</div>
+        <div class="td-info-list">
+          <div><span>상태</span><b><c:out value="${club.status eq 1 ? '모집중' : '모집마감'}" /></b></div>
+          <div><span>지역</span><b><c:out value="${club.region}" /></b></div>
+          <div><span>정원</span><b><c:out value="${club.maxNumber}" />명</b></div>
+          <div><span>개설일</span><b><fmt:formatDate value="${club.createdAt}" pattern="yyyy.MM.dd" /></b></div>
+        </div>
+      </section>
+
+      <section class="td-side-card action-card">
+        <div class="td-side-title">QUICK ACTION</div>
+        <a href="${ctx}/com/match/list.do">매치 찾기</a>
+        <a href="${ctx}/com/team/list.do">클럽 목록</a>
+        <c:if test="${empty myClub and loggedIn}">
+          <a href="${ctx}/user/team/createForm.do">클럽 만들기</a>
+        </c:if>
+      </section>
+
+    </aside>
+
+  </div>
+</div>
+
+<script>
+function goLogin() {
+  alert('로그인 후 이용 가능합니다.');
+  location.href = '${ctx}/users/loginUserForm.do';
+}
+
+function applyClub(clubNum) {
+  if (!confirm('해당 클럽에 가입 신청하시겠습니까?')) {
+    return;
+  }
+  location.href = '${ctx}/user/team/apply.do?club_num=' + clubNum;
+}
+</script>
+
+<%@ include file="/WEB-INF/views/common/footer.jsp" %>

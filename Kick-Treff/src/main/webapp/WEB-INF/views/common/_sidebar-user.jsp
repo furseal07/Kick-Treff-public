@@ -61,7 +61,7 @@
     <c:when test="${userRole eq 'LDR'}">
       <div class="sb-section">
         <div class="sb-group-title">내 클럽 운영</div>
-        <a class="sb-item ${activeSide eq 'club-info'    ? 'on' : ''}" href="${ctx}/team/my">
+        <a class="sb-item ${activeSide eq 'club-info'    ? 'on' : ''}" href="${ctx}/user/team/detail.do">
           <span class="sb-dot"></span>클럽 정보
         </a>
         <a class="sb-item ${activeSide eq 'club-edit'    ? 'on' : ''}" href="${ctx}/team/edit">
@@ -85,9 +85,9 @@
     <c:when test="${hasClub}">
       <div class="sb-section">
         <div class="sb-group-title">내 클럽</div>
-        <a class="sb-item ${activeSide eq 'club-info'  ? 'on' : ''}" href="${ctx}/team/my">
-          <span class="sb-dot"></span>클럽 정보
-        </a>
+        <a class="sb-item ${activeSide eq 'club-info' ? 'on' : ''}" href="${ctx}/user/team/detail.do">
+  			<span class="sb-dot"></span>클럽 정보
+		</a>
         <a class="sb-item ${activeSide eq 'club-leave' ? 'on' : ''}" href="${ctx}/team/leave">
           <span class="sb-dot"></span>클럽 탈퇴
         </a>

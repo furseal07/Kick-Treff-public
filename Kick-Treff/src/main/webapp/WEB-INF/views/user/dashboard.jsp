@@ -96,7 +96,9 @@
           <div class="wb-team-name">
             <c:out value="${dashboard.myClub.clubName}"/>
           </div>
-          <div class="wb-team-sub">팀 정보 보기 →</div>
+          <a href="${ctx}/user/team/detail.do?club_num=${dashboard.myClub.clubNum}">
+ 			 클럽 정보 보기
+		  </a>
         </a>
       </c:when>
       <c:otherwise>
