@@ -7,6 +7,7 @@ import kr.controller.Action;
 import kr.team.dao.ClubDAO;
 import kr.team.vo.ClubVO;
 import kr.util.AuthUtil;
+import kr.team.dao.ClubJoinRequestDAO;
 
 /**
  * 클럽 상세 화면 Action
@@ -39,6 +40,29 @@ public class TeamDetailAction implements Action {
         }
 
         ClubVO myClub = null;
+        
+        if (AuthUtil.isLogin(request)) {
+            int userNum = AuthUtil.getLoginUserNum(request);
+
+            if (userNum > 0) {
+                myClub = dao.getMyClub(userNum);
+            }
+        }
+
+        int joinRequestStatus = 0;
+
+        if (AuthUtil.isLogin(request)) {
+            int userNum = AuthUtil.getLoginUserNum(request);
+
+            if (userNum > 0) {
+                ClubJoinRequestDAO joinDao = ClubJoinRequestDAO.getInstance();
+                joinRequestStatus = joinDao.getJoinRequestStatus(userNum, clubNum);
+            }
+        }
+
+        
+        
+        
         boolean loggedIn = AuthUtil.isLogin(request);
         boolean isMyClub = false;
         boolean canJoin = false;
@@ -69,6 +93,7 @@ public class TeamDetailAction implements Action {
         request.setAttribute("isMyClub", isMyClub);
         request.setAttribute("isLeader", isLeader);
         request.setAttribute("canJoin", canJoin);
+        request.setAttribute("joinRequestStatus", joinRequestStatus);
 
         return "team/teamDetail.jsp";
     }

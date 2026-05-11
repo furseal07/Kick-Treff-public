@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import kr.controller.Action;
 import kr.team.dao.ClubDAO;
+import kr.team.dao.ClubJoinRequestDAO;
 import kr.team.vo.ClubVO;
 import kr.util.AuthUtil;
 
@@ -37,32 +38,32 @@ public class UserTeamDetailAction implements Action {
         }
 
         ClubDAO dao = ClubDAO.getInstance();
+        ClubVO myClub = dao.getMyClub(userNum);
 
         int clubNum = parseInt(request.getParameter("club_num"), 0);
 
-        if (clubNum <= 0) {
-            clubNum = parseInt(request.getParameter("clubNum"), 0);
+        if (clubNum <= 0 && myClub != null) {
+            clubNum = myClub.getClubNum();
         }
 
-        ClubVO myClub = dao.getMyClub(userNum);
-
         if (clubNum <= 0) {
-            if (myClub == null) {
-                request.setAttribute("alertMsg", "소속된 클럽이 없습니다. 클럽 찾기에서 팀을 찾아보세요.");
-                request.setAttribute("redirectUrl", request.getContextPath() + "/user/team/list.do");
-                return "common/alert.jsp";
-            }
-
-            clubNum = myClub.getClubNum();
+            request.setAttribute("alertMsg", "소속된 클럽이 없습니다. 클럽 찾기에서 팀을 찾아보세요.");
+            request.setAttribute("redirectUrl", request.getContextPath() + "/user/team/list.do");
+            return "common/alert.jsp";
         }
 
         ClubVO club = dao.getClub(clubNum);
 
         if (club == null) {
-            request.setAttribute("alertMsg", "존재하지 않거나 해체된 클럽입니다.");
+            request.setAttribute("alertMsg", "존재하지 않는 클럽입니다.");
             request.setAttribute("redirectUrl", request.getContextPath() + "/user/team/list.do");
             return "common/alert.jsp";
         }
+        
+        int joinRequestStatus = 0;
+        
+        ClubJoinRequestDAO joinDao = ClubJoinRequestDAO.getInstance();
+        joinRequestStatus = joinDao.getJoinRequestStatus(userNum, clubNum);
 
         boolean myClubFlag = false;
         boolean captainFlag = false;
@@ -96,6 +97,7 @@ public class UserTeamDetailAction implements Action {
         request.setAttribute("isMyClub", Boolean.valueOf(myClubFlag));
         request.setAttribute("isCaptain", Boolean.valueOf(captainFlag));
         request.setAttribute("canApply", Boolean.valueOf(canApply));
+        request.setAttribute("joinRequestStatus", joinRequestStatus);
 
         return "user/team/detail.jsp";
     }

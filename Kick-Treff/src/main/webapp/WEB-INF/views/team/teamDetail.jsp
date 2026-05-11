@@ -90,28 +90,106 @@
     </div>
 
     <div class="td-hero-actions">
-      <c:choose>
-        <c:when test="${isLeader}">
-          <a class="td-btn primary" href="${ctx}/user/team/manage.do?club_num=${club.clubNum}">클럽 관리</a>
-          <a class="td-btn ghost" href="${ctx}/user/dashboard.do">내 대시보드</a>
-        </c:when>
-        <c:when test="${isMyClub}">
-          <a class="td-btn primary" href="${ctx}/user/dashboard.do">내 클럽 대시보드</a>
-          <a class="td-btn ghost" href="${ctx}/com/team/list.do">다른 클럽 보기</a>
-        </c:when>
-        <c:when test="${canJoin}">
-          <button type="button" class="td-btn primary" onclick="applyClub(${club.clubNum})">가입 신청</button>
-          <a class="td-btn ghost" href="${ctx}/com/team/list.do">목록 보기</a>
-        </c:when>
-        <c:when test="${not loggedIn}">
-          <button type="button" class="td-btn primary" onclick="goLogin()">로그인 후 가입 신청</button>
-          <a class="td-btn ghost" href="${ctx}/com/team/list.do">목록 보기</a>
-        </c:when>
-        <c:otherwise>
-          <a class="td-btn ghost" href="${ctx}/com/team/list.do">목록 보기</a>
-        </c:otherwise>
-      </c:choose>
-    </div>
+	  <div class="td-actions">
+	    <c:choose>
+	      <%-- 내가 클럽장 --%>
+	      <c:when test="${isLeader}">
+	        <a class="td-action primary"
+	           href="${ctx}/user/team/manage.do?club_num=${club.clubNum}">
+	          클럽 관리
+	        </a>
+	
+	        <a class="td-action ghost"
+	           href="${ctx}/user/dashboard.do">
+	          내 대시보드
+	        </a>
+	      </c:when>
+	
+	      <%-- 내 소속팀 --%>
+	      <c:when test="${isMyClub}">
+	        <a class="td-action primary"
+	           href="${ctx}/user/team/detail.do?club_num=${club.clubNum}">
+	          내 팀 보기
+	        </a>
+	
+	        <a class="td-action ghost"
+	           href="${ctx}/com/team/list.do">
+	          다른 클럽 보기
+	        </a>
+	      </c:when>
+	
+	      <%-- 비로그인 --%>
+	      <c:when test="${empty sessionScope.loginUser}">
+	        <button type="button"
+	                class="td-action primary"
+	                onclick="alert('로그인 후 가입 신청할 수 있습니다.'); location.href='${ctx}/users/loginUserForm.do';">
+	          로그인 후 가입 가능
+	        </button>
+	
+	        <a class="td-action ghost"
+	           href="${ctx}/com/team/list.do">
+	          목록으로
+	        </a>
+	      </c:when>
+	
+	      <%-- 이미 다른 팀 소속 --%>
+	      <c:when test="${not empty myClub and myClub.clubNum ne club.clubNum}">
+	        <button type="button"
+	                class="td-action disabled"
+	                disabled>
+	          이미 소속팀이 있습니다
+	        </button>
+	
+	        <a class="td-action ghost"
+	           href="${ctx}/com/team/list.do">
+	          목록으로
+	        </a>
+	      </c:when>
+	
+	      <%-- 모집마감 --%>
+	      <c:when test="${club.status ne 1}">
+	        <button type="button"
+	                class="td-action disabled"
+	                disabled>
+	          모집마감
+	        </button>
+	
+	        <a class="td-action ghost"
+	           href="${ctx}/com/team/list.do">
+	          목록으로
+	        </a>
+	      </c:when>
+	
+	      <%-- 이미 신청중 --%>
+	      <c:when test="${joinRequestStatus eq 1}">
+	        <button type="button"
+	                class="td-action disabled"
+	                disabled>
+	          신청 대기중
+	        </button>
+	
+	        <a class="td-action ghost"
+	           href="${ctx}/com/team/list.do">
+	          목록으로
+	        </a>
+	      </c:when>
+	
+	      <%-- 신청 가능 --%>
+	      <c:otherwise>
+	        <button type="button"
+	                class="td-action primary"
+	                onclick="openJoinRequestModal()">
+	          가입 신청
+	        </button>
+	
+	        <a class="td-action ghost"
+	           href="${ctx}/com/team/list.do">
+	          목록으로
+	        </a>
+	      </c:otherwise>
+	    </c:choose>
+	  </div>
+	</div>
   </section>
 
   <%-- 본문 --%>
@@ -266,18 +344,52 @@
   </div>
 </div>
 
+<div class="join-modal" id="joinRequestModal" style="display:none;">
+  <div class="join-modal-dim" onclick="closeJoinRequestModal()"></div>
+
+  <div class="join-modal-box">
+    <div class="join-modal-head">
+      <div>
+        <div class="join-modal-kicker">CLUB JOIN REQUEST</div>
+        <h3>가입 신청</h3>
+      </div>
+      <button type="button"
+              class="join-modal-close"
+              onclick="closeJoinRequestModal()">×</button>
+    </div>
+
+    <form method="post" action="${ctx}/user/team/apply.do">
+      <input type="hidden" name="club_num" value="${club.clubNum}">
+      <input type="hidden" name="returnUrl" value="${ctx}/com/team/detail.do?club_num=${club.clubNum}">
+
+      <label class="join-label">
+        가입 신청 메시지 <span>선택 · 최대 200자</span>
+      </label>
+
+      <textarea class="join-textarea"
+                name="requestMessage"
+                maxlength="200"
+                placeholder="팀장에게 전달할 간단한 자기소개나 가입 사유를 입력하세요."></textarea>
+
+      <div class="join-actions">
+        <button type="button"
+                class="join-btn ghost"
+                onclick="closeJoinRequestModal()">취소</button>
+
+        <button type="submit"
+                class="join-btn primary">신청하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
-function goLogin() {
-  alert('로그인 후 이용 가능합니다.');
-  location.href = '${ctx}/users/loginUserForm.do';
+function openJoinRequestModal() {
+  document.getElementById('joinRequestModal').style.display = 'block';
 }
 
-function applyClub(clubNum) {
-  if (!confirm('해당 클럽에 가입 신청하시겠습니까?')) {
-    return;
-  }
-  location.href = '${ctx}/user/team/apply.do?club_num=' + clubNum;
+function closeJoinRequestModal() {
+  document.getElementById('joinRequestModal').style.display = 'none';
 }
 </script>
-
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

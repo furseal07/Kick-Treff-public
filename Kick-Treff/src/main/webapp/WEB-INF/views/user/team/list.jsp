@@ -440,9 +440,9 @@
 				  <%-- 무소속 + 모집중 --%>
 				  <c:when test="${club.status eq 1 and empty myClub}">
 				    <button type="button" class="tc-cta pri"
-				            onclick="event.preventDefault();applyClub(${club.club_num})">
-				      가입 신청
-				    </button>
+					        onclick="event.preventDefault();location.href='${ctx}/user/team/detail.do?club_num=${club.club_num}'">
+					  가입 신청
+					</button>
 				  </c:when>
 				
 				  <c:otherwise>

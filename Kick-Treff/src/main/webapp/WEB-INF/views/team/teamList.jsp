@@ -437,10 +437,9 @@
 				
 				  <%-- 무소속 + 모집중 --%>
 				  <c:when test="${club.status eq 1 and empty myClub}">
-				    <button type="button" class="tc-cta pri"
-				            onclick="event.preventDefault();applyClub(${club.club_num})">
-				      가입 신청
-				    </button>
+				    <button type="button" class="tc-cta pri" onclick="event.preventDefault();location.href='${ctx}/com/team/detail.do?club_num=${club.club_num}'">
+					  가입 신청
+					</button>
 				  </c:when>
 				
 				  <c:otherwise>
@@ -545,19 +544,8 @@
 
   /* 가입 신청 */
   window.applyClub = function(clubNum) {
-    <c:choose>
-      <c:when test="${empty sessionScope.loginUser}">
-        if (confirm('로그인이 필요합니다. 로그인 페이지로 이동하시겠습니까?')) {
-          location.href = '${ctx}/users/loginUserForm.do';
-        }
-      </c:when>
-      <c:otherwise>
-        if (confirm('해당 팀에 가입 신청하시겠습니까?')) {
-          location.href = '${ctx}/user/team/apply.do?club_num=' + clubNum;
-        }
-      </c:otherwise>
-    </c:choose>
-  };
+	  location.href = '${ctx}/com/team/detail.do?club_num=' + clubNum;
+	};
 
 })();
 </script>
