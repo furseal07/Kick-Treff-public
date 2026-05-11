@@ -139,7 +139,6 @@
 
   <button class="cm-search-btn" type="submit">🔍 검색</button>
 </form>
-
     <div class="cm-tabs" role="tablist" aria-label="게시글 카테고리">
      <a class="cm-tab ${currentCategory eq 'all' ? 'on' : ''}"
    href="${ctx}/com/community/list.do?category=all">전체</a>

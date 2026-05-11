@@ -4,7 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
 import kr.util.AuthUtil;
-
+ 
 public class CommunityWriteFormAction implements Action{
 
 	@Override

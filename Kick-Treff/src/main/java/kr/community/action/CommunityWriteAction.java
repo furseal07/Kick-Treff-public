@@ -8,8 +8,6 @@ import kr.community.vo.CommunityVO;
 import kr.controller.Action;
 
 public class CommunityWriteAction implements Action{
-	
-
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session = request.getSession();
