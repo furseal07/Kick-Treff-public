@@ -1,4 +1,6 @@
-package kr.cs.action;
+package kr.inquiry.action;
+
+import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -7,26 +9,23 @@ import kr.controller.Action;
 import kr.cs.dao.InquiryDAO;
 import kr.cs.vo.InquiryVO;
 
-public class InquiryWriteAction implements Action{
+public class MyInquiryListAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		
-		HttpSession session = request.getSession();
+/*		HttpSession session = request.getSession();
 		Integer user_num = (Integer)session.getAttribute("user_num");
+		
 		if(user_num == null) {
 			return "redirect:/auth/loginForm.do";
 		}
 		
-		InquiryVO inquiry = new InquiryVO();
-		inquiry.setUser_num(user_num);
-		inquiry.setTitle(request.getParameter("title"));
-		inquiry.setContent(request.getParameter("content"));
+		InquiryDAO dao =InquiryDAO.getInstance();
+		List<InquiryVO> list = dao.getMyInquiry(user_num);
 		
-		InquiryDAO dao = InquiryDAO.getInstance();
-		dao.insertInquiry(inquiry);
+		request.setAttribute("list", list);*/
 		
-		return "redirect:/cs/inquiryList.do";
+		return "cs/myInquiryList.jsp";
 	}
 
 }

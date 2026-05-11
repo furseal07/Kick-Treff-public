@@ -1,4 +1,4 @@
-package kr.cs.action;
+package kr.notice.action;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -6,22 +6,25 @@ import kr.controller.Action;
 import kr.cs.dao.NoticeDAO;
 import kr.cs.vo.NoticeVO;
 
-public class AdminNoticeWriteAction implements Action{
+public class AdminNoticeUpdateAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
+		int notice_num = Integer.parseInt(request.getParameter("notice_num"));
 		String title = request.getParameter("title");
 		String content = request.getParameter("content");
 		
 		NoticeVO notice = new NoticeVO();
+		notice.setNotice_num(notice_num);
 		notice.setTitle(title);
 		notice.setContent(content);
 		
 		NoticeDAO dao = NoticeDAO.getInstance();
-		dao.insertNotice(notice);
+		dao.updateNotice(notice);
 		
-		return "redirect:/cs/noticeList.do";
+		
+		return "redirect:/cs/noticeDetail.do?notice_num="+notice_num;
 	}
 
 }
