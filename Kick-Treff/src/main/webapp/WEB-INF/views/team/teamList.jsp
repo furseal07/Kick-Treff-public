@@ -164,7 +164,7 @@
     <%-- 상단 바 --%>
     <div class="team-top-bar">
       <div class="team-top-left">
-        <h1 class="team-page-title">팀 찾기</h1>
+        <h1 class="team-page-title">클럽 찾기</h1>
         <span class="team-result-cnt">
           총 <span class="n">${totalCount}</span>개의 팀
         </span>
@@ -203,6 +203,64 @@
         <button type="submit" class="team-search-btn">🔍 &nbsp;검색</button>
       </div>
     </form>
+    <%-- 적용된 필터 --%>
+	<div class="team-af-row">
+	  <span class="team-af-lbl">적용된 필터</span>
+	
+	  <c:if test="${not empty pStype}">
+	    <button type="button" class="team-af-tag" onclick="setFilter('sType','')">
+	      <c:choose>
+	        <c:when test="${pStype eq '1'}">⚽ 축구</c:when>
+	        <c:when test="${pStype eq '2'}">🥅 풋살</c:when>
+	      </c:choose>
+	      <span class="team-af-rm">✕</span>
+	    </button>
+	  </c:if>
+	
+	  <c:if test="${not empty pStatus}">
+	    <button type="button" class="team-af-tag" onclick="setFilter('status','')">
+	      <c:choose>
+	        <c:when test="${pStatus eq '1'}">모집중</c:when>
+	        <c:when test="${pStatus eq '2'}">모집마감</c:when>
+	      </c:choose>
+	      <span class="team-af-rm">✕</span>
+	    </button>
+	  </c:if>
+	
+	  <c:if test="${not empty pSido}">
+	    <button type="button" class="team-af-tag" onclick="setFilter('sido','')">
+	      <c:out value="${pSido}" />
+	      <span class="team-af-rm">✕</span>
+	    </button>
+	  </c:if>
+	
+	  <c:if test="${not empty pSigungu}">
+	    <button type="button" class="team-af-tag" onclick="setFilter('sigungu','')">
+	      <c:out value="${pSigungu}" />
+	      <span class="team-af-rm">✕</span>
+	    </button>
+	  </c:if>
+	
+	  <c:if test="${not empty pTier}">
+	    <button type="button" class="team-af-tag" onclick="setFilter('tier','')">
+	      <c:choose>
+	        <c:when test="${pTier eq '1'}">Bronze</c:when>
+	        <c:when test="${pTier eq '2'}">Silver</c:when>
+	        <c:when test="${pTier eq '3'}">Gold</c:when>
+	        <c:when test="${pTier eq '4'}">Platinum</c:when>
+	        <c:when test="${pTier eq '5'}">Diamond</c:when>
+	      </c:choose>
+	      <span class="team-af-rm">✕</span>
+	    </button>
+	  </c:if>
+	
+	  <c:if test="${not empty pKeyword}">
+	    <button type="button" class="team-af-tag" onclick="location.href='${ctx}/com/team/list.do'">
+	      검색어: <c:out value="${pKeyword}" />
+	      <span class="team-af-rm">✕</span>
+	    </button>
+	  </c:if>
+	</div>
 
     <%-- 내 소속팀 배너 (로그인 + 소속팀 있는 경우) --%>
     <c:if test="${not empty sessionScope.loginUser and not empty myClub}">
