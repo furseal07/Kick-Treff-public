@@ -57,9 +57,6 @@
       <span class="bs-nav-wordmark">KICK<span class="lime">-</span>TREFF</span>
     </a>
     <div class="bs-nav-right">
-      <c:choose>
-        <c:when test="${not empty sessionScope.loginUser}">
-          </a>
           <%-- 로그인 시 "내 대시보드" 빠른 진입 (네비 우측에 작은 버튼) --%>
           <a class="bs-btn bs-btn-outline-red bs-btn-xs" href="${ctx}/user/logout.do" onclick="alert('정상적으로 로그아웃 되었습니다.');">로그아웃</a>
 
@@ -72,14 +69,6 @@
             </span>
           </c:if> --%>
             <c:out value="${fn:substring(sessionScope.loginUser.nickname, 0, 1)}"/>
-          </span>
-        </c:when>
-        <c:otherwise>
-          <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/users/loginUserForm.do">로그인</a>
-        
-          <a class="bs-btn bs-btn-primary bs-btn-sm"   href="${ctx}/users/registerUserForm.do">회원가입</a>
-        </c:otherwise>
-      </c:choose>
     </div>
   </header>
 
