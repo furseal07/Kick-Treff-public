@@ -10,7 +10,7 @@ public class InquiryWriteFormAction implements Action{
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		
-		return "/WEB-INF/views/cs/inquiryWriteForm.jsp";
+		return "inquiry/inquiryWriteForm.jsp";
 	}
 
 }

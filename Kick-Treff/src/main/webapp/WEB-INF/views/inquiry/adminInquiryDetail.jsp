@@ -93,9 +93,10 @@
       </div>
 
       <div class="aid-summary-card">
-        <div class="aid-summary-label">User No.</div>
-        <div class="aid-summary-value">#<c:out value="${inquiry.user_num}" /></div>
-        <div class="aid-summary-sub">작성자 회원 번호</div>
+        <div class="aid-summary-label">User Nickname</div>
+      
+         <div class="aid-summary-value"> <c:out value="${inquiry.nickname}" /></div>
+        <div class="aid-summary-sub">작성자 닉네임</div>
       </div>
 
       <div class="aid-summary-card ${hasAnswer ? 'completed' : 'danger'}">

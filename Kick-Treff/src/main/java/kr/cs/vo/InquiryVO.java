@@ -11,10 +11,19 @@ public class InquiryVO {
 	private String answer;
 	private int status;
 	private Date created_at;
-	private Date answered_at;
+	private Date answer_at;
 	
+	private String nickname;
 	
-	
+	public String getNickname() {
+		return nickname;
+	}
+	public void setNickname(String nickname) {
+		this.nickname = nickname;
+	}
+	public Date getAnswer_at() {
+		return answer_at;
+	}
 	public String getTitle() {
 		return title;
 	}
@@ -58,10 +67,10 @@ public class InquiryVO {
 		this.created_at = created_at;
 	}
 	public Date getAnswered_at() {
-		return answered_at;
+		return answer_at;
 	}
-	public void setAnswered_at(Date answered_at) {
-		this.answered_at = answered_at;
+	public void setAnswer_at(Date answered_at) {
+		this.answer_at = answered_at;
 	}
 	
 	

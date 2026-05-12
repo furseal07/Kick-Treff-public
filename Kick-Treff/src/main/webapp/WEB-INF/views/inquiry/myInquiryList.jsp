@@ -100,7 +100,7 @@
           <div class="mi-panel-sub">최신 문의부터 순서대로 표시됩니다</div>
         </div>
 
-        <a class="mi-write-btn" href="${ctx}/cs/inquiryWriteForm.do">
+        <a class="mi-write-btn" href="${ctx}/com/inquiry/inquiryWriteForm.do">
           <span>＋</span> 문의하기
         </a>
       </div>

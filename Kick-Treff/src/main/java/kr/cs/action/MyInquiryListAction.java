@@ -13,19 +13,23 @@ public class MyInquiryListAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-/*		HttpSession session = request.getSession();
-		Integer user_num = (Integer)session.getAttribute("user_num");
-		
-		if(user_num == null) {
-			return "redirect:/auth/loginForm.do";
+		HttpSession session = request.getSession();
+
+		Object obj = session.getAttribute("user_num");
+
+		if(obj == null) {
+		    return "redirect:/users/loginUserForm.do";
 		}
+
+		int user_num = ((Number)obj).intValue();
+
+		InquiryDAO dao = InquiryDAO.getInstance();
 		
-		InquiryDAO dao =InquiryDAO.getInstance();
 		List<InquiryVO> list = dao.getMyInquiry(user_num);
-		
-		request.setAttribute("list", list);*/
-		
-		return "cs/myInquiryList.jsp";
+
+		request.setAttribute("list", list);
+
+		return "inquiry/myInquiryList.jsp";
 	}
 
 }

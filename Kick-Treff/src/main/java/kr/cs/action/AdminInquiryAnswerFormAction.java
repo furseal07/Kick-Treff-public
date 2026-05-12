@@ -17,7 +17,7 @@ public class AdminInquiryAnswerFormAction implements Action{
 
 	        request.setAttribute("inquiry", inquiry);
 
-	        return "/WEB-INF/views/cs/adminInquiryAnswerForm.jsp";
+	        return "/inquiry/adminInquiryAnswerForm.jsp";
 	    }
 	}
 

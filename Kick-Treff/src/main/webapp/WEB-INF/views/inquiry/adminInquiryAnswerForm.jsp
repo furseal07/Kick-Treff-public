@@ -22,7 +22,7 @@
      inquiry.title
      inquiry.content
      inquiry.answer
-     inquiry.status       : 1=답변대기, 2=답변완료, 3=삭제/숨김
+     inquiry.status       : 1=답변대기, 2=답변완료,
      inquiry.created_at
      inquiry.answered_at
   ════════════════════════════════════════════════════════════════
@@ -51,10 +51,8 @@
   </div>
 
   <div class="aia-header-actions">
-    <a class="aia-btn-ghost" href="${ctx}/admin/inquiryList.do">목록으로</a>
-    <c:if test="${not empty inquiry}">
-      <a class="aia-btn-ghost" href="${ctx}/admin/inquiryDetail.do?inquiry_num=${inquiry.inquiry_num}">상세보기</a>
-    </c:if>
+    <a class="aia-btn-ghost" href="${ctx}/adm/inquiryList.do">목록으로</a>
+    
   </div>
 </section>
 
@@ -114,7 +112,7 @@
           <div class="aia-panel-head">
             <div>
               <div class="aia-panel-title">Inquiry Content</div>
-              <div class="aia-panel-desc">사용자가 접수한 문의 원문입니다.</div>
+              <div class="aia-panel-desc"></div>
             </div>
             <span class="aia-status ${isCompleted ? 'completed' : isDeleted ? 'deleted' : 'pending'}">
               <c:choose>
@@ -190,7 +188,7 @@
             </div>
           </c:if>
 
-          <form class="aia-form" id="inquiryAnswerForm" method="post" action="${ctx}/admin/inquiryAnswer.do">
+          <form class="aia-form" id="inquiryAnswerForm" method="post" action="${ctx}/adm/inquiry/answer.do">
             <input type="hidden" name="inquiry_num" value="${inquiry.inquiry_num}" />
 
             <div class="aia-form-field">
@@ -202,24 +200,14 @@
                         required
                         placeholder="문의에 대한 답변을 입력하세요."><c:out value="${inquiry.answer}" /></textarea>
               <div class="aia-field-bottom">
-                <div class="aia-hint">기술 용어보다 사용자가 이해하기 쉬운 표현으로 작성하세요.</div>
+                <div class="aia-hint"></div>
                 <div class="aia-count"><span id="answerCount">0</span> / 3000</div>
               </div>
             </div>
 
-            <div class="aia-preview-box">
-              <div class="aia-preview-head">
-                <span>Preview</span>
-                <button type="button" class="aia-mini-btn" id="togglePreviewBtn">미리보기 갱신</button>
-              </div>
-              <div class="aia-preview-content" id="answerPreview">
-                답변 내용을 입력하면 이곳에 미리보기로 표시됩니다.
-              </div>
-            </div>
-
+           
             <div class="aia-form-actions">
-              <a class="aia-btn-ghost" href="${ctx}/admin/inquiryDetail.do?inquiry_num=${inquiry.inquiry_num}">취소</a>
-              <button type="button" class="aia-btn-subtle" id="resetAnswerBtn">초기화</button>
+            
               <button type="submit" class="aia-btn-primary">
                 <c:choose>
                   <c:when test="${hasAnswer}">답변 수정 완료</c:when>

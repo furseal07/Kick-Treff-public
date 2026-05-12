@@ -45,15 +45,13 @@
     <h1 class="pg-title">INQUIRY <span class="invert">MANAGEMENT</span></h1>
     <p class="pg-desc">
       사용자가 작성한 1:1 문의를 확인하고 답변 상태를 관리합니다.
-      답변 대기 문의를 우선적으로 처리하세요.
+      답변 대기 문의를 우선적으로 처리하세요. 
     </p>
   </div>
 
   <div class="ail-header-actions">
-    <a class="ail-btn-ghost" href="${ctx}/admin/dashboard.do">관리자 홈</a>
-    <a class="ail-btn-primary" href="${ctx}/admin/inquiryList.do?status=1">
-      <span class="plus">!</span> 미답변 보기
-    </a>
+    
+  
   </div>
 </section>
 
@@ -183,14 +181,14 @@
               <div class="ail-user">
                 <div class="ail-user-avatar">#</div>
                 <div>
-                  <div class="ail-user-name">회원 <c:out value="${inquiry.user_num}" /></div>
-                  <div class="ail-user-sub">USER_NUM</div>
+                  <div class="ail-user-name"> <c:out value="${inquiry.nickname}" /></div>
+                  
                 </div>
               </div>
             </div>
 
             <div class="ail-col ail-col-title" role="cell">
-              <a class="ail-title-link" href="${ctx}/admin/inquiryDetail.do?inquiry_num=${inquiry.inquiry_num}">
+              <a class="ail-title-link" href="${ctx}/adm/inquiryDetail.do?inquiry_num=${inquiry.inquiry_num}">
                 <c:out value="${inquiry.title}" />
               </a>
               <c:if test="${not isCompleted and not isDeleted}">
@@ -228,16 +226,16 @@
             </div>
 
             <div class="ail-col ail-col-action" role="cell">
-              <a class="ail-action-btn view" href="${ctx}/admin/inquiryDetail.do?inquiry_num=${inquiry.inquiry_num}">상세</a>
+            
               <c:choose>
                 <c:when test="${isDeleted}">
                   <span class="ail-action-btn disabled">답변불가</span>
                 </c:when>
                 <c:when test="${isCompleted}">
-                  <a class="ail-action-btn edit" href="${ctx}/admin/inquiryAnswerForm.do?inquiry_num=${inquiry.inquiry_num}">수정</a>
+                  <a class="ail-action-btn edit" href="${ctx}/adm/inquiryAnswerForm.do?inquiry_num=${inquiry.inquiry_num}">수정</a>
                 </c:when>
                 <c:otherwise>
-                  <a class="ail-action-btn answer" href="${ctx}/admin/inquiryAnswerForm.do?inquiry_num=${inquiry.inquiry_num}">답변</a>
+                  <a class="ail-action-btn answer" href="${ctx}/adm/inquiry/answerForm.do?inquiry_num=${inquiry.inquiry_num}">답변</a>
                 </c:otherwise>
               </c:choose>
             </div>

@@ -12,12 +12,14 @@ public class AdminInquiryListAction implements Action{
 
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-	/*	 InquiryDAO dao = InquiryDAO.getInstance();
+		 InquiryDAO dao = InquiryDAO.getInstance();
 	        List<InquiryVO> list = dao.getAdminInquiryList();
-
-	        request.setAttribute("list", list); */
-
-	        return "cs/adminInquiryList.jsp";
+	        int pendingCount = dao.getPendingCount();
+	        int completedCount = dao.getCompletedCount();
+	        request.setAttribute("list", list); 
+			request.setAttribute("pendingCount", pendingCount);
+			request.setAttribute("completedCount", completedCount);
+	        return "inquiry/adminInquiryList.jsp";
 	}
 
 }

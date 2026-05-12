@@ -73,7 +73,7 @@ public class InquiryDAO {
 					inquiry.setAnswer(rs.getString("answer"));
 					inquiry.setStatus(rs.getInt("status"));
 					inquiry.setCreated_at(rs.getDate("created_at"));
-					inquiry.setAnswered_at(rs.getDate("answerd_at"));
+					inquiry.setAnswer_at(rs.getDate("answer_at"));
 					
 					list.add(inquiry);
 				}
@@ -96,7 +96,11 @@ public class InquiryDAO {
 			try {
 				
 				conn = DBUtil.getConnection();
-				sql = "SELECT * FROM inquiry WHERE inquiry_num = ?";
+				   sql = "SELECT i.*,u.nickname FROM inquiry i JOIN users u ON i.user_num = u.user_num "
+				   		+ " WHERE inquiry_num=? ";
+				            
+		            
+				pstmt = conn.prepareStatement(sql);
 				pstmt.setInt(1, inquiry_num);
 				
 				rs = pstmt.executeQuery();
@@ -111,8 +115,8 @@ public class InquiryDAO {
 					inquiry.setAnswer(rs.getString("answer"));
 					inquiry.setStatus(rs.getInt("status"));
 					inquiry.setCreated_at(rs.getDate("created_at"));
-					inquiry.setAnswered_at(rs.getDate("answered_at"));
-					
+					inquiry.setAnswer_at(rs.getDate("answer_at"));
+					inquiry.setNickname(rs.getString("nickname"));
 				}
 				
 			}catch(Exception e) {
@@ -159,7 +163,7 @@ public class InquiryDAO {
 		    try {
 		        conn = DBUtil.getConnection();
 
-		        sql = "SELECT * FROM inquiry "
+		        sql = "SELECT i.*,u.nickname FROM inquiry i JOIN users u ON i.user_num = u.user_num "
 		            
 		            + "ORDER BY inquiry_num DESC";
 
@@ -176,7 +180,8 @@ public class InquiryDAO {
 		            inquiry.setAnswer(rs.getString("answer"));
 		            inquiry.setStatus(rs.getInt("status"));
 		            inquiry.setCreated_at(rs.getDate("created_at"));
-		            inquiry.setAnswered_at(rs.getDate("answered_at"));
+		            inquiry.setAnswer_at(rs.getDate("answer_at"));
+		            inquiry.setNickname(rs.getString("nickname"));
 
 		            list.add(inquiry);
 		        }
@@ -200,7 +205,7 @@ public class InquiryDAO {
 		        conn = DBUtil.getConnection();
 
 		        sql = "UPDATE inquiry "
-		            + "SET answer = ?, status = '2', answered_at = SYSDATE "
+		            + "SET answer = ?, status = '2', answer_at = SYSDATE "
 		            + "WHERE inquiry_num = ?";
 
 		        pstmt = conn.prepareStatement(sql);
@@ -216,4 +221,52 @@ public class InquiryDAO {
 		    }
 		}
 		
+		//미답변 문의수 구하기
+		public int getPendingCount() throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			String sql = null;
+			
+			int count = 0;
+			
+			try {
+				conn = DBUtil.getConnection();
+				sql = "SELECT COUNT(*) FROM inquiry WHERE status=1";
+				pstmt = conn.prepareStatement(sql);
+				rs = pstmt.executeQuery();
+				
+				if(rs.next()) {
+					count = rs.getInt(1);
+				}
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}
+			return count;
+		}
+		//답변 완료 문의수 구하기
+		public int getCompletedCount() throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			String sql = null;
+			ResultSet rs = null;
+			
+			int count = 0;
+			try {
+				conn = DBUtil.getConnection();
+				sql = "SELECT COUNT(*) FROM inquiry WHERE status=2";
+				pstmt = conn.prepareStatement(sql);
+				rs = pstmt.executeQuery();
+				if(rs.next()) {
+					count = rs.getInt(1);
+				}
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}
+			return count;
+		}
 }
