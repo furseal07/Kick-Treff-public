@@ -52,10 +52,17 @@
   <%-- 마이페이지 --%>
   <div class="sb-section">
     <div class="sb-group-title">마이페이지</div>
+
     <a class="sb-item ${activeSide eq 'mypage' ? 'on' : ''}"
        href="${ctx}/user/mypage.do">
       <span class="sb-dot"></span>마이페이지
     </a>
+
+    <a class="sb-item ${activeSide eq 'club-my-apps' ? 'on' : ''}"
+       href="${ctx}/user/team/applications.do">
+      <span class="sb-dot"></span>내 가입 신청
+    </a>
+
 <%--     <a class="sb-item ${activeSide eq 'mypage-stats' ? 'on' : ''}"
        href="${ctx}/user/mypage/stats.do">
       <span class="sb-dot"></span>개인 스탯
@@ -109,9 +116,6 @@
         </a>
         <a class="sb-item ${activeSide eq 'club-create'  ? 'on' : ''}" href="${pageContext.request.contextPath}/user/team/createForm.do">
           <span class="sb-dot"></span>클럽 생성
-        </a>
-        <a class="sb-item ${activeSide eq 'club-my-apps' ? 'on' : ''}" href="${ctx}/team/my-applications">
-          <span class="sb-dot"></span>내 가입 신청 조회
         </a>
       </div>
       <div class="sb-divider"></div>
