@@ -81,12 +81,14 @@
         <a class="sb-item ${activeSide eq 'club-edit'    ? 'on' : ''}" href="${ctx}/team/edit">
           <span class="sb-dot"></span>클럽 정보 수정
         </a>
-        <a class="sb-item ${activeSide eq 'club-joins'   ? 'on' : ''}" href="${ctx}/team/joins">
-          <span class="sb-dot"></span>가입 신청 관리
-          <c:if test="${not empty pendingJoinCount and pendingJoinCount > 0}">
-            <span class="sb-badge">${pendingJoinCount}</span>
-          </c:if>
-        </a>
+        <a class="sb-item ${activeSide eq 'club-apps-manage' ? 'on' : ''}"
+		   href="${ctx}/user/team/applications/manage.do">
+		  <span class="sb-dot"></span>가입 신청 관리
+		
+		  <c:if test="${not empty pendingJoinCount and pendingJoinCount > 0}">
+		    <span class="sb-badge">${pendingJoinCount}</span>
+		  </c:if>
+		</a>
         <a class="sb-item ${activeSide eq 'club-members' ? 'on' : ''}" href="${ctx}/team/members">
           <span class="sb-dot"></span>클럽 선수 관리
         </a>
