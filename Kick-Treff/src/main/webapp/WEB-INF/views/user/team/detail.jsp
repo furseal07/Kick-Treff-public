@@ -8,6 +8,7 @@
 <c:set var="hasSidebar" value="true" />
 <c:set var="activeSide" value="team-info" />
 <c:set var="pageCss"    value="user-team-detail.css" />
+
 <c:set var="ctx"        value="${pageContext.request.contextPath}" />
 
 <%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
@@ -80,8 +81,6 @@
       </p>
 
       <div class="utd-actions">
-        <a class="utd-btn ghost" href="${ctx}/user/team/list.do">클럽 찾기</a>
-
 		  <c:choose>
 		    <%-- 내가 팀장 --%>
 		    <c:when test="${isCaptain}">
@@ -89,6 +88,7 @@
 		         href="${ctx}/user/team/manage.do?club_num=${club.clubNum}">
 		        클럽 관리
 		      </a>
+		      <a class="utd-btn ghost" href="${ctx}/user/team/updateForm.do">클럽 정보 수정</a>
 		    </c:when>
 		
 		    <%-- 내 소속팀 --%>
@@ -101,6 +101,7 @@
 		
 		    <%-- 이미 다른 팀 소속 --%>
 		    <c:when test="${not empty myClub}">
+		      <a class="utd-btn ghost" href="${ctx}/user/team/list.do">클럽 찾기</a>	
 		      <button type="button" class="utd-btn disabled" disabled>
 		        이미 소속팀이 있습니다
 		      </button>
@@ -108,6 +109,7 @@
 		
 		    <%-- 모집마감 --%>
 		    <c:when test="${club.status ne 1}">
+		      <a class="utd-btn ghost" href="${ctx}/user/team/list.do">클럽 찾기</a>
 		      <button type="button" class="utd-btn disabled" disabled>
 		        모집마감
 		      </button>
@@ -115,6 +117,7 @@
 		
 		    <%-- 이미 신청중 --%>
 		    <c:when test="${joinRequestStatus eq 1}">
+		      <a class="utd-btn ghost" href="${ctx}/user/team/list.do">클럽 찾기</a>
 		      <button type="button" class="utd-btn disabled" disabled>
 		        신청 대기중
 		      </button>
@@ -122,6 +125,7 @@
 		
 		    <%-- 신청 가능 --%>
 		    <c:otherwise>
+		      <a class="utd-btn ghost" href="${ctx}/user/team/list.do">클럽 찾기</a>
 		      <button type="button"
 		              class="utd-btn primary"
 		              onclick="openJoinRequestModal()">

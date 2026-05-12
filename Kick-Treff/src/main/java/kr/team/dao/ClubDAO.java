@@ -880,6 +880,48 @@ public class ClubDAO {
     	return clubMember;
     }
     
+    // 팀 정보 수정
+    public void updateClub(ClubVO club) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+ 
+        try {
+            conn = DBUtil.getConnection();
+ 
+            String sql =
+                "UPDATE clubs " +
+                "   SET region      = ?, " +
+                "       descri      = ?, " +
+                "       max_number  = ?, " +
+                "       photo       = ?, " +
+                "       status      = ?, " +
+                "       updated_at  = SYSDATE " +
+                " WHERE club_num    = ? " +
+                "   AND user_num    = ? " +
+                "   AND status     <> 3";  // 해체된 클럽은 수정 불가
+ 
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, club.getRegion());
+            pstmt.setString(2, club.getDescri());
+            pstmt.setInt   (3, club.getMaxNumber());
+            pstmt.setString(4, club.getPhoto());       // null 허용 (로고 삭제)
+            pstmt.setInt   (5, club.getStatus());
+            pstmt.setInt   (6, club.getClubNum());
+            pstmt.setInt   (7, club.getUserNum());
+ 
+            int updateCount = pstmt.executeUpdate();
+ 
+            if (updateCount == 0) {
+                // 팀장 불일치이거나 이미 해체된 클럽
+                throw new IllegalStateException("NOT_AUTHORIZED");
+            }
+ 
+        } finally {
+            DBUtil.executeClose(null, pstmt, conn);
+        }
+    }
+   
+    
     public int getMyClubRole(int userNum) throws Exception {
         Connection conn = null;
         PreparedStatement pstmt = null;

@@ -78,7 +78,7 @@
         <a class="sb-item ${activeSide eq 'club-info'    ? 'on' : ''}" href="${ctx}/user/team/detail.do">
           <span class="sb-dot"></span>클럽 정보
         </a>
-        <a class="sb-item ${activeSide eq 'club-edit'    ? 'on' : ''}" href="${ctx}/team/edit">
+        <a class="sb-item ${activeSide eq 'club-edit'    ? 'on' : ''}" href="${ctx}/user/team/updateForm.do">
           <span class="sb-dot"></span>클럽 정보 수정
         </a>
         <a class="sb-item ${activeSide eq 'club-apps-manage' ? 'on' : ''}"
@@ -153,8 +153,8 @@
     </a>
   </div>
   <div class="sb-divider"></div>
-
-  <%-- 포인트 샵 --%>
+<%-- 
+  포인트 샵
   <div class="sb-section">
     <div class="sb-group-title">포인트 샵</div>
     <a class="sb-item ${activeSide eq 'shop'         ? 'on' : ''}" href="${ctx}/shop">
@@ -168,7 +168,7 @@
     </a>
   </div>
   <div class="sb-divider"></div>
-
+--%>
   <%-- 고객센터 --%>
   <div class="sb-section">
     <div class="sb-group-title">고객센터</div>
