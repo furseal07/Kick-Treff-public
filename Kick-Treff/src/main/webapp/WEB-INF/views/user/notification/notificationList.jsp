@@ -204,66 +204,67 @@
 
           <c:otherwise>
             <div class="nt-list">
-              <c:forEach var="n" items="${notifications}">
-                <a class="nt-item ${n.unread ? 'unread' : 'read'}"
-                   href="${ctx}/user/notification/read.do?notificationNum=${n.notificationNum}">
+           <c:forEach var="n" items="${notifications}">
+  <a class="nt-item ${n.is_read == 0 ? 'unread' : 'read'}"
+     href="${ctx}/user/notification/read.do?notification_num=${n.notification_num}">
 
-                  <div class="nt-item-icon">
-                    <c:choose>
-                      <c:when test="${n.notificationType eq 1}">👥</c:when>
-                      <c:when test="${n.notificationType eq 2}">⚽</c:when>
-                      <c:when test="${n.notificationType eq 3}">📢</c:when>
-                      <c:when test="${n.notificationType eq 4}">🪙</c:when>
-                      <c:otherwise>🔔</c:otherwise>
-                    </c:choose>
-                  </div>
+    <!-- 아이콘 -->
+    <div class="nt-item-icon">
+      <c:choose>
+        <c:when test="${n.notification_type eq 1}">👥</c:when>
+        <c:when test="${n.notification_type eq 2}">⚽</c:when>
+        <c:when test="${n.notification_type eq 3}">📢</c:when>
+        <c:when test="${n.notification_type eq 4}">🪙</c:when>
+        <c:otherwise>🔔</c:otherwise>
+      </c:choose>
+    </div>
 
-                  <div class="nt-item-body">
-                    <div class="nt-item-top">
-                      <div class="nt-item-title">
-                        <c:if test="${n.unread}">
-                          <span class="nt-new-dot"></span>
-                        </c:if>
-                        <c:out value="${n.title}" />
-                      </div>
+    <div class="nt-item-body">
 
-                      <div class="nt-item-time">
-                        <c:choose>
-                          <c:when test="${not empty n.timeLabel}">
-                            <c:out value="${n.timeLabel}" />
-                          </c:when>
-                          <c:otherwise>
-                            <fmt:formatDate value="${n.createdAt}" pattern="MM/dd HH:mm" />
-                          </c:otherwise>
-                        </c:choose>
-                      </div>
-                    </div>
+      <div class="nt-item-top">
+        <div class="nt-item-title">
+          <c:if test="${n.is_read == 0}">
+            <span class="nt-new-dot"></span>
+          </c:if>
 
-                    <div class="nt-item-content">
-                      <c:out value="${n.content}" />
-                    </div>
+          <c:out value="${n.title}" />
+        </div>
 
-                    <div class="nt-item-meta">
-                      <span class="nt-badge ${n.unread ? 'lime' : ''}">
-                        <c:choose>
-                          <c:when test="${n.unread}">UNREAD</c:when>
-                          <c:otherwise>READ</c:otherwise>
-                        </c:choose>
-                      </span>
+        <div class="nt-item-time">
+          <fmt:formatDate value="${n.created_at}" pattern="MM/dd HH:mm" />
+        </div>
+      </div>
 
-                      <span class="nt-badge">
-                        <c:choose>
-                          <c:when test="${n.notificationType eq 1}">CLUB</c:when>
-                          <c:when test="${n.notificationType eq 2}">MATCH</c:when>
-                          <c:when test="${n.notificationType eq 3}">NOTICE</c:when>
-                          <c:when test="${n.notificationType eq 4}">POINT</c:when>
-                          <c:otherwise>SYSTEM</c:otherwise>
-                        </c:choose>
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              </c:forEach>
+      <div class="nt-item-content">
+        <c:out value="${n.content}" />
+      </div>
+
+      <div class="nt-item-meta">
+
+        <!-- read 상태 -->
+        <span class="nt-badge ${n.is_read == 0 ? 'lime' : ''}">
+          <c:choose>
+            <c:when test="${n.is_read == 0}">UNREAD</c:when>
+            <c:otherwise>READ</c:otherwise>
+          </c:choose>
+        </span>
+
+        <!-- type -->
+        <span class="nt-badge">
+          <c:choose>
+            <c:when test="${n.notification_type eq 1}">CLUB</c:when>
+            <c:when test="${n.notification_type eq 2}">MATCH</c:when>
+            <c:when test="${n.notification_type eq 3}">NOTICE</c:when>
+            <c:when test="${n.notification_type eq 4}">POINT</c:when>
+            <c:otherwise>SYSTEM</c:otherwise>
+          </c:choose>
+        </span>
+
+      </div>
+
+    </div>
+  </a>
+</c:forEach>
             </div>
           </c:otherwise>
         </c:choose>

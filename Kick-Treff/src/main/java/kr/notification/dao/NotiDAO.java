@@ -1,0 +1,145 @@
+package kr.notification.dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+import kr.notification.vo.NotiVO;
+import kr.util.DBUtil;
+
+public class NotiDAO {
+	
+	
+	//Singleton 패턴
+	private static NotiDAO instance = new NotiDAO();
+	
+	public static NotiDAO getInstance()
+	{
+		return instance;
+	}
+	
+	public NotiDAO() {};
+	
+	
+	//해당 유저에게 해당하는 전체 알림 가져오기
+	
+	public int getAllNoti(long user_num)throws Exception
+	{
+		
+		int total = 0;
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		System.out.println(user_num);
+		try
+		{
+			conn = DBUtil.getConnection();
+			sql = "select count(*) from notification where user_num = ?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, user_num);
+			rs = pstmt.executeQuery();
+			
+			if(rs.next())
+			{
+				total = rs.getInt(1);
+			}
+			
+		}
+		catch(Exception e)
+		{
+			throw new Exception(e);
+		}
+		finally
+		{
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+		
+		return total;
+	}
+	
+	//필터링된 알림 가져오기
+	
+	
+	//command1 = unread, command2 = noti_type
+	public List<NotiVO> getFilteredNotiCount(long user_num, int choice, int command2) throws Exception
+	{
+		List<NotiVO> list = null;
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		String sub_sql = "";
+		String sub_sql2 = "";
+		
+		try
+		{
+			conn = DBUtil.getConnection();
+			if(choice == 1)
+			{
+				sub_sql += " and is_read = 1";
+			}
+			else
+			{
+				sub_sql += " and is_read = 0";
+			}
+			
+			if(command2 != 0)
+			{
+				if (command2 == 1)
+				{
+					sub_sql2 += " and notification_type = 1";
+				}
+				else if (command2 == 2)
+				{
+					sub_sql2 += " and notification_type = 2";
+				}
+				else if (command2 == 3)
+				{
+					sub_sql2 += " and notification_type = 3";
+				}
+				else if (command2 == 4)
+				{
+					sub_sql2 += " and notification_type = 4";
+				}
+			}
+			
+			sql = "select * from notification where user_num = ?" + sub_sql + sub_sql2;
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, user_num);
+			
+			rs = pstmt.executeQuery();
+			list = new ArrayList<NotiVO>();
+			
+			while(rs.next())
+			{
+				NotiVO targ = new NotiVO();
+				targ.setNotification_num(rs.getLong("notification_num"));
+				targ.setUser_num(rs.getLong("user_num"));
+				targ.setTitle(rs.getString("title"));
+				targ.setContent(rs.getString("content"));
+				targ.setNotification_type(rs.getInt("notification_type"));
+				targ.setIs_read(rs.getInt("is_read"));
+				targ.setCreated_at(rs.getDate("created_at"));
+				list.add(targ);
+			}
+			
+			
+		}
+		catch(Exception e)
+		{
+			throw new Exception(e);
+		}
+		finally
+		{
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+		return list;
+	}
+	
+	
+}
