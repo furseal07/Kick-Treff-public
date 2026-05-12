@@ -72,7 +72,7 @@ create table clubs(
 	created_at date default sysdate not null,
 	photo varchar2(400),
 	status number(1) default 1 not null,
-	updated_at date,
+	updated_at date,d
 	
 	constraint clubs_fk foreign key (user_num) references USERS (user_num)
 );

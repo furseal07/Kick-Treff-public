@@ -312,6 +312,7 @@ window.onload = function () {
         </div>
       </c:otherwise>
     </c:choose>
+    ${page }
 
   </main>
 </div>

@@ -240,7 +240,7 @@ function loadSlots(dateStr) {
         .catch(() => renderSlots([], dateStr));	//dataStr = (문자열)년-월-일
 }
 
-function renderSlots(reservedTimes, dateStr) {
+function renderSlots(reservedTimes,dateStr) {
     const slotArea = document.getElementById('slotArea');
     slotArea.innerHTML = '';
 
@@ -256,7 +256,7 @@ function renderSlots(reservedTimes, dateStr) {
         const btn = document.createElement('button');
         btn.type        = 'button';
         btn.textContent = label;
-
+		
         if (isReserved) {
             btn.className = 'mc2-slot reserved';
             btn.disabled  = true;

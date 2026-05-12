@@ -24,8 +24,12 @@ public class SlotsAction implements Action {
 		
 		List<String> res_time = new ArrayList<String>();
 		for(Stadium_ReservationVO vo : list) {
-			res_time.add(vo.getRes_time());
+			if(vo.getStatus() != 2) {
+				res_time.add(vo.getRes_time());
+			}
 		}
+		
+		
 		mapAjax.put("res_time", res_time);
 		
 		return StringUtil.parseJSON(request, mapAjax);

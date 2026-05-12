@@ -506,18 +506,18 @@ public class MatchDAO {
 			}
 			
 			
-			
+			/* 나중에 수정
 			sql = """
 					update match_applications set status = 2 where match_num = ?
 					""";
 			pstmt2 = conn.prepareStatement(sql);
 			pstmt2.setLong(1, match_num);
 			pstmt2.executeUpdate();
-			
+			*/
 			
 			
 			sql = """
-					delete from matches where match_num = ?
+					update matches set status = 4 where match_num =? 
 					""";
 			pstmt3 = conn.prepareStatement(sql);
 			pstmt3.setLong(1, match_num);
@@ -526,10 +526,12 @@ public class MatchDAO {
 			
 			
 			sql = """
-					delete from stadium_reservations where res_num = ?
+					update stadium_reservations set status = 2 where res_num = ?
 					""";
-			pstmt3.setLong(1, res_num);
-			pstmt3.executeUpdate();
+			
+			pstmt4 = conn.prepareStatement(sql);
+			pstmt4.setLong(1, res_num);
+			pstmt4.executeUpdate();
 			conn.commit();
 		}catch(Exception e) {
 			conn.rollback();

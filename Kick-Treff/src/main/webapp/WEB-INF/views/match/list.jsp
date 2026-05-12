@@ -164,7 +164,7 @@ function clearFilter(targetId) {
         </button>
         <button type="button" class="ml-st-btn btn-filter ${param.status == '3' ? 'on' : '' }" data-target="status" data-val="3">
           <span class="ml-st-dot gray"></span>
-          <span class="ml-st-label">종료</span>
+          <span class="ml-st-label">경기종료</span>
         </button>
       </div>
     </div>
@@ -259,7 +259,8 @@ function clearFilter(targetId) {
       <c:choose>
         <c:when test="${param.status == '1'}">모집중</c:when>
         <c:when test="${param.status == '2'}">확정됨</c:when>
-        <c:when test="${param.status == '3'}">종료</c:when>
+        <c:when test="${param.status == '3'}">경기완료</c:when>
+        <c:when test="${param.status == '4'}">취소됨</c:when>
       </c:choose>
       <span class="ml-af-rm">✕</span>
     </button>
@@ -351,7 +352,10 @@ function clearFilter(targetId) {
                     <span class="ml-mc-bdg b-confirmed"><span class="ml-mc-dot"></span>확정</span>
                   </c:when>
                   <c:when test="${m.status == 3}">
-                    <span class="ml-mc-bdg b-done"><span class="ml-mc-dot"></span>종료</span>
+                    <span class="ml-mc-bdg b-done"><span class="ml-mc-dot"></span>경기완료</span>
+                  </c:when>
+                  <c:when test="${m.status == 4}">
+                    <span class="ml-mc-bdg b-done"><span class="ml-mc-dot"></span>취소경기</span>
                   </c:when>
                 </c:choose>
               </div>

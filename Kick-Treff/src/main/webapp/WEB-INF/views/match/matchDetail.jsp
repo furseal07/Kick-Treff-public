@@ -392,6 +392,43 @@
           </div>
         </div>
       </div>
+      
+     
+      <c:if test="${detail.home_num == club_num && role == 2}">
+      <div class="md-side-card md-owner-card">
+    <div class="md-side-title">매치 관리</div>
+	
+    <a href="${ctx}/com/match/matchUpdateStadium.do?match_num=${detail.match_num}"
+       class="md-owner-btn edit">
+      ✏️ 경기 수정하기
+    </a>
+    <script>
+    	const edit = document.querySelector('.edit');
+    	edit.addEventListener('click',function(event){
+    		if(${detail.status != 1}){
+    			alert('이미 경기가 확정되어 수정할 수 없습니다.');
+    			event.preventDefault();
+    		}
+    	});
+    </script>
+
+      <input type="button" class="md-owner-btn delete" value="🗑 경기 삭제하기">
+      <script>
+      	const delete_match = document.querySelector('.delete');
+      	delete_match.addEventListener('click',function(event){
+      		let choice = confirm('경기를 삭제하시겠습니까?');
+      		if(choice){
+      			if(${detail.status != 1}){
+          			alert('이미 경기가 확정되어 수정할 수 없습니다.');
+        			event.preventDefault();
+          		}else{
+          			location.replace('matchDelete.do?match_num=${detail.match_num}');
+          		}
+      		}
+      	})
+      </script>
+  </div>
+  </c:if>
 
       
 

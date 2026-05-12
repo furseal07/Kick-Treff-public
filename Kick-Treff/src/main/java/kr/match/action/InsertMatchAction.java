@@ -29,6 +29,7 @@ public class InsertMatchAction implements Action{
 			return "redirect:/com/match/list.do";
 		}
 		
+		
 		//폼에서 값받기
 		long stadium_num = Long.parseLong(request.getParameter("stadium_num"));
 		String res_date = request.getParameter("res_date");

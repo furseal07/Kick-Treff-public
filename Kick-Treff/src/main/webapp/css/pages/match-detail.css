@@ -609,3 +609,55 @@
   font-weight: 900;
   border: 1px solid #333;
 }
+
+/* ── 매치 관리 카드 ───────────────────────────────────────── */
+.md-owner-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.md-owner-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all .15s;
+    border: none;
+}
+
+.md-owner-btn.edit {
+    background: #1a1a1a;
+    color: #b6ff00;
+    border: 1px solid #333;
+}
+
+.md-owner-btn.edit:hover {
+    background: #242424;
+    border-color: #b6ff00;
+}
+
+.md-owner-btn.delete {
+    background: #1a0a0a;
+    color: #ff5555;
+    border: 1px solid #3a1a1a;
+    width: 100%;
+}
+
+.md-owner-btn.delete:hover {
+    background: #240f0f;
+    border-color: #ff5555;
+}
+
+/* form 태그 margin 제거 */
+.md-owner-card form {
+    margin: 0;
+    padding: 0;
+}
