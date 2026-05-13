@@ -11,7 +11,7 @@
 window.goToBooking = function(){
 	const stadiumNum = document.getElementById('selectedStadiumNum').value;
 	if (!stadiumNum) return;
-	location.href = '${ctx}/com/match/matchReservation.do?stadium_num='+stadiumNum;
+	location.href = '${ctx}/com/match/matchUpdateReservation.do?match_num=${match_num}&stadium_num=' + stadiumNum;
 };
 
 window.onload = function () {
@@ -123,13 +123,12 @@ window.onload = function () {
 
 
 
-
 <div class="mc-page">
 
   <aside class="mc-sidebar">
-    <form id="filterForm" method="get" action="${ctx}/com/match/matchCreateForm.do">
+    <form id="filterForm" method="get" action="${ctx}/com/match/matchUpdateForm.do">
       <input type="hidden" id="region" name="region" value="${param.region}">
-
+      <input type="hidden" id="match_num" name="match_num" value="${match_num }">
       <div class="mc-side-title">
         <span>STEP 01</span>
         <strong>구장 선택</strong>
@@ -142,7 +141,6 @@ window.onload = function () {
           <option value="" ${empty param.sido ? 'selected' : ''}>시/도 전체</option>
           <option value="서울특별시" ${param.sido == '서울특별시' ? 'selected' : ''}>서울특별시</option>
           <option value="경기도" ${param.sido == '경기도' ? 'selected' : ''}>경기도</option>
-          <option value="인천광역시" ${param.sido == '인천광역시' ? 'selected' : ''}>인천광역시</option>
         </select>
 
         <select class="mc-select" id="gungu" name="gungu">
@@ -312,6 +310,12 @@ window.onload = function () {
         </div>
       </c:otherwise>
     </c:choose>
+    <%-- 페이징 --%>
+	<c:if test="${not empty page}">
+	  <div class="mc-pagination">
+	    ${page}
+	  </div>
+	</c:if>
 
   </main>
 </div>

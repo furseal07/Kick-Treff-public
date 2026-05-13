@@ -36,6 +36,7 @@ public class MatchCreateFormAction implements Action {
 		request.setAttribute("list", list);
 		request.setAttribute("page", page.getPage());
 		
+		
 		return "match/matchCreateForm.jsp";
 	}
 

@@ -25,7 +25,7 @@ public class InsertMatchAction implements Action{
 		ClubMembersVO clubmem = clubDAO.getMyClubNum(user_num);
 		Long club_num = clubmem.getClub_num();
 		Integer role = clubmem.getRole();
-		if(club_num == null || role != 1) {	//클럽 팀장인지 확인
+		if(club_num == null || role != 2) {	//클럽 팀장인지 확인
 			return "redirect:/com/match/list.do";
 		}
 		

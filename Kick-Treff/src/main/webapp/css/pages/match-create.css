@@ -563,3 +563,64 @@
 .mc-apply-btn:hover .mc-apply-btn-arrow {
     transform: translateX(4px);
 }
+
+/* ── Pagination ───────────────────────────────────────── */
+.mc-pagination {
+  max-width: 1180px;
+  margin: 34px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* PageUtil에서 a 태그로 나오는 경우 */
+.mc-pagination a {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  border: 1px solid #2c2c2c;
+  border-radius: 12px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  transition: all 0.18s ease;
+}
+
+.mc-pagination a:hover {
+  border-color: #b6ff00;
+  color: #b6ff00;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(182, 255, 0, 0.12);
+}
+
+/* PageUtil에서 현재 페이지를 b 태그로 출력하는 경우 */
+.mc-pagination b,
+.mc-pagination strong,
+.mc-pagination span.current {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #b6ff00;
+  border: 1px solid #b6ff00;
+  border-radius: 12px;
+  color: #050505;
+  font-size: 13px;
+  font-weight: 1000;
+}
+
+/* 이전/다음 같은 텍스트도 보기 좋게 */
+.mc-pagination span {
+  color: #777;
+  font-size: 13px;
+  font-weight: 800;
+}
