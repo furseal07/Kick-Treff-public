@@ -174,51 +174,107 @@ public class DashBoardVO {
     }
  
     public static class ChatItemVO {
-        private int     chatroomNum;
-        private String  partnerName;
-        private String  preview;
-        private String  timeLabel;
-        private int     unreadCount;
-        private boolean alarm;
-        
-		public int getChatroomNum() {
-			return chatroomNum;
-		}
-		public void setChatroomNum(int chatroomNum) {
-			this.chatroomNum = chatroomNum;
-		}
-		public String getPartnerName() {
-			return partnerName;
-		}
-		public void setPartnerName(String partnerName) {
-			this.partnerName = partnerName;
-		}
-		public String getPreview() {
-			return preview;
-		}
-		public void setPreview(String preview) {
-			this.preview = preview;
-		}
-		public String getTimeLabel() {
-			return timeLabel;
-		}
-		public void setTimeLabel(String timeLabel) {
-			this.timeLabel = timeLabel;
-		}
-		public int getUnreadCount() {
-			return unreadCount;
-		}
-		public void setUnreadCount(int unreadCount) {
-			this.unreadCount = unreadCount;
-		}
-		public boolean isAlarm() {
-			return alarm;
-		}
-		public void setAlarm(boolean alarm) {
-			this.alarm = alarm;
-		}
- 
 
+        private int chatroomNum;
+        private int partnerNum;
+        private String partnerName;
+        private String partnerProfileImage;
+        private String boardTitle;
+
+        // 최근 메시지 미리보기
+        private String preview;
+
+        // 최근 메시지 시간 라벨
+        private String timeLabel;
+
+        // 읽지 않은 메시지 수
+        private int unreadCount;
+
+        // 미읽음 강조 여부
+        private boolean alarm;
+
+        // 최근 메시지가 내가 보낸 메시지인지 여부
+        private boolean mineLastMessage;
+
+        public int getChatroomNum() {
+            return chatroomNum;
+        }
+
+        public void setChatroomNum(int chatroomNum) {
+            this.chatroomNum = chatroomNum;
+        }
+
+        public int getPartnerNum() {
+            return partnerNum;
+        }
+
+        public void setPartnerNum(int partnerNum) {
+            this.partnerNum = partnerNum;
+        }
+
+        public String getPartnerName() {
+            return partnerName;
+        }
+
+        public void setPartnerName(String partnerName) {
+            this.partnerName = partnerName;
+        }
+
+        public String getPartnerProfileImage() {
+            return partnerProfileImage;
+        }
+
+        public void setPartnerProfileImage(String partnerProfileImage) {
+            this.partnerProfileImage = partnerProfileImage;
+        }
+
+        public String getBoardTitle() {
+            return boardTitle;
+        }
+
+        public void setBoardTitle(String boardTitle) {
+            this.boardTitle = boardTitle;
+        }
+
+        public String getPreview() {
+            return preview;
+        }
+
+        public void setPreview(String preview) {
+            this.preview = preview;
+        }
+
+        public String getTimeLabel() {
+            return timeLabel;
+        }
+
+        public void setTimeLabel(String timeLabel) {
+            this.timeLabel = timeLabel;
+        }
+
+        public int getUnreadCount() {
+            return unreadCount;
+        }
+
+        public void setUnreadCount(int unreadCount) {
+            this.unreadCount = unreadCount;
+        }
+
+        public boolean isAlarm() {
+            return alarm;
+        }
+
+        public void setAlarm(boolean alarm) {
+            this.alarm = alarm;
+        }
+
+        public boolean isMineLastMessage() {
+            return mineLastMessage;
+        }
+
+        public void setMineLastMessage(boolean mineLastMessage) {
+            this.mineLastMessage = mineLastMessage;
+        }
     }
  
     public static class AlarmVO {

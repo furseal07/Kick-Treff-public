@@ -55,7 +55,7 @@
 
     <a class="sb-item ${activeSide eq 'mypage' ? 'on' : ''}"
        href="${ctx}/user/mypage.do">
-      <span class="sb-dot"></span>마이페이지
+      <span class="sb-dot"></span>내 정보
     </a>
 
     <a class="sb-item ${activeSide eq 'club-my-apps' ? 'on' : ''}"
@@ -140,20 +140,30 @@
   </div>
   <div class="sb-divider"></div>
 
-  <%-- 선수/채팅 --%>
-  <div class="sb-section">
-    <div class="sb-group-title">선수 · 채팅</div>
-    <a class="sb-item ${activeSide eq 'player-find' ? 'on' : ''}" href="${ctx}/player">
-      <span class="sb-dot"></span>선수 찾기
-    </a>
-    <a class="sb-item ${activeSide eq 'chat-list'   ? 'on' : ''}" href="${ctx}/chat">
-      <span class="sb-dot"></span>채팅 목록
-      <c:if test="${not empty unreadChatCount and unreadChatCount > 0}">
-        <span class="sb-badge">${unreadChatCount}</span>
-      </c:if>
-    </a>
-  </div>
-  <div class="sb-divider"></div>
+	  <%-- 선수/채팅 --%>
+	<div class="sb-section">
+	    <div class="sb-group-title">선수 · 채팅</div>
+	
+	    <a class="sb-item ${activeSide eq 'player-find' ? 'on' : ''}"
+	       href="${ctx}/player">
+	        <span class="sb-dot"></span>
+	        선수 찾기
+	    </a>
+	
+	    <a class="sb-item ${activeSide eq 'chat-list' ? 'on' : ''}"
+	       href="${ctx}/user/chat/list.do">
+	        <span class="sb-dot"></span>
+	        채팅 목록
+	
+	        <c:if test="${not empty unreadChatCount and unreadChatCount > 0}">
+	            <span class="sb-badge">
+	                <c:out value="${unreadChatCount}" />
+	            </span>
+	        </c:if>
+	    </a>
+	</div>
+	
+	<div class="sb-divider"></div>
 <%-- 
   포인트 샵
   <div class="sb-section">

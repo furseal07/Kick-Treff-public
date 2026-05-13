@@ -248,52 +248,106 @@
       </div>
     </div>
 
-    <%-- 4. 채팅 및 알림 --%>
-    <div class="panel">
-      <div class="panel-header">
-        <div class="panel-title">채팅 및 알림</div>
-        <a class="panel-more" href="${ctx}/usr/chat/list.do">더보기 →</a>
-      </div>
-      <div class="panel-body">
-        <c:choose>
-          <c:when test="${empty dashboard.chats}">
-            <div class="bs-empty">
-              <div class="bs-empty-icon">💬</div>
-              <div class="bs-empty-msg">새로운 메시지가 없습니다</div>
-            </div>
-          </c:when>
-          <c:otherwise>
-            <div class="chat-list">
-              <c:forEach var="c" items="${dashboard.chats}">
-                <a class="chat-item" href="${ctx}/usr/chat/room.do?chatroomNum=${c.chatroomNum}">
-                  <div class="ci-icon ${c.alarm ? 'lime' : ''}">
-                    <c:choose>
-                      <c:when test="${c.alarm}">🔔</c:when>
-                      <c:otherwise>💬</c:otherwise>
-                    </c:choose>
-                  </div>
-                  <div class="ci-body">
-                    <div class="ci-sender">
-                      <c:choose>
-                        <c:when test="${c.alarm}">알림</c:when>
-                        <c:otherwise><c:out value="${c.partnerName}"/></c:otherwise>
-                      </c:choose>
-                    </div>
-                    <div class="ci-preview"><c:out value="${c.preview}"/></div>
-                  </div>
-                  <div class="ci-right">
-                    <div class="ci-time"><c:out value="${c.timeLabel}"/></div>
-                    <c:if test="${c.unreadCount > 0}">
-                      <div class="ci-unread">${c.unreadCount}</div>
-                    </c:if>
-                  </div>
-                </a>
-              </c:forEach>
-            </div>
-          </c:otherwise>
-        </c:choose>
-      </div>
-    </div>
+	<%-- 최근 채팅 --%>
+	<div class="panel">
+	    <div class="panel-header">
+	        <div class="panel-title">최근 채팅</div>
+	        <a class="panel-more" href="${ctx}/user/chat/list.do">더보기 →</a>
+	    </div>
+	
+	    <div class="panel-body">
+	        <c:choose>
+	            <c:when test="${empty dashboard.chats}">
+	                <div class="bs-empty">
+	                    <div class="bs-empty-icon">💬</div>
+	                    <div class="bs-empty-msg">대화 중인 상대가 없습니다</div>
+	                    <a class="bs-empty-link" href="${ctx}/user/chat/list.do">
+	                        채팅 목록 보기
+	                    </a>
+	                </div>
+	            </c:when>
+	
+	            <c:otherwise>
+	                <div class="chat-list dash-chat-list">
+	                    <c:forEach var="c" items="${dashboard.chats}">
+	                        <a class="chat-item ${c.unreadCount > 0 ? 'unread' : ''}"
+	                           href="${ctx}/user/chat/room.do?chatroomNum=${c.chatroomNum}">
+	
+	                            <div class="ci-avatar-wrap">
+	                                <c:choose>
+	                                    <c:when test="${not empty c.partnerProfileImage}">
+	                                        <c:choose>
+	                                            <c:when test="${fn:startsWith(c.partnerProfileImage, '/')}">
+	                                                <img class="ci-avatar"
+	                                                     src="${ctx}${c.partnerProfileImage}"
+	                                                     alt="상대 프로필">
+	                                            </c:when>
+	
+	                                            <c:otherwise>
+	                                                <img class="ci-avatar"
+	                                                     src="${ctx}/${c.partnerProfileImage}"
+	                                                     alt="상대 프로필">
+	                                            </c:otherwise>
+	                                        </c:choose>
+	                                    </c:when>
+	
+	                                    <c:otherwise>
+	                                        <div class="ci-avatar ci-avatar-default">
+	                                            <c:choose>
+	                                                <c:when test="${not empty c.partnerName}">
+	                                                    <c:out value="${fn:substring(c.partnerName, 0, 1)}" />
+	                                                </c:when>
+	                                                <c:otherwise>U</c:otherwise>
+	                                            </c:choose>
+	                                        </div>
+	                                    </c:otherwise>
+	                                </c:choose>
+	
+	                                <c:if test="${c.unreadCount > 0}">
+	                                    <span class="ci-avatar-dot"></span>
+	                                </c:if>
+	                            </div>
+	
+	                            <div class="ci-body">
+	                                <div class="ci-topline">
+	                                    <div class="ci-sender">
+	                                        <c:out value="${c.partnerName}" />
+	                                    </div>
+	
+	                                    <c:if test="${c.mineLastMessage}">
+	                                        <span class="ci-mine-badge">ME</span>
+	                                    </c:if>
+	                                </div>
+	
+	                                <div class="ci-preview">
+	                                    <c:out value="${c.preview}" />
+	                                </div>
+	
+	                                <c:if test="${not empty c.boardTitle}">
+	                                    <div class="ci-context">
+	                                        <c:out value="${c.boardTitle}" />
+	                                    </div>
+	                                </c:if>
+	                            </div>
+	
+	                            <div class="ci-right">
+	                                <div class="ci-time">
+	                                    <c:out value="${c.timeLabel}" />
+	                                </div>
+	
+	                                <c:if test="${c.unreadCount > 0}">
+	                                    <div class="ci-unread">
+	                                        <c:out value="${c.unreadCount}" />
+	                                    </div>
+	                                </c:if>
+	                            </div>
+	                        </a>
+	                    </c:forEach>
+	                </div>
+	            </c:otherwise>
+	        </c:choose>
+	    </div>
+	</div>
 
   </section>
 

@@ -8,6 +8,7 @@ import kr.controller.Action;
 import kr.dashboard.dao.DashBoardDAO;
 import kr.dashboard.vo.DashBoardVO;
 import kr.util.AuthUtil;
+import kr.chat.dao.ChatDAO;
 
 public class DashBoardAction implements Action {
 
@@ -40,6 +41,12 @@ public class DashBoardAction implements Action {
             } else {
                 session.removeAttribute("myClubNum");
             }
+
+            // 사이드바 채팅 뱃지용 미읽음 메시지 수
+            session.setAttribute(
+                    "unreadChatCount",
+                    ChatDAO.getInstance().getUnreadMessageCount(userNum)
+            );
         }
 
         request.setAttribute("dashboard", dashboard);

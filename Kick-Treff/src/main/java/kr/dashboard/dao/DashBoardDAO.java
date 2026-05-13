@@ -6,6 +6,8 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import kr.chat.dao.ChatDAO;
+import kr.chat.vo.ChatRoomListVO;
 import kr.dashboard.vo.DashBoardVO;
 import kr.dashboard.vo.DashBoardVO.AlarmVO;
 import kr.dashboard.vo.DashBoardVO.ChatItemVO;
@@ -25,7 +27,7 @@ public class DashBoardDAO {
     private DashBoardDAO() {}
 
     public DashBoardVO getDashboard(int userNum) throws Exception {
-        DashBoardVO d = new DashBoardVO();
+    	DashBoardVO d = new DashBoardVO();
 
         setEmptyValue(d);
 
@@ -35,7 +37,9 @@ public class DashBoardDAO {
         d.setMatches(loadUpcomingMatches(userNum));
         d.setMyPosts(loadMyPosts(userNum));
         d.setRecentAlarms(loadAlarms(userNum));
-        d.setChats(new ArrayList<ChatItemVO>());
+
+        // 최근 채팅 5건
+        d.setChats(loadDashboardChats(userNum));
 
         return d;
     }
@@ -464,6 +468,73 @@ public class DashBoardDAO {
 
         } finally {
             DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return list;
+    }
+    
+    /**
+     * 사용자 대시보드 최근 채팅 5건 조회
+     *
+     * ChatDAO의 채팅방 목록 조회 결과를 대시보드용 ChatItemVO로 변환한다.
+     * - 최근 메시지순
+     * - 최대 5건
+     * - 읽지 않은 메시지 수 포함
+     * - 내가 보낸 마지막 메시지 여부 표시
+     */
+    private List<ChatItemVO> loadDashboardChats(int userNum) throws Exception {
+
+        List<ChatItemVO> list = new ArrayList<ChatItemVO>();
+
+        // 1~5번 row만 조회
+        List<ChatRoomListVO> rooms = ChatDAO.getInstance().getChatRoomList(
+                userNum,
+                "",       // unreadFilter: 전체
+                null,     // keyword: 없음
+                "latest", // 최근 메시지순
+                1,
+                5
+        );
+
+        for (ChatRoomListVO room : rooms) {
+            ChatItemVO item = new ChatItemVO();
+
+            item.setChatroomNum(room.getChatroomNum());
+            item.setPartnerNum(room.getPartnerNum());
+            item.setPartnerName(room.getPartnerNickname());
+            item.setPartnerProfileImage(room.getPartnerProfileImage());
+            item.setBoardTitle(room.getBoardTitle());
+
+            item.setUnreadCount(room.getUnreadCount());
+            item.setAlarm(room.getUnreadCount() > 0);
+
+            boolean mineLastMessage =
+                    room.isHasMessage()
+                    && room.getLastSenderNum() == userNum;
+
+            item.setMineLastMessage(mineLastMessage);
+
+            String preview = room.getLastMessagePreview();
+
+            if (preview == null || preview.trim().length() == 0) {
+                preview = "아직 메시지가 없습니다.";
+            }
+
+            if (mineLastMessage) {
+                preview = "나: " + preview;
+            }
+
+            item.setPreview(preview);
+
+            String timeLabel = room.getLastMessageTimeLabel();
+
+            if (timeLabel == null || timeLabel.trim().length() == 0) {
+                timeLabel = room.getRoomDateLabel();
+            }
+
+            item.setTimeLabel(timeLabel);
+
+            list.add(item);
         }
 
         return list;
