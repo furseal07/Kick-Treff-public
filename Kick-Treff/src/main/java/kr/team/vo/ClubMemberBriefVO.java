@@ -6,6 +6,7 @@ public class ClubMemberBriefVO {
     private String nickname;
     private String profileImage;
     private int role;
+    private int tierScore;
 
     public int getUserNum() {
         return userNum;
@@ -38,4 +39,14 @@ public class ClubMemberBriefVO {
     public void setRole(int role) {
         this.role = role;
     }
+
+	public int getTierScore() {
+		return tierScore;
+	}
+
+	public void setTierScore(int tierScore) {
+		this.tierScore = tierScore;
+	}
+    
+    
 }

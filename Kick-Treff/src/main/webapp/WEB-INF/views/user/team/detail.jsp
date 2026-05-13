@@ -88,6 +88,7 @@
 		         href="${ctx}/user/team/manage.do?club_num=${club.clubNum}">
 		        클럽 관리
 		      </a>
+		      <a class="utd-btn amber" href="${ctx}/user/team/transferForm.do?club_num=${club.clubNum}">팀장 양도</a>
 		      <a class="utd-btn ghost" href="${ctx}/user/team/updateForm.do">정보 수정</a>
 		      <a class="utd-btn danger" href="${ctx}/user/team/disbandForm.do?club_num=${club.clubNum}">클럽 해체</a>
 		    </c:when>

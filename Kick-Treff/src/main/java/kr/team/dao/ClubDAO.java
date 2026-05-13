@@ -1058,6 +1058,237 @@ public class ClubDAO {
             // 알림 실패는 무시 (해체 자체는 이미 완료)
         }
     }
+    
+    /**
+     * LDR-TEAM-04.01  팀장 권한 양도 — 단일 트랜잭션
+     *
+     * 처리 순서
+     *  1. 대상자가 이미 팀장인지 체크 (동시성 방어)
+     *  2. clubs.user_num = newLeaderUserNum
+     *  3. 기존 팀장 clubs_member.role = 1 (MEMBER)
+     *  4. 신규 팀장 clubs_member.role = 2 (LEADER)
+     *  5. commit
+     *  6. 알림 발송 (commit 후, 실패해도 양도는 유지)
+     *
+     * @param clubNum          클럽 번호
+     * @param currentLeader    현재 팀장 user_num
+     * @param newLeader        새 팀장 user_num
+     * @throws IllegalStateException "ALREADY_LEADER" — 대상자가 이미 팀장
+     */
+    public void transferLeader(int clubNum, int currentLeader, int newLeader) throws Exception {
+ 
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+ 
+        try {
+            conn = DBUtil.getConnection();
+            conn.setAutoCommit(false);
+ 
+            // ── Step 1. 대상자가 이미 팀장이면 중단 ───────────────────
+            String checkSql =
+                "SELECT role FROM clubs_member " +
+                " WHERE clubs_num = ? AND user_num = ? AND status = 1";
+ 
+            pstmt = conn.prepareStatement(checkSql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, newLeader);
+            rs = pstmt.executeQuery();
+ 
+            if (rs.next() && rs.getInt("role") == 2) {
+                conn.rollback();
+                throw new IllegalStateException("ALREADY_LEADER");
+            }
+            close(rs); close(pstmt); rs = null; pstmt = null;
+ 
+            // ── Step 2. clubs.user_num 변경 ───────────────────────────
+            String updateClubSql =
+                "UPDATE clubs " +
+                "   SET user_num   = ?, " +
+                "       updated_at = SYSDATE " +
+                " WHERE club_num  = ? " +
+                "   AND user_num  = ? " +   // 현재 팀장 이중 확인
+                "   AND status   <> 3";
+ 
+            pstmt = conn.prepareStatement(updateClubSql);
+            pstmt.setInt(1, newLeader);
+            pstmt.setInt(2, clubNum);
+            pstmt.setInt(3, currentLeader);
+            int updated = pstmt.executeUpdate();
+            close(pstmt); pstmt = null;
+ 
+            if (updated == 0) {
+                conn.rollback();
+                throw new IllegalStateException("CLUB_NOT_FOUND");
+            }
+ 
+            // ── Step 3. 기존 팀장 → MEMBER ────────────────────────────
+            String demoteSql =
+                "UPDATE clubs_member " +
+                "   SET role = 1 " +
+                " WHERE clubs_num = ? AND user_num = ? AND status = 1";
+ 
+            pstmt = conn.prepareStatement(demoteSql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, currentLeader);
+            pstmt.executeUpdate();
+            close(pstmt); pstmt = null;
+ 
+            // ── Step 4. 신규 팀장 → LEADER ────────────────────────────
+            String promoteSql =
+                "UPDATE clubs_member " +
+                "   SET role = 2 " +
+                " WHERE clubs_num = ? AND user_num = ? AND status = 1";
+ 
+            pstmt = conn.prepareStatement(promoteSql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, newLeader);
+            pstmt.executeUpdate();
+            close(pstmt); pstmt = null;
+ 
+            // ── Step 5. commit ────────────────────────────────────────
+            conn.commit();
+ 
+        } catch (IllegalStateException e) {
+            rollback(conn); throw e;
+        } catch (Exception e) {
+            rollback(conn); throw e;
+        } finally {
+            if (conn != null) {
+                try { conn.setAutoCommit(true); } catch (Exception ignored) {}
+            }
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+ 
+        // ── Step 6. 알림 발송 (commit 후 별도) ───────────────────────
+        try {
+            sendTransferNotifications(currentLeader, newLeader);
+        } catch (Exception ignored) {
+            // 알림 실패는 무시 — 양도 자체는 완료됨
+        }
+    }
+ 
+    /**
+     * 알림 발송 — 양도 완료 후 양 사용자에게
+     *
+     * notification_type
+     *   3 = 팀 관련 알림 (기존 코드와 맞춰서 변경하세요)
+     */
+    private void sendTransferNotifications(int currentLeader, int newLeader) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+ 
+        try {
+            conn = DBUtil.getConnection();
+ 
+            String sql =
+                "INSERT INTO notification " +
+                "  (notification_num, user_num, title, content, notification_type, is_read, created_at) " +
+                "VALUES (notification_seq.NEXTVAL, ?, ?, ?, 3, 0, SYSDATE)";
+ 
+            pstmt = conn.prepareStatement(sql);
+ 
+            // 신규 팀장 알림
+            pstmt.setInt   (1, newLeader);
+            pstmt.setString(2, "팀장 권한이 양도되었습니다");
+            pstmt.setString(3, "팀장 권한이 귀하에게 이양되었습니다. 이제 팀을 관리할 수 있습니다.");
+            pstmt.addBatch();
+ 
+            // 기존 팀장 알림
+            pstmt.setInt   (1, currentLeader);
+            pstmt.setString(2, "팀장 권한을 양도했습니다");
+            pstmt.setString(3, "팀장 권한 양도가 완료되었습니다. 일반 팀원으로 전환되었습니다.");
+            pstmt.addBatch();
+ 
+            pstmt.executeBatch();
+ 
+        } finally {
+            DBUtil.executeClose(null, pstmt, conn);
+        }
+    }
+ 
+    /**
+     * 권한 양도 폼용 팀원 목록 조회
+     *
+     * - 본인(현재 팀장) 제외
+     * - 활성 팀원(status=1)만
+     * - role=1 인 일반 팀원만 (role=2 팀장은 제외 — 본인뿐이므로 중복)
+     * - 가입일 오름차순
+     */
+    public List<ClubMemberBriefVO> getMembersForTransfer(int clubNum, int currentLeaderUserNum)
+            throws Exception {
+ 
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        List<ClubMemberBriefVO> list = new ArrayList<ClubMemberBriefVO>();
+ 
+        try {
+            conn = DBUtil.getConnection();
+ 
+            String sql =
+                "SELECT cm.user_num, " +
+                "       u.nickname, " +
+                "       u.profile_image, " +
+                "       u.tier_score, " +
+                "       cm.created_at " +
+                "  FROM clubs_member cm " +
+                "  JOIN users u ON u.user_num = cm.user_num " +
+                " WHERE cm.clubs_num = ? " +
+                "   AND cm.status   = 1 " +
+                "   AND cm.role     = 1 " +   // 일반 팀원만
+                "   AND cm.user_num <> ? " +  // 본인(팀장) 제외
+                " ORDER BY cm.created_at ASC";
+ 
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, currentLeaderUserNum);
+            rs = pstmt.executeQuery();
+ 
+            while (rs.next()) {
+                ClubMemberBriefVO m = new ClubMemberBriefVO();
+                m.setUserNum     (rs.getInt   ("user_num"));
+                m.setNickname    (rs.getString ("nickname"));
+                m.setProfileImage(rs.getString ("profile_image"));
+                m.setRole        (1);
+                m.setTierScore   (rs.getInt   ("tier_score")); // ← VO 에 추가 필요 (아래 가이드 참조)
+                list.add(m);
+            }
+ 
+            return list;
+ 
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+ 
+    /**
+     * 특정 사용자가 해당 클럽의 활성 팀원인지 확인
+     * (ClubTransferAction 에서 대상 팀원 유효성 검증용)
+     */
+    public boolean isActiveMember(int clubNum, int userNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+ 
+        try {
+            conn = DBUtil.getConnection();
+ 
+            String sql =
+                "SELECT COUNT(*) FROM clubs_member " +
+                " WHERE clubs_num = ? AND user_num = ? AND status = 1";
+ 
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, userNum);
+            rs = pstmt.executeQuery();
+ 
+            return rs.next() && rs.getInt(1) > 0;
+ 
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
  
     /**
      * 진행중 또는 매칭완료 상태의 매치 수 조회 (해체 전 경고 안내용)
