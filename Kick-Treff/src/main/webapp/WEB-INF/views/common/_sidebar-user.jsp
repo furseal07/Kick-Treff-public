@@ -105,9 +105,9 @@
         <a class="sb-item ${activeSide eq 'club-info' ? 'on' : ''}" href="${ctx}/user/team/detail.do">
   			<span class="sb-dot"></span>클럽 정보
 		</a>
-        <a class="sb-item ${activeSide eq 'club-leave' ? 'on' : ''}" href="${ctx}/team/leave">
-          <span class="sb-dot"></span>클럽 탈퇴
-        </a>
+        <a class="sb-item ${activeSide eq 'club-leave' ? 'on' : ''}" href="${ctx}/user/team/leave.do">
+		  <span class="sb-dot"></span>클럽 탈퇴
+		</a>
       </div>
       <div class="sb-divider"></div>
     </c:when>

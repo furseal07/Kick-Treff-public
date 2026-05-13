@@ -1,0 +1,982 @@
+@charset "UTF-8";
+/* =========================================================
+   KICK-TREFF
+   클럽 탈퇴 화면
+   css/pages/team-leave.css
+========================================================= */
+
+.team-leave-page {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 42px 28px 70px;
+  color: #f9fafb;
+}
+
+/* =========================================================
+   Hero
+========================================================= */
+
+.leave-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.leave-hero-main {
+  position: relative;
+  min-height: 172px;
+  padding: 30px 34px;
+  border: 1px solid rgba(163, 230, 53, 0.18);
+  border-radius: 4px;
+  background:
+    linear-gradient(135deg, rgba(163, 230, 53, 0.14), transparent 36%),
+    linear-gradient(145deg, #050505 0%, #0b0f14 48%, #101827 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.leave-hero-main::before {
+  content: "";
+  position: absolute;
+  right: -74px;
+  bottom: -132px;
+  width: 278px;
+  height: 278px;
+  border: 1px solid rgba(163, 230, 53, 0.13);
+  border-radius: 50%;
+}
+
+.leave-hero-main::after {
+  content: "LEAVE";
+  position: absolute;
+  right: 22px;
+  bottom: 12px;
+  font-family: var(--kt-font-display, Impact, sans-serif);
+  font-size: 78px;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: rgba(163, 230, 53, 0.045);
+}
+
+.leave-kicker {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 12px;
+  font-family: var(--kt-font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  color: #a3e635;
+}
+
+.leave-hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 12px;
+  font-family: var(--kt-font-display, Impact, sans-serif);
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.leave-hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0;
+  color: #9ca3af;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.leave-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.summary-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  padding: 18px 22px;
+  border: 1px solid #242424;
+  border-radius: 4px;
+  background: #0d0d0d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.summary-box.primary {
+  border-color: rgba(163, 230, 53, 0.25);
+  background:
+    linear-gradient(135deg, rgba(163, 230, 53, 0.12), transparent 55%),
+    #101010;
+}
+
+.summary-box.danger {
+  border-color: rgba(239, 68, 68, 0.28);
+  background:
+    linear-gradient(135deg, rgba(239, 68, 68, 0.1), transparent 55%),
+    #101010;
+}
+
+.summary-box span {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.summary-box strong {
+  font-family: var(--kt-font-display, Impact, sans-serif);
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.summary-box.primary strong {
+  color: #a3e635;
+}
+
+.summary-box.danger strong {
+  color: #f87171;
+}
+
+/* =========================================================
+   Alert
+========================================================= */
+
+.leave-alert-wrap {
+  margin-bottom: 16px;
+}
+
+.leave-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 4px;
+  border: 1px solid #2a2a2a;
+  background: #0d0d0d;
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.leave-alert span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.leave-alert p {
+  margin: 0;
+}
+
+.leave-alert.success {
+  border-color: rgba(163, 230, 53, 0.36);
+  color: #d9f99d;
+}
+
+.leave-alert.success span {
+  color: #050505;
+  background: #a3e635;
+}
+
+.leave-alert.warning {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+}
+
+.leave-alert.warning span {
+  color: #050505;
+  background: #f59e0b;
+}
+
+.leave-alert.danger {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.leave-alert.danger span {
+  color: #ffffff;
+  background: #ef4444;
+}
+
+/* =========================================================
+   Shared Buttons
+========================================================= */
+
+.leave-local-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.leave-local-btn.accent {
+  color: #050505;
+  border-color: #a3e635;
+  background: #a3e635;
+}
+
+.leave-local-btn.accent:hover {
+  border-color: #bef264;
+  background: #bef264;
+}
+
+.leave-local-btn.ghost {
+  color: #e5e7eb;
+  border-color: #2a2a2a;
+  background: #151515;
+}
+
+.leave-local-btn.ghost:hover {
+  color: #ffffff;
+  border-color: #525252;
+  background: #1f1f1f;
+}
+
+.leave-local-btn.danger {
+  color: #ffffff;
+  border-color: #ef4444;
+  background: #ef4444;
+}
+
+.leave-local-btn.danger:hover {
+  border-color: #f87171;
+  background: #f87171;
+}
+
+.leave-local-btn.danger-outline {
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.48);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.leave-local-btn.danger-outline:hover {
+  color: #ffffff;
+  border-color: #ef4444;
+  background: #ef4444;
+}
+
+.leave-local-btn:disabled,
+.leave-local-btn.disabled {
+  color: #737373;
+  border-color: #2a2a2a;
+  background: #111111;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* =========================================================
+   Main Content Grid
+========================================================= */
+
+.leave-content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.club-leave-card,
+.leave-guide-card,
+.leave-blocked-card,
+.upcoming-warning-section,
+.leave-submit-card {
+  border: 1px solid #242424;
+  border-radius: 4px;
+  background: #0d0d0d;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* =========================================================
+   Club Card
+========================================================= */
+
+.club-leave-card {
+  padding: 20px;
+}
+
+.club-card-top {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.club-logo-wrap {
+  flex-shrink: 0;
+}
+
+.club-logo {
+  width: 74px;
+  height: 74px;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  object-fit: cover;
+  background: #111111;
+}
+
+.club-logo.fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a3e635;
+  font-family: var(--kt-font-display, Impact, sans-serif);
+  font-size: 36px;
+  letter-spacing: 1px;
+  background:
+    linear-gradient(135deg, rgba(163, 230, 53, 0.12), transparent),
+    #111111;
+}
+
+.club-title-area {
+  min-width: 0;
+}
+
+.club-kicker {
+  margin-bottom: 7px;
+  color: #a3e635;
+  font-family: var(--kt-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.club-title-area h2 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-family: var(--kt-font-display, Impact, sans-serif);
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.club-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* =========================================================
+   Badges
+========================================================= */
+
+.club-status-badge,
+.member-role-badge,
+.member-state-badge,
+.match-status-badge,
+.attendance-chip,
+.count-badge,
+.danger-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 23px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.state-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.club-status-badge.active,
+.member-state-badge.active {
+  color: #a3e635;
+  background: rgba(163, 230, 53, 0.13);
+  border: 1px solid rgba(163, 230, 53, 0.28);
+}
+
+.club-status-badge.closed {
+  color: #d1d5db;
+  background: rgba(107, 114, 128, 0.16);
+  border: 1px solid rgba(107, 114, 128, 0.25);
+}
+
+.club-status-badge.disbanded,
+.member-state-badge.kicked {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.club-status-badge.unknown,
+.member-state-badge.unknown {
+  color: #9ca3af;
+  background: rgba(107, 114, 128, 0.12);
+  border: 1px solid rgba(107, 114, 128, 0.22);
+}
+
+.member-role-badge.leader {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.member-role-badge.member {
+  color: #d1d5db;
+  background: rgba(107, 114, 128, 0.14);
+  border: 1px solid rgba(107, 114, 128, 0.25);
+}
+
+.member-role-badge.unknown {
+  color: #9ca3af;
+  background: rgba(107, 114, 128, 0.12);
+  border: 1px solid rgba(107, 114, 128, 0.22);
+}
+
+.member-state-badge.left {
+  color: #d1d5db;
+  background: rgba(107, 114, 128, 0.16);
+  border: 1px solid rgba(107, 114, 128, 0.25);
+}
+
+/* =========================================================
+   Club Info
+========================================================= */
+
+.leave-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.leave-info-grid > div {
+  padding: 12px 13px;
+  border: 1px solid #242424;
+  border-radius: 4px;
+  background: #070707;
+}
+
+.leave-info-grid span {
+  display: block;
+  margin-bottom: 5px;
+  color: #737373;
+  font-family: var(--kt-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.leave-info-grid strong {
+  display: block;
+  color: #e5e7eb;
+  font-size: 13px;
+  font-weight: 900;
+  word-break: break-word;
+}
+
+.club-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #242424;
+}
+
+/* =========================================================
+   Guide Card
+========================================================= */
+
+.leave-guide-card {
+  padding: 20px;
+}
+
+.guide-label,
+.section-kicker,
+.blocked-kicker {
+  margin-bottom: 8px;
+  color: #a3e635;
+  font-family: var(--kt-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.leave-guide-card h3 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.leave-guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leave-guide-list li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 10px;
+  color: #d1d5db;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.leave-guide-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a3e635;
+}
+
+.guide-warning {
+  margin-top: 16px;
+  padding: 13px 14px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 4px;
+  background: rgba(245, 158, 11, 0.06);
+}
+
+.guide-warning strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #fbbf24;
+  font-family: var(--kt-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.guide-warning p {
+  margin: 0;
+  color: #fcd34d;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   Blocked Card
+========================================================= */
+
+.leave-blocked-card {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+  padding: 22px;
+  border-color: rgba(245, 158, 11, 0.32);
+  background:
+    linear-gradient(135deg, rgba(245, 158, 11, 0.08), transparent 44%),
+    #0d0d0d;
+}
+
+.blocked-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 4px;
+  color: #050505;
+  background: #f59e0b;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.blocked-content h2 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.blocked-content p {
+  margin: 0;
+  color: #fcd34d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.leader-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* =========================================================
+   Upcoming Match Warning
+========================================================= */
+
+.upcoming-warning-section {
+  margin-top: 16px;
+  padding: 20px;
+  border-color: rgba(239, 68, 68, 0.3);
+  background:
+    linear-gradient(135deg, rgba(239, 68, 68, 0.08), transparent 42%),
+    #0d0d0d;
+}
+
+.section-head,
+.submit-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.section-head h2,
+.submit-head h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.count-badge.danger,
+.danger-mark {
+  color: #ffffff;
+  background: #ef4444;
+  border: 1px solid #ef4444;
+}
+
+.section-desc {
+  margin: 0 0 14px;
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.leave-match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.leave-match-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #242424;
+  border-left-width: 4px;
+  border-radius: 4px;
+  background: #070707;
+}
+
+.leave-match-card.status-recruiting {
+  border-left-color: #3b82f6;
+}
+
+.leave-match-card.status-confirmed {
+  border-left-color: #a3e635;
+}
+
+.leave-match-card.status-completed {
+  border-left-color: #6b7280;
+}
+
+.leave-match-card.status-canceled {
+  border-left-color: #ef4444;
+}
+
+.match-main {
+  min-width: 0;
+}
+
+.match-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.match-title-row h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.match-status-badge.recruiting {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.13);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.match-status-badge.confirmed {
+  color: #a3e635;
+  background: rgba(163, 230, 53, 0.13);
+  border: 1px solid rgba(163, 230, 53, 0.28);
+}
+
+.match-status-badge.completed {
+  color: #d1d5db;
+  background: rgba(107, 114, 128, 0.16);
+  border: 1px solid rgba(107, 114, 128, 0.25);
+}
+
+.match-status-badge.canceled,
+.match-status-badge.unknown {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.13);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.match-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 11px;
+  color: #8b949e;
+  font-size: 12px;
+}
+
+.match-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.match-meta strong {
+  color: #e5e7eb;
+}
+
+.match-meta > span::before {
+  content: "•";
+  margin-right: 7px;
+  color: #3f3f46;
+}
+
+.match-meta > span:first-child::before {
+  display: none;
+}
+
+.match-address {
+  margin-top: 8px;
+  color: #737373;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.attendance-chip {
+  align-self: flex-start;
+  flex-shrink: 0;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+/* =========================================================
+   Submit Card
+========================================================= */
+
+.leave-submit-card {
+  margin-top: 16px;
+  padding: 20px;
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+.confirm-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.confirm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #242424;
+  border-radius: 4px;
+  background: #070707;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.confirm-check:hover {
+  border-color: rgba(163, 230, 53, 0.34);
+  background: #0b0b0b;
+}
+
+.confirm-check.warning {
+  border-color: rgba(245, 158, 11, 0.25);
+  background: rgba(245, 158, 11, 0.055);
+}
+
+.confirm-check input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: #a3e635;
+  flex-shrink: 0;
+}
+
+.confirm-check span {
+  display: block;
+  min-width: 0;
+}
+
+.confirm-check strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.confirm-check em {
+  display: block;
+  color: #9ca3af;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+.confirm-check.warning em {
+  color: #fcd34d;
+}
+
+.submit-action-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #242424;
+}
+
+/* =========================================================
+   Responsive
+========================================================= */
+
+@media (max-width: 1100px) {
+  .leave-hero,
+  .leave-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .leave-summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .summary-box {
+    min-height: 70px;
+  }
+}
+
+@media (max-width: 780px) {
+  .team-leave-page {
+    padding: 24px 14px 52px;
+  }
+
+  .leave-hero-main {
+    min-height: auto;
+    padding: 26px 22px;
+  }
+
+  .leave-hero h1 {
+    font-size: 36px;
+  }
+
+  .leave-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .club-card-top {
+    align-items: flex-start;
+  }
+
+  .club-title-area h2 {
+    font-size: 32px;
+  }
+
+  .leave-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .club-card-actions,
+  .leader-action-row,
+  .submit-action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .leave-local-btn {
+    width: 100%;
+  }
+
+  .leave-blocked-card {
+    grid-template-columns: 1fr;
+  }
+
+  .leave-match-card {
+    flex-direction: column;
+  }
+
+  .attendance-chip {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 520px) {
+  .club-card-top {
+    flex-direction: column;
+  }
+
+  .leave-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head,
+  .submit-head {
+    flex-direction: column;
+  }
+
+  .match-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .match-meta > span::before {
+    display: none !important;
+  }
+
+  .confirm-check {
+    padding: 13px;
+  }
+}
