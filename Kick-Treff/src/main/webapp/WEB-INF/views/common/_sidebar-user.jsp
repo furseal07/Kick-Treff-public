@@ -89,9 +89,10 @@
 		    <span class="sb-badge">${pendingJoinCount}</span>
 		  </c:if>
 		</a>
-        <a class="sb-item ${activeSide eq 'club-members' ? 'on' : ''}" href="${ctx}/team/members">
-          <span class="sb-dot"></span>클럽 선수 관리
-        </a>
+        <a class="sb-item ${activeSide eq 'club-members' ? 'on' : ''}"
+		   href="${ctx}/user/team/members.do">
+		  <span class="sb-dot"></span>클럽 선수 관리
+		</a>
         <a class="sb-item ${activeSide eq 'club-disband' ? 'on' : ''}" href="${ctx}/team/disband">
           <span class="sb-dot"></span>클럽 해체
         </a>
