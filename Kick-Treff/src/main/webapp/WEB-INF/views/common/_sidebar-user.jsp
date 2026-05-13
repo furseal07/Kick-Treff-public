@@ -93,7 +93,7 @@
 		   href="${ctx}/user/team/members.do">
 		  <span class="sb-dot"></span>클럽 선수 관리
 		</a>
-        <a class="sb-item ${activeSide eq 'club-disband' ? 'on' : ''}" href="${ctx}/team/disband">
+        <a class="sb-item ${activeSide eq 'club-disband' ? 'on' : ''}" href="${ctx}/user/team/disbandForm.do?club_num=${club.clubNum}">
           <span class="sb-dot"></span>클럽 해체
         </a>
       </div>

@@ -5,6 +5,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.List;
 
+import org.mindrot.jbcrypt.BCrypt;
+
 import kr.users.vo.UsersVO;
 import kr.util.DBUtil;
 //
@@ -378,6 +380,57 @@ public class UsersDAO {
 			}
 			
 		}
+		
+		 /**
+	     * 비밀번호 BCrypt 검증
+	     *
+	     * 클럽 해체 / 팀장 권한 양도 등 중요한 작업 직전에
+	     * 팀장 본인 확인용으로 사용합니다.
+	     *
+	     * @param userNum     로그인 사용자 번호
+	     * @param rawPassword 폼에서 입력한 평문 비밀번호
+	     * @return true = 비밀번호 일치 + 계정 정상(status=1)
+	     */
+	    public boolean verifyPassword(int userNum, String rawPassword) throws Exception {
+	        Connection conn = null;
+	        PreparedStatement pstmt = null;
+	        ResultSet rs = null;
+	 
+	        try {
+	            conn = DBUtil.getConnection();
+	 
+	            String sql =
+	                "SELECT passwd, status " +
+	                "  FROM users " +
+	                " WHERE user_num = ?";
+	 
+	            pstmt = conn.prepareStatement(sql);
+	            pstmt.setInt(1, userNum);
+	            rs = pstmt.executeQuery();
+	 
+	            if (!rs.next()) {
+	                return false;  // 존재하지 않는 계정
+	            }
+	 
+	            String hashed = rs.getString("passwd");
+	            int    status  = rs.getInt("status");
+	 
+	            // 계정 정지·탈퇴 상태면 비밀번호가 맞아도 false
+	            if (status != 1) {
+	                return false;
+	            }
+	 
+	            // BCrypt 검증 (예외 발생 시 해시 형식 이상 → false 처리)
+	            try {
+	                return BCrypt.checkpw(rawPassword, hashed);
+	            } catch (IllegalArgumentException e) {
+	                return false;
+	            }
+	 
+	        } finally {
+	            DBUtil.executeClose(rs, pstmt, conn);
+	        }
+	    }
 		
 		
 		//전체 유저 가져오기(심판, 정지, 관리자 제외)

@@ -920,6 +920,265 @@ public class ClubDAO {
             DBUtil.executeClose(null, pstmt, conn);
         }
     }
+    
+    /**
+     * LDR-TEAM-03.01  클럽 해체 처리 — 단일 트랜잭션
+     *
+     * 처리 순서
+     *  1. clubs.status = 3 (DISBANDED)          — 이미 해체면 예외
+     *  2. 팀원 목록 수집 (알림 대상)
+     *  3. clubs_member.status = 2 (전원 탈퇴)
+     *  4. 진행중·매칭완료 매치 취소
+     *     → 취소된 매치의 상대팀 club_num 수집
+     *  5. commit
+     *  6. 알림 발송 (commit 후 별도 처리 — 실패해도 해체는 유지)
+     *     a. 내 클럽 팀원 전원 : "클럽이 해체되었습니다"
+     *     b. 취소 매치 상대팀 팀원 : "예정된 매치가 취소되었습니다"
+     *
+     * matches.status 값
+     *  1 = RECRUITING (모집중)
+     *  2 = MATCHED    (매칭완료, 진행예정)
+     *  3 = COMPLETED  (종료)
+     *  4 = CANCELED   (취소)
+     *
+     * @throws IllegalStateException "ALREADY_DISBANDED" — 이미 해체 상태
+     */
+    public void disbandClub(int clubNum, int leaderUserNum) throws Exception {
+ 
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+ 
+        // 알림 발송 대상 (트랜잭션 밖에서 사용)
+        List<Integer> memberUserNums   = new ArrayList<Integer>();
+        List<Integer> opponentClubNums = new ArrayList<Integer>();
+ 
+        try {
+            conn = DBUtil.getConnection();
+            conn.setAutoCommit(false);
+ 
+            // ── Step 1. clubs.status = 3 ───────────────────────────────
+            String disbandSql =
+                "UPDATE clubs " +
+                "   SET status     = 3, " +
+                "       updated_at = SYSDATE " +
+                " WHERE club_num  = ? " +
+                "   AND user_num  = ? " +  // 팀장 이중 확인
+                "   AND status   <> 3";   // 이미 해체면 0 rows
+ 
+            pstmt = conn.prepareStatement(disbandSql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, leaderUserNum);
+            int updated = pstmt.executeUpdate();
+            close(pstmt); pstmt = null;
+ 
+            if (updated == 0) {
+                conn.rollback();
+                throw new IllegalStateException("ALREADY_DISBANDED");
+            }
+ 
+            // ── Step 2. 팀원 목록 수집 ─────────────────────────────────
+            String memberSql =
+                "SELECT user_num FROM clubs_member " +
+                " WHERE clubs_num = ? AND status = 1";
+ 
+            pstmt = conn.prepareStatement(memberSql);
+            pstmt.setInt(1, clubNum);
+            rs = pstmt.executeQuery();
+            while (rs.next()) {
+                memberUserNums.add(rs.getInt("user_num"));
+            }
+            close(rs); close(pstmt); rs = null; pstmt = null;
+ 
+            // ── Step 3. clubs_member 전원 탈퇴 ─────────────────────────
+            String kickAllSql =
+                "UPDATE clubs_member " +
+                "   SET status = 2 " +
+                " WHERE clubs_num = ? AND status = 1";
+ 
+            pstmt = conn.prepareStatement(kickAllSql);
+            pstmt.setInt(1, clubNum);
+            pstmt.executeUpdate();
+            close(pstmt); pstmt = null;
+ 
+            // ── Step 4a. 취소할 매치의 상대팀 수집 ─────────────────────
+            String opponentSql =
+                "SELECT match_num, home_num, away_num " +
+                "  FROM matches " +
+                " WHERE status IN (1, 2) " +
+                "   AND (home_num = ? OR away_num = ?)";
+ 
+            pstmt = conn.prepareStatement(opponentSql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, clubNum);
+            rs = pstmt.executeQuery();
+            while (rs.next()) {
+                int home = rs.getInt("home_num");
+                int away = rs.getInt("away_num");
+                int opponent = (home == clubNum) ? away : home;
+                if (opponent > 0) {
+                    opponentClubNums.add(opponent);
+                }
+            }
+            close(rs); close(pstmt); rs = null; pstmt = null;
+ 
+            // ── Step 4b. 매치 취소 ────────────────────────────────────
+            String cancelMatchSql =
+                "UPDATE matches " +
+                "   SET status = 4 " +
+                " WHERE status IN (1, 2) " +
+                "   AND (home_num = ? OR away_num = ?)";
+ 
+            pstmt = conn.prepareStatement(cancelMatchSql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, clubNum);
+            pstmt.executeUpdate();
+            close(pstmt); pstmt = null;
+ 
+            // ── Step 5. commit ─────────────────────────────────────────
+            conn.commit();
+ 
+        } catch (IllegalStateException e) {
+            conn.rollback();
+            throw e;
+        } catch (Exception e) {
+            conn.rollback();
+            throw e;
+        } finally {
+            if (conn != null) {
+                try { conn.setAutoCommit(true); } catch (Exception ignored) {}
+            }
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+ 
+        // ── Step 6. 알림 발송 (commit 후 별도 — 실패해도 해체는 유지) ──
+        try {
+            sendDisbandNotifications(clubNum, memberUserNums, opponentClubNums);
+        } catch (Exception ignored) {
+            // 알림 실패는 무시 (해체 자체는 이미 완료)
+        }
+    }
+ 
+    /**
+     * 진행중 또는 매칭완료 상태의 매치 수 조회 (해체 전 경고 안내용)
+     *
+     * matches.status IN (1, 2) = RECRUITING + MATCHED
+     */
+    public int getActiveMatchCount(int clubNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+ 
+        try {
+            conn = DBUtil.getConnection();
+ 
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM matches " +
+                " WHERE status IN (1, 2) " +
+                "   AND (home_num = ? OR away_num = ?)";
+ 
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, clubNum);
+            rs = pstmt.executeQuery();
+ 
+            return rs.next() ? rs.getInt(1) : 0;
+ 
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+ 
+    // ── 내부 유틸 ───────────────────────────────────────────────────────
+    private void rollback(Connection conn) {
+        if (conn != null) { try { conn.rollback(); } catch (Exception ignored) {} }
+    }
+    
+    /**
+     * 알림 발송 내부 메서드
+     *
+     * notification_type 값은 팀원들과 협의해서 맞추세요.
+     * 현재 코드에서는 아래 값을 사용합니다:
+     *   3 = 팀 관련 알림 (클럽 해체)
+     *   4 = 매치 취소 알림
+     */
+    private void sendDisbandNotifications(int clubNum,
+                                          List<Integer> memberUserNums,
+                                          List<Integer> opponentClubNums) throws Exception {
+ 
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+ 
+        try {
+            conn = DBUtil.getConnection();
+ 
+            // ── 6a. 내 클럽 팀원 전원에게 알림 ─────────────────────────
+            if (!memberUserNums.isEmpty()) {
+                String notiSql =
+                    "INSERT INTO notification " +
+                    "  (notification_num, user_num, title, content, notification_type, is_read, created_at) " +
+                    "VALUES " +
+                    "  (notification_seq.NEXTVAL, ?, ?, ?, 3, 0, SYSDATE)";
+ 
+                pstmt = conn.prepareStatement(notiSql);
+ 
+                for (int uid : memberUserNums) {
+                    pstmt.setInt(1, uid);
+                    pstmt.setString(2, "클럽이 해체되었습니다");
+                    pstmt.setString(3,
+                        "소속하셨던 클럽이 팀장에 의해 해체되었습니다. " +
+                        "팀 기록은 보존되며, 다른 팀에 자유롭게 가입할 수 있습니다.");
+                    pstmt.addBatch();
+                }
+                pstmt.executeBatch();
+                close(pstmt); pstmt = null;
+            }
+ 
+            // ── 6b. 취소 매치 상대팀 팀원에게 알림 ─────────────────────
+            if (!opponentClubNums.isEmpty()) {
+                for (int oppClub : opponentClubNums) {
+ 
+                    // 상대팀 활성 팀원 조회
+                    String memberSql =
+                        "SELECT user_num FROM clubs_member " +
+                        " WHERE clubs_num = ? AND status = 1";
+ 
+                    pstmt = conn.prepareStatement(memberSql);
+                    pstmt.setInt(1, oppClub);
+                    ResultSet rs = pstmt.executeQuery();
+ 
+                    List<Integer> oppMembers = new ArrayList<Integer>();
+                    while (rs.next()) {
+                        oppMembers.add(rs.getInt("user_num"));
+                    }
+                    close(rs); close(pstmt); pstmt = null;
+ 
+                    if (oppMembers.isEmpty()) continue;
+ 
+                    String matchNotiSql =
+                        "INSERT INTO notification " +
+                        "  (notification_num, user_num, title, content, notification_type, is_read, created_at) " +
+                        "VALUES " +
+                        "  (notification_seq.NEXTVAL, ?, ?, ?, 4, 0, SYSDATE)";
+ 
+                    pstmt = conn.prepareStatement(matchNotiSql);
+                    for (int uid : oppMembers) {
+                        pstmt.setInt(1, uid);
+                        pstmt.setString(2, "예정된 매치가 취소되었습니다");
+                        pstmt.setString(3,
+                            "상대 팀이 해체되어 예정되어 있던 매치가 자동 취소되었습니다.");
+                        pstmt.addBatch();
+                    }
+                    pstmt.executeBatch();
+                    close(pstmt); pstmt = null;
+                }
+            }
+ 
+        } finally {
+            DBUtil.executeClose(null, pstmt, conn);
+        }
+    }
    
     
     public int getMyClubRole(int userNum) throws Exception {
