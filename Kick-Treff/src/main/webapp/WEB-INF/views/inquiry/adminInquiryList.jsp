@@ -118,11 +118,11 @@
     <div class="ail-panel-badge">ADMIN ONLY</div>
   </div>
 
-  <form class="ail-controls" method="get" action="${ctx}/admin/inquiryList.do">
+  <form class="ail-controls" method="get" action="${ctx}/adm/inquiryList.do">
     <div class="ail-search">
       <select class="ail-search-type" name="searchType" aria-label="검색 조건">
         <option value="title" ${param.searchType eq 'title' ? 'selected' : ''}>제목</option>
-        <option value="user" ${param.searchType eq 'user' ? 'selected' : ''}>회원번호</option>
+        <option value="nickname" ${param.searchType eq 'nickname' ? 'selected' : ''}>닉네임</option>
         <option value="both" ${param.searchType eq 'both' ? 'selected' : ''}>제목+내용</option>
       </select>
       <input class="ail-search-input"
@@ -137,14 +137,13 @@
       <option value=""  ${empty param.status ? 'selected' : ''}>전체 상태</option>
       <option value="1" ${param.status eq '1' ? 'selected' : ''}>답변대기</option>
       <option value="2" ${param.status eq '2' ? 'selected' : ''}>답변완료</option>
-      <option value="3" ${param.status eq '3' ? 'selected' : ''}>삭제됨</option>
+      
     </select>
 
-    <select class="ail-filter" name="sort" aria-label="정렬" onchange="this.form.submit()">
-      <option value="latest" ${empty param.sort or param.sort eq 'latest' ? 'selected' : ''}>최신순</option>
-      <option value="pending" ${param.sort eq 'pending' ? 'selected' : ''}>미답변 우선</option>
-      <option value="answered" ${param.sort eq 'answered' ? 'selected' : ''}>답변일순</option>
-    </select>
+   <select class="ail-filter" name="sort" aria-label="정렬" onchange="this.form.submit()">
+    <option value="latest" ${empty param.sort or param.sort eq 'latest' ? 'selected' : ''}>최신순</option>
+    <option value="oldest" ${param.sort eq 'oldest' ? 'selected' : ''}>오래된순</option>
+</select>
   </form>
 
   <div class="ail-table" role="table" aria-label="관리자 문의 목록">
@@ -163,7 +162,7 @@
         <div class="ail-empty">
           <div class="ail-empty-icon">💬</div>
           <div class="ail-empty-msg">등록된 문의가 없습니다.</div>
-          <a class="ail-empty-btn" href="${ctx}/admin/dashboard.do">관리자 대시보드로 이동</a>
+          <a class="ail-empty-btn" href="${ctx}/adm/inquiryList.do">목록으로 이동</a>
         </div>
       </c:when>
 
@@ -232,7 +231,7 @@
                   <span class="ail-action-btn disabled">답변불가</span>
                 </c:when>
                 <c:when test="${isCompleted}">
-                  <a class="ail-action-btn edit" href="${ctx}/adm/inquiryAnswerForm.do?inquiry_num=${inquiry.inquiry_num}">수정</a>
+                  <a class="ail-action-btn edit" href="${ctx}/adm/inquiry/answerForm.do?inquiry_num=${inquiry.inquiry_num}">수정</a>
                 </c:when>
                 <c:otherwise>
                   <a class="ail-action-btn answer" href="${ctx}/adm/inquiry/answerForm.do?inquiry_num=${inquiry.inquiry_num}">답변</a>

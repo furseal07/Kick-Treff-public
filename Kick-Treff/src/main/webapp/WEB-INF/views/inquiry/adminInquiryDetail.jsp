@@ -212,7 +212,7 @@
                   답변 등록 시 상태는 답변완료로 변경됩니다.
                 </p>
                 <c:if test="${not isDeleted}">
-                  <a class="aid-no-answer-btn" href="${ctx}/admin/inquiryAnswerForm.do?inquiry_num=${inquiry.inquiry_num}">
+                  <a class="aid-no-answer-btn" href="${ctx}/adm/inquiry/answerForm.do?inquiry_num=${inquiry.inquiry_num}">
                     답변 작성하기
                   </a>
                 </c:if>

@@ -128,6 +128,70 @@ public class InquiryDAO {
 		return inquiry;
 		}
 		
+		
+		//관리자) 문의 갯수
+		public int getInquiryCount(String status, String searchType,String keyword) throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			String sql = null;
+			String sub_sql = "";
+			int count = 0;
+			int cnt = 0;
+			try {
+				conn = DBUtil.getConnection();
+				if(status != null && !"".equals(status)) {
+					sub_sql += "WHERE i.status = ?";
+				}
+				
+				if(keyword != null && !"".equals(keyword)) {
+					if("title".equals(searchType)) {
+						sub_sql += (sub_sql.length() > 0 ? " AND " : " WHERE ");
+						sub_sql += " i.title LIKE '%' || ? || '%' ";
+					} else if("nickname".equals(searchType)) {
+						sub_sql += (sub_sql.length() > 0 ? " AND " : " WHERE ");
+						sub_sql += " u.nickname LIKE '%' || ? || '%' ";
+					} else if("both".equals(searchType)) {
+						sub_sql += (sub_sql.length() > 0 ? " AND " : " WHERE ");
+						sub_sql += " (i.title LIKE '%' || ? || '%' OR i.content LIKE '%' || ? || '%') ";
+					}
+				}
+				
+				
+			sql = "SELECT COUNT(*) FROM inquiry i JOIN users u ON i.user_num = u.user_num " + sub_sql;
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			if(status != null && !"".equals(status)) {
+				pstmt.setInt(++cnt,Integer.parseInt(status));
+			}
+			
+			if(keyword != null && !"".equals(keyword)) {
+				if("title".equals(searchType) || "nickname".equals(searchType)) {
+					pstmt.setString(++cnt, keyword);
+				} else if("both".equals(searchType)) {
+					pstmt.setString(++cnt, keyword);
+					pstmt.setString(++cnt, keyword);
+				}
+			}
+			
+			
+			rs = pstmt.executeQuery();
+			if(rs.next()) {
+				count = rs.getInt(1);
+			}
+			
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}
+			
+			
+			return count;
+		}
+		
+		
 
 		// 문의 삭제
 		public void deleteInquiry(int inquiry_num) throws Exception {
@@ -152,47 +216,105 @@ public class InquiryDAO {
 		}
 		
 		//관리자 문의 조회
-		public List<InquiryVO> getAdminInquiryList() throws Exception {
-		    List<InquiryVO> list = new ArrayList<InquiryVO>();
-
-		    Connection conn = null;
-		    PreparedStatement pstmt = null;
-		    ResultSet rs = null;
-		    String sql = null;
-
-		    try {
-		        conn = DBUtil.getConnection();
-
-		        sql = "SELECT i.*,u.nickname FROM inquiry i JOIN users u ON i.user_num = u.user_num "
-		            
-		            + "ORDER BY inquiry_num DESC";
-
-		        pstmt = conn.prepareStatement(sql);
-		        rs = pstmt.executeQuery();
-
-		        while (rs.next()) {
-		            InquiryVO inquiry = new InquiryVO();
-
-		            inquiry.setInquiry_num(rs.getInt("inquiry_num"));
-		            inquiry.setUser_num(rs.getInt("user_num"));
-		            inquiry.setTitle(rs.getString("title"));
-		            inquiry.setContent(rs.getString("content"));
-		            inquiry.setAnswer(rs.getString("answer"));
-		            inquiry.setStatus(rs.getInt("status"));
-		            inquiry.setCreated_at(rs.getDate("created_at"));
-		            inquiry.setAnswer_at(rs.getDate("answer_at"));
-		            inquiry.setNickname(rs.getString("nickname"));
-
-		            list.add(inquiry);
-		        }
-
-		    } catch (Exception e) {
-		        throw new Exception(e);
-		    } finally {
-		        DBUtil.executeClose(rs, pstmt, conn);
-		    }
-
-		    return list;
+		public List<InquiryVO> getAdminInquiryList(int start,int end, String status, String sort, String searchType,String keyword) throws Exception{
+			
+			
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			List<InquiryVO> list = null;
+			String sql = null;
+			String sub_sql = "";
+			String order_sql ="";
+			int cnt = 0;
+			try {
+				conn = DBUtil.getConnection();
+				
+				//상태 필터
+				if(status != null && !"".equals(status)) {
+					sub_sql += " WHERE i.status=?";
+				}
+				//정렬
+				if(sort == null  || "".equals(sort) || "latest".equals(sort)) {
+					//최신순
+					order_sql = " ORDER BY i.inquiry_num DESC";
+					
+				}else if("oldest".equals(sort)){
+					order_sql = " ORDER BY i.inquiry_num ASC";
+				}
+				
+				if(keyword != null && !"".equals(keyword)) {
+					if("title".equals(searchType)) {
+						sub_sql += (sub_sql.length() > 0 ? " AND " : " WHERE ");
+						sub_sql += " i.title LIKE '%' || ? || '%' ";
+					} else if("nickname".equals(searchType)) {
+						sub_sql += (sub_sql.length() > 0 ? " AND " : " WHERE ");
+						sub_sql += " u.nickname LIKE '%' || ? || '%' ";
+					} else if("both".equals(searchType)) {
+						sub_sql += (sub_sql.length() > 0 ? " AND " : " WHERE ");
+						sub_sql += " (i.title LIKE '%' || ? || '%' OR i.content LIKE '%' || ? || '%') ";
+					}
+				}
+				
+				
+				sql = "SELECT * FROM ("
+						+ " SELECT a.*, rownum rnum FROM("
+						+ " SELECT i.*, u.nickname "
+						+ " FROM inquiry i JOIN users u ON i.user_num = u.user_num"
+						 +sub_sql + order_sql
+						 + " ) a"
+						 + " ) WHERE rnum >= ? AND rnum <=?";
+				
+				
+				pstmt = conn.prepareStatement(sql);
+				
+				
+				
+				
+				if(status !=null && !"".equals(status)) {
+					pstmt.setInt(++cnt,Integer.parseInt(status));
+				}
+				
+				
+				if(keyword != null && !"".equals(keyword)) {
+					if("title".equals(searchType) || "nickname".equals(searchType)) {
+						pstmt.setString(++cnt, keyword);
+					} else if("both".equals(searchType)) {
+						pstmt.setString(++cnt, keyword);
+						pstmt.setString(++cnt, keyword);
+					}
+				}
+				
+				pstmt.setInt(++cnt, start);
+				pstmt.setInt(++cnt, end);
+				
+				rs = pstmt.executeQuery();
+				
+				list = new ArrayList<InquiryVO>();
+				
+				while(rs.next()) {
+					InquiryVO inquiry = new InquiryVO();
+					
+					inquiry.setInquiry_num(rs.getInt("inquiry_num"));
+					inquiry.setUser_num(rs.getInt("user_num"));
+					inquiry.setTitle(rs.getString("title"));
+					inquiry.setContent(rs.getString("content"));
+					inquiry.setAnswer(rs.getString("answer"));
+					inquiry.setStatus(rs.getInt("status"));
+					inquiry.setCreated_at(rs.getDate("created_at"));
+					inquiry.setAnswer_at(rs.getDate("answer_at"));
+					inquiry.setNickname(rs.getString("nickname"));
+					
+					list.add(inquiry);
+				}
+						
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}
+			
+			return list;
 		}
 		
 		//관리자 답변 등록
