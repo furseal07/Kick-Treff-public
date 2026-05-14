@@ -30,9 +30,26 @@ public class MatchListVO {
 	private String home_photo;	//홈 클럽 사진
 	private String away_photo;	//어웨이 클럽 사진
 	
+	//match_attendance
+	private int my_attendance_status;	//참가 여부 상태
+	private int attendance_count;		//참가인원
 	
 	
 	
+	
+	
+	public int getAttendance_count() {
+		return attendance_count;
+	}
+	public void setAttendance_count(int attendance_count) {
+		this.attendance_count = attendance_count;
+	}
+	public int getMy_attendance_status() {
+		return my_attendance_status;
+	}
+	public void setMy_attendance_status(int my_attendance_status) {
+		this.my_attendance_status = my_attendance_status;
+	}
 	public String getAddress() {
 		return address;
 	}

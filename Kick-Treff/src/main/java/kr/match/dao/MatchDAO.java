@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import kr.match.vo.MatchApplicationVO;
 import kr.match.vo.MatchAttendanceVO;
 import kr.match.vo.MatchDetailVO;
 import kr.match.vo.MatchListVO;
@@ -32,7 +33,10 @@ public class MatchDAO {
 	    PreparedStatement pstmt2 = null;
 	    PreparedStatement pstmt3 = null;				
 	    PreparedStatement pstmt4 = null;
+	    PreparedStatement pstmt5 = null;
+	    PreparedStatement pstmt6 = null;
 	    ResultSet rs = null;
+	    String sql = null;
 
 	    try {
 	        conn = DBUtil.getConnection();
@@ -92,13 +96,34 @@ public class MatchDAO {
 	        pstmt4.setLong(7, ref_num);   // ← 구장에서 가져온 심판 번호
 	        pstmt4.executeUpdate();
 	       
-
+	        
+	        sql = "select matches_seq.currval as match_num from dual";
+	        pstmt5 = conn.prepareStatement(sql);
+	        rs = pstmt5.executeQuery();
+	        
+	        long match_num = 0;
+	        
+	        if(rs.next()) {
+	        	match_num = rs.getLong(1);
+	        }
+	        
+	        sql = """
+	        		insert into match_attendance (roster_num,match_num,club_num,user_num)
+	        		select match_attendance_seq.nextval,?,clubs_num,user_num from clubs_member where clubs_num = ?
+	        		""";
+	        pstmt6 = conn.prepareStatement(sql);
+	        pstmt6.setLong(1, match_num);
+	        pstmt6.setLong(2,match.getHome_num());
+	        pstmt6.executeUpdate();
+	        		
 	        conn.commit();
 
 	    } catch (Exception e) {
 	        conn.rollback();
 	        throw new Exception(e);
 	    } finally {
+	    	DBUtil.executeClose(null, pstmt6, null);
+	    	DBUtil.executeClose(null, pstmt5, null);
 	    	DBUtil.executeClose(null, pstmt4, null);
 	    	DBUtil.executeClose(null, pstmt3, null);
 	    	DBUtil.executeClose(null, pstmt2, null);
@@ -428,7 +453,7 @@ public class MatchDAO {
 					select res_num from matches where match_num = ?
 					""";
 			pstmt = conn.prepareStatement(sql);
-			pstmt.setLong(1, match.getRes_num());
+			pstmt.setLong(1, match.getMatch_num());
 			rs=pstmt.executeQuery();
 			long res_num = 0;
 			
@@ -545,8 +570,240 @@ public class MatchDAO {
 	}
 	
 	
+	//매치 참가 승인/거절 
+	public void updateAttendanceStatus(long match_num, long user_num, int status) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					update match_attendance set status =? where match_num = ? and user_num = ?
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, status);
+			pstmt.setLong(2, match_num);
+			pstmt.setLong(3, user_num);
+			
+			pstmt.executeUpdate();
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
 	
+	
+	//클럽 매치 조회
+	public List<MatchListVO> getClubMatchList(long club_num,long user_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<MatchListVO> list = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					select m.match_num, m.match_title, m.status, m.tier, r.res_date, r.res_time,
+					s.name as stadium_name, s.address,
+					ch.club_num as home_num, ch.name as home_name, ch.photo as home_photo,
+					ca.club_num AS away_num, ca.name AS away_name, ca.photo AS away_photo,
+					a.status as my_attendance_status
+					from matches m
+					join stadium_reservations r on m.res_num = r.res_num
+					join stadiums s on r.stadium_num = s.stadium_num
+					join clubs ch on m.home_num = ch.club_num
+					left join clubs ca on m.away_num = ca.club_num
+					left join match_attendance a on a.match_num = m.match_num
+					and a.club_num = ?
+					and a.user_num = ?
+					where (m.home_num = ? or m.away_num = ?)
+					and m.status = 1
+					order by r.res_date asc, r.res_time asc
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1,club_num);
+			pstmt.setLong(2, user_num);
+			pstmt.setLong(3, club_num);
+			pstmt.setLong(4, club_num);
+			
+			rs = pstmt.executeQuery();
+			list = new ArrayList<MatchListVO>();
+			
+			while (rs.next()) {
+	            MatchListVO vo = new MatchListVO();
 
+	            vo.setMatch_num(rs.getLong("match_num"));
+	            vo.setMatch_title(rs.getString("match_title"));
+	            vo.setStatus(rs.getInt("status"));
+	            vo.setTier(rs.getInt("tier"));
+	            vo.setRes_date(rs.getDate("res_date"));
+	            vo.setRes_time(rs.getString("res_time"));
+	            vo.setStadiumName(rs.getString("stadium_name"));
+	            vo.setAddress(rs.getString("address"));
+
+	            vo.setHome_num(rs.getLong("home_num"));
+	            vo.setHome_name(rs.getString("home_name"));
+	            vo.setHome_photo(rs.getString("home_photo"));
+
+	            vo.setAway_num(rs.getLong("away_num"));
+	            vo.setAway_name(rs.getString("away_name"));
+	            vo.setAway_photo(rs.getString("away_photo"));
+
+	            vo.setMy_attendance_status(rs.getInt("my_attendance_status"));
+
+	            list.add(vo);
+	        }
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return list;
+	}
+	
+	//매치 참가 인원 수 조회
+	public int getAttendanceCount (long match_num , long club_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		int count = 0;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = "select count(*) from match_attendance where match_num = ? and club_num = ? and status = 2";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			pstmt.setLong(2, club_num);
+			
+			rs = pstmt.executeQuery();
+			if(rs.next()) {
+				count = rs.getInt(1);
+			}
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return count;
+	}
+	
+	//매치 참가인원 꽉찼는지 확인
+	public boolean isMatchFUll(long match_num,long club_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		boolean result = false;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					select m.pnum,(
+									select count(*) from match_attendance a where a.match_num = m.match_num
+									and club_num = ?
+									and a.status = 2) as attendance_count
+					from matches m where m.match_num = ?
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, club_num);
+			pstmt.setLong(2, match_num);
+			
+			rs = pstmt.executeQuery();
+			
+			if(rs.next()) {
+				int pnum = rs.getInt("pnum");
+				int attendance_count = rs.getInt("attendance_count");
+				
+				result = attendance_count >= pnum;
+			}
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return result;
+	}
+	
+	//내가 만든 매치에 들어온 신청 목록
+	public List<MatchApplicationVO> getMatchApplications (long home_club_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<MatchApplicationVO> list = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					select ma.apply_num, ma.match_num, ma.club_num, ma.status, ma.applied_at, ma.processed_at,
+					m.match_title, m.status as match_status, r.res_date, r.res_time,
+					s.name as stadium_name,
+					c.name as applicant_club_name, c.photo as applicant_club_photo
+					from match_applications ma
+					join matches m on ma.match_num = m.match_num
+					join stadium_reservations r on m.res_num = r.res_num
+					join stadiums s on r.stadium_num = s.stadium_num
+					join clubs c on ma.club_num = c.club_num
+					
+					where m.home_num = ?
+					and m.status != 4
+					and ma.status != 4
+					order by ma.applied_at desc
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, home_club_num);
+			
+			rs = pstmt.executeQuery();
+			list = new ArrayList<MatchApplicationVO>();
+			
+			while(rs.next()) {
+				MatchApplicationVO vo = new MatchApplicationVO();
+
+	            vo.setApply_num(rs.getLong("apply_num"));
+	            vo.setMatch_num(rs.getLong("match_num"));
+	            vo.setClub_num(rs.getLong("club_num"));
+	            vo.setStatus(rs.getInt("status"));
+	            vo.setApplied_at(rs.getDate("applied_at"));
+	            vo.setProcessed_at(rs.getDate("processed_at"));
+
+	            vo.setMatch_title(rs.getString("match_title"));
+	            vo.setMatch_status(rs.getInt("match_status"));
+
+	            vo.setRes_date(rs.getDate("res_date"));
+	            vo.setRes_time(rs.getString("res_time"));
+
+	            vo.setStadium_name(rs.getString("stadium_name"));
+
+	            vo.setApplicant_club_name(rs.getString("applicant_club_name"));
+	            vo.setApplicant_club_photo(rs.getString("applicant_club_photo"));
+
+	            list.add(vo);
+			}
+			
+					
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return list;
+	}
 	
 	
 	

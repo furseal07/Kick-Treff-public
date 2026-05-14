@@ -1,0 +1,173 @@
+
+
+.cm-main {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  padding: 34px;
+  background: #050505;
+  color: #fff;
+}
+
+.cm-head {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+}
+
+.cm-eyebrow {
+  color: #b6ff00;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.cm-head h1 {
+  margin: 0;
+  font-size: 38px;
+}
+
+.cm-head p {
+  color: #999;
+  margin-top: 8px;
+}
+
+.cm-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.cm-card {
+  display: grid;
+  grid-template-columns: 1fr 90px 120px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #111;
+  border: 1px solid #2b2b2b;
+  border-radius: 20px;
+}
+
+.cm-title {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.cm-teams {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.cm-teams span {
+  color: #b6ff00;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.cm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.cm-status {
+  text-align: center;
+}
+
+.cm-badge {
+  display: inline-flex;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.cm-badge.wait {
+  color: #aaa;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cm-badge.yes {
+  color: #050505;
+  background: #b6ff00;
+}
+
+.cm-badge.no {
+  color: #ff7777;
+  background: rgba(255, 80, 80, 0.12);
+}
+
+.cm-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.cm-btn {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 1000;
+}
+
+.cm-btn.yes {
+  background: #b6ff00;
+  color: #050505;
+}
+
+.cm-btn.no {
+  background: #222;
+  color: #ff7777;
+  border: 1px solid #3a3a3a;
+}
+
+.cm-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cm-empty {
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #333;
+  border-radius: 20px;
+  color: #888;
+  background: #0d0d0d;
+}
+.cm-card {
+  cursor: pointer;
+}
+
+.cm-card:hover {
+  border-color: rgba(182, 255, 0, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+}
+
+.cm-card:focus {
+  outline: none;
+  border-color: #b6ff00;
+  box-shadow: 0 0 0 2px rgba(182, 255, 0, 0.25);
+}
+
+.cm-actions,
+.cm-actions form,
+.cm-actions button {
+  cursor: default;
+}
+
+.cm-actions button {
+  cursor: pointer;
+}
