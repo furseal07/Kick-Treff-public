@@ -25,9 +25,14 @@ public class MyInquiryListAction implements Action{
 		String pageNum = request.getParameter("pageNum");
 		if(pageNum==null) pageNum = "1";
 		int currentPage = Integer.parseInt(pageNum);
+		
+		//검색 조건
+		String status = request.getParameter("status");
+		String searchType = request.getParameter("searchType");
+		String keyword = request.getParameter("keyword");
 
 		InquiryDAO dao = InquiryDAO.getInstance();
-		int count = dao.getMyInquiryCount(user_num);
+		int count = dao.getMyInquiryCount(user_num,status,searchType,keyword);
 		PagingUtil page = new PagingUtil(
 				currentPage, //현재 페이지
 				count,       //전체 게시글 수
@@ -42,13 +47,24 @@ public class MyInquiryListAction implements Action{
 			list = dao.getMyInquiryList(
 				user_num,
 				page.getStartRow(),
-				page.getEndRow()
+				page.getEndRow(),
+				status,
+				searchType,
+				keyword
 			);
 		}
 
 		request.setAttribute("count", count);
 		request.setAttribute("list", list);
-		request.setAttribute("pagingHtml", page.getPage());
+
+		if(count > 0) {
+			request.setAttribute("pagingHtml", page.getPage());
+		} else {
+			request.setAttribute("pagingHtml", "");
+		}
+		request.setAttribute("status", status);
+		request.setAttribute("searchType", searchType);
+		request.setAttribute("keyword", keyword);
 
 		return "inquiry/myInquiryList.jsp";
 	}
