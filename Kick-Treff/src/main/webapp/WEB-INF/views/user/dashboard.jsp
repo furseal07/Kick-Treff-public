@@ -12,6 +12,7 @@
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="dashboard" />
 <c:set var="pageCss"    value="dashboard.css" />
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
 
 <%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
 
@@ -24,32 +25,44 @@
 	       title="마이페이지로 이동"
 	       aria-label="마이페이지로 이동">
 	      <c:choose>
-	        <c:when test="${not empty dashboard.profileImage}">
-	          <c:choose>
-	            <c:when test="${fn:startsWith(dashboard.profileImage, '/')}">
-	              <img class="wb-avatar-img"
-	                   src="${ctx}${dashboard.profileImage}"
-	                   alt="프로필 이미지">
-	            </c:when>
-	            <c:otherwise>
-	              <img class="wb-avatar-img"
-	                   src="${ctx}/${dashboard.profileImage}"
-	                   alt="프로필 이미지">
-	            </c:otherwise>
-	          </c:choose>
-	        </c:when>
-	
-	        <c:otherwise>
-	          <div class="wb-avatar-default">
-	            <c:choose>
-	              <c:when test="${not empty dashboard.nickname}">
-	                <c:out value="${fn:substring(dashboard.nickname, 0, 1)}"/>
-	              </c:when>
-	              <c:otherwise>U</c:otherwise>
-	            </c:choose>
-	          </div>
-	        </c:otherwise>
-	      </c:choose>
+			  <c:when test="${not empty dashboard.profileImage}">
+			    <c:choose>
+			
+			      <%-- DB에 /uploads/profile/user13.png 처럼 저장된 경우 --%>
+			      <c:when test="${fn:startsWith(dashboard.profileImage, '/')}">
+			        <img class="wb-avatar-img"
+			             src="${ctx}${dashboard.profileImage}"
+			             alt="프로필 이미지">
+			      </c:when>
+			
+			      <%-- DB에 uploads/profile/user13.png 처럼 저장된 경우 --%>
+			      <c:when test="${fn:contains(dashboard.profileImage, '/')}">
+			        <img class="wb-avatar-img"
+			             src="${ctx}/${dashboard.profileImage}"
+			             alt="프로필 이미지">
+			      </c:when>
+			
+			      <%-- DB에 user13.png 처럼 파일명만 저장된 경우 --%>
+			      <c:otherwise>
+			        <img class="wb-avatar-img"
+			             src="${ctx}/uploads/profile/${dashboard.profileImage}"
+			             alt="프로필 이미지">
+			      </c:otherwise>
+			
+			    </c:choose>
+			  </c:when>
+			
+			  <c:otherwise>
+			    <div class="wb-avatar-default">
+			      <c:choose>
+			        <c:when test="${not empty dashboard.nickname}">
+			          <c:out value="${fn:substring(dashboard.nickname, 0, 1)}"/>
+			        </c:when>
+			        <c:otherwise>U</c:otherwise>
+			      </c:choose>
+			    </div>
+			  </c:otherwise>
+			</c:choose>
 	
 	    </a>
 	
@@ -90,17 +103,22 @@
 	
 	</div>
     <c:choose>
-      <c:when test="${not empty dashboard.myClub}">
-        <a class="wb-right" href="${ctx}/com/team/detail.do?clubNum=${dashboard.myClub.clubNum}">
-          <div class="wb-team-logo">⚽</div>
-          <div class="wb-team-name">
-            <c:out value="${dashboard.myClub.clubName}"/>
-          </div>
-          <a href="${ctx}/user/team/detail.do?club_num=${dashboard.myClub.clubNum}">
- 			 클럽 정보 보기
-		  </a>
-        </a>
-      </c:when>
+		<c:when test="${not empty dashboard.myClub}">
+		  <div class="wb-right">
+		    <a class="wb-team-main"
+		       href="${ctx}/user/team/detail.do?club_num=${dashboard.myClub.clubNum}">
+		      <div class="wb-team-logo">⚽</div>
+		      <div class="wb-team-name">
+		        <c:out value="${dashboard.myClub.clubName}"/>
+		      </div>
+		    </a>
+		
+		    <a class="wb-team-link"
+		       href="${ctx}/user/team/detail.do?club_num=${dashboard.myClub.clubNum}">
+		      클럽 정보 보기
+		    </a>
+		  </div>
+		</c:when>
       <c:otherwise>
         <div class="wb-right empty">
           <div class="wb-team-logo">?</div>
@@ -275,21 +293,32 @@
 	
 	                            <div class="ci-avatar-wrap">
 	                                <c:choose>
-	                                    <c:when test="${not empty c.partnerProfileImage}">
-	                                        <c:choose>
-	                                            <c:when test="${fn:startsWith(c.partnerProfileImage, '/')}">
-	                                                <img class="ci-avatar"
-	                                                     src="${ctx}${c.partnerProfileImage}"
-	                                                     alt="상대 프로필">
-	                                            </c:when>
-	
-	                                            <c:otherwise>
-	                                                <img class="ci-avatar"
-	                                                     src="${ctx}/${c.partnerProfileImage}"
-	                                                     alt="상대 프로필">
-	                                            </c:otherwise>
-	                                        </c:choose>
-	                                    </c:when>
+										<c:when test="${not empty c.partnerProfileImage}">
+										    <c:choose>
+										
+										        <%-- /uploads/profile/user05.png --%>
+										        <c:when test="${fn:startsWith(c.partnerProfileImage, '/')}">
+										            <img class="ci-avatar"
+										                 src="${ctx}${c.partnerProfileImage}"
+										                 alt="상대 프로필">
+										        </c:when>
+										
+										        <%-- uploads/profile/user05.png --%>
+										        <c:when test="${fn:contains(c.partnerProfileImage, '/')}">
+										            <img class="ci-avatar"
+										                 src="${ctx}/${c.partnerProfileImage}"
+										                 alt="상대 프로필">
+										        </c:when>
+										
+										        <%-- user05.png --%>
+										        <c:otherwise>
+										            <img class="ci-avatar"
+										                 src="${ctx}/uploads/profile/${c.partnerProfileImage}"
+										                 alt="상대 프로필">
+										        </c:otherwise>
+										
+										    </c:choose>
+										</c:when>
 	
 	                                    <c:otherwise>
 	                                        <div class="ci-avatar ci-avatar-default">

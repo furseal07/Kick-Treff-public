@@ -145,7 +145,7 @@
 	    <div class="sb-group-title">선수 · 채팅</div>
 	
 	    <a class="sb-item ${activeSide eq 'player-find' ? 'on' : ''}"
-	       href="${ctx}/player">
+	        href="${ctx}/user/player/find.do">
 	        <span class="sb-dot"></span>
 	        선수 찾기
 	    </a>

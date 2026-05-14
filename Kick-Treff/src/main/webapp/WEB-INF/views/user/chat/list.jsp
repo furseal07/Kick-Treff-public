@@ -164,12 +164,12 @@
                     </div>
 
                     <div class="chat-empty-desc">
-                        선수 찾기 또는 게시글 상세에서 1:1 채팅을 시작하면 이곳에 채팅방이 표시됩니다.
+                        선수 찾기에서 대화하고 싶은 회원을 선택한 뒤 1:1 채팅을 시작해보세요.
                     </div>
 
-                    <a class="chat-empty-btn" href="${ctx}/user/dashboard.do">
-                        대시보드로 돌아가기
-                    </a>
+                    <a class="chat-empty-btn" href="${ctx}/user/player/find.do">
+					    선수 찾기
+					</a>
                 </div>
             </c:when>
 

@@ -255,10 +255,18 @@
 
 <script>
 (function() {
+    var ctx = '${ctx}';
+
     var messageArea = document.getElementById('messageArea');
     var form = document.getElementById('chatSendForm');
     var input = document.getElementById('messageInput');
     var count = document.getElementById('messageCount');
+
+    var chatroomNumInput = document.getElementById('chatroomNum');
+    var lastChatNumInput = document.getElementById('lastChatNum');
+
+    var polling = false;
+    var pollTimer = null;
 
     function scrollToBottom() {
         if (!messageArea) {
@@ -290,6 +298,188 @@
         }
 
         input.style.height = nextHeight + 'px';
+    }
+
+    function getMessageList() {
+        var list = document.querySelector('.room-message-list');
+
+        if (list) {
+            return list;
+        }
+
+        var empty = document.querySelector('.room-empty');
+
+        if (empty) {
+            empty.remove();
+        }
+
+        list = document.createElement('div');
+        list.className = 'room-message-list';
+
+        if (messageArea) {
+            messageArea.appendChild(list);
+        }
+
+        return list;
+    }
+
+    function normalizeProfileSrc(path) {
+        if (!path) {
+            return '';
+        }
+
+        if (path.charAt(0) === '/') {
+            return ctx + path;
+        }
+
+        return ctx + '/' + path;
+    }
+
+    function appendMessage(msg) {
+        var list = getMessageList();
+
+        if (!list || !msg) {
+            return;
+        }
+
+        var row = document.createElement('div');
+        row.className = 'room-message-row ' + (msg.mine ? 'mine' : 'partner');
+
+        if (!msg.mine) {
+            var avatarWrap = document.createElement('div');
+            avatarWrap.className = 'msg-avatar-wrap';
+
+            if (msg.senderProfileImage) {
+                var img = document.createElement('img');
+                img.className = 'msg-avatar';
+                img.alt = '상대 프로필';
+                img.src = normalizeProfileSrc(msg.senderProfileImage);
+                avatarWrap.appendChild(img);
+            } else {
+                var avatar = document.createElement('div');
+                avatar.className = 'msg-avatar msg-avatar-default';
+                avatar.textContent = msg.senderInitial || 'U';
+                avatarWrap.appendChild(avatar);
+            }
+
+            row.appendChild(avatarWrap);
+        }
+
+        var content = document.createElement('div');
+        content.className = 'msg-content';
+
+        if (!msg.mine) {
+            var sender = document.createElement('div');
+            sender.className = 'msg-sender';
+            sender.textContent = msg.senderNickname || '사용자';
+            content.appendChild(sender);
+        }
+
+        var bubble = document.createElement('div');
+        bubble.className = 'msg-bubble';
+        bubble.textContent = msg.message || '';
+        content.appendChild(bubble);
+
+        var meta = document.createElement('div');
+        meta.className = 'msg-meta';
+
+        var time = document.createElement('span');
+        time.className = 'msg-time';
+        time.textContent = msg.chatTimeLabel || '';
+        meta.appendChild(time);
+
+        if (msg.mine && msg.readCheck === 1) {
+            var readState = document.createElement('span');
+            readState.className = 'msg-read-state';
+            readState.textContent = '안읽음';
+            meta.appendChild(readState);
+        }
+
+        content.appendChild(meta);
+        row.appendChild(content);
+        list.appendChild(row);
+    }
+
+    function pollNewMessages() {
+        if (!chatroomNumInput || !lastChatNumInput || polling) {
+            return;
+        }
+
+        var chatroomNum = chatroomNumInput.value;
+        var lastChatNum = lastChatNumInput.value || '0';
+
+        if (!chatroomNum) {
+            return;
+        }
+
+        polling = true;
+
+        fetch(ctx + '/user/chat/poll.do?chatroomNum='
+                + encodeURIComponent(chatroomNum)
+                + '&lastChatNum='
+                + encodeURIComponent(lastChatNum),
+            {
+                method: 'GET',
+                cache: 'no-store'
+            }
+        )
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(data) {
+            if (!data || data.result !== 'success') {
+                return;
+            }
+
+            var messages = data.messages || [];
+
+            if (messages.length > 0) {
+                for (var i = 0; i < messages.length; i++) {
+                    appendMessage(messages[i]);
+                }
+
+                scrollToBottom();
+            }
+
+            if (typeof data.lastChatNum !== 'undefined') {
+                lastChatNumInput.value = data.lastChatNum;
+            }
+
+            updateSidebarChatBadge(data.unreadChatCount);
+        })
+        .catch(function() {
+            // 폴링 실패는 사용자 흐름을 막지 않는다.
+            // 서버 재시작, 세션 만료, 네트워크 끊김 상황에서도 화면은 유지한다.
+        })
+        .finally(function() {
+            polling = false;
+        });
+    }
+
+    function updateSidebarChatBadge(countValue) {
+        if (typeof countValue === 'undefined' || countValue === null) {
+            return;
+        }
+
+        var countNumber = parseInt(countValue, 10);
+
+        if (isNaN(countNumber)) {
+            return;
+        }
+
+        var badge = document.querySelector('.sb-item[href$="/user/chat/list.do"] .sb-badge');
+
+        if (!badge) {
+            return;
+        }
+
+        if (countNumber > 0) {
+            badge.textContent = countNumber;
+            badge.style.display = 'inline-flex';
+        } else {
+            badge.textContent = '';
+            badge.style.display = 'none';
+        }
     }
 
     // 최초 진입 시 최신 메시지 위치로 이동
@@ -339,6 +529,21 @@
             }
         });
     }
+
+    // 3초마다 새 메시지 조회
+    pollTimer = window.setInterval(pollNewMessages, 3000);
+
+    // 사용자가 탭으로 돌아오면 즉시 한 번 조회
+    window.addEventListener('focus', function() {
+        pollNewMessages();
+    });
+
+    // 페이지 이탈 시 타이머 정리
+    window.addEventListener('beforeunload', function() {
+        if (pollTimer) {
+            window.clearInterval(pollTimer);
+        }
+    });
 })();
 </script>
 
