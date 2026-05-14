@@ -46,6 +46,8 @@
 <c:if test="${not empty pageCss}">
   <link rel="stylesheet" href="${ctx}/css/pages/${pageCss}">
 </c:if>
+
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/pages/user-dashboard-feature-fix.css">
 </head>
 
 <body>

@@ -56,7 +56,7 @@ public class ChatDAO {
                 + "FROM users "
                 + "WHERE user_num = ? "
                 + "AND status = 1 "
-                + "AND role <> 3";
+                + "AND role NOT IN (3, 9)";
 
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, userNum);
@@ -253,7 +253,7 @@ public class ChatDAO {
             sql.append("    SELECT inner_room.*, ROWNUM rnum FROM ( ");
             sql.append("        SELECT r.chatroom_num, ");
             sql.append("               r.board_num, ");
-            sql.append("               NVL(p.title, '관련 게시글 없음') AS board_title, ");
+            sql.append("               CASE WHEN r.board_num IS NULL THEN '1:1 직접 채팅' ELSE NVL(p.title, '관련 게시글 없음') END AS board_title,");
             sql.append("               u.user_num AS partner_num, ");
             sql.append("               u.nickname AS partner_nickname, ");
             sql.append("               u.profile_image AS partner_profile_image, ");
@@ -494,7 +494,7 @@ public class ChatDAO {
             String sql = ""
                 + "SELECT r.chatroom_num, "
                 + "       r.board_num, "
-                + "       NVL(p.title, '관련 게시글 없음') AS board_title, "
+                + "       CASE WHEN r.board_num IS NULL THEN '1:1 직접 채팅' ELSE NVL(p.title, '관련 게시글 없음') END AS board_title, "
                 + "       u.user_num AS partner_num, "
                 + "       u.nickname AS partner_nickname, "
                 + "       u.profile_image AS partner_profile_image, "
@@ -794,6 +794,120 @@ public class ChatDAO {
             DBUtil.executeClose(null, pstmt, conn);
         }
     }
+    
+    /**
+     * 채팅 대상 사용자 검증
+     *
+     * 허용:
+     * - ACTIVE 상태
+     * - 일반 회원 또는 클럽장 성격의 사용자
+     *
+     * 차단:
+     * - 심판 role = 3
+     * - 관리자 role = 9
+     * - 정지/탈퇴 사용자
+     */
+    public boolean isChatTargetAvailable(int targetUserNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql = ""
+                + "SELECT COUNT(*) "
+                + "FROM users "
+                + "WHERE user_num = ? "
+                + "AND status = 1 "
+                + "AND role NOT IN (3, 9)";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, targetUserNum);
+
+            rs = pstmt.executeQuery();
+
+            return rs.next() && rs.getInt(1) > 0;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+    
+    /**
+     * 1:1 채팅방 조회 또는 생성
+     *
+     * 처리 흐름:
+     * 1. loginUserNum과 targetUserNum 사이의 기존 채팅방 조회
+     * 2. 기존 방이 있으면 해당 chatroom_num 반환
+     * 3. 없으면 새 채팅방 생성 후 chatroom_num 반환
+     *
+     * 주의:
+     * 현재 설계서 기준 ZBOARD_CHATROOM 컬럼명은 wirter_num 이다.
+     * 실제 DB가 writer_num이면 SQL 문자열의 wirter_num을 writer_num으로 변경한다.
+     */
+    public int getOrCreateDirectRoom(int loginUserNum, int targetUserNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+            conn.setAutoCommit(false);
+
+            // 1. 기존 채팅방 조회
+            int existingRoomNum = findDirectRoom(conn, loginUserNum, targetUserNum);
+
+            if (existingRoomNum > 0) {
+                conn.commit();
+                return existingRoomNum;
+            }
+
+            // 2. 새 채팅방 번호 발급
+            int chatroomNum = getNextChatRoomNum(conn);
+
+            // 3. 새 채팅방 생성
+            String sql = ""
+                + "INSERT INTO zboard_chatroom ( "
+                + "       chatroom_num, "
+                + "       board_num, "
+                + "       writer_num, "
+                + "       reader_num, "
+                + "       room_date "
+                + ") VALUES ( "
+                + "       ?, "
+                + "       NULL, "
+                + "       ?, "
+                + "       ?, "
+                + "       SYSDATE "
+                + ")";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, chatroomNum);
+            pstmt.setInt(2, loginUserNum);
+            pstmt.setInt(3, targetUserNum);
+
+            pstmt.executeUpdate();
+
+            conn.commit();
+
+            return chatroomNum;
+
+        } catch (Exception e) {
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                } catch (Exception ex) {
+                    // rollback 실패는 원래 예외 흐름을 방해하지 않는다.
+                }
+            }
+
+            throw e;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
 
     /**
      * 채팅방 내 마지막 메시지 번호 조회
@@ -842,5 +956,68 @@ public class ChatDAO {
         }
 
         return normalized.substring(0, maxLength) + "…";
+    }
+    
+    /**
+     * 두 사용자 사이의 기존 1:1 채팅방 조회
+     *
+     * 양방향 모두 같은 채팅방으로 본다.
+     * - A가 wirter_num, B가 reader_num
+     * - B가 wirter_num, A가 reader_num
+     */
+    private int findDirectRoom(Connection conn, int userNum1, int userNum2) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql = ""
+                + "SELECT chatroom_num "
+                + "FROM ( "
+                + "      SELECT chatroom_num "
+                + "      FROM zboard_chatroom "
+                + "      WHERE (writer_num = ? AND reader_num = ?) "
+                + "         OR (writer_num = ? AND reader_num = ?) "
+                + "      ORDER BY room_date DESC, chatroom_num DESC "
+                + ") "
+                + "WHERE ROWNUM = 1";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum1);
+            pstmt.setInt(2, userNum2);
+            pstmt.setInt(3, userNum2);
+            pstmt.setInt(4, userNum1);
+
+            rs = pstmt.executeQuery();
+
+            return rs.next() ? rs.getInt("chatroom_num") : 0;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, null);
+        }
+    }
+
+
+    /**
+     * ZBOARD_CHATROOM 시퀀스 번호 발급
+     */
+    private int getNextChatRoomNum(Connection conn) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql = "SELECT zboard_chatroom_seq.NEXTVAL FROM dual";
+
+            pstmt = conn.prepareStatement(sql);
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+
+            throw new IllegalStateException("채팅방 시퀀스 번호를 생성할 수 없습니다.");
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, null);
+        }
     }
 }

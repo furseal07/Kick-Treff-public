@@ -37,13 +37,13 @@
     <!-- 상단 헤더 영역 -->
     <section class="chat-hero">
         <div class="chat-hero-copy">
-            <div class="chat-eyebrow">USER DASHBOARD · CHAT</div>
+            <div class="chat-eyebrow">CHAT</div>
             <h1 class="chat-title">
-                CHAT <span>ROOMS</span>
+                채팅 <span>목록</span>
             </h1>
             <p class="chat-desc">
-                선수 또는 클럽장과 주고받은 1:1 대화를 최근 메시지 기준으로 확인합니다.
-                읽지 않은 메시지가 있는 채팅방은 강조되어 표시됩니다.
+                선수 찾기와 프로필에서 시작한 1:1 대화를 확인합니다.
+                최근 메시지, 미읽음 수, 상대 정보를 한눈에 볼 수 있습니다.
             </p>
         </div>
 

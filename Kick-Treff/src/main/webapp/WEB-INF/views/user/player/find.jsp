@@ -42,12 +42,12 @@
             <div class="pf-eyebrow">USER DASHBOARD · PLAYER FINDER</div>
 
             <h1 class="pf-title">
-                FIND <span>PLAYERS</span>
+                선수 <span>찾기</span>
             </h1>
 
             <p class="pf-desc">
-                포지션, 티어, 소속팀 기준으로 함께 뛸 선수를 찾아보세요.
-                마음에 드는 선수를 선택하면 1:1 채팅으로 바로 연결할 수 있습니다.
+                포지션, 티어, 소속팀 기준으로 함께 뛸 선수를 찾고
+                프로필 또는 1:1 채팅으로 바로 연결합니다.
             </p>
         </div>
 
@@ -508,10 +508,9 @@
                                   /user/player/detail.do?userNum=...
                                 --%>
                                 <a class="pf-btn ghost"
-                                   href="javascript:void(0);"
-                                   onclick="showComingSoon('선수 상세 화면은 다음 단계에서 연결합니다.');">
-                                    프로필
-                                </a>
+								   href="${ctx}/user/player/detail.do?userNum=${player.userNum}">
+								    프로필
+								</a>
 
                                 <%--
                                   20단계에서 ChatStartAction을 만들면 실제로 동작한다.
@@ -520,11 +519,10 @@
                                 --%>
                                 <c:choose>
                                     <c:when test="${player.chatAvailable}">
-                                        <a class="pf-btn primary"
-                                           href="javascript:void(0);"
-                                           onclick="showComingSoon('1:1 채팅 시작은 선수 상세 화면 이후 연결합니다.');">
-                                            1:1 채팅
-                                        </a>
+										<a class="pf-btn primary"
+										   href="${ctx}/user/chat/start.do?targetUserNum=${player.userNum}">
+										    1:1 채팅
+										</a>
                                     </c:when>
 
                                     <c:otherwise>

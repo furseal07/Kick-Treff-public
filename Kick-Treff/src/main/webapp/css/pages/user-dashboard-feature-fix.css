@@ -1,0 +1,858 @@
+@charset "UTF-8";
+/* =========================================================
+   KICK-TREFF
+   User Dashboard Feature Pages - Dark Concept Fix
+   적용 대상:
+   - /user/chat/list.do
+   - /user/chat/room.do
+   - /user/player/find.do
+   - /user/player/detail.do
+
+   목적:
+   기존 프로젝트의 검정 배경, 얇은 라인, 라임 포인트,
+   각진 관리자형 UI 톤에 맞추기 위한 최종 보정 CSS
+========================================================= */
+
+:root {
+    --ud-bg: #0b0b0b;
+    --ud-panel: #111111;
+    --ud-panel-2: #151515;
+    --ud-panel-3: #1a1a1a;
+    --ud-line: #2b2b2b;
+    --ud-line-soft: #222222;
+
+    --ud-text: #f4f4f5;
+    --ud-text-2: #d4d4d8;
+    --ud-muted: #8b8b91;
+    --ud-muted-2: #5f6066;
+
+    --ud-lime: #c8ff00;
+    --ud-lime-soft: rgba(200, 255, 0, 0.12);
+    --ud-lime-line: rgba(200, 255, 0, 0.42);
+
+    --ud-red: #ff3b3b;
+    --ud-blue: #60a5fa;
+    --ud-amber: #f59e0b;
+
+    --ud-radius: 4px;
+    --ud-radius-lg: 8px;
+}
+
+
+/* =========================================================
+   Global page shell
+========================================================= */
+
+.chat-page,
+.chat-room-page,
+.player-find-page,
+.player-detail-page {
+    max-width: 1040px !important;
+    margin: 0 auto !important;
+    padding: 48px 24px 80px !important;
+    color: var(--ud-text) !important;
+}
+
+.chat-room-page {
+    height: calc(100vh - 90px) !important;
+    min-height: 620px !important;
+}
+
+
+/* 기존 장식 원형/밝은 배경 제거 */
+.chat-hero-copy::after,
+.pf-hero-copy::after,
+.pf-hero-copy::before,
+.pd-hero::after,
+.pd-hero::before,
+.pd-stat-card::after,
+.pf-card::before,
+.chat-room.unread::before {
+    display: none !important;
+}
+
+
+/* =========================================================
+   공통 패널
+========================================================= */
+
+.chat-hero-copy,
+.chat-stat-card,
+.chat-toolbar,
+.chat-list-panel,
+.chat-panel-head,
+.room-header,
+.room-shell,
+.room-input-panel,
+.pf-hero-copy,
+.pf-stat-card,
+.pf-pos-card,
+.pf-toolbar,
+.pf-result-head,
+.pf-list-panel,
+.pf-card,
+.pf-club-box,
+.pf-stats,
+.pd-hero,
+.pd-stat-card,
+.pd-panel,
+.pd-panel-head,
+.pd-club-card,
+.pd-record-card,
+.pd-summary-box,
+.pd-tier-box,
+.pd-manner-box,
+.pd-empty-box {
+    background: var(--ud-panel) !important;
+    border: 1px solid var(--ud-line) !important;
+    border-radius: var(--ud-radius-lg) !important;
+    box-shadow: none !important;
+}
+
+
+/* 헤더성 패널은 아주 약간만 밝게 */
+.chat-panel-head,
+.pf-result-head,
+.pd-panel-head,
+.room-header {
+    background: var(--ud-panel-2) !important;
+}
+
+
+/* =========================================================
+   Typography reset
+========================================================= */
+
+.chat-eyebrow,
+.pf-eyebrow,
+.pd-eyebrow,
+.chat-stat-label,
+.pf-stat-label,
+.pd-stat-label,
+.pf-filter-label,
+.pd-tier-label,
+.pf-club-label,
+.room-eyebrow {
+    color: var(--ud-muted) !important;
+    font-size: 10px !important;
+    letter-spacing: 1.4px !important;
+    font-family: var(--kt-font-mono, monospace) !important;
+}
+
+.chat-title,
+.pf-title,
+.pd-name,
+.chat-panel-title,
+.pf-result-title,
+.pd-panel-title,
+.room-partner-name,
+.pd-action-title {
+    color: var(--ud-text) !important;
+}
+
+.chat-title,
+.pf-title {
+    font-size: 30px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 8px !important;
+}
+
+.chat-title span,
+.pf-title span {
+    color: var(--ud-lime) !important;
+}
+
+.chat-desc,
+.pf-desc,
+.pd-headline,
+.chat-panel-desc,
+.pf-result-desc,
+.pd-panel-desc,
+.room-meta,
+.pd-action-desc {
+    color: var(--ud-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+}
+
+
+/* =========================================================
+   Top summary area
+========================================================= */
+
+.chat-hero,
+.pf-hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 280px !important;
+    gap: 14px !important;
+    margin-bottom: 16px !important;
+}
+
+.chat-hero-copy,
+.pf-hero-copy {
+    min-height: 116px !important;
+    padding: 20px 22px !important;
+    position: relative !important;
+}
+
+.chat-hero-copy {
+    background: linear-gradient(135deg, #101010, #141414) !important;
+    border-left: 3px solid var(--ud-lime) !important;
+}
+
+.pf-hero-copy {
+    background: linear-gradient(135deg, #101010, #141414) !important;
+    border-left: 3px solid var(--ud-lime) !important;
+}
+
+.chat-hero-stats,
+.pf-hero-stats {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+}
+
+.pf-hero-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+}
+
+.chat-stat-card,
+.pf-stat-card {
+    padding: 13px 14px !important;
+}
+
+.chat-stat-card.on,
+.pf-stat-card.on {
+    background: var(--ud-lime-soft) !important;
+    border-color: var(--ud-lime-line) !important;
+}
+
+.chat-stat-value,
+.pf-stat-value,
+.pd-stat-value,
+.pd-record-value,
+.pd-tier-score,
+.pd-manner-value {
+    color: var(--ud-text) !important;
+    font-family: var(--kt-font-display, "Arial Narrow", sans-serif) !important;
+}
+
+.chat-stat-card.on .chat-stat-value,
+.pf-stat-card.on .pf-stat-value,
+.pd-stat-card.goal .pd-stat-value,
+.pd-manner-value {
+    color: var(--ud-lime) !important;
+}
+
+.chat-stat-desc,
+.pf-stat-desc,
+.pd-stat-desc {
+    color: var(--ud-muted) !important;
+}
+
+
+/* =========================================================
+   Forms / toolbar
+========================================================= */
+
+.chat-toolbar,
+.pf-toolbar {
+    padding: 14px !important;
+    margin-bottom: 16px !important;
+}
+
+.chat-search-input,
+.pf-search-input,
+.room-message-input {
+    background: #0d0d0d !important;
+    border: 1px solid var(--ud-line) !important;
+    color: var(--ud-text) !important;
+    border-radius: var(--ud-radius) !important;
+}
+
+.chat-search-input::placeholder,
+.pf-search-input::placeholder,
+.room-message-input::placeholder {
+    color: var(--ud-muted-2) !important;
+}
+
+.chat-search-input:focus,
+.pf-search-input:focus,
+.room-input-wrap:focus-within {
+    border-color: var(--ud-lime-line) !important;
+    box-shadow: 0 0 0 2px rgba(200, 255, 0, 0.12) !important;
+}
+
+.chat-search-btn,
+.pf-search-btn,
+.room-header-btn {
+    background: transparent !important;
+    border: 1px solid var(--ud-lime-line) !important;
+    color: var(--ud-lime) !important;
+    border-radius: var(--ud-radius) !important;
+    font-weight: 700 !important;
+}
+
+.chat-search-btn:hover,
+.pf-search-btn:hover,
+.room-header-btn:hover {
+    background: var(--ud-lime) !important;
+    color: #050505 !important;
+}
+
+
+/* 필터 버튼 */
+.chat-filter,
+.pf-filter,
+.chat-reset,
+.pf-reset,
+.pd-back-link,
+.pd-btn.ghost,
+.pd-btn.outline,
+.room-back {
+    background: #0d0d0d !important;
+    border: 1px solid var(--ud-line) !important;
+    color: var(--ud-muted) !important;
+    border-radius: var(--ud-radius) !important;
+}
+
+.chat-filter:hover,
+.pf-filter:hover,
+.chat-reset:hover,
+.pf-reset:hover,
+.pd-back-link:hover,
+.pd-btn.ghost:hover,
+.pd-btn.outline:hover,
+.room-back:hover {
+    border-color: var(--ud-lime-line) !important;
+    color: var(--ud-lime) !important;
+    background: var(--ud-lime-soft) !important;
+}
+
+.chat-filter.on,
+.pf-filter.on,
+.pf-pos-card.on {
+    background: var(--ud-lime) !important;
+    border-color: var(--ud-lime) !important;
+    color: #050505 !important;
+}
+
+.chat-filter-sep,
+.pf-filter-sep {
+    background: var(--ud-line) !important;
+}
+
+
+/* =========================================================
+   Chat list
+========================================================= */
+
+.chat-list-panel {
+    overflow: hidden !important;
+}
+
+.chat-room-list {
+    background: var(--ud-panel) !important;
+}
+
+.chat-room {
+    background: var(--ud-panel) !important;
+    border-bottom: 1px solid var(--ud-line-soft) !important;
+    color: var(--ud-text) !important;
+}
+
+.chat-room:hover {
+    background: #171717 !important;
+}
+
+.chat-room.unread {
+    background: rgba(200, 255, 0, 0.06) !important;
+    border-left: 3px solid var(--ud-lime) !important;
+}
+
+.chat-partner,
+.chat-preview {
+    color: var(--ud-text-2) !important;
+}
+
+.chat-room.unread .chat-preview {
+    color: var(--ud-text) !important;
+}
+
+.chat-time,
+.chat-meta-title,
+.chat-read-label {
+    color: var(--ud-muted-2) !important;
+}
+
+.chat-meta-pill,
+.chat-me {
+    background: #202020 !important;
+    border: 1px solid var(--ud-line) !important;
+    color: var(--ud-muted) !important;
+}
+
+.chat-unread {
+    background: var(--ud-lime) !important;
+    color: #050505 !important;
+}
+
+.chat-unread-label {
+    color: var(--ud-lime) !important;
+}
+
+
+/* avatar */
+.chat-avatar,
+.ci-avatar,
+.pf-avatar,
+.pd-avatar-img,
+.pd-avatar-default,
+.room-partner-avatar,
+.msg-avatar {
+    background: #202020 !important;
+    border: 1px solid var(--ud-line) !important;
+    color: var(--ud-text) !important;
+}
+
+.chat-avatar-dot,
+.ci-avatar-dot,
+.pf-avatar-dot,
+.pd-avatar-dot,
+.room-online-dot {
+    background: var(--ud-lime) !important;
+    border-color: var(--ud-panel) !important;
+}
+
+
+/* =========================================================
+   Chat room
+========================================================= */
+
+.room-header {
+    padding: 14px 16px !important;
+    margin-bottom: 12px !important;
+}
+
+.room-shell {
+    background: var(--ud-panel) !important;
+}
+
+.room-message-area {
+    background: #0d0d0d !important;
+    padding: 18px !important;
+}
+
+.room-input-panel {
+    background: var(--ud-panel-2) !important;
+    border-top: 1px solid var(--ud-line) !important;
+}
+
+.room-input-wrap {
+    background: #0d0d0d !important;
+    border: 1px solid var(--ud-line) !important;
+}
+
+.room-send-btn,
+.pd-btn.primary,
+.pf-btn.primary {
+    background: var(--ud-lime) !important;
+    color: #050505 !important;
+    border: 1px solid var(--ud-lime) !important;
+    border-radius: var(--ud-radius) !important;
+    font-weight: 800 !important;
+}
+
+.room-send-btn:hover,
+.pd-btn.primary:hover,
+.pf-btn.primary:hover {
+    background: #d7ff33 !important;
+}
+
+.room-message-row.partner .msg-bubble {
+    background: #181818 !important;
+    border: 1px solid var(--ud-line) !important;
+    color: var(--ud-text-2) !important;
+}
+
+.room-message-row.mine .msg-bubble {
+    background: var(--ud-lime) !important;
+    border: 1px solid var(--ud-lime) !important;
+    color: #050505 !important;
+}
+
+.msg-sender,
+.msg-meta,
+.room-input-hint,
+.room-char-count {
+    color: var(--ud-muted) !important;
+}
+
+
+/* =========================================================
+   Player finder
+========================================================= */
+
+.pf-position-summary {
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+}
+
+.pf-pos-card {
+    background: var(--ud-panel) !important;
+    border-color: var(--ud-line) !important;
+    min-height: 48px !important;
+    border-radius: var(--ud-radius) !important;
+}
+
+.pf-pos-name {
+    color: var(--ud-text) !important;
+}
+
+.pf-pos-card.on .pf-pos-name {
+    color: #050505 !important;
+}
+
+.pf-pos-count {
+    background: #222 !important;
+    color: var(--ud-muted) !important;
+}
+
+.pf-pos-card.on .pf-pos-count {
+    background: #050505 !important;
+    color: var(--ud-lime) !important;
+}
+
+.pf-list-panel,
+.pf-grid {
+    background: var(--ud-bg) !important;
+}
+
+.pf-grid {
+    padding: 0 !important;
+    gap: 10px !important;
+}
+
+.pf-card {
+    background: var(--ud-panel) !important;
+    border-color: var(--ud-line) !important;
+    border-radius: var(--ud-radius-lg) !important;
+}
+
+.pf-card:hover {
+    border-color: var(--ud-lime-line) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.pf-name,
+.pf-name a,
+.pf-club-name,
+.pf-stat-num,
+.pf-card-meta strong {
+    color: var(--ud-text) !important;
+}
+
+.pf-id,
+.pf-club-sub,
+.pf-card-meta,
+.pf-stat-text {
+    color: var(--ud-muted) !important;
+}
+
+.pf-club-box,
+.pf-stats {
+    background: #0d0d0d !important;
+    border-color: var(--ud-line) !important;
+}
+
+.pf-stat {
+    border-color: var(--ud-line) !important;
+}
+
+.pf-stat-num.goal,
+.pf-stat-num.mom {
+    color: var(--ud-lime) !important;
+}
+
+.pf-stat-num.assist {
+    color: var(--ud-blue) !important;
+}
+
+
+/* =========================================================
+   Player detail
+========================================================= */
+
+.pd-hero {
+    background: var(--ud-panel) !important;
+    border-left: 3px solid var(--ud-lime) !important;
+    padding: 20px 22px !important;
+}
+
+.pd-name {
+    color: var(--ud-text) !important;
+}
+
+.pd-login-id,
+.pd-info-label,
+.pd-club-meta,
+.pd-record-label,
+.pd-summary-text,
+.pd-panel-desc,
+.pd-empty-desc {
+    color: var(--ud-muted) !important;
+}
+
+.pd-headline,
+.pd-info-value,
+.pd-club-name,
+.pd-summary-title,
+.pd-tier-name,
+.pd-empty-title {
+    color: var(--ud-text-2) !important;
+}
+
+.pd-stat-grid {
+    gap: 10px !important;
+}
+
+.pd-stat-card {
+    background: var(--ud-panel) !important;
+    border-color: var(--ud-line) !important;
+}
+
+.pd-content-grid {
+    gap: 12px !important;
+}
+
+.pd-panel.action {
+    background: #101010 !important;
+    border: 1px solid var(--ud-lime-line) !important;
+}
+
+.pd-action-title {
+    color: var(--ud-lime) !important;
+}
+
+.pd-action-desc {
+    color: var(--ud-muted) !important;
+}
+
+.pd-info-row {
+    border-bottom: 1px solid var(--ud-line-soft) !important;
+}
+
+.pd-record-card,
+.pd-summary-box,
+.pd-tier-box,
+.pd-manner-box {
+    background: #0d0d0d !important;
+    border-color: var(--ud-line) !important;
+}
+
+.pd-club-link {
+    color: var(--ud-lime) !important;
+}
+
+
+/* =========================================================
+   Badges / Tags
+========================================================= */
+
+.chat-status-badge,
+.room-status-badge,
+.pf-role-badge,
+.pd-role-badge,
+.pd-status-badge,
+.pf-tier,
+.pf-tag,
+.pd-tier,
+.pd-tag,
+.pd-club-leader-badge,
+.msg-read-state {
+    border-radius: var(--ud-radius) !important;
+    font-weight: 700 !important;
+}
+
+.pf-role-badge.user,
+.pd-role-badge.user,
+.pf-tag.position,
+.pd-tag,
+.pf-tag.club.free,
+.pd-tag.free,
+.pf-tier.tier-unranked,
+.pd-tier.tier-unranked {
+    background: #202020 !important;
+    border: 1px solid var(--ud-line) !important;
+    color: var(--ud-muted) !important;
+}
+
+.pf-role-badge.leader,
+.pd-role-badge.leader {
+    background: rgba(245, 158, 11, 0.12) !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    color: var(--ud-amber) !important;
+}
+
+.pf-tag.club,
+.pd-status-badge.active,
+.room-status-badge.active,
+.pd-tier.tier-gold,
+.pf-tier.tier-gold,
+.pd-tier.tier-silver,
+.pf-tier.tier-silver,
+.pd-tier.tier-bronze,
+.pf-tier.tier-bronze,
+.pd-tier.tier-platinum,
+.pf-tier.tier-platinum,
+.pd-tier.tier-diamond,
+.pf-tier.tier-diamond {
+    background: var(--ud-lime-soft) !important;
+    border: 1px solid var(--ud-lime-line) !important;
+    color: var(--ud-lime) !important;
+}
+
+.room-status-badge.warn,
+.pd-status-badge.warn,
+.chat-status-badge.warn {
+    background: rgba(245, 158, 11, 0.12) !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+    color: var(--ud-amber) !important;
+}
+
+.room-status-badge.muted,
+.pd-status-badge.muted,
+.chat-status-badge.muted {
+    background: #202020 !important;
+    border: 1px solid var(--ud-line) !important;
+    color: var(--ud-muted) !important;
+}
+
+
+/* =========================================================
+   Empty / paging
+========================================================= */
+
+.chat-empty,
+.pf-empty,
+.room-empty {
+    background: var(--ud-panel) !important;
+}
+
+.chat-empty-icon,
+.pf-empty-icon,
+.room-empty-icon,
+.pd-empty-icon {
+    background: #202020 !important;
+    color: var(--ud-muted) !important;
+}
+
+.chat-empty-title,
+.pf-empty-title,
+.room-empty-title {
+    color: var(--ud-text) !important;
+}
+
+.chat-empty-desc,
+.pf-empty-desc,
+.room-empty-desc {
+    color: var(--ud-muted) !important;
+}
+
+.chat-empty-btn,
+.pf-empty-btn {
+    background: transparent !important;
+    border: 1px solid var(--ud-lime-line) !important;
+    color: var(--ud-lime) !important;
+    border-radius: var(--ud-radius) !important;
+}
+
+.chat-paging,
+.pf-paging {
+    background: var(--ud-panel) !important;
+    border-top: 1px solid var(--ud-line) !important;
+}
+
+.chat-page-btn,
+.pf-page-btn {
+    background: #0d0d0d !important;
+    border: 1px solid var(--ud-line) !important;
+    color: var(--ud-muted) !important;
+    border-radius: var(--ud-radius) !important;
+}
+
+.chat-page-btn:hover,
+.pf-page-btn:hover {
+    border-color: var(--ud-lime-line) !important;
+    color: var(--ud-lime) !important;
+}
+
+.chat-page-btn.on,
+.pf-page-btn.on {
+    background: var(--ud-lime) !important;
+    border-color: var(--ud-lime) !important;
+    color: #050505 !important;
+}
+
+
+/* =========================================================
+   Responsive
+========================================================= */
+
+@media (max-width: 1080px) {
+    .chat-page,
+    .chat-room-page,
+    .player-find-page,
+    .player-detail-page {
+        padding: 32px 18px 64px !important;
+    }
+
+    .chat-hero,
+    .pf-hero {
+        grid-template-columns: 1fr !important;
+    }
+
+    .chat-hero-stats,
+    .pf-hero-stats {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+    .pf-hero-stats {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+@media (max-width: 760px) {
+    .chat-page,
+    .chat-room-page,
+    .player-find-page,
+    .player-detail-page {
+        padding: 24px 12px 48px !important;
+    }
+
+    .chat-hero-stats,
+    .pf-hero-stats {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .pf-position-summary {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .pf-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .pd-hero {
+        grid-template-columns: 1fr !important;
+    }
+
+    .pd-stat-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .pd-content-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
