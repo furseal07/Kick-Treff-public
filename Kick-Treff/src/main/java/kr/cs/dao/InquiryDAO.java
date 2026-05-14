@@ -48,35 +48,65 @@ public class InquiryDAO {
 	//내 문의 목록
 		public List<InquiryVO> getMyInquiryList(long user_num,
 				int start,
-				int end) throws Exception{
+				int end,String status, String searchType,String keyword) throws Exception{
 
 			Connection conn = null;
 			PreparedStatement pstmt = null;
 			ResultSet rs = null;
-			List<InquiryVO> list = null;
-			String sql = null;
+			StringBuilder sql = new StringBuilder();
+			List<InquiryVO> list = new ArrayList<InquiryVO>();
+			int cnt = 0;
 			
 			try {
 				conn = DBUtil.getConnection();
 				
-				sql = "SELECT * FROM ("
-				+ "SELECT a.*, rownum rnum FROM ("
-				+ "SELECT * FROM inquiry "
-				+ "WHERE user_num=? "
-				+ "ORDER BY inquiry_num DESC"
-				+ ") a"
-				+ ") "
-				+ "WHERE rnum >= ? AND rnum <= ?";
+				sql.append("SELECT * FROM ( ");
+				sql.append(" SELECT a.*, rownum rnum FROM ( " );
+				sql.append(" SELECT * FROM inquiry ");
+				sql.append(" WHERE user_num=? ");
 				
-				pstmt = conn.prepareStatement(sql);
+				if(status != null && !"".equals(status)) {
+					sql.append("AND status = ? ");
+				}
+				if(keyword != null && !"".equals(keyword)) {
+					if("title".equals(searchType)) {
+						sql.append("AND title LIKE ? ");
+					}else if ("content".equals(searchType)) {
+						sql.append("AND content LIKE ? ");
+					}else {
+						sql.append("AND (title LIKE ? OR content LIKE ?) ");
+					}
+				}
+
+				sql.append(" ORDER BY inquiry_num DESC ");
+				sql.append(" ) a ");
+				sql.append(") WHERE rnum >= ? AND rnum <= ? ");
+
+				pstmt = conn.prepareStatement(sql.toString());
 				
-				pstmt.setLong(1, user_num);
-				pstmt.setInt(2, start);
-				pstmt.setInt(3, end);
+				pstmt = conn.prepareStatement(sql.toString());
+				
+				pstmt.setLong(++cnt, user_num);
+				
+				if(status != null && !"".equals(status)) {
+					pstmt.setInt(++cnt,Integer.parseInt(status));
+				}
+				
+				if(keyword != null && !"".equals(keyword)) {
+					if("title".equals(searchType) || "content".equals(searchType)) {
+						pstmt.setString(++cnt, "%" + keyword + "%");
+					}else {
+						pstmt.setString(++cnt,"%" + keyword + "%");
+						pstmt.setString(++cnt,"%" + keyword + "%");
+					}
+				}
+				
+				pstmt.setInt(++cnt, start);
+				pstmt.setInt(++cnt, end);
 				
 				rs = pstmt.executeQuery();
 				
-				list = new ArrayList<InquiryVO>();
+			
 				
 				while(rs.next()) {
 				InquiryVO inquiry = new InquiryVO();
@@ -209,33 +239,64 @@ public class InquiryDAO {
 		}
 		
 		//사용자) 문의 갯수
-		public int getMyInquiryCount(long user_num) throws Exception{
+		public int getMyInquiryCount(long user_num, String status, String searchType, String keyword) throws Exception {
 			Connection conn = null;
 			PreparedStatement pstmt = null;
 			ResultSet rs = null;
-			String sql = null;
+			StringBuilder sql = new StringBuilder();
 			int count = 0;
-			
+			int cnt = 0;
+
 			try {
 				conn = DBUtil.getConnection();
-				
-				sql = "SELECT COUNT(*) FROM inquiry WHERE user_num = ?";
-				pstmt = conn.prepareStatement(sql);
-				pstmt.setLong(1, user_num);
+
+				sql.append("SELECT COUNT(*) FROM inquiry ");
+				sql.append("WHERE user_num = ? ");
+
+				if(status != null && !"".equals(status)) {
+					sql.append("AND status = ? ");
+				}
+
+				if(keyword != null && !"".equals(keyword)) {
+					if("title".equals(searchType)) {
+						sql.append("AND title LIKE ? ");
+					}else if("content".equals(searchType)) {
+						sql.append("AND content LIKE ? ");
+					}else {
+						sql.append("AND (title LIKE ? OR content LIKE ?) ");
+					}
+				}
+
+				pstmt = conn.prepareStatement(sql.toString());
+
+				pstmt.setLong(++cnt, user_num);
+
+				if(status != null && !"".equals(status)) {
+					pstmt.setInt(++cnt, Integer.parseInt(status));
+				}
+
+				if(keyword != null && !"".equals(keyword)) {
+					if("title".equals(searchType) || "content".equals(searchType)) {
+						pstmt.setString(++cnt, "%" + keyword + "%");
+					}else {
+						pstmt.setString(++cnt, "%" + keyword + "%");
+						pstmt.setString(++cnt, "%" + keyword + "%");
+					}
+				}
+
 				rs = pstmt.executeQuery();
-				
+
 				if(rs.next()) {
 					count = rs.getInt(1);
 				}
-				
+
 			}catch(Exception e) {
 				throw new Exception(e);
 			}finally {
 				DBUtil.executeClose(rs, pstmt, conn);
 			}
-			
+
 			return count;
-			
 		}
 
 		// 문의 삭제

@@ -106,7 +106,7 @@
       </div>
 
       <%-- 검색/필터 --%>
-      <form class="mi-filter" method="get" action="${ctx}/cs/myInquiryList.do">
+      <form class="mi-filter" method="get" action="${ctx}/com/inquiry/inquiryList.do">
         <select class="mi-filter-select" name="status">
           <option value="" ${empty param.status ? 'selected' : ''}>전체 상태</option>
           <option value="1" ${param.status eq '1' ? 'selected' : ''}>답변 대기</option>
