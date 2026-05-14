@@ -101,12 +101,8 @@
   </div>
 
   <%-- 페이징 --%>
-  <div class="anl-pagination">
-    <a class="anl-page-btn" href="#" aria-label="이전">‹</a>
-    <a class="anl-page-num active" href="#">1</a>
-    <a class="anl-page-num" href="#">2</a>
-    <a class="anl-page-num" href="#">3</a>
-    <a class="anl-page-btn" href="#" aria-label="다음">›</a>
-  </div>
+ <div class="anl-pagination">
+  ${page}
+</div>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

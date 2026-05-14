@@ -7,6 +7,7 @@
 <c:set var="activeNav" value="community" />
 <c:set var="pageCss" value="notice-list.css" />
 
+
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <c:set var="currentSearchType" value="${empty param.searchType ? 'both' : param.searchType}" />
@@ -168,7 +169,10 @@
         </tbody>
       </table>
     </div>
-
+  <%-- 페이징 --%>
+ <div class="anl-pagination">
+  ${page}
+</div>
     <c:if test="${not empty pagingHtml}">
       <div class="nl-pager-wrap">${pagingHtml}</div>
     </c:if>

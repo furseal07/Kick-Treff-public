@@ -63,9 +63,12 @@ public class PagingUtil {
 				}
 				
 				if (currentPage > pageCount) {
-					page.append("<a href="+pageUrl+"?pageNum="+ (startPage - 1) + sub_url +">");
-					page.append("[이전]");
-					page.append("</a>");
+					page.append("<a class='anl-page-btn' href='");
+					page.append(pageUrl);
+					page.append("?pageNum=");
+					page.append(startPage - 1);
+					page.append(sub_url);
+					page.append("' aria-label='이전'>‹</a>");
 				}
 				//페이지 번호.현재 페이지는 빨간색으로 강조하고 링크를 제거.
 				for (int i = startPage; i <= endPage; i++) {
@@ -73,13 +76,16 @@ public class PagingUtil {
 						break;
 					}
 					if (i == currentPage) {
-						page.append("&nbsp;<b><span style='color:red;'>");
+						page.append("<a class='anl-page-num active' href='#'>");
 						page.append(i);
-						page.append("</span></b>");
+						page.append("</a>");
 					} else {
-						page.append("&nbsp;<a href='"+pageUrl+"?pageNum=");
+						page.append("<a class='anl-page-num' href='");
+						page.append(pageUrl);
+						page.append("?pageNum=");
 						page.append(i);
-						page.append(sub_url+"'>");
+						page.append(sub_url);
+						page.append("'>");
 						page.append(i);
 						page.append("</a>");
 					}
@@ -87,9 +93,12 @@ public class PagingUtil {
 				}
 				// 다음 block 페이지
 				if (totalPage - startPage >= pageCount) {
-					page.append("<a href="+pageUrl+"?pageNum="+ (endPage + 1) + sub_url +">");
-					page.append("[다음]");
-					page.append("</a>");
+					page.append("<a class='anl-page-btn' href='");
+					page.append(pageUrl);
+					page.append("?pageNum=");
+					page.append(endPage + 1);
+					page.append(sub_url);
+					page.append("' aria-label='다음'>›</a>");
 				}
 			}else {
 				page.append("<b>[warning]</b>pageCount는 1이상 지정해야 페이지수가 표시됩니다.");

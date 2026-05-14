@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/adm/inquiryList.do");
+			                  +"/com/notice/list.do");
 %>

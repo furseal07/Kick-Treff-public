@@ -954,3 +954,46 @@
     display: none;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   페이징
+   ══════════════════════════════════════════════════════════════ */
+.anl-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+.anl-page-btn,
+.anl-page-num {
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.12s;
+  padding: 0 10px;
+}
+.anl-page-btn:hover,
+.anl-page-num:hover {
+  border-color: var(--bs-lime);
+  color: var(--bs-lime);
+}
+.anl-page-num.active {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+  font-weight: 700;
+}
+.anl-page-btn {
+  font-size: 16px;
+}
