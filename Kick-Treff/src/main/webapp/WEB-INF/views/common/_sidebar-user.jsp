@@ -128,14 +128,14 @@
   <%-- 매치/경기 --%>
   <div class="sb-section">
     <div class="sb-group-title">매치 · 경기</div>
-    <a class="sb-item ${activeSide eq 'match-list'   ? 'on' : ''}" href="${ctx}/match">
-      <span class="sb-dot"></span>경기 목록
+    <a class="sb-item ${activeSide eq 'match-list'   ? 'on' : ''}" href="${ctx}/match/clubMatchList.do">
+      <span class="sb-dot"></span>매칭 목록
+    </a>
+    <a class="sb-item ${activeSide eq 'match-applications'   ? 'on' : ''}" href="${ctx}/match/received.do">
+      <span class="sb-dot"></span>매치 신청 관리
     </a>
     <a class="sb-item ${activeSide eq 'my-matches'   ? 'on' : ''}" href="${ctx}/match/my">
       <span class="sb-dot"></span>내 경기 목록
-    </a>
-    <a class="sb-item ${activeSide eq 'stadium-list' ? 'on' : ''}" href="${ctx}/stadium">
-      <span class="sb-dot"></span>구장 목록
     </a>
   </div>
   <div class="sb-divider"></div>
