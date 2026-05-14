@@ -1,0 +1,57 @@
+package kr.record.vo;
+
+public class RecordVO {
+	private int userNum;
+	private String nickName;
+	private String clubName;
+	private int totalGoal;
+	private int rank;
+	private int mom_score;
+	private int assist_score;
+	
+
+	public int getAssist_score() {
+		return assist_score;
+	}
+	public void setAssist_score(int assist_score) {
+		this.assist_score = assist_score;
+	}
+	public String getNickName() {
+		return nickName;
+	}
+	public void setNickName(String nickName) {
+		this.nickName = nickName;
+	}
+	public int getRank() {
+		return rank;
+	}
+	public void setRank(int rank) {
+		this.rank = rank;
+	}
+	public int getUserNum() {
+		return userNum;
+	}
+	public void setUserNum(int userNum) {
+		this.userNum = userNum;
+	}
+
+	public int getMom_score() {
+		return mom_score;
+	}
+	public void setMom_score(int mom_score) {
+		this.mom_score = mom_score;
+	}
+	public String getClubName() {
+		return clubName;
+	}
+	public void setClubName(String clubName) {
+		this.clubName = clubName;
+	}
+
+	public int getTotalGoal() {
+		return totalGoal;
+	}
+	public void setTotalGoal(int totalGoal) {
+		this.totalGoal = totalGoal;
+	}
+}

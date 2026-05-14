@@ -15,9 +15,9 @@
 <c:set var="pageTitle" value="홈" />
 <c:set var="activeNav" value="home" />
 <c:set var="pageCss"   value="main.css" />
+<c:set var="pOption" value="${empty param.option ? 'goal' : param.option}" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
-
 <div class="mp-page">
 
   <%-- ══════════════════════════════════════════════════════════════
@@ -130,31 +130,108 @@
 
       <%-- 골/어시/MOM 탭 --%>
       <div class="mp-rk-stat-tabs">
-        <button class="mp-rk-stab on">골</button>
-        <button class="mp-rk-stab">어시</button>
-        <button class="mp-rk-stab">MOM</button>
-      </div>
+
+  <button type="button"
+          class="mp-rk-stab ${pOption eq 'goal' ? 'on' : ''}"
+          onclick="setOption('goal')">
+    골
+  </button>
+
+  <button type="button"
+          class="mp-rk-stab ${pOption eq 'assist' ? 'on' : ''}"
+          onclick="setOption('assist')">
+    어시
+  </button>
+
+  <button type="button"
+          class="mp-rk-stab ${pOption eq 'mom' ? 'on' : ''}"
+          onclick="setOption('mom')">
+    MOM
+  </button>
+
+</div>
 
       <%-- 랭킹 리스트 --%>
-      <div class="mp-rk-list">
-        <c:forEach var="p" items="${rankingGoal}">
-          <a class="mp-rk-item" href="${ctx}/user/profile.do?nickname=${p.nickname}">
-            <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
-              <c:choose>
-                <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
-                <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
-                <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
-                <c:otherwise>${p.rank}</c:otherwise>
-              </c:choose>
-            </div>
-            <div class="mp-rk-info">
-              <div class="mp-rk-name"><c:out value="${p.nickname}"/></div>
-              <div class="mp-rk-club"><c:out value="${p.clubName}"/></div>
-            </div>
-            <div class="mp-rk-score">${p.score}</div>
-          </a>
-        </c:forEach>
-      </div>
+   <div class="mp-rk-list">
+
+  <%-- 골 랭킹 --%>
+  <c:if test="${pOption eq 'goal'}">
+    <c:forEach var="p" items="${rankingGoal}">
+      <a class="mp-rk-item"
+         href="${ctx}/user/profile.do?nickname=${p.nickName}">
+
+        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+          <c:choose>
+           <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
+           <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
+           <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
+            <c:otherwise>${p.rank}</c:otherwise>
+          </c:choose>
+        </div>
+
+        <div class="mp-rk-info">
+          <div class="mp-rk-name">${p.nickName}</div>
+          <div class="mp-rk-club">${p.clubName}</div>
+        </div>
+
+        <div class="mp-rk-score">${p.totalGoal}</div>
+      </a>
+    </c:forEach>
+  </c:if>
+
+
+  <%-- 어시 랭킹 --%>
+  <c:if test="${pOption eq 'assist'}">
+    <c:forEach var="p" items="${rankingAssist}">
+      <a class="mp-rk-item"
+         href="${ctx}/user/profile.do?nickname=${p.nickName}">
+
+        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+          <c:choose>
+            <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
+            <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
+            <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
+            <c:otherwise>${p.rank}</c:otherwise>
+          </c:choose>
+        </div>
+
+        <div class="mp-rk-info">
+          <div class="mp-rk-name">${p.nickName}</div>
+          <div class="mp-rk-club">${p.clubName}</div>
+        </div>
+
+        <div class="mp-rk-score">${p.assist_score}</div>
+      </a>
+    </c:forEach>
+  </c:if>
+
+
+  <%-- MOM 랭킹 --%>
+  <c:if test="${pOption eq 'mom'}">
+    <c:forEach var="p" items="${rankingMom}">
+      <a class="mp-rk-item"
+         href="${ctx}/user/profile.do?nickname=${p.nickName}">
+
+        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+          <c:choose>
+            <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
+            <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
+            <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
+           <c:otherwise>${p.rank}</c:otherwise>
+          </c:choose>
+        </div>
+
+        <div class="mp-rk-info">
+          <div class="mp-rk-name">${p.nickName}</div>
+          <div class="mp-rk-club">${p.clubName}</div>
+        </div>
+
+        <div class="mp-rk-score">${p.mom_score}</div>
+      </a>
+    </c:forEach>
+  </c:if>
+
+</div>
 
       <a class="mp-rk-more" href="${ctx}/rank/list.do">
         전체 랭킹 보기 →
@@ -230,5 +307,15 @@
   </section>
 
 </div>
+<script>
+function setOption(option){
 
+    const params = new URLSearchParams(location.search);
+
+    params.set('option', option);
+
+    location.href =
+        '${ctx}/main/main.do?' + params.toString();
+}
+</script>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

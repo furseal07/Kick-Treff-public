@@ -11,6 +11,8 @@ import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
+import kr.record.dao.RecordDAO;
+import kr.record.vo.RecordVO;
 import kr.team.dao.ClubDAO;
 import kr.users.dao.UsersDAO;
 
@@ -64,23 +66,38 @@ public class MainAction implements Action {
         request.setAttribute("totalClubCount", dao2.getClubStatusCount(1));
         
         request.setAttribute("totalUserCount", dao.getTotalPlayer() );
+        
+        String option = request.getParameter("option");
+        
+        
 
         // ═══════════════════════════════════════════════
         // 2. RANKING — TOP 10 (개인 - 골 기준)
         // ═══════════════════════════════════════════════
-        List<Map<String, Object>> rankingGoal = new ArrayList<>();
-        rankingGoal.add(player(1, "축구왕최강자",  "서울FC",   23));
-        rankingGoal.add(player(2, "골든숙박지성",  "마포 FC",  19));
-        rankingGoal.add(player(3, "스트라이커이등","번개풋살", 15));
-        rankingGoal.add(player(4, "번개학김태양",  "번개풋살", 13));
-        rankingGoal.add(player(5, "장중영청가문대","강남UTD",  11));
-        rankingGoal.add(player(6, "한맘한맘지성",  "한강FC",   10));
-        rankingGoal.add(player(7, "오른발오상진",  "독수리FC",  9));
-        rankingGoal.add(player(8, "남다른남도철",  "마포킥킥",  8));
-        rankingGoal.add(player(9, "왕이윤석인",   "레드스타",  7));
-        rankingGoal.add(player(10,"류현진류현진",  "마포 FC",   7));
-        request.setAttribute("rankingGoal", rankingGoal);
-
+      
+        if (option == null) {
+            option = "goal";
+        }
+        
+        if (option.equals("goal"))
+        {
+        	List<RecordVO> GoalTOP = new ArrayList<>();
+        	GoalTOP = RecordDAO.getInstance().getGoalsTop();
+        	request.setAttribute("rankingGoal", GoalTOP);
+        }
+        else if(option.equals("assist"))
+        {
+        	List<RecordVO> AssistTOP = new ArrayList<>();
+        	AssistTOP = RecordDAO.getInstance().getAssistTop();
+        	request.setAttribute("rankingAssist", AssistTOP);
+        }
+        else
+        {
+        	List<RecordVO> MomTOP = new ArrayList<>();
+        	MomTOP = RecordDAO.getInstance().getMOMTop();
+        	request.setAttribute("rankingMom", MomTOP);
+        }
+        
         // ═══════════════════════════════════════════════
         // 3. SCHEDULE — 날짜별 경기 일정
         // ═══════════════════════════════════════════════
