@@ -642,6 +642,80 @@ public class ChatDAO {
         }
     }
 
+    /**
+     * 특정 메시지 번호 이후의 새 메시지 조회
+     *
+     * 폴링용 메서드
+     * - lastChatNum 이후 메시지만 조회
+     * - chat_num 오름차순으로 반환
+     * - 한 번에 최대 limit 건만 반환
+     */
+    public List<ChatMessageVO> getMessagesAfter(
+            int chatroomNum,
+            int loginUserNum,
+            int lastChatNum,
+            int limit) throws Exception {
+
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        List<ChatMessageVO> list = new ArrayList<ChatMessageVO>();
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql = ""
+                + "SELECT * "
+                + "FROM ( "
+                + "      SELECT zc.chat_num, "
+                + "             zc.chatroom_num, "
+                + "             zc.user_num AS sender_num, "
+                + "             u.nickname AS sender_nickname, "
+                + "             u.profile_image AS sender_profile_image, "
+                + "             zc.message, "
+                + "             zc.chat_date, "
+                + "             TO_CHAR(zc.chat_date, 'MM/DD HH24:MI') AS chat_time_label, "
+                + "             zc.read_check "
+                + "      FROM zboard_chat zc "
+                + "      JOIN users u ON u.user_num = zc.user_num "
+                + "      WHERE zc.chatroom_num = ? "
+                + "      AND zc.chat_num > ? "
+                + "      ORDER BY zc.chat_num ASC "
+                + ") "
+                + "WHERE ROWNUM <= ?";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, chatroomNum);
+            pstmt.setInt(2, lastChatNum);
+            pstmt.setInt(3, limit);
+
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                ChatMessageVO message = new ChatMessageVO();
+
+                message.setChatNum(rs.getInt("chat_num"));
+                message.setChatroomNum(rs.getInt("chatroom_num"));
+                message.setSenderNum(rs.getInt("sender_num"));
+                message.setSenderNickname(rs.getString("sender_nickname"));
+                message.setSenderProfileImage(rs.getString("sender_profile_image"));
+                message.setMessage(rs.getString("message"));
+                message.setChatDate(rs.getTimestamp("chat_date"));
+                message.setChatTimeLabel(rs.getString("chat_time_label"));
+                message.setReadCheck(rs.getInt("read_check"));
+
+                message.setMine(rs.getInt("sender_num") == loginUserNum);
+
+                list.add(message);
+            }
+
+            return list;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
 
     /**
      * 채팅방 진입 시 상대방이 보낸 미읽음 메시지를 읽음 처리한다.
