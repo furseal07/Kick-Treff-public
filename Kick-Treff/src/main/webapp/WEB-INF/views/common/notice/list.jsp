@@ -2,7 +2,7 @@
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
-
+ 
 <c:set var="pageTitle" value="공지사항" />
 <c:set var="activeNav" value="community" />
 <c:set var="pageCss" value="notice-list.css" />
