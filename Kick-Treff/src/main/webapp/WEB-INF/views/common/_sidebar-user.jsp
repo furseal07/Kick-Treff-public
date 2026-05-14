@@ -60,7 +60,7 @@
 
     <a class="sb-item ${activeSide eq 'club-my-apps' ? 'on' : ''}"
        href="${ctx}/user/team/applications.do">
-      <span class="sb-dot"></span>내 가입 신청
+      <span class="sb-dot"></span>내 가입 신청 목록
     </a>
 
 <%--     <a class="sb-item ${activeSide eq 'mypage-stats' ? 'on' : ''}"
