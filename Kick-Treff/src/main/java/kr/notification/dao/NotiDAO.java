@@ -82,7 +82,7 @@ public class NotiDAO {
 			{
 				sub_sql += " and is_read = 1";
 			}
-			else
+			else if (choice == 0)
 			{
 				sub_sql += " and is_read = 0";
 			}
@@ -141,5 +141,29 @@ public class NotiDAO {
 		return list;
 	}
 	
+	public void readAll (long user_num) throws Exception
+	{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		
+		try
+		{
+			conn = DBUtil.getConnection();
+			sql = "update notification set is_read = 1 where is_read = 0 and user_num =?";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, user_num);
+			pstmt.executeUpdate();
+		}
+		catch(Exception e)
+		{
+			throw new Exception(e);
+		}
+		finally
+		{
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+		
+	}
 	
 }

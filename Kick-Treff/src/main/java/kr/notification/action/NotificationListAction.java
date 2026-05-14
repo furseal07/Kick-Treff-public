@@ -36,6 +36,10 @@ public class NotificationListAction implements Action{
 		} else if ("read".equals(readParam)) {
 		    read = 1;
 		}
+		else
+		{
+			read = Integer.MAX_VALUE;
+		}
 
 		// ===== type 변환 =====
 		int type = Integer.MAX_VALUE;
@@ -49,12 +53,26 @@ public class NotificationListAction implements Action{
 		} else if ("point".equals(typeParam)) {
 		    type = 4;
 		}
+		else
+		{
+			type= 0;
+		}
 		
-		List<NotiVO> list = dao.getFilteredNotiCount(user_num, 0, 0);
+		List<NotiVO> list = dao.getFilteredNotiCount(user_num, read, type);
+		
+		List<NotiVO> unread_list = dao.getFilteredNotiCount(user_num, 0, 0);
+		List<NotiVO> match_list = dao.getFilteredNotiCount(user_num, Integer.MAX_VALUE, 2);
+		List<NotiVO> club_list = dao.getFilteredNotiCount(user_num, Integer.MAX_VALUE, 1);
+		
+		
 		
 		request.setAttribute("notifications", list);
 		request.setAttribute("totalCount", dao.getAllNoti(user_num));
+		request.setAttribute("unreadCount", unread_list.size());
+		request.setAttribute("matchCount", match_list.size());
+		request.setAttribute("clubCount", club_list.size());
 		
+
 		
 		return "user/notification/notificationList.jsp";
 	}

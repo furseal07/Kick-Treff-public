@@ -27,8 +27,66 @@
 <c:set var="pSort"    value="${empty param.sort ? 'latest' : param.sort}" />
 <c:set var="pKeyword" value="${param.keyword}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
 
+<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<script src="${pageContext.request.contextPath}/js/jquery-3.7.1.min.js"></script>
+<script>
+$(function(){
+
+	$(document).on('click', '#readAllBtn', function(e){
+
+		// a 태그 이동 막기
+		e.preventDefault();
+
+		$.ajax({
+			url:$(this).attr('href'),
+			type:'post',
+			dataType:'json',
+			success:function(param){
+
+				if(param.result == 'logout'){
+					alert('로그인 후 사용하세요');
+					location.href='${ctx}/users/loginUserForm.do';
+				}
+				else if(param.result == 'success'){
+
+					// unread 숫자
+					$('.nt-unread-num').text('0');
+
+					// unread 처리 제거
+					$('.nt-item.unread').each(function(){
+
+						$(this)
+							.removeClass('unread')
+							.addClass('read');
+
+						// new dot 제거
+						$(this).find('.nt-new-dot').remove();
+
+						// badge 변경
+						$(this)
+							.find('.nt-badge.lime')
+							.removeClass('lime')
+							.text('READ');
+					});
+
+					alert('모든 알림을 읽음 처리했습니다.');
+					location.reload();
+				}
+				else{
+					alert('처리 실패');
+				}
+			},
+			error:function(){
+				alert('네트워크 오류');
+			}
+		});
+
+	});
+
+});
+
+</script>
 <div class="nt-page nt-page-dashboard">
 
   <%-- 상단 히어로 --%>
@@ -185,7 +243,7 @@
           </div>
 
           <c:if test="${not empty notifications}">
-            <a class="nt-read-all" href="${ctx}/user/notification/readAll.do">
+            <a class="nt-read-all" id="readAllBtn" href="${ctx}/user/notification/readAll.do">
               모두 읽음 처리
             </a>
           </c:if>
