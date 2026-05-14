@@ -208,13 +208,11 @@
           <div class="mi-pager-wrap">${pagingHtml}</div>
         </c:when>
         <c:otherwise>
-          <div class="mi-pager">
-            <a class="mi-page-btn disabled" href="#" aria-label="이전">‹</a>
-            <a class="mi-page-btn on" href="#">1</a>
-            <a class="mi-page-btn" href="#">2</a>
-            <a class="mi-page-btn" href="#">3</a>
-            <a class="mi-page-btn" href="#" aria-label="다음">›</a>
-          </div>
+          <c:if test="${not empty pagingHtml}">
+			<div class="mi-pager-wrap">
+		${pagingHtml}
+			</div>
+</c:if>
         </c:otherwise>
       </c:choose>
     </div>

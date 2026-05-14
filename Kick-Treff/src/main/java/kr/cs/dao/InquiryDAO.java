@@ -32,7 +32,7 @@ public class InquiryDAO {
 				sql = "INSERT INTO inquiry (inquiry_num,user_num,title,content,created_at)"
 						+ " VALUES (inquiry_seq.nextval,?,?,?,SYSDATE)";
 				pstmt = conn.prepareStatement(sql);
-				pstmt.setInt(1, inquiry.getUser_num());
+				pstmt.setLong(1, inquiry.getUser_num());
 				pstmt.setString(2,inquiry.getTitle());
 				pstmt.setString(3, inquiry.getContent());
 				
@@ -46,46 +46,63 @@ public class InquiryDAO {
 	
 		
 	//내 문의 목록
-		public List<InquiryVO> getMyInquiry(int user_num) throws Exception{
-			
-			List<InquiryVO> list = new ArrayList<InquiryVO>();
-			
+		public List<InquiryVO> getMyInquiryList(long user_num,
+				int start,
+				int end) throws Exception{
+
 			Connection conn = null;
 			PreparedStatement pstmt = null;
 			ResultSet rs = null;
+			List<InquiryVO> list = null;
 			String sql = null;
 			
 			try {
 				conn = DBUtil.getConnection();
-				sql = "SELECT * FROM inquiry WHERE user_num = ? ORDER BY inquiry_num DESC";
+				
+				sql = "SELECT * FROM ("
+				+ "SELECT a.*, rownum rnum FROM ("
+				+ "SELECT * FROM inquiry "
+				+ "WHERE user_num=? "
+				+ "ORDER BY inquiry_num DESC"
+				+ ") a"
+				+ ") "
+				+ "WHERE rnum >= ? AND rnum <= ?";
+				
 				pstmt = conn.prepareStatement(sql);
-				pstmt.setInt(1, user_num);
+				
+				pstmt.setLong(1, user_num);
+				pstmt.setInt(2, start);
+				pstmt.setInt(3, end);
 				
 				rs = pstmt.executeQuery();
 				
+				list = new ArrayList<InquiryVO>();
+				
 				while(rs.next()) {
-					InquiryVO inquiry = new InquiryVO();
-					
-					inquiry.setInquiry_num(rs.getInt("inquiry_num"));
-					inquiry.setUser_num(rs.getInt("user_num"));
-					inquiry.setTitle(rs.getString("title"));
-					inquiry.setContent(rs.getString("content"));
-					inquiry.setAnswer(rs.getString("answer"));
-					inquiry.setStatus(rs.getInt("status"));
-					inquiry.setCreated_at(rs.getDate("created_at"));
-					inquiry.setAnswer_at(rs.getDate("answer_at"));
-					
-					list.add(inquiry);
+				InquiryVO inquiry = new InquiryVO();
+				
+				inquiry.setInquiry_num(rs.getLong("inquiry_num"));
+				inquiry.setUser_num(rs.getLong("user_num"));
+				inquiry.setTitle(rs.getString("title"));
+				inquiry.setContent(rs.getString("content"));
+				inquiry.setAnswer(rs.getString("answer"));
+				inquiry.setStatus(rs.getInt("status"));
+				inquiry.setCreated_at(rs.getDate("created_at"));
+				inquiry.setAnswer_at(rs.getDate("answer_at"));
+				
+				list.add(inquiry);
 				}
+				
 			}catch(Exception e) {
-				throw new Exception(e);
+			throw new Exception(e);
 			}finally {
-				DBUtil.executeClose(rs, pstmt, conn);
+			DBUtil.executeClose(rs, pstmt, conn);
 			}
+			
 			return list;
-		}
+			}
 		// 문의 상세 조회
-		public InquiryVO getInquiry(int inquiry_num) throws Exception{
+		public InquiryVO getInquiry(long inquiry_num) throws Exception{
 			InquiryVO inquiry = null;
 			
 			Connection conn = null;
@@ -101,15 +118,15 @@ public class InquiryDAO {
 				            
 		            
 				pstmt = conn.prepareStatement(sql);
-				pstmt.setInt(1, inquiry_num);
+				pstmt.setLong(1, inquiry_num);
 				
 				rs = pstmt.executeQuery();
 				
 				if(rs.next()) {
 					inquiry = new InquiryVO();
 					
-					inquiry.setInquiry_num(rs.getInt("inquiry_num"));
-					inquiry.setUser_num(rs.getInt("user_num"));
+					inquiry.setInquiry_num(rs.getLong("inquiry_num"));
+					inquiry.setUser_num(rs.getLong("user_num"));
 					inquiry.setTitle(rs.getString("title"));
 					inquiry.setContent(rs.getString("content"));
 					inquiry.setAnswer(rs.getString("answer"));
@@ -191,7 +208,35 @@ public class InquiryDAO {
 			return count;
 		}
 		
-		
+		//사용자) 문의 갯수
+		public int getMyInquiryCount(long user_num) throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			String sql = null;
+			int count = 0;
+			
+			try {
+				conn = DBUtil.getConnection();
+				
+				sql = "SELECT COUNT(*) FROM inquiry WHERE user_num = ?";
+				pstmt = conn.prepareStatement(sql);
+				pstmt.setLong(1, user_num);
+				rs = pstmt.executeQuery();
+				
+				if(rs.next()) {
+					count = rs.getInt(1);
+				}
+				
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}
+			
+			return count;
+			
+		}
 
 		// 문의 삭제
 		public void deleteInquiry(int inquiry_num) throws Exception {

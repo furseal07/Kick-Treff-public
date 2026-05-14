@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpSession;
 import kr.controller.Action;
 import kr.cs.dao.InquiryDAO;
 import kr.cs.vo.InquiryVO;
+import kr.util.PagingUtil;
 
 public class MyInquiryListAction implements Action{
 
@@ -15,19 +16,39 @@ public class MyInquiryListAction implements Action{
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session = request.getSession();
 
-		Object obj = session.getAttribute("user_num");
+		Long user_num = (Long)session.getAttribute("user_num");
 
-		if(obj == null) {
+		if(user_num == null) {
 		    return "redirect:/users/loginUserForm.do";
 		}
 
-		int user_num = ((Number)obj).intValue();
+		String pageNum = request.getParameter("pageNum");
+		if(pageNum==null) pageNum = "1";
+		int currentPage = Integer.parseInt(pageNum);
 
 		InquiryDAO dao = InquiryDAO.getInstance();
+		int count = dao.getMyInquiryCount(user_num);
+		PagingUtil page = new PagingUtil(
+				currentPage, //현재 페이지
+				count,       //전체 게시글 수
+				10,          //한 페이지당 게시글 수
+				10,          //페이지 번호 개수
+				request.getContextPath() + "/com/inquiry/inquiryList.do"
+			);
 		
-		List<InquiryVO> list = dao.getMyInquiry(user_num);
+		List<InquiryVO> list = null;
 
+		if(count > 0) {
+			list = dao.getMyInquiryList(
+				user_num,
+				page.getStartRow(),
+				page.getEndRow()
+			);
+		}
+
+		request.setAttribute("count", count);
 		request.setAttribute("list", list);
+		request.setAttribute("pagingHtml", page.getPage());
 
 		return "inquiry/myInquiryList.jsp";
 	}

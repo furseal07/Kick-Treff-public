@@ -4,8 +4,8 @@ import java.sql.Date;
 
 public class InquiryVO {
 
-	private int inquiry_num;
-	private int user_num;
+	private Long inquiry_num;
+	private Long user_num;
 	private String title;
 	private String content;
 	private String answer;
@@ -30,16 +30,16 @@ public class InquiryVO {
 	public void setTitle(String title) {
 		this.title = title;
 	}
-	public int getInquiry_num() {
+	public long getInquiry_num() {
 		return inquiry_num;
 	}
-	public void setInquiry_num(int inquiry_num) {
+	public void setInquiry_num(long inquiry_num) {
 		this.inquiry_num = inquiry_num;
 	}
-	public int getUser_num() {
+	public long getUser_num() {
 		return user_num;
 	}
-	public void setUser_num(int user_num) {
+	public void setUser_num(long user_num) {
 		this.user_num = user_num;
 	}
 	public String getContent() {
