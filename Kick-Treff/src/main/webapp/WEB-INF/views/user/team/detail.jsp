@@ -81,25 +81,45 @@
       </p>
 
       <div class="utd-actions">
-		  <c:choose>
-		    <%-- 내가 팀장 --%>
-		    <c:when test="${isCaptain}">
-		      <a class="utd-btn primary"
-		         href="${ctx}/user/team/manage.do?club_num=${club.clubNum}">
-		        클럽 관리
-		      </a>
-		      <a class="utd-btn amber" href="${ctx}/user/team/transferForm.do?club_num=${club.clubNum}">팀장 양도</a>
-		      <a class="utd-btn ghost" href="${ctx}/user/team/updateForm.do">정보 수정</a>
-		      <a class="utd-btn danger" href="${ctx}/user/team/disbandForm.do?club_num=${club.clubNum}">클럽 해체</a>
-		    </c:when>
+		  <c:when test="${isCaptain}">
+			  <a class="utd-btn primary"
+			     href="${ctx}/user/team/board/list.do?club_num=${club.clubNum}">
+			    클럽 게시판
+			  </a>
+			
+			  <a class="utd-btn ghost"
+			     href="${ctx}/user/team/manage.do?club_num=${club.clubNum}">
+			    클럽 관리
+			  </a>
+			
+			  <a class="utd-btn amber"
+			     href="${ctx}/user/team/transferForm.do?club_num=${club.clubNum}">
+			    팀장 양도
+			  </a>
+			
+			  <a class="utd-btn ghost"
+			     href="${ctx}/user/team/updateForm.do?club_num=${club.clubNum}">
+			    정보 수정
+			  </a>
+			
+			  <a class="utd-btn danger"
+			     href="${ctx}/user/team/disbandForm.do?club_num=${club.clubNum}">
+			    클럽 해체
+			  </a>
+			</c:when>
 		
 		    <%-- 내 소속팀 --%>
 		    <c:when test="${isMyClub}">
-		      <a class="utd-btn primary"
-		         href="${ctx}/user/dashboard.do">
-		        내 대시보드
-		      </a>
-		    </c:when>
+			  <a class="utd-btn primary"
+			     href="${ctx}/user/team/board/list.do?club_num=${club.clubNum}">
+			    클럽 게시판
+			  </a>
+			
+			  <a class="utd-btn ghost"
+			     href="${ctx}/user/dashboard.do">
+			    내 대시보드
+			  </a>
+			</c:when>
 		
 		    <%-- 이미 다른 팀 소속 --%>
 		    <c:when test="${not empty myClub}">
@@ -134,7 +154,6 @@
 		        가입 신청
 		      </button>
 		    </c:otherwise>
-		  </c:choose>
       </div>
     </div>
 
@@ -313,13 +332,19 @@
       </section>
 
       <section class="utd-side-card">
-        <h3>빠른 이동</h3>
-        <div class="utd-quick">
-          <a href="${ctx}/user/team/list.do">클럽 찾기</a>
-          <a href="${ctx}/user/dashboard.do">내 대시보드</a>
-          <a href="${ctx}/com/match/list.do">매치 찾기</a>
-        </div>
-      </section>
+		  <h3>빠른 이동</h3>
+		  <div class="utd-quick">
+		    <c:if test="${isMyClub or isCaptain}">
+		      <a href="${ctx}/user/team/board/list.do?club_num=${club.clubNum}">
+		        클럽 게시판
+		      </a>
+		    </c:if>
+		
+		    <a href="${ctx}/user/team/list.do">클럽 찾기</a>
+		    <a href="${ctx}/user/dashboard.do">내 대시보드</a>
+		    <a href="${ctx}/com/match/list.do">매치 찾기</a>
+		  </div>
+		</section>
     </aside>
 
   </div>

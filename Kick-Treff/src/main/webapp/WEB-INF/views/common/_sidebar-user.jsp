@@ -42,11 +42,18 @@
   <c:set var="userRole" value="LDR" />
 </c:if>
 
-<%-- 
-  myClubNum도 UsersVO에 없을 수 있으므로 loginUser.myClubNum을 직접 읽지 않는다.
-  나중에 로그인 처리 시 session.setAttribute("myClubNum", 값)으로 넣으면 자동 반영된다.
+<%--
+  클럽 게시판 링크용 클럽 번호.
+  기본은 sessionScope.myClubNum을 사용한다.
+  단, 클럽 상세 페이지처럼 request에 club 객체가 있는 화면에서는 club.clubNum을 fallback으로 사용한다.
 --%>
-<c:set var="hasClub" value="${not empty sessionScope.myClubNum and sessionScope.myClubNum > 0}" />
+<c:set var="sidebarClubNum" value="${sessionScope.myClubNum}" />
+
+<c:if test="${(empty sidebarClubNum or sidebarClubNum <= 0) and not empty club}">
+  <c:set var="sidebarClubNum" value="${club.clubNum}" />
+</c:if>
+
+<c:set var="hasClub" value="${not empty sidebarClubNum and sidebarClubNum > 0}" />
 
 <aside class="kt-sidebar">
   <%-- 마이페이지 --%>
@@ -81,6 +88,10 @@
         <a class="sb-item ${activeSide eq 'club-edit'    ? 'on' : ''}" href="${ctx}/user/team/updateForm.do">
           <span class="sb-dot"></span>클럽 정보 수정
         </a>
+        <a class="sb-item ${activeSide eq 'club-board' ? 'on' : ''}"
+		   href="${ctx}/user/team/board/list.do?club_num=${sidebarClubNum}">
+		  <span class="sb-dot"></span>클럽 게시판
+		</a>
         <a class="sb-item ${activeSide eq 'club-apps-manage' ? 'on' : ''}"
 		   href="${ctx}/user/team/applications/manage.do">
 		  <span class="sb-dot"></span>가입 신청 관리
@@ -93,7 +104,7 @@
 		   href="${ctx}/user/team/members.do">
 		  <span class="sb-dot"></span>클럽 선수 관리
 		</a>
-        <a class="sb-item ${activeSide eq 'club-disband' ? 'on' : ''}" href="${ctx}/user/team/disbandForm.do?club_num=${club.clubNum}">
+        <a class="sb-item ${activeSide eq 'club-disband' ? 'on' : ''}" href="${ctx}/user/team/disbandForm.do?club_num=${sidebarClubNum}">
           <span class="sb-dot"></span>클럽 해체
         </a>
       </div>
@@ -104,6 +115,10 @@
         <div class="sb-group-title">내 클럽</div>
         <a class="sb-item ${activeSide eq 'club-info' ? 'on' : ''}" href="${ctx}/user/team/detail.do">
   			<span class="sb-dot"></span>클럽 정보
+		</a>
+		<a class="sb-item ${activeSide eq 'club-board' ? 'on' : ''}"
+		   href="${ctx}/user/team/board/list.do?club_num=${sidebarClubNum}">
+		  <span class="sb-dot"></span>클럽 게시판
 		</a>
         <a class="sb-item ${activeSide eq 'club-leave' ? 'on' : ''}" href="${ctx}/user/team/leave.do">
 		  <span class="sb-dot"></span>클럽 탈퇴
