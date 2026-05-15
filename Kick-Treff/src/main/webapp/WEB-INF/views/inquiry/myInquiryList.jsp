@@ -160,7 +160,7 @@
               </c:when>
               <c:otherwise>
                 <c:forEach var="inquiry" items="${inquiryList}" varStatus="st">
-                  <tr onclick="location.href='${ctx}/cs/myInquiryDetail.do?inquiry_num=${inquiry.inquiry_num}'">
+                  <tr onclick="location.href='${ctx}/com/inquiry/inquiryDetail.do?inquiry_num=${inquiry.inquiry_num}'">
                     <td class="mi-td-num">
                       <span class="mi-num"><c:out value="${inquiry.inquiry_num}" /></span>
                     </td>
@@ -176,14 +176,14 @@
                           <span class="mi-dot wait"></span>
                         </c:if>
                         <a class="mi-inquiry-title"
-                           href="${ctx}/cs/myInquiryDetail.do?inquiry_num=${inquiry.inquiry_num}">
+                           href="${ctx}/com/inquiry/inquiryDetail.do?inquiry_num=${inquiry.inquiry_num}">
                           <c:out value="${inquiry.title}" />
                         </a>
                       </div>
                     </td>
                     <td class="mi-date">
                       <c:out value="${inquiry.created_at}" />
-                    </td>
+                    </td>   
                     <td class="mi-status-cell">
                       <c:choose>
                         <c:when test="${inquiry.status == 2 or inquiry.status eq '2'}">

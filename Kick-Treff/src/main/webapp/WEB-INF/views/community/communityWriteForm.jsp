@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
-<%--
+<%--    
   ════════════════════════════════════════════════════════════════
    COM-COMMUNITY-WRITE · community/writeForm.jsp
    자유게시판 글쓰기 화면
@@ -112,8 +112,8 @@
           <div class="cw-field category">
             <label class="cw-label" for="category">카테고리 <span>*</span></label>
             <select class="cw-select" id="category" name="category" required>
-              <option value="1" <c:if test="${post.category eq 1 or param.category eq '1'}">selected</c:if>>자유게시판</option>
-              <option value="4" <c:if test="${post.category eq 4 or param.category eq '4'}">selected</c:if>>팀원 모집</option>
+              <option value="0" <c:if test="${post.category eq 0 or param.category eq '0'}">selected</c:if>>자유</option>
+              <option value="1" <c:if test="${post.category eq 4 or param.category eq '1'}">selected</c:if>>팀원 모집</option>
               <option value="2" <c:if test="${post.category eq 2 or param.category eq '2'}">selected</c:if>>정보</option>
               <option value="3" <c:if test="${post.category eq 3 or param.category eq '3'}">selected</c:if>>경기 후기</option>
             </select>

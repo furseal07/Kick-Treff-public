@@ -13,13 +13,13 @@ public class MyInquiryDeleteAction implements Action{
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		
 		HttpSession session = request.getSession();
-		Integer user_num = (Integer)session.getAttribute("user_num");
+		Long user_num = (Long)session.getAttribute("user_num");
 		
 		if(user_num == null) {
-			return "redirect:/auth/loginForm.do";
-		}
+			return "redirect:/users/loginUserForm.do";
+		}  
 		
-		int inquiry_num = Integer.parseInt(request.getParameter("inquiry_num"));
+		Long inquiry_num = Long.parseLong(request.getParameter("inquiry_num"));
 		
 		InquiryDAO dao = InquiryDAO.getInstance();
 		InquiryVO inquiry = dao.getInquiry(inquiry_num);
@@ -28,7 +28,7 @@ public class MyInquiryDeleteAction implements Action{
 			dao.deleteInquiry(inquiry_num);
 		}
 		
-		return "redirect:/cs/myInquiryList.do";
+		return "redirect:/com/inquiry/inquiryList.do";
 		
 		
 	}

@@ -45,7 +45,7 @@
       <h1 class="mid-title">MY <span>INQUIRY</span></h1>
       <p class="mid-desc">
         문의 내용과 관리자 답변을 확인할 수 있습니다.<br>
-        답변 완료 전까지는 문의를 삭제할 수 있습니다.
+       
       </p>
     </div>
     <div class="mid-hero-right">
@@ -178,14 +178,12 @@
     <div class="mid-actions">
       <a class="mid-btn-back" href="${ctx}/cs/myInquiryList.do">목록으로</a>
 
-      <%-- 답변 완료 전에만 삭제 가능 --%>
-      <c:if test="${not isCompleted}">
+     
         <button class="mid-btn-delete" type="button"
                 onclick="confirmDelete(${inquiry.inquiry_num})">
           삭제
-        </button>
-      </c:if>
-    </div>
+        </button>  
+     
 
   </c:if><%-- end c:if inquiry --%>
 
@@ -196,7 +194,8 @@
 <script>
   function confirmDelete(inquiryNum) {
     if (confirm('문의를 삭제하시겠습니까?\n삭제된 문의는 복구할 수 없습니다.')) {
-      location.href = '${ctx}/cs/myInquiryDelete.do?inquiry_num=' + inquiryNum;
+    	alert('삭제가 완료되었습니다');
+      location.href = '${ctx}/com/inquiry/inquiryDelete.do?inquiry_num=' + inquiryNum;
     }
   }
 </script>

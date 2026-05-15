@@ -497,4 +497,26 @@ public class InquiryDAO {
 			}
 			return count;
 		}
+		
+		  
+		//내 문의 삭제
+		public void deleteInquiry(long inquiry_num) throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			String sql = null;
+			
+			try {
+				conn = DBUtil.getConnection();
+				sql = "DELETE FROM inquiry WHERE inquiry_num=?";
+				pstmt = conn.prepareStatement(sql);
+				pstmt.setLong(1, inquiry_num);
+				pstmt.executeUpdate();
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(null, pstmt, conn);
+			}
+		}
+		
+		
 }
