@@ -27,11 +27,23 @@ public class AdminInquiryListAction implements Action{
 		InquiryDAO dao = InquiryDAO.getInstance();
 		int count = dao.getInquiryCount(status,searchType,keyword);
 		
-		PagingUtil page = new PagingUtil(currentPage, count,10,10,request.getContextPath() + "/admin/inquiryList.do",
-				"&status=" + (status == null ? "" : status) + "&sort=" + (sort == null ?"" : sort)
-					
-				);
-		
+		String addKey = "&status=" + status
+	              + "&sort=" + sort;
+	        
+
+	PagingUtil page = new PagingUtil(
+	    searchType,
+	    keyword,
+	    Integer.parseInt(pageNum),
+	    count,
+	    10,
+	    10,
+	    "/adm/inquiryList.do",
+	    addKey
+	);
+	
+	
+	System.out.println("count = " + count);
 	        List<InquiryVO> list = null;
 	        if(count > 0) {
 	        	list = dao.getAdminInquiryList(page.getStartRow(), page.getEndRow(), status, sort,searchType,keyword);
@@ -41,7 +53,7 @@ public class AdminInquiryListAction implements Action{
 	        
 	        request.setAttribute("count", count);
 	        request.setAttribute("list", list); 
-	        request.setAttribute("page", page.getPage());
+	        request.setAttribute("pagingHtml", page.getPage());
 			request.setAttribute("pendingCount", pendingCount);
 			request.setAttribute("completedCount", completedCount);
 	        return "inquiry/adminInquiryList.jsp";

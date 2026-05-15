@@ -38,7 +38,7 @@
 <c:set var="listCount" value="${empty inquiries ? 0 : fn:length(inquiries)}" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
-
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/pages/paging-util.css">
 <section class="ail-header">
   <div class="ail-header-left">
     <div class="pg-eyebrow">ADM · CS · INQUIRY</div>
@@ -243,22 +243,21 @@
       </c:otherwise>
     </c:choose>
   </div>
+<%--페이징 --%>
+<c:choose>
+  <c:when test="${not empty pagingHtml}">
+    ${pagingHtml}
+  </c:when>
 
-  <c:choose>
-    <c:when test="${not empty pagingHtml}">
-      <div class="ail-pagination">${pagingHtml}</div>
-    </c:when>
-    <c:otherwise>
-      <div class="ail-pagination">
-        <a class="ail-page-btn" href="#" aria-label="이전">‹</a>
-        <a class="ail-page-num active" href="#">1</a>
-        <a class="ail-page-num" href="#">2</a>
-        <a class="ail-page-num" href="#">3</a>
-        <a class="ail-page-btn" href="#" aria-label="다음">›</a>
-      </div>
-    </c:otherwise>
-  </c:choose>
-</section>
+  <c:otherwise>
+    <div class="anl-pagination">
+      <span class="anl-page-num active">1</span>
+    </div>
+  </c:otherwise>
+</c:choose>
+
+
+
 
 <section class="ail-guide-grid">
   <div class="ail-guide-card">
