@@ -46,6 +46,9 @@
 <c:if test="${not empty pageCss}">
   <link rel="stylesheet" href="${ctx}/css/pages/${pageCss}">
 </c:if>
+<c:if test="${not empty pagingCss}">
+  <link rel="stylesheet" href="${ctx}/css/pages/${pagingCss}">
+</c:if>
 </head>
 
 <body>
