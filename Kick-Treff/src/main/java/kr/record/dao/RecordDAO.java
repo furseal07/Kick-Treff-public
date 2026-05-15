@@ -23,7 +23,7 @@ public class RecordDAO {
 
 	}
 	
-	//유저 골수 top 10
+	//개인 유저 골수 top 10
 		public List<RecordVO> getGoalsTop()throws Exception
 		{
 			Connection conn = null;
@@ -77,7 +77,7 @@ public class RecordDAO {
 
 			return list;
 		}
-		//Assist top 10
+		//개인 Assist top 10
 		public List<RecordVO> getAssistTop()throws Exception
 		{
 			Connection conn = null;
@@ -132,7 +132,7 @@ public class RecordDAO {
 			return list;
 		}
 		
-		//Assist MOM 10
+		//개인 Assist MOM 10
 				public List<RecordVO> getMOMTop()throws Exception
 				{
 					Connection conn = null;
@@ -171,6 +171,158 @@ public class RecordDAO {
 							t.setNickName(rs.getString("nickname"));
 							t.setClubName(rs.getString("name"));
 							t.setMom_score(rs.getInt("t_mom"));
+							t.setRank(cnt++);
+							list.add(t);
+						}
+					}
+					catch(Exception e)
+					{
+						throw new Exception(e);
+					}
+					finally
+					{
+						DBUtil.executeClose(rs, pstmt, conn);
+					}
+
+					return list;
+				}
+				
+				//팀당 골수 top 10
+				public List<RecordVO> getGoalsTopByTeam()throws Exception
+				{
+					Connection conn = null;
+					PreparedStatement pstmt = null;
+					String sql = null;
+					ResultSet rs = null;
+					List<RecordVO> list = null;
+					int cnt =1;
+
+					try
+					{
+						conn = DBUtil.getConnection();
+						sql = """
+							SELECT c.name, c.region,
+							SUM(mpr.goal) AS total_goal
+							FROM clubs_member cm
+							JOIN match_player_records mpr
+							ON cm.user_num = mpr.user_num
+							Join clubs c on c.club_num = cm.clubs_num
+							GROUP BY c.name, c.region 
+							Order by total_goal desc, c.name desc
+								""";
+						pstmt = conn.prepareStatement(sql);
+						rs = pstmt.executeQuery();
+						list = new ArrayList<RecordVO>();
+						
+						while(rs.next())
+						{
+							if(cnt == 11) break;
+							RecordVO t = new RecordVO();
+							t.setClubName(rs.getString("name"));
+							t.setRegion(rs.getString("region"));
+							t.setTotalGoal(rs.getInt("total_goal"));
+							t.setRank(cnt++);
+							list.add(t);
+						}
+					}
+					catch(Exception e)
+					{
+						throw new Exception(e);
+					}
+					finally
+					{
+						DBUtil.executeClose(rs, pstmt, conn);
+					}
+
+					return list;
+				}     
+				
+				//팀당 Assist top 10
+				public List<RecordVO> getAssitsTopByTeam()throws Exception
+				{
+					Connection conn = null;
+					PreparedStatement pstmt = null;
+					String sql = null;
+					ResultSet rs = null;
+					List<RecordVO> list = null;
+					int cnt =1;
+
+					try
+					{
+						conn = DBUtil.getConnection();
+						sql = """
+							SELECT c.name, c.region,
+							SUM(mpr.assist) AS total_assist
+							FROM clubs_member cm
+							JOIN match_player_records mpr
+							ON cm.user_num = mpr.user_num
+							Join clubs c on c.club_num = cm.clubs_num
+							GROUP BY c.name, c.region
+							order by total_assist desc
+								""";
+						pstmt = conn.prepareStatement(sql);
+						rs = pstmt.executeQuery();
+						list = new ArrayList<RecordVO>();
+						
+						while(rs.next())
+						{
+							if(cnt == 11) break;
+							RecordVO t = new RecordVO();
+							t.setClubName(rs.getString("name"));
+							t.setRegion(rs.getString("region"));
+							t.setAssist_score(rs.getInt("total_assist"));
+							t.setRank(cnt++);
+							list.add(t);
+						}
+					}
+					catch(Exception e)
+					{
+						throw new Exception(e);
+					}
+					finally
+					{
+						DBUtil.executeClose(rs, pstmt, conn);
+					}
+
+					return list;
+				}  
+				
+				//팀당 MOM 득표수 구하기
+				public List<RecordVO> getMOMTopteam()throws Exception
+				{
+					Connection conn = null;
+					PreparedStatement pstmt = null;
+					String sql = null;
+					ResultSet rs = null;
+					List<RecordVO> list = null;
+					int cnt =1;
+
+					try
+					{
+						conn = DBUtil.getConnection();
+						sql = """
+								SELECT c.name,
+								c.region,
+								NVL(COUNT(m.target_user_num),0) AS total_mom
+								FROM clubs_member cm
+								JOIN clubs c
+								ON cm.clubs_num = c.club_num
+								LEFT JOIN mom_votes m
+								ON cm.user_num = m.target_user_num
+								GROUP BY c.name, c.region
+								ORDER BY total_mom DESC, c.name desc
+								""";
+						pstmt = conn.prepareStatement(sql);
+						rs = pstmt.executeQuery();
+						list = new ArrayList<RecordVO>();
+						
+						while(rs.next())
+						{
+							if(cnt == 11) break;
+							RecordVO t = new RecordVO();
+							t.setClubName(rs.getString("name"));
+							t.setRegion(rs.getString("region"));
+							t.setMom_score(rs.getInt("total_mom"));
 							t.setRank(cnt++);
 							list.add(t);
 						}

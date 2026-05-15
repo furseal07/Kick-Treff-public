@@ -66,10 +66,10 @@ public class MainAction implements Action {
         request.setAttribute("totalClubCount", dao2.getClubStatusCount(1));
         
         request.setAttribute("totalUserCount", dao.getTotalPlayer() );
-        
+        //골, 어시
         String option = request.getParameter("option");
         
-        
+        String option2 = request.getParameter("moption");
 
         // ═══════════════════════════════════════════════
         // 2. RANKING — TOP 10 (개인 - 골 기준)
@@ -79,23 +79,54 @@ public class MainAction implements Action {
             option = "goal";
         }
         
+        if (option2 == null) {
+            option2 = "individual";
+        }
+        
         if (option.equals("goal"))
         {
+        	if(option2.equals("team"))
+        	{
+        		List<RecordVO> GoalTOPteam = new ArrayList<>();
+        		GoalTOPteam = RecordDAO.getInstance().getGoalsTopByTeam();
+        		request.setAttribute("rankingGoal", GoalTOPteam);
+        	}
+        	else
+        	{
         	List<RecordVO> GoalTOP = new ArrayList<>();
         	GoalTOP = RecordDAO.getInstance().getGoalsTop();
         	request.setAttribute("rankingGoal", GoalTOP);
+        	}
         }
         else if(option.equals("assist"))
         {
+        	if(option2.equals("team"))
+        	{
+        		List<RecordVO> AssistTOPteam = new ArrayList<>();
+        		AssistTOPteam = RecordDAO.getInstance().getAssitsTopByTeam();
+        		request.setAttribute("rankingAssist", AssistTOPteam);
+        	}
+        	else
+        	{
         	List<RecordVO> AssistTOP = new ArrayList<>();
         	AssistTOP = RecordDAO.getInstance().getAssistTop();
         	request.setAttribute("rankingAssist", AssistTOP);
+        	}
         }
         else
         {
+        	if(option2.equals("team"))
+        	{
+        		List<RecordVO> MomTOPteam = new ArrayList<>();
+            	MomTOPteam = RecordDAO.getInstance().getMOMTopteam();
+            	request.setAttribute("rankingMom", MomTOPteam);
+        	}
+        	else
+        	{
         	List<RecordVO> MomTOP = new ArrayList<>();
         	MomTOP = RecordDAO.getInstance().getMOMTop();
         	request.setAttribute("rankingMom", MomTOP);
+        	}
         }
         
         // ═══════════════════════════════════════════════

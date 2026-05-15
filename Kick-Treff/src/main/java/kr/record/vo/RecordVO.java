@@ -8,8 +8,15 @@ public class RecordVO {
 	private int rank;
 	private int mom_score;
 	private int assist_score;
+	private String region;
 	
-
+	
+	public String getRegion() {
+		return region;
+	}
+	public void setRegion(String region) {
+		this.region = region;
+	}
 	public int getAssist_score() {
 		return assist_score;
 	}
