@@ -25,7 +25,7 @@ public class MyInquiryDetailAction implements Action{
 		request.setAttribute("inquiry",inquiry);
 		
 		
-		return "/WEB-INF/views/cs/myInquiryDetail.jsp";
+		return "cs/myInquiryDetail.jsp";
 	}
 
 }

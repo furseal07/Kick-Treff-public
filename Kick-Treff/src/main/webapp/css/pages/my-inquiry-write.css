@@ -1,0 +1,396 @@
+@charset "UTF-8";
+/* ══════════════════════════════════════════════════════════════
+   USR-CS-INQUIRY-WRITE · my-inquiry-write.css
+   내 1:1 문의 작성 페이지 전용
+   ══════════════════════════════════════════════════════════════ */
+
+.kt-shell-main {
+  padding: 28px 40px 64px;
+}
+
+.iw-page {
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.iw-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 24px;
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(201,255,0,0.18);
+  background:
+    linear-gradient(135deg, rgba(201,255,0,0.07), rgba(255,255,255,0.015)),
+    var(--bs-black-90);
+  position: relative;
+  overflow: hidden;
+}
+
+.iw-hero::after {
+  content: '';
+  position: absolute;
+  right: -54px;
+  bottom: -72px;
+  width: 190px;
+  height: 190px;
+  background: var(--bs-lime);
+  opacity: 0.04;
+  transform: rotate(45deg);
+}
+
+.iw-hero-left { position: relative; z-index: 1; }
+.iw-hero-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+  min-width: 140px;
+  border-left: 1px solid rgba(255,255,255,0.07);
+  padding-left: 24px;
+}
+
+.iw-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--bs-lime);
+  margin-bottom: 12px;
+}
+
+.iw-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--bs-lime);
+}
+
+.iw-title {
+  font-family: var(--bs-font-display);
+  font-size: 48px;
+  line-height: 0.95;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  margin-bottom: 12px;
+}
+
+.iw-title span {
+  display: inline-block;
+  background: var(--bs-lime);
+  color: var(--bs-black);
+  padding: 0 10px;
+}
+
+.iw-desc {
+  max-width: 640px;
+  color: var(--bs-gray-80);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.iw-hero-tip {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-black-40);
+  letter-spacing: 0.5px;
+  text-align: right;
+  line-height: 1.8;
+}
+
+.iw-hero-tip strong {
+  color: var(--bs-gray-80);
+  font-weight: 500;
+}
+
+/* ── 폼 패널 ──────────────────────────────────────────────── */
+.iw-panel {
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  margin-bottom: 16px;
+}
+
+.iw-panel-head {
+  background: var(--bs-black);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--bs-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iw-panel-title {
+  font-family: var(--bs-font-display);
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iw-panel-title::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 16px;
+  background: var(--bs-lime);
+  flex-shrink: 0;
+}
+
+.iw-panel-body {
+  padding: 24px 20px;
+}
+
+/* ── 필드 ─────────────────────────────────────────────────── */
+.iw-field {
+  margin-bottom: 22px;
+}
+
+.iw-field:last-child {
+  margin-bottom: 0;
+}
+
+.iw-label {
+  display: block;
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--bs-white);
+  margin-bottom: 8px;
+}
+
+.iw-req {
+  color: var(--bs-red);
+  margin-left: 2px;
+}
+
+/* 인풋 공통 */
+.iw-input,
+.iw-textarea,
+.iw-select {
+  width: 100%;
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  border-bottom: 2px solid var(--bs-border-hi);
+  color: var(--bs-white);
+  font-family: var(--bs-font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-bottom-color 0.15s, border-color 0.15s;
+}
+
+.iw-input,
+.iw-select {
+  height: 44px;
+  padding: 0 14px;
+}
+
+.iw-textarea {
+  padding: 12px 14px;
+  resize: vertical;
+  min-height: 180px;
+  line-height: 1.7;
+  display: block;
+}
+
+.iw-input:focus,
+.iw-textarea:focus,
+.iw-select:focus {
+  border-bottom-color: var(--bs-lime);
+  border-color: var(--bs-border-hi);
+}
+
+.iw-input::placeholder,
+.iw-textarea::placeholder {
+  color: var(--bs-black-40);
+}
+
+.iw-input.error,
+.iw-textarea.error,
+.iw-select.error {
+  border-bottom-color: var(--bs-red);
+}
+
+/* select 화살표 */
+.iw-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.iw-select option {
+  background: var(--bs-black-80);
+  color: var(--bs-white);
+}
+
+/* ── 글자 수 카운터 행 ────────────────────────────────────── */
+.iw-field-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  min-height: 18px;
+}
+
+.iw-error {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-red);
+  letter-spacing: 0.3px;
+}
+
+.iw-counter {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-black-40);
+  letter-spacing: 0.3px;
+  margin-left: auto;
+}
+
+.iw-counter.warn { color: var(--bs-amber); }
+.iw-counter.over { color: var(--bs-red); }
+
+.iw-help {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  color: var(--bs-black-40);
+  margin-top: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* ── 폼 안내 블록 ─────────────────────────────────────────── */
+.iw-notice {
+  background: var(--bs-black-80);
+  border-left: 3px solid var(--bs-amber);
+  padding: 14px 16px;
+  margin-bottom: 22px;
+}
+
+.iw-notice-title {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--bs-amber);
+  margin-bottom: 8px;
+}
+
+.iw-notice-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.iw-notice-list li {
+  font-size: 12px;
+  color: var(--bs-gray-80);
+  line-height: 1.9;
+  padding-left: 12px;
+  position: relative;
+}
+
+.iw-notice-list li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--bs-amber);
+}
+
+/* ── 액션 버튼 영역 ────────────────────────────────────────── */
+.iw-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 0;
+  padding: 16px 20px;
+  background: var(--bs-black);
+  border-top: 1px solid var(--bs-border);
+}
+
+.iw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 22px;
+  font-family: var(--bs-font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+
+.iw-btn-cancel {
+  background: transparent;
+  border-color: var(--bs-border-hi);
+  color: var(--bs-gray-80);
+}
+
+.iw-btn-cancel:hover {
+  border-color: var(--bs-white);
+  color: var(--bs-white);
+}
+
+.iw-btn-submit {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+}
+
+.iw-btn-submit:hover {
+  background: var(--bs-lime-dim);
+  border-color: var(--bs-lime-dim);
+}
+
+.iw-btn-submit .arrow {
+  font-size: 14px;
+  transition: transform 0.15s;
+}
+
+.iw-btn-submit:hover .arrow {
+  transform: translateX(3px);
+}
+
+.iw-btn-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── 반응형 ────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .kt-shell-main { padding: 20px 16px 48px; }
+  .iw-hero { flex-direction: column; padding: 20px 16px; }
+  .iw-hero-right {
+    border-left: none;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-left: 0;
+    padding-top: 12px;
+    align-items: flex-start;
+    min-width: unset;
+  }
+  .iw-title { font-size: 36px; }
+  .iw-panel-body { padding: 16px; }
+  .iw-actions { padding: 12px 16px; }
+}
