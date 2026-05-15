@@ -204,20 +204,54 @@
     </div>
   </c:if>
 
-  <div class="md-actions">
-    <c:choose>
-      <c:when test="${detail.status == 1}">
-        <a href="${ctx}/usr/match/apply.do?match_num=${detail.match_num}" class="md-btn primary">
-          매치 신청하기
-        </a>
-      </c:when>
-      <c:otherwise>
-        <button type="button" class="md-btn disabled">신청 불가</button>
-      </c:otherwise>
-    </c:choose>
+ <div class="md-actions">
+  <c:choose>
 
-    <a href="${ctx}/com/match/list.do" class="md-btn outline">목록으로</a>
-  </div>
+    <%-- 모집중 + 상대팀 없음 + 팀장 + 내 팀이 홈팀이 아닐 때 신청 가능 --%>
+    <c:when test="${detail.status == 1 
+                   and empty detail.away_name 
+                   and role == 2 
+                   and detail.home_num != club_num
+                   and not hasApplied}">
+      <form method="post" action="${ctx}/com/match/application/insert.do">
+        <input type="hidden" name="match_num" value="${detail.match_num}">
+        <button type="submit" class="md-btn primary">
+          매치 신청하기
+        </button>
+      </form>
+    </c:when>
+
+    <%-- 이미 신청한 경우 --%>
+    <c:when test="${hasApplied}">
+      <button type="button" class="md-btn disabled">
+        이미 신청한 매치
+      </button>
+    </c:when>
+
+    <%-- 내가 만든 매치인 경우 --%>
+    <c:when test="${detail.home_num == club_num}">
+      <button type="button" class="md-btn disabled">
+        내 팀 매치
+      </button>
+    </c:when>
+
+    <%-- 팀장이 아닌 경우 --%>
+    <c:when test="${role != 2}">
+      <button type="button" class="md-btn disabled">
+        팀장만 신청 가능
+      </button>
+    </c:when>
+
+    <%-- 그 외: 확정/종료/취소 등 --%>
+    <c:otherwise>
+      <button type="button" class="md-btn disabled">
+        신청 불가
+      </button>
+    </c:otherwise>
+
+  </c:choose>
+
+  <a href="${ctx}/com/match/list.do" class="md-btn outline">목록으로</a>
 </div>
 
   </section>

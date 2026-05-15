@@ -18,7 +18,9 @@ public class MatchDetailAction implements Action {
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session = request.getSession();
 		Long user_num = (Long)session.getAttribute("user_num");
+		long match_num = Long.parseLong(request.getParameter("match_num"));
 		
+		boolean hasApplied = false;
 		Integer role = null;
         Long club_num = null;
         
@@ -29,11 +31,13 @@ public class MatchDetailAction implements Action {
             if (member != null) {
                 role = member.getRole();
                 club_num = member.getClub_num();
+                MatchDAO dao = MatchDAO.getInstance();
+                hasApplied = dao.hasMatchApplication(match_num, club_num);
             }
         }
 		
         
-		long match_num = Long.parseLong(request.getParameter("match_num"));
+		
 		MatchDAO dao = MatchDAO.getInstance();
 		MatchDetailVO detail = dao.getMatchDetail(match_num);
 		
@@ -43,6 +47,7 @@ public class MatchDetailAction implements Action {
 		List<MatchAttendanceVO> homeList = dao.getAttendanceList(match_num, home_num);
 		List<MatchAttendanceVO> awayList = dao.getAttendanceList(match_num, away_num);
 		
+		request.setAttribute("hasApplied", hasApplied);
 		request.setAttribute("club_num", club_num);
 		request.setAttribute("role", role);
 		request.setAttribute("detail", detail);

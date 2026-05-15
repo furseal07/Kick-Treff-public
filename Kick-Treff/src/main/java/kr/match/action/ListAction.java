@@ -36,6 +36,7 @@ public class ListAction implements Action {
 		if (tier != null && !"".equals(tier)) addKey += "&tier=" + tier;
 		
 		PagingUtil page = new PagingUtil(Integer.parseInt(pageNum),count,20,10,"list.do",addKey);
+		
 				
 		List<MatchListVO> list = null;
 		if(count > 0 ) {

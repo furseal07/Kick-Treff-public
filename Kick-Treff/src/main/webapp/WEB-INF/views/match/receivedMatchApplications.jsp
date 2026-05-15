@@ -31,8 +31,10 @@
       <div class="ma-list">
         <c:forEach var="a" items="${list}">
          	<div class="ma-card"
-					     data-url="${ctx}/com/match/detail.do?match_num=${a.match_num}"
-					     tabindex="0">
+			     data-apply-num="${a.apply_num}"
+			     data-match-num="${a.match_num}"
+			     data-url="${ctx}/com/match/detail.do?match_num=${a.match_num}"
+			     tabindex="0">
 
             <div class="ma-club">
               <div class="ma-club-img">
@@ -73,33 +75,39 @@
             <div class="ma-status">
               <c:choose>
                 <c:when test="${a.status == 1}">
-                  <span class="ma-badge wait">대기</span>
-                </c:when>
-                <c:when test="${a.status == 2}">
-                  <span class="ma-badge accept">승인</span>
-                </c:when>
-                <c:when test="${a.status == 3}">
-                  <span class="ma-badge reject">거절</span>
-                </c:when>
-                <c:when test="${a.status == 4}">
-                  <span class="ma-badge cancel">취소</span>
-                </c:when>
+				  <span class="ma-badge wait application-badge">대기</span>
+				</c:when>
+				<c:when test="${a.status == 2}">
+				  <span class="ma-badge accept application-badge">승인</span>
+				</c:when>
+				<c:when test="${a.status == 3}">
+				  <span class="ma-badge reject application-badge">거절</span>
+				</c:when>
+				<c:when test="${a.status == 4}">
+				  <span class="ma-badge cancel application-badge">취소</span>
+				</c:when>
               </c:choose>
             </div>
 
-            <div class="ma-actions">
-              <c:if test="${a.status == 1}">
-                <form method="post" action="${ctx}/com/match/application/accept.do">
-                  <input type="hidden" name="apply_num" value="${a.apply_num}">
-                  <button type="submit" class="ma-btn accept">승인</button>
-                </form>
-
-                <form method="post" action="${ctx}/com/match/application/reject.do">
-                  <input type="hidden" name="apply_num" value="${a.apply_num}">
-                  <button type="submit" class="ma-btn reject">거절</button>
-                </form>
-              </c:if>
-            </div>
+           <div class="ma-actions">
+			  <c:if test="${a.status == 1}">
+			    <button type="button"
+			            class="ma-btn accept app-action-btn"
+			            data-apply-num="${a.apply_num}"
+			            data-match-num="${a.match_num}"
+			            data-status="2">
+			      승인
+			    </button>
+			
+			    <button type="button"
+			            class="ma-btn reject app-action-btn"
+			            data-apply-num="${a.apply_num}"
+			            data-match-num="${a.match_num}"
+			            data-status="3">
+			      거절
+			    </button>
+			  </c:if>
+			</div>
 
           </div>
         </c:forEach>
@@ -126,12 +134,91 @@ window.addEventListener('DOMContentLoaded', function () {
     });
 
     // 승인/거절 버튼 클릭 시 카드 이동 막기
-    document.querySelectorAll('.ma-actions, .ma-actions form, .ma-actions button')
+    document.querySelectorAll('.ma-actions, .ma-actions button')
             .forEach(function (el) {
                 el.addEventListener('click', function (event) {
                     event.stopPropagation();
                 });
             });
+
+    // 승인/거절 비동기 처리
+    document.querySelectorAll('.app-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (event) {
+            event.stopPropagation();
+
+            const applyNum = this.dataset.applyNum;
+            const matchNum = this.dataset.matchNum;
+            const status = this.dataset.status;
+
+            const card = this.closest('.ma-card');
+            const badge = card.querySelector('.application-badge');
+            const actions = card.querySelector('.ma-actions');
+
+            const message = status === '2'
+                ? '이 팀을 승인하시겠습니까? 승인하면 같은 경기의 다른 신청은 자동 거절됩니다.'
+                : '이 신청을 거절하시겠습니까?';
+
+            if (!confirm(message)) {
+                return;
+            }
+
+            const params = new URLSearchParams();
+            params.append('apply_num', applyNum);
+            params.append('status', status);
+
+            fetch('${ctx}/com/match/application/update.do', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                },
+                body: params.toString()
+            })
+            .then(function (res) {
+                return res.json();
+            })
+            .then(function (data) {
+                if (data.result !== 'success') {
+                    alert(data.message || '처리 중 오류가 발생했습니다.');
+                    return;
+                }
+
+                // 승인 처리
+                if (status === '2') {
+                    badge.classList.remove('wait', 'reject', 'cancel');
+                    badge.classList.add('accept');
+                    badge.textContent = '승인';
+
+                    actions.innerHTML = '';
+
+                    // 같은 경기의 다른 신청 카드 제거
+                    document.querySelectorAll('.ma-card[data-match-num="' + matchNum + '"]')
+                            .forEach(function (otherCard) {
+                                if (otherCard.dataset.applyNum !== applyNum) {
+                                    otherCard.remove();
+                                }
+                            });
+
+                    alert('매치 신청을 승인했습니다.');
+                    return;
+                }
+
+                // 거절 처리
+                if (status === '3') {
+                    badge.classList.remove('wait', 'accept', 'cancel');
+                    badge.classList.add('reject');
+                    badge.textContent = '거절';
+
+                    actions.innerHTML = '';
+
+                    alert('매치 신청을 거절했습니다.');
+                    return;
+                }
+            })
+            .catch(function () {
+                alert('서버 통신 중 오류가 발생했습니다.');
+            });
+        });
+    });
 
 });
 </script>

@@ -121,6 +121,7 @@ function clearFilter(targetId) {
 <c:set var="pageTitle" value="매치 찾기" />
 <c:set var="activeNav" value="match" />
 <c:set var="pageCss"   value="match-list.css" />
+<c:set var="pagingCss" value="paging-util.css"/>
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
@@ -419,20 +420,24 @@ function clearFilter(targetId) {
                 <c:choose>
                   <c:when test="${m.status == 1}">
                     <span class="ml-mc-slots">
-                      총 모집인원: <span class="avail">${m.pnum}</span>명
+                      팀 모집인원: <span class="avail">${m.pnum}</span>명
                     </span>
                     <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">신청하기</a>
                     <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
                   </c:when>
                   <c:when test="${m.status == 2}">
                     <span class="ml-mc-slots">
-                      총 모집인원: <span class="avail">${m.pnum}</span>명
+                      팀 모집인원: <span class="avail">${m.pnum}</span>명
                     </span>
                     <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
                   </c:when>
+                  <c:when test="${m.status == 3}">
+                  	<span class="ml-mc-slots">경기 종료</span>
+                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">결과 보기</a>
+                  </c:when>
                   <c:otherwise>
-                    <span class="ml-mc-slots">인원 마감됨</span>
-                    <a class="ml-mc-cta sec" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">결과 보기</a>
+                    <span class="ml-mc-slots">경기 취소</span>
+                    <a class="ml-mc-cta sec" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세 보기</a>
                   </c:otherwise>
                 </c:choose>
               </div>

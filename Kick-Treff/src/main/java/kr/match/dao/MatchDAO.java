@@ -762,7 +762,7 @@ public class MatchDAO {
 					
 					where m.home_num = ?
 					and m.status != 4
-					and ma.status != 4
+					and ma.status in (1,2)
 					order by ma.applied_at desc
 					""";
 			
@@ -805,6 +805,160 @@ public class MatchDAO {
 		return list;
 	}
 	
+	
+	//매치 신청 승인 
+	public void updateMatchApplication(long apply_num, int status) throws Exception {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+		PreparedStatement pstmt3 = null;
+		PreparedStatement pstmt4 = null;
+		PreparedStatement pstmt5 = null;
+		PreparedStatement pstmt6 = null;
+		ResultSet rs = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+			sql = """
+					select match_num,club_num,status from match_applications where apply_num = ?
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, apply_num);
+			rs = pstmt.executeQuery();
+			
+			long match_num = 0;
+	        long club_num = 0;
+	        int appStatus = 0;
+	        
+			if(rs.next()) {
+				match_num = rs.getLong("match_num");
+				club_num = rs.getLong("club_num");
+				appStatus = rs.getInt("status");
+			}
+			
+			if(status == 3) {
+				sql = """
+						update match_applications set status = 3, processed_at = sysdate where apply_num = ? and status = 1
+						""";
+				pstmt2 = conn.prepareStatement(sql);
+				pstmt2.setLong(1, apply_num);
+				pstmt2.executeUpdate();
+				conn.commit();
+				return;
+			}
+			
+			sql = """
+					update matches set away_num = ?, status = 2 where match_num = ? and status = 1 and away_num is null
+					""";
+			pstmt3 = conn.prepareStatement(sql);
+			pstmt3.setLong(1, club_num);
+			pstmt3.setLong(2, match_num);
+			pstmt3.executeUpdate();
+			
+			sql = """
+					update match_applications set status = 2, processed_at = sysdate where match_num = ? and apply_num = ? and status = 1 
+					""";
+			
+			pstmt4 = conn.prepareStatement(sql);
+			pstmt4.setLong(1, match_num);
+			pstmt4.setLong(2, apply_num);
+			pstmt4.executeUpdate();
+			
+			sql = """
+				    update match_applications 
+				    set status = 3, processed_at = sysdate 
+				    where match_num = ? 
+				      and apply_num != ? 
+				      and status = 1
+				    """;
+			pstmt5 = conn.prepareStatement(sql);
+			pstmt5.setLong(1, match_num);
+			pstmt5.setLong(2, apply_num);
+			pstmt5.executeUpdate();
+			
+			sql = """
+					insert into match_attendance(roster_num,match_num,club_num,user_num,status)
+					select match_attendance_seq.nextval,?,clubs_num,user_num,1 from clubs_member where clubs_num = ?
+					""";
+			
+			pstmt6 = conn.prepareStatement(sql);
+			pstmt6.setLong(1, match_num);
+			pstmt6.setLong(2, club_num);
+			pstmt6.executeUpdate();
+			
+			
+			conn.commit();
+		}catch(Exception e) {
+			conn.rollback();
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt6, null);
+			DBUtil.executeClose(null, pstmt5, null);
+			DBUtil.executeClose(null, pstmt4, null);
+			DBUtil.executeClose(null, pstmt3, null);
+			DBUtil.executeClose(null, pstmt2, null);
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+	}
+	
+	//매치 신청 중복 조회
+	public boolean hasMatchApplication (long match_num, long club_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		boolean result = false;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					select count(*) from match_applications where match_num = ? and club_num = ? and status in (1,2)
+					""";
+			
+			pstmt = conn .prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			pstmt.setLong(2, club_num);
+			rs = pstmt.executeQuery();
+			if(rs.next()) {
+				result = rs.getInt(1) > 0;
+			}	
+		}catch(Exception e) {
+			throw new Exception(e);
+		}
+		
+		return result;
+	}
+	
+	//매치 신청하기
+	public void insertMatchApplication(long match_num,long club_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					insert into match_applications(apply_num,match_num,club_num)
+					values(match_applications_seq.nextval,?,?)
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			pstmt.setLong(2, club_num);
+			pstmt.executeUpdate();
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
 	
 	
 	
