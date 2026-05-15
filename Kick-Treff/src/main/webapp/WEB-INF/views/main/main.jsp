@@ -286,9 +286,7 @@
 					      </a>
 					    </c:forEach>
 					  </c:if>
-				</c:if>
-				
-				<%-- MOM 랭킹 --%>
+					  				<%-- MOM 랭킹 --%>
   <c:if test="${pOption eq 'mom'}">
     <c:forEach var="p" items="${rankingMom}">
       <a class="mp-rk-item"
@@ -312,6 +310,9 @@
 					      </a>
     </c:forEach>
   </c:if>
+				</c:if>
+				
+
 				
 
   
