@@ -183,7 +183,7 @@
                     </td>
                     <td class="mi-date">
                       <c:out value="${inquiry.created_at}" />
-                    </td>   
+                    </td>     
                     <td class="mi-status-cell">
                       <c:choose>
                         <c:when test="${inquiry.status == 2 or inquiry.status eq '2'}">
