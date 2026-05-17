@@ -56,13 +56,12 @@ public class LoginUserAction implements Action {
 
             int userNum = vo.getUser_num().intValue();
 
-            int myClubNum = clubDao.getMyActiveClubNum(userNum);
-            int clubRole = 0;
+            int[] clubBrief = clubDao.getMyClubBrief(userNum);
+            int myClubNum = clubBrief[0];
+            int clubRole  = clubBrief[1];
 
             if (myClubNum > 0) {
-                clubRole = clubDao.getMyClubRole(userNum);
-
-                session.setAttribute("myClubNum", myClubNum);
+            	session.setAttribute("myClubNum", myClubNum);
                 session.setAttribute("clubRole", clubRole);
                 session.setAttribute("isClubLeader", clubRole == 2);
             } else {

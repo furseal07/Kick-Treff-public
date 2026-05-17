@@ -84,27 +84,30 @@ public class DashBoardDAO {
         try {
             conn = DBUtil.getConnection();
 
-            sql =   "SELECT u.nickname, " +
-            	    "       u.profile_image, " +
-            	    "       u.tier_score, " +
-            	    "       u.point_balance, " +
-            	    "       up.position AS primary_position, " +
-            	    "       c.club_num, " +
-            	    "       c.name AS club_name, " +
-            	    "       c.region, " +
-            	    "       cm.role AS member_role " +
-            	    "  FROM USERS u " +
-            	    "  LEFT JOIN User_Position up " +
-            	    "    ON up.user_num = u.user_num " +
-            	    "   AND up.is_primary = 1 " +
-            	    "  LEFT JOIN clubs_member cm " +
-            	    "    ON cm.user_num = u.user_num " +
-            	    "   AND cm.status = 1 " +
-            	    "  LEFT JOIN clubs c " +
-            	    "    ON c.club_num = cm.clubs_num " +
-            	    "   AND c.status <> 3 " +
-            	    " WHERE u.user_num = ? " +
-            	    "   AND u.status = 1";
+            sql =   "SELECT * FROM ( " +
+            	    "  SELECT u.nickname, " +
+            	    "         u.profile_image, " +
+            	    "         u.tier_score, " +
+            	    "         u.point_balance, " +
+            	    "         up.position AS primary_position, " +
+            	    "         c.club_num, " +
+            	    "         c.name AS club_name, " +
+            	    "         c.region, " +
+            	    "         cm.role AS member_role " +
+            	    "    FROM USERS u " +
+            	    "    LEFT JOIN User_Position up " +
+            	    "      ON up.user_num = u.user_num " +
+            	    "     AND up.is_primary = 1 " +
+            	    "    LEFT JOIN clubs_member cm " +
+            	    "      ON cm.user_num = u.user_num " +
+            	    "     AND cm.status = 1 " +
+            	    "    LEFT JOIN clubs c " +
+            	    "      ON c.club_num = cm.clubs_num " +
+            	    "     AND c.status <> 3 " +
+            	    "   WHERE u.user_num = ? " +
+            	    "     AND u.status = 1 " +
+            	    "   ORDER BY cm.role DESC NULLS LAST, cm.clubs_num DESC NULLS LAST " +
+            	    ") WHERE ROWNUM = 1";
             pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, userNum);
             rs = pstmt.executeQuery();

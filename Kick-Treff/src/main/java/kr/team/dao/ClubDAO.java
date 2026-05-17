@@ -582,6 +582,46 @@ public class ClubDAO {
             DBUtil.executeClose(rs, pstmt, conn);
         }
     }
+    
+    /**
+     * 로그인 세션용 — 사용자의 대표 클럽 번호 + 역할을 한 번에 조회.
+     * 여러 클럽 소속 시 팀장(role=2) 클럽을 우선 선택한다.
+     * @return int[]{ clubNum, role }  소속 클럽 없으면 {0, 0}
+     */
+    public int[] getMyClubBrief(int userNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            // ROWNUM은 정렬 전에 적용되므로 인라인 뷰로 ORDER BY 먼저 처리
+            String sql =
+                "SELECT clubs_num, role FROM ( " +
+                "    SELECT cm.clubs_num, cm.role " +
+                "      FROM clubs_member cm " +
+                "      JOIN clubs c ON c.club_num = cm.clubs_num " +
+                "     WHERE cm.user_num = ? " +
+                "       AND cm.status = 1 " +
+                "       AND c.status <> 3 " +
+                "     ORDER BY cm.role DESC, cm.clubs_num DESC " +
+                ") WHERE ROWNUM = 1";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return new int[]{ rs.getInt("clubs_num"), rs.getInt("role") };
+            }
+
+            return new int[]{ 0, 0 };
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
 
     public int getClubMemberCount(int clubNum) throws Exception {
         Connection conn = null;

@@ -81,6 +81,7 @@
       </p>
 
       <div class="utd-actions">
+      	<c:choose>
 		  <c:when test="${isCaptain}">
 			  <a class="utd-btn primary"
 			     href="${ctx}/user/team/board/list.do?club_num=${club.clubNum}">
@@ -154,6 +155,7 @@
 		        가입 신청
 		      </button>
 		    </c:otherwise>
+		  </c:choose>
       </div>
     </div>
 
