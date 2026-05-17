@@ -333,12 +333,16 @@
 
       <%-- 날짜 탭 --%>
       <div class="mp-sc-date-tabs">
-        <c:forEach var="d" items="${dateTabs}">
-          <button class="mp-sc-dtab ${d eq activeDate ? 'on' : ''}">
-            <c:out value="${d}"/>
-          </button>
-        </c:forEach>
-      </div>
+  <c:forEach var="d" items="${dateTabs}">
+    <button
+      type="button"
+      class="mp-sc-dtab ${d eq activeDate ? 'on' : ''}"
+      onclick="setDate('${d}')">
+
+      <c:out value="${d}"/>
+    </button>
+  </c:forEach>
+</div>
 
       <%-- 시간대별 매치 --%>
       <c:choose>
@@ -355,25 +359,25 @@
                 <div class="mp-sc-time"><c:out value="${entry.key}"/></div>
                 <div class="mp-sc-matches">
                   <c:forEach var="m" items="${entry.value}">
-                    <a class="mp-sc-match" href="${ctx}/match/detail.do?matchNum=${m.matchNum}">
-                      <span class="mp-sc-level"><c:out value="${m.level}"/></span>
+                    <a class="mp-sc-match" href="${ctx}/match/detail.do?matchNum=${m.match_num}">
+                		<span class="mp-sc-level">LV.<c:out value="${m.tier}"/></span>
                       <div class="mp-sc-team home">
-                        <span class="mp-sc-logo"><c:out value="${m.homeLogo}"/></span>
-                        <span class="mp-sc-tn"><c:out value="${m.homeClub}"/></span>
+                        <span class="mp-sc-logo"><c:out value="${m.home_photo}"/></span>
+                        <span class="mp-sc-tn"><c:out value="${m.home_name}"/></span>
                       </div>
                       <div class="mp-sc-vs">vs</div>
                       <div class="mp-sc-team away">
-                        <span class="mp-sc-logo"><c:out value="${m.awayLogo}"/></span>
-                        <span class="mp-sc-tn"><c:out value="${m.awayClub}"/></span>
+                        <span class="mp-sc-logo"><c:out value="${m.away_photo}"/></span>
+                        <span class="mp-sc-tn"><c:out value="${m.away_name}"/></span>
                       </div>
-                      <div class="mp-sc-score">
-                        <c:out value="${m.score}"/>
-                      </div>
+                     <div class="mp-sc-score">
+  						${m.home_score}:${m.away_score}
+					 </div>
                       <div class="mp-sc-status ${m.status}">
                         <c:choose>
-                          <c:when test="${m.status eq 'done'}">종료</c:when>
-                          <c:when test="${m.status eq 'live'}">진행중</c:when>
-                          <c:when test="${m.status eq 'upcoming'}">예정</c:when>
+                          <c:when test="${m.status == 3}">종료</c:when>
+                          <c:when test="${m.status == 2}">진행중</c:when>
+                          <c:when test="${m.status == 1}">예정</c:when>
                         </c:choose>
                       </div>
                     </a>
@@ -415,7 +419,17 @@ function setOption2(moption){
         '${ctx}/main/main.do?' + params.toString();
 }
 </script>
+<script>
+function setDate(date){
 
+    const params = new URLSearchParams(location.search);
+
+    params.set('date', date);
+
+    location.href =
+        '${ctx}/main/main.do?' + params.toString();
+}
+</script>
 
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

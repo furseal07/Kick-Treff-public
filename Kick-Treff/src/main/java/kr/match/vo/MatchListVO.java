@@ -34,10 +34,26 @@ public class MatchListVO {
 	private int my_attendance_status;	//참가 여부 상태
 	private int attendance_count;		//참가인원
 	
+	//매치 점수
+	private int home_score; // 홈팀 점수
+	private int away_score; // 상대팀 점수
 	
 	
 	
 	
+	
+	public int getHome_score() {
+		return home_score;
+	}
+	public void setHome_score(int home_score) {
+		this.home_score = home_score;
+	}
+	public int getAway_score() {
+		return away_score;
+	}
+	public void setAway_Score(int away_score) {
+		this.away_score = away_score;
+	}
 	public int getAttendance_count() {
 		return attendance_count;
 	}

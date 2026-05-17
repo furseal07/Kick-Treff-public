@@ -960,7 +960,97 @@ public class MatchDAO {
 		}
 	}
 	
+	//진우's 메서드
+	//일당 매치가져오기
 	
+	public List<MatchListVO> getDailyMatches(String date)throws Exception
+	{
+		System.out.println(date);
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		ResultSet rs = null;
+		List<MatchListVO> list = null;
+		
+		try
+		{
+			conn = DBUtil.getConnection();
+			sql = """
+					SELECT
+					m.match_num,
+					sr.res_date,
+					sr.res_time,
+					m.status,
+					m.tier,
+
+				
+				    hc.club_num AS home_club_num,
+				    hc.name AS home_team_name,
+				    hc.photo AS home_team_photo,
+
+				    
+				    ac.club_num AS away_club_num,
+				    ac.name AS away_team_name,
+				    ac.photo AS away_team_photo,
+				
+				    
+				    NVL(mr.home_score, 0) AS home_score,
+				    NVL(mr.away_score, 0) AS away_score
+
+					FROM matches m
+					
+					JOIN stadium_reservations sr
+					    ON m.res_num = sr.res_num
+					
+					JOIN clubs hc
+					    ON m.home_num = hc.club_num
+					
+					JOIN clubs ac
+					    ON m.away_num = ac.club_num
+					
+					LEFT JOIN match_results mr
+					    ON m.match_num = mr.match_num
+					
+					WHERE m.away_num IS NOT NULL
+					AND TO_CHAR(sr.res_date, 'FMMM/FMDD') = ?
+					
+					ORDER BY sr.res_date, sr.res_time
+					""";
+					pstmt = conn.prepareStatement(sql);
+					pstmt.setString(1, date);
+					rs = pstmt.executeQuery();
+					list = new ArrayList<>();
+					
+					while(rs.next())
+					{
+						MatchListVO match = new MatchListVO();
+						match.setMatch_num(rs.getLong("match_num"));
+						match.setRes_date(rs.getDate("res_date"));
+						match.setRes_time(rs.getString("res_time"));
+						match.setStatus(rs.getInt("status"));
+						match.setTier(rs.getInt("tier"));
+						match.setHome_name(rs.getString("home_team_name"));
+						match.setAway_name(rs.getString("away_team_name"));
+
+						match.setHome_photo(rs.getString("home_team_photo"));
+						match.setAway_photo(rs.getString("away_team_photo"));
+						match.setHome_score(rs.getInt("home_score"));
+						match.setAway_Score(rs.getInt("away_score"));
+						list.add(match);
+					}
+					
+		}
+		catch(Exception e)
+		{
+			throw new Exception(e);
+		}
+		finally
+		{
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		
+		return list;
+	}
 	
 	
 	
