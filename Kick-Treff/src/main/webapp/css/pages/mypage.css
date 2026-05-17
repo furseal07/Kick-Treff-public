@@ -554,3 +554,413 @@
     border-bottom: none;
   }
 }
+/* ─────────────────────────────────────────────
+   USR-MYP-03 · 회원 탈퇴 버튼/모달
+───────────────────────────────────────────── */
+
+/* 기존 빠른 액션 4개에서 5개로 변경 */
+.myp-actions {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+/* button 태그도 기존 a.myp-action과 동일하게 보이게 처리 */
+button.myp-action {
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--bs-font-heading);
+}
+
+/* 탈퇴 버튼 */
+.myp-action.danger {
+  color: var(--bs-red);
+  border-color: rgba(255, 51, 51, 0.35);
+  background: rgba(255, 51, 51, 0.07);
+}
+
+.myp-action.danger:hover {
+  color: var(--bs-white);
+  border-color: var(--bs-red);
+  background: var(--bs-red-bg);
+}
+
+/* 모달 전체 */
+.withdraw-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.withdraw-modal.is-open {
+  display: flex;
+}
+
+.withdraw-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* 모달 카드 */
+.withdraw-modal-card {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: calc(100vh - 44px);
+  overflow-y: auto;
+  border: 1px solid rgba(255, 51, 51, 0.42);
+  border-top: 2px solid var(--bs-red);
+  background:
+    linear-gradient(rgba(255, 51, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 51, 51, 0.04) 1px, transparent 1px),
+    var(--bs-black-90);
+  background-size: 34px 34px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+  padding: 28px;
+}
+
+.withdraw-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black);
+  color: var(--bs-gray-80);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.withdraw-close:hover {
+  color: var(--bs-white);
+  border-color: var(--bs-red);
+}
+
+/* 모달 헤더 */
+.withdraw-head {
+  padding-right: 38px;
+  margin-bottom: 18px;
+}
+
+.withdraw-eyebrow {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--bs-red);
+  margin-bottom: 10px;
+}
+
+.withdraw-head h2 {
+  font-family: var(--bs-font-display);
+  font-size: 34px;
+  letter-spacing: 2px;
+  color: var(--bs-white);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.withdraw-head p {
+  color: var(--bs-gray-80);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.withdraw-head strong {
+  color: var(--bs-red);
+}
+
+/* 안내 박스 */
+.withdraw-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.withdraw-warning-item {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black-80);
+  padding: 12px;
+}
+
+.withdraw-warning-item span {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 51, 51, 0.36);
+  color: var(--bs-red);
+  background: rgba(255, 51, 51, 0.08);
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+}
+
+.withdraw-warning-item p {
+  color: var(--bs-gray-80);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.withdraw-warning-item.match {
+  border-color: rgba(255, 184, 0, 0.42);
+  background: var(--bs-amber-bg);
+}
+
+.withdraw-warning-item.match span {
+  color: var(--bs-amber);
+  border-color: rgba(255, 184, 0, 0.42);
+  background: rgba(255, 184, 0, 0.1);
+}
+
+/* 입력 폼 */
+.withdraw-form {
+  border-top: 1px solid var(--bs-border);
+  padding-top: 18px;
+}
+
+.withdraw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.withdraw-field label {
+  font-family: var(--bs-font-mono);
+  color: var(--bs-gray-80);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.withdraw-field input[type="password"],
+.withdraw-field input[type="text"] {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--bs-border-hi);
+  background: var(--bs-black);
+  color: var(--bs-white);
+  padding: 0 13px;
+  outline: none;
+}
+
+.withdraw-field input[type="password"]:focus,
+.withdraw-field input[type="text"]:focus {
+  border-color: var(--bs-red);
+  box-shadow: 0 0 0 3px rgba(255, 51, 51, 0.14);
+}
+
+.withdraw-help {
+  color: var(--bs-gray-80);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.withdraw-help strong {
+  color: var(--bs-white);
+}
+
+/* 체크박스 */
+.withdraw-check {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 10px 0;
+  color: var(--bs-gray-80);
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.withdraw-check input {
+  margin-top: 3px;
+  accent-color: var(--bs-red);
+}
+
+/* 하단 버튼 */
+.withdraw-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.withdraw-actions button {
+  min-width: 120px;
+  min-height: 40px;
+  border: 1px solid var(--bs-border-hi);
+  font-family: var(--bs-font-heading);
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.withdraw-actions button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.withdraw-cancel {
+  background: var(--bs-black-80);
+  color: var(--bs-gray-80);
+}
+
+.withdraw-cancel:hover {
+  color: var(--bs-white);
+}
+
+.withdraw-submit {
+  background: var(--bs-red);
+  border-color: var(--bs-red) !important;
+  color: var(--bs-white);
+}
+
+.withdraw-submit:hover {
+  background: #ff5555;
+}
+
+.withdraw-submit:disabled,
+.withdraw-submit:disabled:hover {
+  background: var(--bs-red);
+  color: var(--bs-white);
+}
+
+/* 반응형 */
+@media (max-width: 1100px) {
+  .myp-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .myp-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .withdraw-modal {
+    padding: 12px;
+  }
+
+  .withdraw-modal-card {
+    padding: 22px 18px;
+  }
+
+  .withdraw-actions {
+    flex-direction: column;
+  }
+
+  .withdraw-actions button {
+    width: 100%;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   USR-MYP-03 · 탈퇴 차단 상태 안내
+───────────────────────────────────────────── */
+
+.withdraw-blocked-box {
+  border: 1px solid rgba(255, 184, 0, 0.42);
+  background:
+    linear-gradient(135deg, rgba(255, 184, 0, 0.12), rgba(255, 184, 0, 0.035));
+  padding: 16px;
+  margin: 16px 0 18px;
+}
+
+.withdraw-blocked-title {
+  font-family: var(--bs-font-heading);
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--bs-amber);
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.withdraw-blocked-box p {
+  color: var(--bs-gray-80);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.withdraw-blocked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.withdraw-link-btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid var(--bs-lime);
+  background: rgba(201, 255, 0, 0.08);
+  color: var(--bs-lime);
+  font-family: var(--bs-font-heading);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.withdraw-link-btn:hover {
+  background: var(--bs-lime);
+  color: var(--bs-black);
+}
+
+.withdraw-link-btn.danger {
+  border-color: var(--bs-red);
+  background: rgba(255, 51, 51, 0.08);
+  color: var(--bs-red);
+}
+
+.withdraw-link-btn.danger:hover {
+  background: var(--bs-red);
+  color: var(--bs-white);
+}
+
+.withdraw-link-btn.ghost {
+  border-color: var(--bs-border-hi);
+  background: var(--bs-black-80);
+  color: var(--bs-gray-80);
+}
+
+.withdraw-link-btn.ghost:hover {
+  border-color: var(--bs-white);
+  background: var(--bs-black);
+  color: var(--bs-white);
+}
+
+.withdraw-field input:disabled,
+.withdraw-check input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.withdraw-check:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .withdraw-blocked-actions {
+    flex-direction: column;
+  }
+
+  .withdraw-link-btn {
+    width: 100%;
+  }
+}

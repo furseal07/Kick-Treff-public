@@ -6,7 +6,9 @@ import jakarta.servlet.http.HttpSession;
 
 import kr.controller.Action;
 import kr.users.dao.MyPageDAO;
+import kr.users.dao.UserWithdrawalDAO;
 import kr.users.vo.MyPageVO;
+import kr.users.vo.UserWithdrawalInfoVO;
 import kr.util.AuthUtil;
 
 public class MyPageAction implements Action {
@@ -49,7 +51,13 @@ public class MyPageAction implements Action {
         }
 
         // 6. JSP 전달
+     // 회원 탈퇴 모달용 상태 정보 조회
+        UserWithdrawalInfoVO withdrawalInfo =
+                UserWithdrawalDAO.getInstance().getWithdrawalInfo(userNum);
+
+        // JSP 전달
         request.setAttribute("mypage", mypage);
+        request.setAttribute("withdrawalInfo", withdrawalInfo);
 
         return "users/myPage.jsp";
     }
