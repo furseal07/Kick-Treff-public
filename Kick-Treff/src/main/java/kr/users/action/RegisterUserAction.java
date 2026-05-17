@@ -74,7 +74,7 @@ public class RegisterUserAction implements Action{
 		request.setAttribute("result_url", 
 				         request.getContextPath()+"/main/main.do");
 		
-		return "common/result_view.jsp";
+		return "redirect:/main/main.do";
 	}
 	
 }

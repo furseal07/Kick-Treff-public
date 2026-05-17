@@ -338,4 +338,7 @@ public class RecordDAO {
 
 					return list;
 				}
+		//일주일 매치 가져오기
+				
+				
 }

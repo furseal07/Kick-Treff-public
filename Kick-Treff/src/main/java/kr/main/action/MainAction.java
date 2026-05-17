@@ -11,6 +11,8 @@ import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.controller.Action;
+import kr.match.dao.MatchDAO;
+import kr.match.vo.MatchListVO;
 import kr.record.dao.RecordDAO;
 import kr.record.vo.RecordVO;
 import kr.team.dao.ClubDAO;
@@ -135,65 +137,52 @@ public class MainAction implements Action {
         // 날짜 탭 (오늘 기준 1주일)
        LocalDate today = LocalDate.now();
        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("M/d");
-       
+    // 선택된 날짜 파라미터
+       String selectedDate = request.getParameter("date");
+
+       // 값 없으면 오늘
+       if (selectedDate == null || selectedDate.isEmpty())
+       {
+           selectedDate = today.format(formatter);
+       }
+
+       // 탭 생성
        List<String> dateTabs = new ArrayList<>();
-       
+
        for (int r = 0; r < 7; r++)
        {
-    	   dateTabs.add(today.plusDays(r).format(formatter));
+           dateTabs.add(today.plusDays(r).format(formatter));
        }
-       
+
        request.setAttribute("dateTabs", dateTabs);
+
+       // 선택 날짜
+       request.setAttribute("activeDate", selectedDate);
        
-       request.setAttribute("activeDate", today.format(formatter));
+       //일당 매치 가져오기
+       MatchDAO dao1 = MatchDAO.getInstance();
+       List<MatchListVO> matchList = dao1.getDailyMatches(selectedDate);
 
-        // 시간대별로 그룹핑된 매치
-        Map<String, List<Map<String, Object>>> scheduleByTime = new LinkedHashMap<>();
+       // 시간대별로 그룹핑된 매치
+       Map<String, List<MatchListVO>> scheduleByTime =
+    	        new LinkedHashMap<>();
 
-        List<Map<String, Object>> time17 = new ArrayList<>();
-        time17.add(scheduleMatch(601, "LV.1", "서울 FC",   "🔵", "강남 UTD",  "🟢", "3:1", "done"));
-        time17.add(scheduleMatch(602, "LV.2", "번개풋살", "⚡", "독수리FC", "🦅", "2:0", "done"));
-        scheduleByTime.put("17:00", time17);
+       for(MatchListVO vo : matchList)
+       {
+           String time = vo.getRes_time();
 
-        List<Map<String, Object>> time15 = new ArrayList<>();
-        time15.add(scheduleMatch(603, "LV.1", "마포킥킥", "🟠", "한강 FC",   "🔴", "1:1", "done"));
-        time15.add(scheduleMatch(604, "LV.3", "레드스타", "⭐", "강남 UTD",  "🟢", "1:3", "done"));
-        scheduleByTime.put("15:00", time15);
+           // 해당 시간대 리스트 없으면 생성
+           if(!scheduleByTime.containsKey(time))
+           {
+               scheduleByTime.put(time, new ArrayList<>());
+           }
 
-        List<Map<String, Object>> time14 = new ArrayList<>();
-        time14.add(scheduleMatch(605, "LV.1", "번개풋살", "⚡", "서울 FC",   "🔵", "0:2", "done"));
-        time14.add(scheduleMatch(606, "LV.2", "마포킥킥", "🟠", "독수리FC", "🦅", "3:1", "done"));
-        scheduleByTime.put("14:00", time14);
+           // 시간대에 경기 추가
+           scheduleByTime.get(time).add(vo);
+       }
 
-        request.setAttribute("scheduleByTime", scheduleByTime);
+       request.setAttribute("scheduleByTime", scheduleByTime);
 
         return "main/main.jsp";
-    }
-
-
-    // ═══ 헬퍼 ═══
-    private static Map<String, Object> player(int rank, String nickname, String clubName, int score) {
-        Map<String, Object> m = new HashMap<>();
-        m.put("rank",     rank);
-        m.put("nickname", nickname);
-        m.put("clubName", clubName);
-        m.put("score",    score);
-        return m;
-    }
-
-    private static Map<String, Object> scheduleMatch(int matchNum, String level,
-                                                     String homeClub, String homeLogo,
-                                                     String awayClub, String awayLogo,
-                                                     String score, String status) {
-        Map<String, Object> m = new HashMap<>();
-        m.put("matchNum", matchNum);
-        m.put("level",    level);
-        m.put("homeClub", homeClub);
-        m.put("homeLogo", homeLogo);
-        m.put("awayClub", awayClub);
-        m.put("awayLogo", awayLogo);
-        m.put("score",    score);
-        m.put("status",   status);  // done/upcoming/live
-        return m;
     }
 }
