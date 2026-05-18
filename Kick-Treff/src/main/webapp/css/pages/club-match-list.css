@@ -171,3 +171,39 @@
 .cm-actions button {
   cursor: pointer;
 }
+
+.cm-filter-tabs {
+  max-width: 1100px;
+  margin: 0 auto 22px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cm-filter-tab {
+  height: 38px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  border: 1px solid #2c2c2c;
+  border-radius: 999px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  transition: all .18s ease;
+}
+
+.cm-filter-tab:hover {
+  border-color: #b6ff00;
+  color: #b6ff00;
+  transform: translateY(-2px);
+}
+
+.cm-filter-tab.on {
+  background: #b6ff00;
+  border-color: #b6ff00;
+  color: #050505;
+}
