@@ -104,11 +104,7 @@
 
 </section>
 
-<script>
-...
-</script>
 
-<%@ include file="/WEB-INF/views/common/footer.jsp" %>
 <script>
 window.addEventListener('DOMContentLoaded', function () {
 

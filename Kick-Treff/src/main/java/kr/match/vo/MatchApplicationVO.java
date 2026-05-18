@@ -21,8 +21,40 @@ public class MatchApplicationVO {
     private String applicant_club_photo;
     
     
+    //내가 신청한 매치 조회용
+    private String home_name;
+    private String home_photo;
+    private String away_name;
+    private String away_photo;
+
+    
     
 	
+    
+	public String getHome_name() {
+		return home_name;
+	}
+	public void setHome_name(String home_name) {
+		this.home_name = home_name;
+	}
+	public String getHome_photo() {
+		return home_photo;
+	}
+	public void setHome_photo(String home_photo) {
+		this.home_photo = home_photo;
+	}
+	public String getAway_name() {
+		return away_name;
+	}
+	public void setAway_name(String away_name) {
+		this.away_name = away_name;
+	}
+	public String getAway_photo() {
+		return away_photo;
+	}
+	public void setAway_photo(String away_photo) {
+		this.away_photo = away_photo;
+	}
 	public String getMatch_title() {
 		return match_title;
 	}

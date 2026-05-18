@@ -144,10 +144,13 @@
   <div class="sb-section">
     <div class="sb-group-title">매치 · 경기</div>
     <a class="sb-item ${activeSide eq 'match-list'   ? 'on' : ''}" href="${ctx}/match/clubMatchList.do">
-      <span class="sb-dot"></span>매칭 목록
+      <span class="sb-dot"></span>경기 참여 선택
     </a>
     <a class="sb-item ${activeSide eq 'match-applications'   ? 'on' : ''}" href="${ctx}/match/received.do">
-      <span class="sb-dot"></span>매치 신청 관리
+      <span class="sb-dot"></span>내 매치 신청 현황
+    </a>
+    <a class="sb-item ${activeSide eq 'my-match-applications'   ? 'on' : ''}" href="${ctx}/match/my_match.do">
+      <span class="sb-dot"></span>경기 신청 현황
     </a>
     <a class="sb-item ${activeSide eq 'my-matches'   ? 'on' : ''}" href="${ctx}/match/my">
       <span class="sb-dot"></span>내 경기 목록
