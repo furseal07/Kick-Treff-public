@@ -216,3 +216,37 @@
 .ma-actions button {
   cursor: pointer;
 }
+
+.ma-mini-text {
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.ma-mini-text.accept {
+  color: #b6ff00;
+}
+
+.ma-mini-text.reject {
+  color: #ff7777;
+}
+
+.ma-btn.cancel {
+  background: #222;
+  color: #aaa;
+  border: 1px solid #3a3a3a;
+}
+
+.ma-btn.cancel:hover {
+  color: #fff;
+  border-color: #777;
+}
+
+.ma-mini-text.cancel {
+  color: #777;
+}
+
+.ma-badge.cancel {
+  color: #777;
+  background: #222;
+}

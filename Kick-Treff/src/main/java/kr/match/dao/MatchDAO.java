@@ -3,7 +3,10 @@ package kr.match.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import kr.match.vo.MatchApplicationVO;
@@ -960,8 +963,111 @@ public class MatchDAO {
 		}
 	}
 	
-	//진우's 메서드
-	//일당 매치가져오기
+
+	//내가 신청한 매치 조회
+	public List<MatchApplicationVO> getMyMatchApplications(long club_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<MatchApplicationVO> list = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					SELECT
+                ma.apply_num, ma.match_num, ma.club_num, ma.status, ma.applied_at, ma.processed_at,
+				m.match_title, m.status AS match_status,
+                r.res_date, r.res_time,
+                s.name AS stadium_name,
+                ch.name AS home_name, ch.photo AS home_photo,
+                ca.name AS away_name, ca.photo AS away_photo
+                FROM match_applications ma
+			    JOIN matches m ON ma.match_num = m.match_num
+                JOIN stadium_reservations r ON m.res_num = r.res_num
+                JOIN stadiums s ON r.stadium_num = s.stadium_num
+                JOIN clubs ch ON m.home_num = ch.club_num
+                LEFT JOIN clubs ca ON m.away_num = ca.club_num
+                WHERE ma.club_num = ?
+                AND ma.status != 4
+                ORDER BY ma.applied_at DESC
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setLong(1, club_num);
+			
+			list = new ArrayList<MatchApplicationVO>();
+			rs = pstmt.executeQuery();
+			while(rs.next()) {
+				MatchApplicationVO vo = new MatchApplicationVO();
+				vo.setApply_num(rs.getLong("apply_num"));
+	            vo.setMatch_num(rs.getLong("match_num"));
+	            vo.setClub_num(rs.getLong("club_num"));
+	            vo.setStatus(rs.getInt("status"));
+	            vo.setApplied_at(rs.getDate("applied_at"));
+	            vo.setProcessed_at(rs.getDate("processed_at"));
+
+	            vo.setMatch_title(rs.getString("match_title"));
+	            vo.setMatch_status(rs.getInt("match_status"));
+
+	            vo.setRes_date(rs.getDate("res_date"));
+	            vo.setRes_time(rs.getString("res_time"));
+
+	            vo.setStadium_name(rs.getString("stadium_name"));
+
+	            vo.setHome_name(rs.getString("home_name"));
+	            vo.setHome_photo(rs.getString("home_photo"));
+
+	            vo.setAway_name(rs.getString("away_name"));
+	            vo.setAway_photo(rs.getString("away_photo"));
+
+	            list.add(vo);
+			}
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return list;
+	}
+	
+	// 내가 신청한 매치 신청 취소
+	public void cancelMatchApplication(long apply_num, long club_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    String sql = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        sql = """
+	            UPDATE match_applications
+	            SET status = 4,
+	                processed_at = SYSDATE
+	            WHERE apply_num = ?
+	              AND club_num = ?
+	              AND status = 1
+	        """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, apply_num);
+	        pstmt.setLong(2, club_num);
+
+	        int count = pstmt.executeUpdate();
+
+	        if (count == 0) {
+	            throw new Exception("취소할 수 없는 신청입니다.");
+	        }
+
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
+	}
+
 	
 	public List<MatchListVO> getDailyMatches(String date)throws Exception
 	{
@@ -1053,32 +1159,50 @@ public class MatchDAO {
 	}
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+	//이번달 매치 가져오기
+	public int getMonthlyMatch() throws Exception
+	{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		ResultSet rs = null;
+		int count  =0;
+		LocalDate today = LocalDate.now();
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM");
+
+		String today_date = today.format(formatter);
+
+		try {
+		    conn = DBUtil.getConnection();
+
+		    sql = """
+		        SELECT COUNT(*)
+		        FROM matches m
+		        JOIN stadium_reservations sr
+		            ON m.res_num = sr.res_num
+		        WHERE TO_CHAR(sr.res_date, 'MM') = ?
+		    """;
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, today_date);
+			rs = pstmt.executeQuery();
+			
+			if(rs.next())
+			{
+				count = rs.getInt(1);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception(e);
+			
+		}
+		finally
+		{
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return count;
+	}
+	 
 	
 	
 	

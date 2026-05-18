@@ -100,7 +100,7 @@
           <div class="mp-stat-label">등록 팀</div>
         </div>
         <div class="mp-stat-card">
-          <div class="mp-stat-value">${totalUserCount}</div>
+          <div class="mp-stat-value">${totalUserCount}</div> 
           <div class="mp-stat-label">플레이어</div>
         </div>
       </div>
