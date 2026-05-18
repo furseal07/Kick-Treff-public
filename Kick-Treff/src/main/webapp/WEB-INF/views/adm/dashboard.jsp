@@ -90,8 +90,7 @@
 
       <%-- 신고 관리 화면은 아직 별도 Action이 없으므로 현재는 대시보드 앵커 처리 --%>
       <a class="adm-pending-card adm-pending-card--danger"
-         href="${ctx}/adm/dashboard.do#pending"
-         title="신고 목록 화면은 다음 단계에서 연결합니다.">
+  		 href="${ctx}/adm/report/list.do?status=1">
         <div class="adm-pending-card__icon">⚠️</div>
         <div class="adm-pending-card__body">
           <div class="adm-pending-card__label">미처리 신고</div>
@@ -99,7 +98,7 @@
             <strong><c:out value="${safePendingReportCount}"/></strong>
             <span>건</span>
           </div>
-          <div class="adm-pending-card__hint">신고 관리 화면 준비중</div>
+          <div class="adm-pending-card__hint">신고 목록으로 이동</div>
         </div>
       </a>
 
@@ -159,6 +158,9 @@
 
             <c:set var="statHref" value="${ctx}/adm/dashboard.do#stats" />
             <c:choose>
+              <c:when test="${entry.key eq 'totalUsers'}">
+				 <c:set var="statHref" value="${ctx}/adm/user/list.do" />
+			  </c:when>
               <c:when test="${entry.key eq 'totalClubs'}">
                 <c:set var="statHref" value="${ctx}/com/team/list.do" />
               </c:when>
@@ -169,7 +171,7 @@
                 <c:set var="statHref" value="${ctx}/adm/inquiryList.do" />
               </c:when>
               <c:when test="${entry.key eq 'pendingReport'}">
-                <c:set var="statHref" value="${ctx}/adm/dashboard.do#pending" />
+                <c:set var="statHref" value="${ctx}/adm/report/list.do?status=1" />
               </c:when>
             </c:choose>
 
@@ -246,14 +248,14 @@
         <span class="adm-quick-action__arrow">→</span>
       </a>
 
-      <span class="adm-quick-action adm-quick-action--disabled" role="button" aria-disabled="true">
-        <span class="adm-quick-action__icon">👥</span>
-        <span class="adm-quick-action__body">
-          <strong>회원 관리</strong>
-          <em>다음 단계 연결 예정</em>
-        </span>
-        <span class="adm-quick-action__badge">준비중</span>
-      </span>
+      <a class="adm-quick-action" href="${ctx}/adm/user/list.do">
+		  <span class="adm-quick-action__icon">👥</span>
+		  <span class="adm-quick-action__body">
+		    <strong>회원 관리</strong>
+		    <em>회원 조회/상태 변경</em>
+		  </span>
+		  <span class="adm-quick-action__arrow">→</span>
+		</a>
 
       <span class="adm-quick-action adm-quick-action--disabled" role="button" aria-disabled="true">
         <span class="adm-quick-action__icon">🏟️</span>

@@ -19,10 +19,10 @@
 
   <div class="sb-section">
     <div class="sb-group-title">회원 관리</div>
-    <a class="sb-item ${activeSide eq 'adm-users'      ? 'on' : ''}" href="${ctx}/adm/dashboard.do#stats">
+    <a class="sb-item ${activeSide eq 'adm-users'      ? 'on' : ''}" href="${ctx}/adm/user/list.do">
       <span class="sb-dot"></span>회원 목록
     </a>
-    <a class="sb-item ${activeSide eq 'adm-suspended'  ? 'on' : ''}" href="${ctx}/adm/dashboard.do#stats">
+    <a class="sb-item ${activeSide eq 'adm-suspended'  ? 'on' : ''}" href="${ctx}/adm/user/list.do?status=2">
       <span class="sb-dot"></span>정지된 회원
     </a>
   </div>
@@ -30,7 +30,7 @@
 
   <div class="sb-section">
     <div class="sb-group-title">신고 / 문의</div>
-    <a class="sb-item ${activeSide eq 'adm-reports'  ? 'on' : ''}" href="${ctx}/adm/dashboard.do#pending">
+    <a class="sb-item ${activeSide eq 'adm-reports'  ? 'on' : ''}" href="${ctx}/adm/report/list.do?status=1">
       <span class="sb-dot"></span>신고 처리
       <c:if test="${not empty pendingReportCount and pendingReportCount > 0}">
         <span class="sb-badge red">${pendingReportCount}</span>
