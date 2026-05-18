@@ -27,7 +27,7 @@
      inquiry.answered_at 또는 inquiry.answer_at
   ════════════════════════════════════════════════════════════════
 --%>
-<c:set var="pageTitle"  value="관리자 문의 목록" />
+<c:set var="pageTitle"  value="관리자 문의 목록" />  
 <c:set var="activeNav"  value="community" />
 <c:set var="useSidebar" value="admin" />
 <c:set var="hasSidebar" value="true" />

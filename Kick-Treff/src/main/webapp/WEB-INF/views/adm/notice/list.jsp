@@ -8,7 +8,7 @@
 <c:set var="pageCss"    value="adm-notice-list.css" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
-
+  
   <%-- 페이지 헤더 --%>
   <div class="anl-header">
     <div class="anl-header-left">
