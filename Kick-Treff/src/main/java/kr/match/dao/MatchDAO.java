@@ -1159,6 +1159,7 @@ public class MatchDAO {
 	}
 	
 	
+
 	//이번달 매치 가져오기
 	public int getMonthlyMatch() throws Exception
 	{
@@ -1203,9 +1204,100 @@ public class MatchDAO {
 		return count;
 	}
 	 
+
+	//내 경기 조회
+	public List<MatchListVO> getMyMatchList (long user_num,String matchStatus) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<MatchListVO> list = null;
+		String sql = null;
+		String sub_sql = "";
+		int cnt = 0;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			if(matchStatus != null && !"".equals(matchStatus)) {
+				sub_sql += "and m.status = ?";
+			}
+			
+			sql = """
+					select
+						m.match_num,m.match_title,m.status,m.tier,m.pnum,
+						r.res_date,r.res_time,
+						s.name as stadium_name, s.s_type, s.address,
+						ch.club_num as home_num, ch.name as home_name, ch.photo as home_photo,
+						ca.club_num as away_num, ca.name as away_name, ca.photo as away_photo,
+						a.status as my_attendance_status
+					from match_attendance a
+					join matches m on a.match_num = m.match_num
+					join stadium_reservations r on m.res_num = r.res_num
+					join stadiums on r.stadium_num = s.stadium_num
+					join clubs ch on m.home_num = ch.club_num
+					left join clubs ca on m.away_num = ca.club_num
+					where a.user_num = ?
+						and a.status = 2
+						and m.status != 4
+					""" + sub_sql + 
+					"""
+					order by r.res_date asc, r.res_time asc	
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			rs = pstmt.executeQuery();
+			list = new ArrayList<MatchListVO>();
+			
+			while(rs.next()) {
+				MatchListVO vo = new MatchListVO();
+				
+				 vo.setMatch_num(rs.getLong("match_num"));
+		         vo.setMatch_title(rs.getString("match_title"));
+		         vo.setStatus(rs.getInt("status"));
+		         vo.setTier(rs.getInt("tier"));
+		         vo.setPnum(rs.getInt("pnum"));
+
+		         vo.setRes_date(rs.getDate("res_date"));
+		         vo.setRes_time(rs.getString("res_time"));
+
+		         vo.setStadiumName(rs.getString("stadium_name"));
+		         vo.setS_type(rs.getInt("s_type"));
+		         vo.setAddress(rs.getString("address"));
+
+		         vo.setHome_num(rs.getLong("home_num"));
+		         vo.setHome_name(rs.getString("home_name"));
+		         vo.setHome_photo(rs.getString("home_photo"));
+
+		         vo.setAway_num(rs.getLong("away_num"));
+		         vo.setAway_name(rs.getString("away_name"));
+		         vo.setAway_photo(rs.getString("away_photo"));
+
+		         vo.setMy_attendance_status(rs.getInt("my_attendance_status"));
+
+		         list.add(vo);
+				
+			}
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return list;
+	}
 	
 	
 	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
 	
 	
 	

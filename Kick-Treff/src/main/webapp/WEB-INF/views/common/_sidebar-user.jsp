@@ -150,9 +150,9 @@
       <span class="sb-dot"></span>내 매치 신청 현황
     </a>
     <a class="sb-item ${activeSide eq 'my-match-applications'   ? 'on' : ''}" href="${ctx}/match/my_match.do">
-      <span class="sb-dot"></span>경기 신청 현황
+      <span class="sb-dot"></span>클럽 매치신청 현황
     </a>
-    <a class="sb-item ${activeSide eq 'my-matches'   ? 'on' : ''}" href="${ctx}/match/my">
+    <a class="sb-item ${activeSide eq 'my-matches'   ? 'on' : ''}" href="${ctx}/match/myMatchList.do">
       <span class="sb-dot"></span>내 경기 목록
     </a>
   </div>
