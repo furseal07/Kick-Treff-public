@@ -248,11 +248,13 @@
 				  <c:choose>
 				    <c:when test="${fn:startsWith(myClub.photo, '/')}">
 				      <img src="${ctx}${myClub.photo}" alt="${myClub.name}"
-				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+          				   onerror="this.remove();this.parentElement.textContent='⚽';">
 				    </c:when>
 				    <c:otherwise>
 				      <img src="${ctx}/${myClub.photo}" alt="${myClub.name}"
-				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+          				   onerror="this.remove();this.parentElement.textContent='⚽';">
 				    </c:otherwise>
 				  </c:choose>
 				</c:when>
