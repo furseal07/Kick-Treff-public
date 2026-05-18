@@ -1,193 +1,399 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
+
 <%--
   ════════════════════════════════════════════════════════════════
    ADM-MAIN-DASHBOARD · adm/dashboard.jsp
-   관리자 대시보드 (URL: /adm/dashboard.do)
+   URL: /adm/dashboard.do
 
-   영역:
-     1. WELCOME BANNER   (관리자 + 운영일수)
-     2. 처리 대기         (신고 / 문의) ← 빨간 강조
-     3. 운영 통계 5분할   (회원/클럽/매치/매출/이탈률)
-     4. 신규 가입 + 최근 매치 (2분할)
-     5. 최근 공지사항
+   2단계 고도화:
+   - 관리자 메인 히어로 영역 정리
+   - 처리 대기 3종 카드: 신고 / 문의 / 48시간 초과 미기록 경기
+   - 운영 통계 카드 그리드
+   - 빠른 액션 링크
+   - 신규 회원 / 최근 매치 / 최근 공지사항 패널
   ════════════════════════════════════════════════════════════════
 --%>
+
 <c:set var="pageTitle"  value="관리자 대시보드" />
 <c:set var="useSidebar" value="admin" />
 <c:set var="activeSide" value="adm-dashboard" />
 <c:set var="pageCss"    value="adm-dashboard.css" />
 
+<c:set var="safePendingReportCount"  value="${empty pendingReportCount ? 0 : pendingReportCount}" />
+<c:set var="safePendingInquiryCount" value="${empty pendingInquiryCount ? 0 : pendingInquiryCount}" />
+<c:set var="safeOverdueRecordCount"  value="${empty overdueRecordCount ? 0 : overdueRecordCount}" />
+<c:set var="safeTotalPending"        value="${safePendingReportCount + safePendingInquiryCount + safeOverdueRecordCount}" />
+
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
-  <%-- ══ WELCOME BANNER ══ --%>
-  <section class="welcome-banner">
-    <div class="wb-left">
-      <div class="wb-greet">ADMIN DASHBOARD</div>
-      <div class="wb-name">
-        HELLO, <span class="hl"><c:out value="${adminName}"/></span> 님
-      </div>
-      <div class="wb-tags">
-        <div class="wb-tag">
-          <span class="icon">📅</span>
-          운영 시작: <c:out value="${operatingSinceDate}"/> (${operatingDays}일째)
-        </div>
+<div class="adm-dashboard-page">
+
+  <%-- ══════════════════ 1. HERO ══════════════════ --%>
+  <section class="adm-hero">
+    <div class="adm-hero__main">
+      <div class="adm-eyebrow">ADM-MAIN · OPERATIONS CONTROL</div>
+
+      <h1 class="adm-hero__title">
+        KICK-TREFF<br>
+        관리자 운영 대시보드
+      </h1>
+
+      <p class="adm-hero__desc">
+        회원, 클럽, 매치, 구장, 문의, 신고 현황을 한 화면에서 확인하고
+        운영 리스크를 빠르게 처리합니다.
+      </p>
+
+      <div class="adm-hero__meta">
+        <span class="adm-meta-chip">
+          <span class="adm-meta-chip__label">관리자</span>
+          <strong><c:out value="${adminName}"/></strong>
+        </span>
+        <span class="adm-meta-chip">
+          <span class="adm-meta-chip__label">운영 시작</span>
+          <strong><c:out value="${operatingSinceDate}"/></strong>
+        </span>
+        <span class="adm-meta-chip">
+          <span class="adm-meta-chip__label">운영일</span>
+          <strong><c:out value="${operatingDays}"/>일째</strong>
+        </span>
       </div>
     </div>
-    <div class="wb-right empty">
-      <div class="wb-team-logo">⚙️</div>
-      <div class="wb-team-name">ADMIN</div>
-      <div class="wb-team-sub">시스템 관리</div>
+
+    <div class="adm-hero__side">
+      <div class="adm-alert-card">
+        <div class="adm-alert-card__label">처리 대기 합계</div>
+        <div class="adm-alert-card__value">
+          <c:out value="${safeTotalPending}"/>
+        </div>
+        <div class="adm-alert-card__unit">건</div>
+        <a class="adm-alert-card__link" href="#pending">대기 항목 확인 →</a>
+      </div>
     </div>
   </section>
 
-  <%-- ══ 처리 대기 (빨간 강조) ══ --%>
-  <section class="adm-pending-section">
+
+  <%-- ══════════════════ 2. 처리 대기 3종 ══════════════════ --%>
+  <section id="pending" class="adm-section">
     <div class="adm-section-head">
-      <div class="adm-section-title">🚨 처리 대기</div>
-      <div class="adm-section-sub">즉시 응답이 필요한 항목</div>
+      <div>
+        <div class="adm-section-kicker">PENDING QUEUE</div>
+        <h2 class="adm-section-title">처리 대기</h2>
+      </div>
+      <p class="adm-section-sub">
+        신고, 문의, 경기 기록 누락 항목을 우선 처리합니다.
+      </p>
     </div>
 
     <div class="adm-pending-grid">
 
-      <a class="adm-pending-card" href="${ctx}/adm/report/list.do">
-        <div class="adm-pc-icon">⚠️</div>
-        <div class="adm-pc-body">
-          <div class="adm-pc-label">신고 처리 대기</div>
-          <div class="adm-pc-count">
-            <span class="num">${pendingReportCount}</span>
-            <span class="unit">건</span>
+      <%-- 신고 관리 화면은 아직 별도 Action이 없으므로 현재는 대시보드 앵커 처리 --%>
+      <a class="adm-pending-card adm-pending-card--danger"
+         href="${ctx}/adm/dashboard.do#pending"
+         title="신고 목록 화면은 다음 단계에서 연결합니다.">
+        <div class="adm-pending-card__icon">⚠️</div>
+        <div class="adm-pending-card__body">
+          <div class="adm-pending-card__label">미처리 신고</div>
+          <div class="adm-pending-card__count">
+            <strong><c:out value="${safePendingReportCount}"/></strong>
+            <span>건</span>
           </div>
-          <div class="adm-pc-action">바로 처리 →</div>
+          <div class="adm-pending-card__hint">신고 관리 화면 준비중</div>
         </div>
       </a>
 
-      <a class="adm-pending-card" href="${ctx}/adm/inquiry/list.do">
-        <div class="adm-pc-icon">💬</div>
-        <div class="adm-pc-body">
-          <div class="adm-pc-label">문의 답변 대기</div>
-          <div class="adm-pc-count">
-            <span class="num">${pendingInquiryCount}</span>
-            <span class="unit">건</span>
+      <a class="adm-pending-card adm-pending-card--warning"
+         href="${ctx}/adm/inquiryList.do">
+        <div class="adm-pending-card__icon">💬</div>
+        <div class="adm-pending-card__body">
+          <div class="adm-pending-card__label">미답변 문의</div>
+          <div class="adm-pending-card__count">
+            <strong><c:out value="${safePendingInquiryCount}"/></strong>
+            <span>건</span>
           </div>
-          <div class="adm-pc-action">답변 작성 →</div>
+          <div class="adm-pending-card__hint">문의 목록으로 이동</div>
+        </div>
+      </a>
+
+      <a class="adm-pending-card adm-pending-card--info"
+         href="${ctx}/com/match/list.do">
+        <div class="adm-pending-card__icon">📝</div>
+        <div class="adm-pending-card__body">
+          <div class="adm-pending-card__label">48시간 초과 미기록 경기</div>
+          <div class="adm-pending-card__count">
+            <strong><c:out value="${safeOverdueRecordCount}"/></strong>
+            <span>건</span>
+          </div>
+          <div class="adm-pending-card__hint">매치 목록에서 확인</div>
         </div>
       </a>
 
     </div>
   </section>
 
-  <%-- ══ 운영 통계 (5분할) ══ --%>
-  <section class="adm-stats-section">
+
+  <%-- ══════════════════ 3. 운영 통계 ══════════════════ --%>
+  <section id="stats" class="adm-section">
     <div class="adm-section-head">
-      <div class="adm-section-title">📊 운영 통계</div>
-      <a class="adm-section-more" href="${ctx}/adm/stats.do">상세 통계 →</a>
+      <div>
+        <div class="adm-section-kicker">LIVE STATS</div>
+        <h2 class="adm-section-title">운영 통계</h2>
+      </div>
+      <p class="adm-section-sub">
+        DB 기준으로 집계한 서비스 핵심 지표입니다.
+      </p>
     </div>
 
-    <div class="adm-stats-grid">
-      <c:forEach var="entry" items="${stats}">
-        <c:set var="stat" value="${entry.value}" />
-        <div class="adm-stat-card">
-          <div class="adm-stat-label"><c:out value="${stat.label}"/></div>
-          <div class="adm-stat-value"><c:out value="${stat.value}"/></div>
-          <div class="adm-stat-meta">
-            <span class="adm-stat-change ${fn:startsWith(stat.change, '-') ? 'down' : 'up'}">
-              <c:out value="${stat.change}"/>
-            </span>
-            <span class="adm-stat-period"><c:out value="${stat.period}"/></span>
-          </div>
+    <c:choose>
+      <c:when test="${empty stats}">
+        <div class="bs-empty">
+          <div class="bs-empty-icon">📊</div>
+          <div class="bs-empty-msg">통계 데이터가 없습니다</div>
         </div>
-      </c:forEach>
+      </c:when>
+      <c:otherwise>
+        <div class="adm-stats-grid">
+          <c:forEach var="entry" items="${stats}">
+            <c:set var="stat" value="${entry.value}" />
+
+            <c:set var="statHref" value="${ctx}/adm/dashboard.do#stats" />
+            <c:choose>
+              <c:when test="${entry.key eq 'totalClubs'}">
+                <c:set var="statHref" value="${ctx}/com/team/list.do" />
+              </c:when>
+              <c:when test="${entry.key eq 'totalMatches'}">
+                <c:set var="statHref" value="${ctx}/com/match/list.do" />
+              </c:when>
+              <c:when test="${entry.key eq 'pendingInquiry'}">
+                <c:set var="statHref" value="${ctx}/adm/inquiryList.do" />
+              </c:when>
+              <c:when test="${entry.key eq 'pendingReport'}">
+                <c:set var="statHref" value="${ctx}/adm/dashboard.do#pending" />
+              </c:when>
+            </c:choose>
+
+            <a class="adm-stat-card" href="${statHref}">
+              <div class="adm-stat-card__label">
+                <c:out value="${stat.label}"/>
+              </div>
+              <div class="adm-stat-card__value">
+                <c:out value="${stat.value}"/>
+              </div>
+              <div class="adm-stat-card__meta">
+                <span class="adm-stat-card__change">
+                  <c:out value="${stat.change}"/>
+                </span>
+                <span class="adm-stat-card__period">
+                  <c:out value="${stat.period}"/>
+                </span>
+              </div>
+            </a>
+          </c:forEach>
+        </div>
+      </c:otherwise>
+    </c:choose>
+  </section>
+
+
+  <%-- ══════════════════ 4. 빠른 액션 ══════════════════ --%>
+  <section id="quick" class="adm-section">
+    <div class="adm-section-head">
+      <div>
+        <div class="adm-section-kicker">QUICK ACTIONS</div>
+        <h2 class="adm-section-title">빠른 액션</h2>
+      </div>
+      <p class="adm-section-sub">
+        시연 중 바로 이동할 관리 기능입니다.
+      </p>
+    </div>
+
+    <div class="adm-quick-grid">
+
+      <a class="adm-quick-action" href="${ctx}/adm/notice/createForm.do">
+        <span class="adm-quick-action__icon">✍️</span>
+        <span class="adm-quick-action__body">
+          <strong>공지 작성</strong>
+          <em>서비스 공지 등록</em>
+        </span>
+        <span class="adm-quick-action__arrow">→</span>
+      </a>
+
+      <a class="adm-quick-action" href="${ctx}/adm/notice/list.do">
+        <span class="adm-quick-action__icon">📢</span>
+        <span class="adm-quick-action__body">
+          <strong>공지 관리</strong>
+          <em>공지 목록/수정/삭제</em>
+        </span>
+        <span class="adm-quick-action__arrow">→</span>
+      </a>
+
+      <a class="adm-quick-action" href="${ctx}/adm/inquiryList.do">
+        <span class="adm-quick-action__icon">💬</span>
+        <span class="adm-quick-action__body">
+          <strong>문의 관리</strong>
+          <em>1:1 문의 답변</em>
+        </span>
+        <span class="adm-quick-action__arrow">→</span>
+      </a>
+
+      <a class="adm-quick-action" href="${ctx}/com/match/list.do">
+        <span class="adm-quick-action__icon">⚽</span>
+        <span class="adm-quick-action__body">
+          <strong>매치 확인</strong>
+          <em>전체 매치 흐름 점검</em>
+        </span>
+        <span class="adm-quick-action__arrow">→</span>
+      </a>
+
+      <span class="adm-quick-action adm-quick-action--disabled" role="button" aria-disabled="true">
+        <span class="adm-quick-action__icon">👥</span>
+        <span class="adm-quick-action__body">
+          <strong>회원 관리</strong>
+          <em>다음 단계 연결 예정</em>
+        </span>
+        <span class="adm-quick-action__badge">준비중</span>
+      </span>
+
+      <span class="adm-quick-action adm-quick-action--disabled" role="button" aria-disabled="true">
+        <span class="adm-quick-action__icon">🏟️</span>
+        <span class="adm-quick-action__body">
+          <strong>구장 관리</strong>
+          <em>다음 단계 연결 예정</em>
+        </span>
+        <span class="adm-quick-action__badge">준비중</span>
+      </span>
+
     </div>
   </section>
 
-  <%-- ══ 신규 가입 회원 + 최근 매치 (2분할) ══ --%>
-  <section class="adm-grid-2col">
 
-    <%-- 신규 가입 회원 --%>
-    <div class="adm-panel">
-      <div class="adm-panel-head">
-        <div class="adm-panel-title">👤 신규 가입 회원</div>
-        <a class="adm-panel-more" href="${ctx}/adm/user/list.do">전체 →</a>
-      </div>
-      <div class="adm-panel-body">
-        <c:choose>
-          <c:when test="${empty newUsers}">
-            <div class="bs-empty">
-              <div class="bs-empty-icon">👤</div>
-              <div class="bs-empty-msg">신규 가입 회원이 없습니다</div>
-            </div>
-          </c:when>
-          <c:otherwise>
-            <div class="adm-list">
-              <c:forEach var="u" items="${newUsers}">
-                <a class="adm-list-item" href="${ctx}/adm/user/detail.do?userNum=${u.userNum}">
-                  <div class="adm-list-icon">👤</div>
-                  <div class="adm-list-body">
-                    <div class="adm-list-title"><c:out value="${u.nickname}"/></div>
-                    <div class="adm-list-sub">@<c:out value="${u.loginId}"/></div>
+  <%-- ══════════════════ 5. 최근 데이터 패널 ══════════════════ --%>
+  <section class="adm-section">
+    <div class="adm-data-grid">
+
+      <%-- 신규 가입 회원 --%>
+      <article class="adm-panel">
+        <div class="adm-panel-head">
+          <div>
+            <div class="adm-panel-kicker">NEW USERS</div>
+            <h3 class="adm-panel-title">신규 가입 회원</h3>
+          </div>
+          <span class="adm-panel-more adm-panel-more--disabled">회원 관리 준비중</span>
+        </div>
+
+        <div class="adm-panel-body">
+          <c:choose>
+            <c:when test="${empty newUsers}">
+              <div class="bs-empty">
+                <div class="bs-empty-icon">👤</div>
+                <div class="bs-empty-msg">신규 가입 회원이 없습니다</div>
+              </div>
+            </c:when>
+            <c:otherwise>
+              <div class="adm-list">
+                <c:forEach var="u" items="${newUsers}">
+                  <div class="adm-list-item adm-list-item--static">
+                    <div class="adm-list-icon">👤</div>
+                    <div class="adm-list-body">
+                      <div class="adm-list-title">
+                        <c:out value="${u.nickname}"/>
+                      </div>
+                      <div class="adm-list-sub">
+                        @<c:out value="${u.loginId}"/>
+                      </div>
+                    </div>
+                    <div class="adm-list-meta">
+                      <fmt:formatDate value="${u.createdAt}" pattern="MM.dd"/>
+                    </div>
                   </div>
-                  <div class="adm-list-meta">
-                    <fmt:formatDate value="${u.createdAt}" pattern="MM.dd"/>
-                  </div>
-                </a>
-              </c:forEach>
-            </div>
-          </c:otherwise>
-        </c:choose>
-      </div>
+                </c:forEach>
+              </div>
+            </c:otherwise>
+          </c:choose>
+        </div>
+      </article>
+
+
+      <%-- 최근 매치 --%>
+      <article class="adm-panel">
+        <div class="adm-panel-head">
+          <div>
+            <div class="adm-panel-kicker">RECENT MATCHES</div>
+            <h3 class="adm-panel-title">최근 매치</h3>
+          </div>
+          <a class="adm-panel-more" href="${ctx}/com/match/list.do">전체 →</a>
+        </div>
+
+        <div class="adm-panel-body">
+          <c:choose>
+            <c:when test="${empty recentMatches}">
+              <div class="bs-empty">
+                <div class="bs-empty-icon">⚽</div>
+                <div class="bs-empty-msg">최근 매치가 없습니다</div>
+              </div>
+            </c:when>
+            <c:otherwise>
+              <div class="adm-list">
+                <c:forEach var="m" items="${recentMatches}">
+                  <c:set var="matchBadgeClass" value="badge-completed" />
+                  <c:choose>
+                    <c:when test="${m.status eq '모집'}">
+                      <c:set var="matchBadgeClass" value="badge-recruiting" />
+                    </c:when>
+                    <c:when test="${m.status eq '예정'}">
+                      <c:set var="matchBadgeClass" value="badge-confirmed" />
+                    </c:when>
+                    <c:when test="${m.status eq '완료'}">
+                      <c:set var="matchBadgeClass" value="badge-completed" />
+                    </c:when>
+                    <c:when test="${m.status eq '취소'}">
+                      <c:set var="matchBadgeClass" value="badge-canceled" />
+                    </c:when>
+                  </c:choose>
+
+                  <a class="adm-list-item" href="${ctx}/com/match/detail.do?match_num=${m.matchNum}">
+                    <div class="adm-list-icon">⚽</div>
+                    <div class="adm-list-body">
+                      <div class="adm-list-title">
+                        <c:out value="${m.title}"/>
+                      </div>
+                      <div class="adm-list-sub">
+                        📍 <c:out value="${m.venue}"/>
+                      </div>
+                    </div>
+                    <div class="adm-list-side">
+                      <span class="bs-badge ${matchBadgeClass}">
+                        <span class="bs-dot"></span>
+                        <c:out value="${m.status}"/>
+                      </span>
+                      <span class="adm-list-meta">
+                        <fmt:formatDate value="${m.date}" pattern="MM.dd"/>
+                      </span>
+                    </div>
+                  </a>
+                </c:forEach>
+              </div>
+            </c:otherwise>
+          </c:choose>
+        </div>
+      </article>
+
     </div>
-
-    <%-- 최근 매치 --%>
-    <div class="adm-panel">
-      <div class="adm-panel-head">
-        <div class="adm-panel-title">⚽ 최근 매치</div>
-        <a class="adm-panel-more" href="${ctx}/adm/match/list.do">전체 →</a>
-      </div>
-      <div class="adm-panel-body">
-        <c:choose>
-          <c:when test="${empty recentMatches}">
-            <div class="bs-empty">
-              <div class="bs-empty-icon">⚽</div>
-              <div class="bs-empty-msg">최근 매치가 없습니다</div>
-            </div>
-          </c:when>
-          <c:otherwise>
-            <div class="adm-list">
-              <c:forEach var="m" items="${recentMatches}">
-                <a class="adm-list-item" href="${ctx}/com/match/detail.do?matchNum=${m.matchNum}">
-                  <div class="adm-list-icon ${m.status eq '예정' ? 'lime' : ''}">
-                    <c:choose>
-                      <c:when test="${m.status eq '예정'}">📅</c:when>
-                      <c:otherwise>✅</c:otherwise>
-                    </c:choose>
-                  </div>
-                  <div class="adm-list-body">
-                    <div class="adm-list-title"><c:out value="${m.title}"/></div>
-                    <div class="adm-list-sub">📍 <c:out value="${m.venue}"/></div>
-                  </div>
-                  <div class="adm-list-meta">
-                    <fmt:formatDate value="${m.date}" pattern="MM.dd"/>
-                  </div>
-                </a>
-              </c:forEach>
-            </div>
-          </c:otherwise>
-        </c:choose>
-      </div>
-    </div>
-
   </section>
 
-  <%-- ══ 최근 공지사항 ══ --%>
-  <section class="adm-notice-section">
-    <div class="adm-panel">
+
+  <%-- ══════════════════ 6. 최근 공지사항 ══════════════════ --%>
+  <section class="adm-section adm-section--last">
+    <article class="adm-panel">
       <div class="adm-panel-head">
-        <div class="adm-panel-title">📢 최근 공지사항</div>
+        <div>
+          <div class="adm-panel-kicker">RECENT NOTICE</div>
+          <h3 class="adm-panel-title">최근 공지사항</h3>
+        </div>
         <a class="adm-panel-more" href="${ctx}/adm/notice/list.do">관리 →</a>
       </div>
+
       <div class="adm-panel-body">
         <c:choose>
           <c:when test="${empty notices}">
@@ -199,11 +405,13 @@
           <c:otherwise>
             <div class="adm-notice-list">
               <c:forEach var="n" items="${notices}">
-                <a class="adm-notice-item" href="${ctx}/adm/notice/detail.do?noticeNum=${n.noticeNum}">
-                  <span class="adm-notice-tag">공지</span>
-                  <span class="adm-notice-title"><c:out value="${n.title}"/></span>
+                <a class="adm-notice-item" href="${ctx}/adm/noticeDetail.do?notice_num=${n.noticeNum}">
+                  <span class="adm-notice-tag">NOTICE</span>
+                  <span class="adm-notice-title">
+                    <c:out value="${n.title}"/>
+                  </span>
                   <span class="adm-notice-date">
-                    <fmt:formatDate value="${n.date}" pattern="MM.dd"/>
+                    <fmt:formatDate value="${n.date}" pattern="yyyy.MM.dd"/>
                   </span>
                 </a>
               </c:forEach>
@@ -211,7 +419,9 @@
           </c:otherwise>
         </c:choose>
       </div>
-    </div>
+    </article>
   </section>
+
+</div>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
