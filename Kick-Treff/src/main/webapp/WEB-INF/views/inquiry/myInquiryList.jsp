@@ -59,7 +59,7 @@
       <div class="mi-summary-icon">📨</div>
       <div>
         <div class="mi-summary-label">전체 문의</div>
-        <div class="mi-summary-value"><c:out value="${displayTotal}" /></div>
+        <div class="mi-summary-value"><c:out value="${count}" /></div>
       </div>
     </div>
     <div class="mi-summary-card">
