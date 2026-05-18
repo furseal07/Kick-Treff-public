@@ -102,7 +102,7 @@
       </div>
       <div class="ls-item">
         <div class="ls-val">${totalUserCount}</div>
-        <div class="ls-label">플레이어</div>
+        <div class="ls-label">플레이어</div> 
       </div>
       <div class="ls-item">
         <div class="ls-val">${totalGameCount}</div>

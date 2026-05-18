@@ -14,7 +14,7 @@ public class LoginUserFormAction implements Action {
 		
 		UsersDAO dao = UsersDAO.getInstance();
         ClubDAO dao2 = ClubDAO.getInstance();
-        MatchDAO dao3 = MatchDAO.getInstance();
+        MatchDAO dao3 = MatchDAO.getInstance(); 
         
         //유저수, 클럽수 가져오기
         request.setAttribute("totalClubCount", dao2.getClubStatusCount(1));
