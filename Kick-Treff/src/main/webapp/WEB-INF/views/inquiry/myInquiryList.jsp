@@ -203,18 +203,11 @@
       </div>
 
       <%-- 페이징 --%>
-      <c:choose>
-        <c:when test="${not empty pagingHtml}">
-          <div class="mi-pager-wrap">${pagingHtml}</div>
-        </c:when>
-        <c:otherwise>
-          <c:if test="${not empty pagingHtml}">
-			<div class="mi-pager-wrap">
-		${pagingHtml}
-			</div>
+      <c:if test="${not empty pagingHtml}">
+  <div class="mi-pager-wrap">
+    ${pagingHtml}
+  </div>
 </c:if>
-        </c:otherwise>
-      </c:choose>
     </div>
 
     <%-- 우측: 안내 패널 --%>

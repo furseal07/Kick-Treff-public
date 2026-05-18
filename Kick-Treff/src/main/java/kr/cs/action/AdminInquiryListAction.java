@@ -17,7 +17,7 @@ public class AdminInquiryListAction implements Action{
 		String sort = request.getParameter("sort");
 		
 		String pageNum = request.getParameter("pageNum");
-		
+		String pageUrl = request.getContextPath() + "/adm/inquiryList.do";
 		if(pageNum == null) pageNum = "1";
 		int currentPage = Integer.parseInt(pageNum);
 		
@@ -27,23 +27,23 @@ public class AdminInquiryListAction implements Action{
 		InquiryDAO dao = InquiryDAO.getInstance();
 		int count = dao.getInquiryCount(status,searchType,keyword);
 		
-		String addKey = "&status=" + status
-	              + "&sort=" + sort;
+		String addKey = "&status=" + (status == null ? "" : status)
+	              + "&sort=" + (sort == null ? "" : sort);
 	        
 
 	PagingUtil page = new PagingUtil(
 	    searchType,
 	    keyword,
-	    Integer.parseInt(pageNum),
+	    currentPage,
 	    count,
 	    10,
 	    10,
-	    "/adm/inquiryList.do",
+	   pageUrl,
 	    addKey
 	);
 	
 	
-	System.out.println("count = " + count);
+	
 	        List<InquiryVO> list = null;
 	        if(count > 0) {
 	        	list = dao.getAdminInquiryList(page.getStartRow(), page.getEndRow(), status, sort,searchType,keyword);

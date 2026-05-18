@@ -244,17 +244,11 @@
     </c:choose>
   </div>
 <%--페이징 --%>
-<c:choose>
-  <c:when test="${not empty pagingHtml}">
+  <c:if test="${not empty pagingHtml}">
+  <div class="al-pager-wrap">
     ${pagingHtml}
-  </c:when>
-
-  <c:otherwise>
-    <div class="anl-pagination">
-      <span class="anl-page-num active">1</span>
-    </div>
-  </c:otherwise>
-</c:choose>
+  </div>
+</c:if>
 
 
 

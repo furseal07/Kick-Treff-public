@@ -523,8 +523,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 22px 20px 26px;
+  gap: 3px;
+  padding: 20px;
+  border-top: 1px solid var(--bs-border);
 }
 
 .ail-page-btn,
@@ -536,31 +537,60 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--bs-black-90);
+  background: var(--bs-black-80);
   border: 1px solid var(--bs-border);
   color: var(--bs-gray-80);
   font-family: var(--bs-font-mono);
-  font-size: 13px;
+  font-size: 11px;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.12s;
   padding: 0 10px;
+  transition: all 0.12s;
 }
+
 .ail-page-btn:hover,
 .ail-page-num:hover,
 .ail-pagination a:hover {
-  border-color: var(--bs-lime);
-  color: var(--bs-lime);
+  border-color: var(--bs-border-hi);
+  color: var(--bs-white);
 }
+
 .ail-page-num.active,
 .ail-pagination .current,
-.ail-pagination strong {
+.ail-pagination strong,
+.ail-pagination span.current {
   background: var(--bs-lime);
   border-color: var(--bs-lime);
   color: var(--bs-black);
   font-weight: 700;
 }
 
+.ail-page-btn.disabled,
+.ail-pagination .disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.ail-page-btn,
+.ail-page-num,
+.ail-pagination a,
+.ail-pagination span {
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0 10px;
+  transition: all 0.12s;
+
+  border-radius: 0; /* 추가 */
+}
 /* guide cards */
 .ail-guide-grid {
   display: grid;
