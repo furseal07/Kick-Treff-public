@@ -24,7 +24,7 @@
 
   <div class="as-hero-actions">
     <a class="bs-btn bs-btn-ghost bs-btn-sm" href="${ctx}/adm/dashboard.do">대시보드</a>
-    <span class="bs-btn bs-btn-outline-lime bs-btn-sm as-disabled-btn">구장 등록은 다음 단계</span>
+    <a class="bs-btn bs-btn-outline-lime bs-btn-sm" href="${ctx}/adm/stadium/createForm.do">구장 등록</a>
   </div>
 </section>
 

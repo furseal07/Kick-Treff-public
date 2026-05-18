@@ -35,9 +35,13 @@
       </div>
 
       <div class="as-hero-actions">
-        <a class="bs-btn bs-btn-ghost bs-btn-sm" href="${ctx}/adm/stadium/list.do">구장 목록</a>
-        <a class="bs-btn bs-btn-outline-lime bs-btn-sm" href="${ctx}/com/match/list.do">매치 목록</a>
-      </div>
+		 <a class="bs-btn bs-btn-ghost bs-btn-sm" href="${ctx}/adm/stadium/list.do">구장 목록</a>
+		 <a class="bs-btn bs-btn-outline-lime bs-btn-sm"
+		     href="${ctx}/adm/stadium/updateForm.do?stadium_num=${stadium.stadiumNum}">
+		    정보 수정
+		 </a>
+		 <a class="bs-btn bs-btn-outline-lime bs-btn-sm" href="${ctx}/com/match/list.do">매치 목록</a>
+	  </div>
     </section>
 
     <section class="as-profile-head">
@@ -207,9 +211,9 @@
           </div>
 
           <div class="as-side-hint">
-            현재 DB 구조는 STADIUMS.user_num으로 심판 1명을 연결합니다.
-            심판 추가/변경은 다음 단계에서 붙입니다.
-          </div>
+			 현재 DB 구조는 STADIUMS.user_num으로 대표 심판 1명을 연결합니다.
+			 심판 변경은 상단의 정보 수정 버튼에서 처리합니다.
+		  </div>
         </article>
 
         <article class="as-panel">

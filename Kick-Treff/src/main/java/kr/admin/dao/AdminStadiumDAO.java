@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import kr.admin.vo.AdminRefereeVO;
 import kr.admin.vo.AdminStadiumVO;
 import kr.util.DBUtil;
 
@@ -159,6 +160,372 @@ public class AdminStadiumDAO {
 
     public int getSportTypeCount(int sportType) throws Exception {
         return selectInt("SELECT COUNT(*) FROM stadiums WHERE s_type = ?", sportType);
+    }
+    
+    public List<AdminRefereeVO> getActiveRefereeList() throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        List<AdminRefereeVO> list = new ArrayList<>();
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql =
+                "SELECT u.user_num, u.login_id, u.name, u.nickname, u.email, u.phone, u.status, " +
+                "       (SELECT COUNT(*) FROM stadiums s WHERE s.user_num = u.user_num AND s.status <> 3) AS assigned_count " +
+                "  FROM users u " +
+                " WHERE u.role = 3 " +
+                "   AND u.status = 1 " +
+                " ORDER BY u.nickname ASC, u.user_num ASC";
+
+            pstmt = conn.prepareStatement(sql);
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                AdminRefereeVO vo = new AdminRefereeVO();
+                vo.setUserNum(rs.getLong("user_num"));
+                vo.setLoginId(rs.getString("login_id"));
+                vo.setName(rs.getString("name"));
+                vo.setNickname(rs.getString("nickname"));
+                vo.setEmail(rs.getString("email"));
+                vo.setPhone(rs.getString("phone"));
+                vo.setStatus(rs.getInt("status"));
+                vo.setAssignedStadiumCount(rs.getInt("assigned_count"));
+
+                list.add(vo);
+            }
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return list;
+    }
+
+    public int insertStadium(AdminStadiumVO stadium) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        int stadiumNum = 0;
+
+        try {
+            conn = DBUtil.getConnection();
+            conn.setAutoCommit(false);
+
+            if (isDuplicatedStadiumName(conn, stadium.getName(), 0)) {
+                throw new IllegalStateException("DUPLICATED_STADIUM_NAME");
+            }
+
+            if (!isActiveReferee(conn, stadium.getRefUserNum())) {
+                throw new IllegalStateException("INVALID_REFEREE");
+            }
+
+            String sql =
+                "INSERT INTO stadiums ( " +
+                "    stadium_num, name, address, photo, status, descri, phone, " +
+                "    s_type, open_time, close_time, fee, user_num " +
+                ") VALUES ( " +
+                "    stadiums_seq.NEXTVAL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? " +
+                ")";
+
+            pstmt = conn.prepareStatement(sql, new String[] {"stadium_num"});
+            pstmt.setString(1, stadium.getName());
+            pstmt.setString(2, stadium.getAddress());
+            pstmt.setString(3, stadium.getPhoto());
+            pstmt.setInt(4, stadium.getStatus());
+            pstmt.setString(5, stadium.getDescri());
+            pstmt.setString(6, stadium.getPhone());
+            pstmt.setInt(7, stadium.getSportType());
+            pstmt.setInt(8, stadium.getOpenTime());
+            pstmt.setInt(9, stadium.getCloseTime());
+            pstmt.setInt(10, stadium.getFee());
+            pstmt.setLong(11, stadium.getRefUserNum());
+
+            pstmt.executeUpdate();
+
+            rs = pstmt.getGeneratedKeys();
+            if (rs.next()) {
+                stadiumNum = rs.getInt(1);
+            }
+
+            if (stadiumNum <= 0) {
+                close(rs);
+                close(pstmt);
+                rs = null;
+                pstmt = null;
+
+                pstmt = conn.prepareStatement("SELECT stadiums_seq.CURRVAL FROM dual");
+                rs = pstmt.executeQuery();
+
+                if (rs.next()) {
+                    stadiumNum = rs.getInt(1);
+                }
+            }
+
+            close(rs);
+            close(pstmt);
+            rs = null;
+            pstmt = null;
+
+            insertNotification(
+                    conn,
+                    stadium.getRefUserNum(),
+                    "구장 배정",
+                    stadium.getName() + " 구장에 담당 심판으로 배정되었습니다."
+            );
+
+            conn.commit();
+
+        } catch (Exception e) {
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                } catch (Exception ignored) {}
+            }
+            throw e;
+
+        } finally {
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(true);
+                } catch (Exception ignored) {}
+            }
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return stadiumNum;
+    }
+
+    public void updateStadium(AdminStadiumVO stadium, String reason) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+            conn.setAutoCommit(false);
+
+            AdminStadiumVO before = getStadiumForUpdate(conn, stadium.getStadiumNum());
+
+            if (before == null) {
+                throw new IllegalStateException("NOT_FOUND");
+            }
+
+            if (isDuplicatedStadiumName(conn, stadium.getName(), stadium.getStadiumNum())) {
+                throw new IllegalStateException("DUPLICATED_STADIUM_NAME");
+            }
+
+            if (!isActiveReferee(conn, stadium.getRefUserNum())) {
+                throw new IllegalStateException("INVALID_REFEREE");
+            }
+
+            String sql =
+                "UPDATE stadiums " +
+                "   SET name = ?, " +
+                "       address = ?, " +
+                "       photo = ?, " +
+                "       status = ?, " +
+                "       descri = ?, " +
+                "       phone = ?, " +
+                "       s_type = ?, " +
+                "       open_time = ?, " +
+                "       close_time = ?, " +
+                "       fee = ?, " +
+                "       user_num = ? " +
+                " WHERE stadium_num = ?";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, stadium.getName());
+            pstmt.setString(2, stadium.getAddress());
+            pstmt.setString(3, stadium.getPhoto());
+            pstmt.setInt(4, stadium.getStatus());
+            pstmt.setString(5, stadium.getDescri());
+            pstmt.setString(6, stadium.getPhone());
+            pstmt.setInt(7, stadium.getSportType());
+            pstmt.setInt(8, stadium.getOpenTime());
+            pstmt.setInt(9, stadium.getCloseTime());
+            pstmt.setInt(10, stadium.getFee());
+            pstmt.setLong(11, stadium.getRefUserNum());
+            pstmt.setLong(12, stadium.getStadiumNum());
+
+            pstmt.executeUpdate();
+
+            close(pstmt);
+            pstmt = null;
+
+            if (before.getRefUserNum() != stadium.getRefUserNum()) {
+                updateFutureRefAssignment(conn, stadium.getStadiumNum(), stadium.getRefUserNum());
+
+                if (before.getRefUserNum() > 0) {
+                    insertNotification(
+                            conn,
+                            before.getRefUserNum(),
+                            "구장 배정 변경",
+                            before.getName() + " 구장의 담당 심판 배정이 해제되었습니다. 사유: " + reason
+                    );
+                }
+
+                insertNotification(
+                        conn,
+                        stadium.getRefUserNum(),
+                        "구장 배정",
+                        stadium.getName() + " 구장에 담당 심판으로 배정되었습니다. 사유: " + reason
+                );
+            } else {
+                insertNotification(
+                        conn,
+                        stadium.getRefUserNum(),
+                        "구장 정보 수정",
+                        stadium.getName() + " 구장 정보가 수정되었습니다. 사유: " + reason
+                );
+            }
+
+            conn.commit();
+
+        } catch (Exception e) {
+            if (conn != null) {
+                try {
+                    conn.rollback();
+                } catch (Exception ignored) {}
+            }
+            throw e;
+
+        } finally {
+            if (conn != null) {
+                try {
+                    conn.setAutoCommit(true);
+                } catch (Exception ignored) {}
+            }
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+
+    private AdminStadiumVO getStadiumForUpdate(Connection conn, long stadiumNum) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        AdminStadiumVO stadium = null;
+
+        try {
+            String sql =
+                "SELECT s.stadium_num, s.name, s.address, s.photo, s.status, " +
+                "       s.descri, s.phone, s.s_type, s.open_time, s.close_time, s.fee, " +
+                "       NVL(s.user_num, 0) AS ref_user_num, " +
+                "       ref.nickname AS ref_nickname, ref.login_id AS ref_login_id, " +
+                "       NVL(ref.status, 0) AS ref_status, " +
+                "       0 AS reservation_count, 0 AS upcoming_reservation_count " +
+                "  FROM stadiums s " +
+                "  LEFT JOIN users ref ON s.user_num = ref.user_num " +
+                " WHERE s.stadium_num = ? " +
+                "   FOR UPDATE";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setLong(1, stadiumNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                stadium = mapStadium(rs);
+            }
+
+            return stadium;
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+
+    private boolean isDuplicatedStadiumName(Connection conn, String name, long excludeStadiumNum) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM stadiums " +
+                " WHERE name = ? " +
+                "   AND status <> 3 " +
+                "   AND stadium_num <> ?";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, name);
+            pstmt.setLong(2, excludeStadiumNum);
+
+            rs = pstmt.executeQuery();
+
+            return rs.next() && rs.getInt(1) > 0;
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+
+    private boolean isActiveReferee(Connection conn, long userNum) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM users " +
+                " WHERE user_num = ? " +
+                "   AND role = 3 " +
+                "   AND status = 1";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setLong(1, userNum);
+
+            rs = pstmt.executeQuery();
+
+            return rs.next() && rs.getInt(1) > 0;
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+
+    private void updateFutureRefAssignment(Connection conn, long stadiumNum, long newRefUserNum) throws Exception {
+        PreparedStatement pstmt = null;
+
+        try {
+            String updateReservationSql =
+                "UPDATE stadium_reservations " +
+                "   SET ref_num = ? " +
+                " WHERE stadium_num = ? " +
+                "   AND TRUNC(res_date) >= TRUNC(SYSDATE) " +
+                "   AND status = 1";
+
+            pstmt = conn.prepareStatement(updateReservationSql);
+            pstmt.setLong(1, newRefUserNum);
+            pstmt.setLong(2, stadiumNum);
+            pstmt.executeUpdate();
+
+            close(pstmt);
+            pstmt = null;
+
+            String updateMatchSql =
+                "UPDATE matches m " +
+                "   SET m.ref_num = ? " +
+                " WHERE m.status IN (1, 2) " +
+                "   AND EXISTS ( " +
+                "       SELECT 1 " +
+                "         FROM stadium_reservations sr " +
+                "        WHERE sr.res_num = m.res_num " +
+                "          AND sr.stadium_num = ? " +
+                "          AND TRUNC(sr.res_date) >= TRUNC(SYSDATE) " +
+                "   )";
+
+            pstmt = conn.prepareStatement(updateMatchSql);
+            pstmt.setLong(1, newRefUserNum);
+            pstmt.setLong(2, stadiumNum);
+            pstmt.executeUpdate();
+
+        } finally {
+            close(pstmt);
+        }
     }
 
     /**
