@@ -50,7 +50,7 @@
     <a class="sb-item ${activeSide eq 'adm-notice'    ? 'on' : ''}" href="${ctx}/adm/notice/list.do">
       <span class="sb-dot"></span>공지사항
     </a>
-    <a class="sb-item ${activeSide eq 'adm-stadiums'  ? 'on' : ''}" href="${ctx}/adm/dashboard.do#quick">
+    <a class="sb-item ${activeSide eq 'adm-stadiums'  ? 'on' : ''}" href="${ctx}/adm/stadium/list.do">
       <span class="sb-dot"></span>구장 관리
     </a>
     <a class="sb-item ${activeSide eq 'adm-points'    ? 'on' : ''}" href="${ctx}/adm/dashboard.do#quick">

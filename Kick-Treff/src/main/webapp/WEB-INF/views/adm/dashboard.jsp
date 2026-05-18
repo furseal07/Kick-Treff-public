@@ -165,8 +165,11 @@
                 <c:set var="statHref" value="${ctx}/com/team/list.do" />
               </c:when>
               <c:when test="${entry.key eq 'totalMatches'}">
-                <c:set var="statHref" value="${ctx}/com/match/list.do" />
+                <c:set var="statHref" value="${ctx}/com/match/list.do" />  
               </c:when>
+              <c:when test="${entry.key eq 'totalStadiums'}">
+				 <c:set var="statHref" value="${ctx}/adm/stadium/list.do" />
+			  </c:when> 
               <c:when test="${entry.key eq 'pendingInquiry'}">
                 <c:set var="statHref" value="${ctx}/adm/inquiryList.do" />
               </c:when>
@@ -257,14 +260,14 @@
 		  <span class="adm-quick-action__arrow">→</span>
 		</a>
 
-      <span class="adm-quick-action adm-quick-action--disabled" role="button" aria-disabled="true">
-        <span class="adm-quick-action__icon">🏟️</span>
-        <span class="adm-quick-action__body">
-          <strong>구장 관리</strong>
-          <em>다음 단계 연결 예정</em>
-        </span>
-        <span class="adm-quick-action__badge">준비중</span>
-      </span>
+      <a class="adm-quick-action" href="${ctx}/adm/stadium/list.do">
+		  <span class="adm-quick-action__icon">🏟️</span>
+		  <span class="adm-quick-action__body">
+		    <strong>구장 관리</strong>
+		    <em>구장 조회/상태 변경</em>
+		  </span>
+		  <span class="adm-quick-action__arrow">→</span>
+		</a>
 
     </div>
   </section>
