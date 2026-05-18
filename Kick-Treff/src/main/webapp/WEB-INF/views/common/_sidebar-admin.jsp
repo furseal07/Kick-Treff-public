@@ -25,6 +25,9 @@
     <a class="sb-item ${activeSide eq 'adm-suspended'  ? 'on' : ''}" href="${ctx}/adm/user/list.do?status=2">
       <span class="sb-dot"></span>정지된 회원
     </a>
+    <a class="sb-item ${activeSide eq 'adm-referees' ? 'on' : ''}" href="${ctx}/adm/referee/list.do">
+	  <span class="sb-dot"></span>심판 계정
+	</a>
   </div>
   <div class="sb-divider"></div>
 

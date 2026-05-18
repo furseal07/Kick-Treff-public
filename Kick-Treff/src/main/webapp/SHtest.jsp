@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/ref/dashboard.do");
+			                  +"/adm/referee/list.do");
 %>

@@ -170,6 +170,9 @@
               <c:when test="${entry.key eq 'totalStadiums'}">
 				 <c:set var="statHref" value="${ctx}/adm/stadium/list.do" />
 			  </c:when> 
+			  <c:when test="${entry.key eq 'totalRefs'}">
+				 <c:set var="statHref" value="${ctx}/adm/referee/list.do" />
+			  </c:when>
               <c:when test="${entry.key eq 'pendingInquiry'}">
                 <c:set var="statHref" value="${ctx}/adm/inquiryList.do" />
               </c:when>
@@ -265,6 +268,15 @@
 		  <span class="adm-quick-action__body">
 		    <strong>구장 관리</strong>
 		    <em>구장 조회/상태 변경</em>
+		  </span>
+		  <span class="adm-quick-action__arrow">→</span>
+		</a>
+		
+	  <a class="adm-quick-action" href="${ctx}/adm/referee/createForm.do">
+		  <span class="adm-quick-action__icon">🧑‍⚖️</span>
+		  <span class="adm-quick-action__body">
+		    <strong>심판 생성</strong>
+		    <em>REF 계정 등록/배정</em>
 		  </span>
 		  <span class="adm-quick-action__arrow">→</span>
 		</a>
