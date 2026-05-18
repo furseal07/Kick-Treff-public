@@ -46,7 +46,7 @@
     <div class="myp-profile-card">
       <c:choose>
         <c:when test="${not empty mypage.profileImage}">
-          <div class="myp-avatar image" style="background-image:url('${ctx}/${mypage.profileImage}')"></div>
+          <div class="myp-avatar image" style="background-image:url('${ctx}${mypage.profileImage}')"></div>
         </c:when>
         <c:otherwise>
           <div class="myp-avatar"><c:out value="${profileInitial}"/></div>

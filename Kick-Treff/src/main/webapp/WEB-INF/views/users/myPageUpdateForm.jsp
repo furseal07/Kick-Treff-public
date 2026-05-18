@@ -35,7 +35,7 @@
     <div class="mpe-profile-card">
       <c:choose>
         <c:when test="${not empty profile.profileImage}">
-          <div class="mpe-avatar image" style="background-image:url('${ctx}/${profile.profileImage}')"></div>
+          <div class="mpe-avatar image" style="background-image:url('${ctx}${profile.profileImage}');"></div>
         </c:when>
         <c:otherwise>
           <div class="mpe-avatar"><c:out value="${profileInitial}"/></div>

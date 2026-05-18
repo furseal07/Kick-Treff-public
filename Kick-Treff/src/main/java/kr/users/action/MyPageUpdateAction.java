@@ -3,7 +3,7 @@ package kr.users.action;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.io.File;
-import java.util.UUID;
+import kr.util.FileUtil;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -306,28 +306,49 @@ public class MyPageUpdateAction implements Action {
     }
     
     private String saveProfileImage(HttpServletRequest request, Part part, int userNum) throws Exception {
+        validateProfileImage(part);
+        ensureUploadFolder(request);
+
+        /*
+         * 기존 FileUtil 그대로 사용
+         * - 저장 위치: /upload
+         * - 반환값: 파일명만
+         */
+        String fileName = FileUtil.uploadFile(request, "profileImageFile");
+
+        if (fileName == null || fileName.trim().length() == 0) {
+            throw new IllegalArgumentException("업로드 파일명이 올바르지 않습니다.");
+        }
+
+        /*
+         * DB에는 경로 형태로 저장
+         * 예: /upload/uuid.png
+         */
+        return FileUtil.UPLOAD_PATH + "/" + fileName;
+    }
+
+    private void validateProfileImage(Part part) {
         long maxSize = 5 * 1024 * 1024;
+
+        if (part == null || part.getSize() == 0) {
+            throw new IllegalArgumentException("업로드할 프로필 이미지를 선택하세요.");
+        }
 
         if (part.getSize() > maxSize) {
             throw new IllegalArgumentException("프로필 이미지는 최대 5MB까지 업로드할 수 있습니다.");
         }
 
-        String submittedFileName = getSubmittedFileName(part);
+        String submittedFileName = part.getSubmittedFileName();
 
-        if (submittedFileName == null || submittedFileName.length() == 0) {
+        if (submittedFileName == null || submittedFileName.trim().length() == 0) {
             throw new IllegalArgumentException("업로드 파일명이 올바르지 않습니다.");
         }
 
         String lowerName = submittedFileName.toLowerCase();
-        String ext;
 
-        if (lowerName.endsWith(".jpg")) {
-            ext = ".jpg";
-        } else if (lowerName.endsWith(".jpeg")) {
-            ext = ".jpeg";
-        } else if (lowerName.endsWith(".png")) {
-            ext = ".png";
-        } else {
+        if (!lowerName.endsWith(".jpg")
+                && !lowerName.endsWith(".jpeg")
+                && !lowerName.endsWith(".png")) {
             throw new IllegalArgumentException("JPG, JPEG, PNG 파일만 업로드할 수 있습니다.");
         }
 
@@ -336,8 +357,10 @@ public class MyPageUpdateAction implements Action {
         if (!"image/jpeg".equals(contentType) && !"image/png".equals(contentType)) {
             throw new IllegalArgumentException("이미지 파일만 업로드할 수 있습니다.");
         }
+    }
 
-        String uploadDirPath = request.getServletContext().getRealPath("/uploads/profile");
+    private void ensureUploadFolder(HttpServletRequest request) {
+        String uploadDirPath = request.getServletContext().getRealPath(FileUtil.UPLOAD_PATH);
 
         if (uploadDirPath == null) {
             throw new IllegalArgumentException("업로드 경로를 찾을 수 없습니다.");
@@ -346,56 +369,12 @@ public class MyPageUpdateAction implements Action {
         File uploadDir = new File(uploadDirPath);
 
         if (!uploadDir.exists()) {
-            uploadDir.mkdirs();
-        }
+            boolean created = uploadDir.mkdirs();
 
-        String fileName =
-            "profile_" +
-            userNum +
-            "_" +
-            System.currentTimeMillis() +
-            "_" +
-            UUID.randomUUID().toString().replace("-", "").substring(0, 8) +
-            ext;
-
-        File saveFile = new File(uploadDir, fileName);
-
-        part.write(saveFile.getAbsolutePath());
-
-        /*
-         * DB에는 파일 자체가 아니라 경로만 저장한다.
-         */
-        return "/uploads/profile/" + fileName;
-    }
-
-    private String getSubmittedFileName(Part part) {
-        String header = part.getHeader("content-disposition");
-
-        if (header == null) {
-            return null;
-        }
-
-        String[] tokens = header.split(";");
-
-        for (String token : tokens) {
-            token = token.trim();
-
-            if (token.startsWith("filename")) {
-                String fileName = token.substring(token.indexOf("=") + 1).trim().replace("\"", "");
-
-                fileName = fileName.replace("\\", "/");
-
-                int slashIndex = fileName.lastIndexOf("/");
-
-                if (slashIndex >= 0) {
-                    fileName = fileName.substring(slashIndex + 1);
-                }
-
-                return fileName;
+            if (!created) {
+                throw new IllegalArgumentException("업로드 폴더 생성에 실패했습니다.");
             }
         }
-
-        return null;
     }
 
     private void deleteProfileImageFile(HttpServletRequest request, String profileImage) {
@@ -404,22 +383,41 @@ public class MyPageUpdateAction implements Action {
         }
 
         /*
-         * 기본 이미지, 외부 URL, 직접 경로가 아닌 값은 삭제하지 않는다.
+         * 1. 이번 방식의 DB 저장값
+         *    /upload/파일명
          */
-        if (!profileImage.startsWith("/uploads/profile/")) {
+        if (profileImage.startsWith(FileUtil.UPLOAD_PATH + "/")) {
+            String fileName = profileImage.substring((FileUtil.UPLOAD_PATH + "/").length());
+            FileUtil.removeFile(request, fileName);
             return;
         }
 
-        String realPath = request.getServletContext().getRealPath(profileImage);
-
-        if (realPath == null) {
+        /*
+         * 2. 혹시 DB에 파일명만 저장되어 있던 경우
+         *    파일명.png
+         */
+        if (!profileImage.contains("/") && !profileImage.contains("\\")) {
+            FileUtil.removeFile(request, profileImage);
             return;
         }
 
-        File file = new File(realPath);
+        /*
+         * 3. 기존 구현에서 저장했던 값 보정
+         *    /uploads/profile/파일명
+         *    기존 파일도 삭제되도록 남겨두는 게 안전함
+         */
+        if (profileImage.startsWith("/uploads/profile/")) {
+            String realPath = request.getServletContext().getRealPath(profileImage);
 
-        if (file.exists() && file.isFile()) {
-            file.delete();
+            if (realPath == null) {
+                return;
+            }
+
+            File file = new File(realPath);
+
+            if (file.exists() && file.isFile()) {
+                file.delete();
+            }
         }
     }
 }
