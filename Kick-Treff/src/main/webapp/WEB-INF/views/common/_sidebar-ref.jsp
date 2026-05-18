@@ -24,7 +24,7 @@
     </a>
 
     <a class="sb-item ${activeSide eq 'ref-upcoming' ? 'on' : ''}" href="${ctx}/ref/dashboard.do#upcoming">
-      <span class="sb-dot"></span>이번 주 예정
+      <span class="sb-dot"></span>이번 주 경기 예정
       <c:if test="${not empty assignedCount and assignedCount > 0}">
         <span class="sb-badge">${assignedCount}</span>
       </c:if>
@@ -40,9 +40,9 @@
   <div class="sb-section">
     <div class="sb-group-title">구장</div>
 
-    <a class="sb-item ${activeSide eq 'ref-stadiums' ? 'on' : ''}" href="${ctx}/ref/dashboard.do#stadiums">
-      <span class="sb-dot"></span>내 소속 구장
-    </a>
+    <a class="sb-item ${activeSide eq 'ref-stadiums' ? 'on' : ''}" href="${ctx}/ref/refStadiumList.do">
+  	 <span class="sb-dot"></span>내 소속 구장
+	</a>
   </div>
 
   <div class="sb-divider"></div>

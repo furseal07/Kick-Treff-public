@@ -627,7 +627,7 @@ public class MatchDAO {
 					and a.club_num = ?
 					and a.user_num = ?
 					where (m.home_num = ? or m.away_num = ?)
-					and m.status = 1
+					and m.status in (1,2)
 					order by r.res_date asc, r.res_time asc
 					""";
 			
@@ -1233,7 +1233,7 @@ public class MatchDAO {
 					from match_attendance a
 					join matches m on a.match_num = m.match_num
 					join stadium_reservations r on m.res_num = r.res_num
-					join stadiums on r.stadium_num = s.stadium_num
+					join stadiums s on r.stadium_num = s.stadium_num
 					join clubs ch on m.home_num = ch.club_num
 					left join clubs ca on m.away_num = ca.club_num
 					where a.user_num = ?
@@ -1244,7 +1244,14 @@ public class MatchDAO {
 					order by r.res_date asc, r.res_time asc	
 					""";
 			
+			
 			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(++cnt, user_num);
+			
+			if (matchStatus != null && !"".equals(matchStatus.trim())) {
+		            pstmt.setInt(++cnt, Integer.parseInt(matchStatus));
+		    	}
+			
 			rs = pstmt.executeQuery();
 			list = new ArrayList<MatchListVO>();
 			
@@ -1286,12 +1293,104 @@ public class MatchDAO {
 		return list;
 	}
 	
+	//경기 종료후 투표 기능
 	
 	
 	
 	
 	
 	
+	//심판 기능
+	
+	
+	//해당 경기의 심판인지 확인
+	public boolean isMatchReferee(long match_num,long user_num)throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		boolean result = false;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					select count(*) from matches where match_num = ? and ref_num = ?
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			pstmt.setLong(2, user_num);
+			rs = pstmt.executeQuery();
+			if(rs.next()) {
+				result = rs.getInt(1) > 0;
+			}
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return result;
+	}
+	
+	
+	//경기 결과가 이미 있는지 확인
+	public boolean hasMatchResult(long match_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		boolean result = false;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					select count(*) from match_results where match_num = ?
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			rs = pstmt.executeQuery();
+			
+			if(rs.next()) {
+				result = rs.getInt(1) > 0;
+			}
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return result;
+	}
+	
+	//경기 결과 입력
+	public void insertMatchReuslt (long match_num, int home_score, int away_score) throws Exception {
+		 Connection conn = null;
+		 PreparedStatement pstmt = null;
+		 PreparedStatement pstmt2 = null;
+		 PreparedStatement pstmt3 = null;
+		 ResultSet rs = null;
+		 String sql = null;
+		 
+		 try {
+			 conn = DBUtil.getConnection();
+			 
+			 conn.setAutoCommit(false);
+			 
+			 
+			 conn.commit();
+		 }catch(Exception e) {
+			 conn.rollback();
+			 throw new Exception(e);
+		 }finally {
+			 DBUtil.executeClose(null, pstmt3, null);
+			 DBUtil.executeClose(null, pstmt2, null);
+			 DBUtil.executeClose(rs, pstmt, conn);
+		 }
+	}
 	
 	
 	

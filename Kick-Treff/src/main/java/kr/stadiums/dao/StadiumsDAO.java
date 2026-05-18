@@ -195,6 +195,52 @@ public class StadiumsDAO {
 	//구장 삭제
 	
 	
+	//심판이 속해있는 구장 목록 가져오기
+	public List<StadiumsVO> getRefStadiumList (long user_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<StadiumsVO> list = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = "select * from stadiums where user_num = ? order by stadium_num desc";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, user_num);
+			
+			list = new ArrayList<StadiumsVO>();
+			rs = pstmt.executeQuery();
+			
+			while(rs.next()) {
+				StadiumsVO stadium = new StadiumsVO();
+
+	            stadium.setStadium_num(rs.getLong("stadium_num"));
+	            stadium.setName(rs.getString("name"));
+	            stadium.setAddress(rs.getString("address"));
+	            stadium.setPhoto(rs.getString("photo"));
+	            stadium.setStatus(rs.getInt("status"));
+	            stadium.setDescri(rs.getString("descri"));
+	            stadium.setPhone(rs.getString("phone"));
+	            stadium.setS_type(rs.getInt("s_type"));
+	            stadium.setOpen_time(rs.getInt("open_time"));
+	            stadium.setClose_time(rs.getInt("close_time"));
+	            stadium.setFee(rs.getInt("fee"));
+	            stadium.setUser_num(rs.getLong("user_num"));
+
+	            list.add(stadium);
+	            
+			}
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return list;
+	}
+	
 	
 	
 	

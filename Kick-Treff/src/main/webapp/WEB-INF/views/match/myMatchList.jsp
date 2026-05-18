@@ -22,22 +22,18 @@
 
   <%-- 필터 --%>
   <div class="cm-filter-tabs">
-    <a href="${ctx}/com/match/myMatchList.do"
+    <a href="${ctx}/match/myMatchList.do"
        class="cm-filter-tab ${empty matchStatus ? 'on' : ''}">
       전체
     </a>
 
-    <a href="${ctx}/com/match/myMatchList.do?matchStatus=1"
-       class="cm-filter-tab ${matchStatus == '1' ? 'on' : ''}">
-      예정
-    </a>
 
-    <a href="${ctx}/com/match/myMatchList.do?matchStatus=2"
+    <a href="${ctx}/match/myMatchList.do?matchStatus=2"
        class="cm-filter-tab ${matchStatus == '2' ? 'on' : ''}">
       확정
     </a>
 
-    <a href="${ctx}/com/match/myMatchList.do?matchStatus=3"
+    <a href="${ctx}/match/myMatchList.do?matchStatus=3"
        class="cm-filter-tab ${matchStatus == '3' ? 'on' : ''}">
       종료
     </a>
@@ -94,23 +90,35 @@
               </div>
             </div>
 
-            <div class="cm-status">
-              <c:choose>
-                <c:when test="${m.status == 1}">
-                  <span class="cm-badge wait">예정</span>
-                </c:when>
-                <c:when test="${m.status == 2}">
-                  <span class="cm-badge yes">확정</span>
-                </c:when>
-                <c:when test="${m.status == 3}">
-                  <span class="cm-badge no">종료</span>
-                </c:when>
-              </c:choose>
-            </div>
-
-            <div class="cm-actions">
-              <span class="cm-badge yes">참가</span>
-            </div>
+           <div class="cm-status">
+			  <c:choose>
+			    <c:when test="${m.status == 1}">
+			      <div class="cm-status-badge wait">
+			        <span class="cm-status-dot"></span>
+			        예정
+			      </div>
+			    </c:when>
+			    <c:when test="${m.status == 2}">
+			      <div class="cm-status-badge confirmed">
+			        <span class="cm-status-dot"></span>
+			        확정됨
+			      </div>
+			    </c:when>
+			    <c:when test="${m.status == 3}">
+			      <div class="cm-status-badge done">
+			        <span class="cm-status-dot"></span>
+			        종료
+			      </div>
+			    </c:when>
+			  </c:choose>
+			</div>
+			
+			<div class="cm-actions">
+			  <div class="cm-join-badge">
+			    <span class="cm-join-icon">✓</span>
+			    <span class="cm-join-text">참가확정</span>
+			  </div>
+			</div>
 
           </div>
         </c:forEach>

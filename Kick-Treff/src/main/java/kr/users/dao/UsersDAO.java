@@ -468,6 +468,33 @@ public class UsersDAO {
 
 		return total;
 	}
-
+	
+	//User Role 가져오기
+	public int getMyRole(long user_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		int myRole = 0;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql ="select role from users where user_num = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, user_num);
+			rs = pstmt.executeQuery();
+			
+			if(rs.next()) {
+				myRole = rs.getInt(1);
+			}
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return myRole;
+	}
 	
 } 
