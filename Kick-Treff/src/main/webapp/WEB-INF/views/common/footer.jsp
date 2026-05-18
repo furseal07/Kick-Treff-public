@@ -43,5 +43,7 @@
   <script src="${ctx}/js/${pageJs}"></script>
 </c:if>
 
+<script src="${ctx}/js/notification-dropdown.js"></script>
+
 </body>
 </html>

@@ -1,0 +1,183 @@
+(function () {
+  'use strict';
+ 
+  const wrap     = document.getElementById('notifWrap');
+  const btn      = document.getElementById('notifBtn');
+  const dropdown = document.getElementById('notifDropdown');
+  const list     = document.getElementById('notifList');
+  const badge    = document.getElementById('notifBadge');
+  const countBadge = document.getElementById('notifCountBadge');
+  const readAllBtn = document.getElementById('notifReadAll');
+ 
+  /* 비로그인 시 요소 없으면 종료 */
+  if (!btn || !dropdown) return;
+ 
+  let loaded = false;
+ 
+  /* ── 타입별 아이콘 매핑 ── */
+  const ICON_MAP = {
+    MATCH:     { emoji: '⚽', cls: 'type-match' },
+    TEAM:      { emoji: '🏅', cls: 'type-team' },
+    RANK:      { emoji: '📈', cls: 'type-rank' },
+    COMMUNITY: { emoji: '💬', cls: 'type-community' },
+    EVAL:      { emoji: '⚠️', cls: 'type-eval' },
+  };
+ 
+  /* ── 열기 / 닫기 ── */
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const opening = !dropdown.classList.contains('is-open');
+    dropdown.classList.toggle('is-open', opening);
+    btn.setAttribute('aria-expanded', String(opening));
+    if (opening && !loaded) fetchNotifications();
+  });
+ 
+  /* ── 외부 클릭 시 닫기 ── */
+  document.addEventListener('click', function (e) {
+    if (wrap && !wrap.contains(e.target)) {
+      dropdown.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+ 
+  /* ── ESC로 닫기 ── */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      dropdown.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+  });
+ 
+  /* ── 알림 목록 fetch ── */
+  function fetchNotifications() {
+    list.innerHTML = '<li class="bs-notif-state">불러오는 중...</li>';
+ 
+    fetch('/notifications/recent?limit=5', {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error('network');
+        return r.json();
+      })
+      .then(function (data) {
+        loaded = true;
+        renderList(data.notifications || []);
+        updateBadge(data.unreadCount || 0);
+      })
+      .catch(function () {
+        list.innerHTML = '<li class="bs-notif-state">알림을 불러올 수 없습니다.</li>';
+      });
+  }
+ 
+  /* ── 목록 렌더링 ── */
+  function renderList(items) {
+    if (!items.length) {
+      list.innerHTML = '<li class="bs-notif-state">새 알림이 없습니다.</li>';
+      return;
+    }
+ 
+    list.innerHTML = items.map(function (n) {
+      var icon = ICON_MAP[n.type] || { emoji: '🔔', cls: 'type-match' };
+      return '<li class="bs-notif-item' + (n.isRead ? '' : ' unread') + '"'
+        + ' data-id="' + esc(String(n.id)) + '"'
+        + ' data-url="' + esc(n.linkUrl || '#') + '"'
+        + ' tabindex="0" role="button"'
+        + ' aria-label="' + esc(n.message) + '">'
+        + '<span class="bs-notif-icon ' + icon.cls + '" aria-hidden="true">' + icon.emoji + '</span>'
+        + '<span class="bs-notif-body">'
+        + '<span class="bs-notif-msg">' + esc(n.message) + '</span>'
+        + '<span class="bs-notif-time">' + relativeTime(n.createdAt) + '</span>'
+        + '</span>'
+        + (n.isRead ? '' : '<span class="bs-notif-dot" aria-hidden="true"></span>')
+        + '</li>';
+    }).join('');
+ 
+    /* 클릭 이벤트 */
+    list.querySelectorAll('.bs-notif-item').forEach(function (el) {
+      function activate() {
+        var id  = el.dataset.id;
+        var url = el.dataset.url;
+        markRead(id, el);
+        if (url && url !== '#') { location.href = url; }
+      }
+      el.addEventListener('click', activate);
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+    });
+  }
+ 
+  /* ── 단건 읽음 처리 ── */
+  function markRead(id, el) {
+    if (!el.classList.contains('unread')) return;
+    fetch('/notifications/' + id + '/read', {
+      method: 'POST',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    }).then(function () {
+      el.classList.remove('unread');
+      var dot = el.querySelector('.bs-notif-dot');
+      if (dot) dot.remove();
+      updateBadge(Math.max(0, currentUnread() - 1));
+    });
+  }
+ 
+  /* ── 전체 읽음 ── */
+  if (readAllBtn) {
+    readAllBtn.addEventListener('click', function () {
+      fetch('/notifications/read-all', {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      }).then(function () {
+        list.querySelectorAll('.bs-notif-item.unread').forEach(function (el) {
+          el.classList.remove('unread');
+          var dot = el.querySelector('.bs-notif-dot');
+          if (dot) dot.remove();
+        });
+        updateBadge(0);
+      });
+    });
+  }
+ 
+  /* ── 배지 업데이트 ── */
+  function updateBadge(count) {
+    var label = count > 9 ? '9+' : String(count);
+    if (badge) {
+      badge.textContent = label;
+      badge.style.display = count > 0 ? 'flex' : 'none';
+    }
+    if (countBadge) {
+      countBadge.textContent = label;
+      countBadge.style.display = count > 0 ? 'inline-block' : 'none';
+    }
+  }
+ 
+  function currentUnread() {
+    return parseInt((badge && badge.textContent) || '0', 10) || 0;
+  }
+ 
+  /* ── 유틸: HTML 이스케이프 ── */
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+ 
+  /* ── 유틸: 상대 시간 ── */
+  function relativeTime(iso) {
+    var diff = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+    if (diff < 60)    return '방금 전';
+    if (diff < 3600)  return Math.floor(diff / 60) + '분 전';
+    if (diff < 86400) return Math.floor(diff / 3600) + '시간 전';
+    return Math.floor(diff / 86400) + '일 전';
+  }
+ 
+  /* ── 페이지 로드 시 미읽음 카운트만 먼저 ── */
+  fetch('/notifications/unread-count', {
+    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { updateBadge(d.unreadCount || 0); })
+    .catch(function () { /* 실패해도 무시 */ });
+ 
+})();

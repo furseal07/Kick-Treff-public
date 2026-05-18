@@ -1,11 +1,15 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%--
+  header.jsp  (알림 드롭다운 수정본)
+  변경 사항:
+    1. <head> : notification-dropdown.css 추가
+    2. 알림 버튼 → .bs-notif-wrap 드롭다운 구조로 교체
+    3. </body> 직전 : notification-dropdown.js 추가
+--%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c"  uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%--
-═══════════════════════════════════════════════════════════════════
-  KICK-TREFF · header.jsp (v2)
-
-  ▶ 페이지에서 설정 가능한 변수:
+  ▶ 사용 가능한 page 변수:
     - pageTitle  : 브라우저 탭 제목
     - activeNav  : 상단 네비 메뉴 (home/about/match/team/rank/community)
     - ticker     : 티커 표시 여부 (true/false, 기본 true)
@@ -41,6 +45,10 @@
 <link rel="stylesheet" href="${ctx}/css/base.css">
 <link rel="stylesheet" href="${ctx}/css/layout.css">
 <link rel="stylesheet" href="${ctx}/css/components.css">
+<link rel="stylesheet" href="${ctx}/css/JW.css">
+
+<%-- ★ 알림 드롭다운 CSS --%>
+<link rel="stylesheet" href="${ctx}/css/notification-dropdown.css">
 
 <%-- 페이지 전용 CSS --%>
 <c:if test="${not empty pageCss}">
@@ -70,31 +78,66 @@
     <div class="bs-nav-right">
       <c:choose>
         <c:when test="${not empty sessionScope.loginUser}">
-          <a class="bs-nav-notif" href="${ctx}/notifications" aria-label="알림">
-            🔔<span class="notif-badge"></span>
-          </a>
-          <%-- 로그인 시 "내 대시보드" 빠른 진입 (네비 우측에 작은 버튼) --%>
-          <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/user/dashboard.do">내 대시보드</a>
-          <a class="bs-btn bs-btn-outline-red bs-btn-xs" href="${ctx}/user/logout.do" onclick="alert('정상적으로 로그아웃 되었습니다.');">로그아웃</a>
 
-          <%--<c:if test="${not empty sessionScope.loginUser.tierLabel}">
-             <span class="tier-badge tier-${fn:toLowerCase(sessionScope.loginUser.tierLabel)}">
-              ${sessionScope.loginUser.tierLabel} 
-            </span> 
-          </c:if>
-          <a class="bs-nav-avatar" href="${ctx}/mypage" title="마이페이지">
-            </span>
-          </c:if> --%>
-          
-          <%--원래있던 마이페이지를 로그아웃으로 변경 --%>
+          <%-- ★★★ 알림 드롭다운 ★★★ --%>
+          <div class="bs-notif-wrap" id="notifWrap">
+
+            <%-- 트리거 버튼 --%>
+            <button class="bs-nav-notif"
+                    id="notifBtn"
+                    aria-label="알림"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                    aria-controls="notifDropdown">
+              🔔
+              <span class="notif-badge" id="notifBadge" aria-live="polite"></span>
+            </button>
+
+            <%-- 드롭다운 패널 --%>
+            <div class="bs-notif-dropdown"
+                 id="notifDropdown"
+                 role="dialog"
+                 aria-label="알림 목록">
+
+              <%-- 헤더 --%>
+              <div class="bs-notif-header">
+                <span class="bs-notif-title">알림</span>
+                <span class="bs-notif-count-badge"
+                      id="notifCountBadge"
+                      style="display:none;">0</span>
+              </div>
+
+              <%-- 알림 목록 (JS로 렌더링) --%>
+              <ul class="bs-notif-list" id="notifList">
+                <li class="bs-notif-state">불러오는 중...</li>
+              </ul>
+
+              <%-- 푸터 --%>
+              <div class="bs-notif-footer">
+                <button class="bs-notif-read-all" id="notifReadAll" type="button">
+                  모두 읽음
+                </button>
+                <a class="bs-notif-all-link" href="${ctx}/notifications">
+                  전체보기 →
+                </a>
+              </div>
+            </div>
+          </div>
+          <%-- ★★★ 알림 드롭다운 끝 ★★★ --%>
+
+          <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/user/dashboard.do">내 대시보드</a>
+          <a class="bs-btn bs-btn-outline-red  bs-btn-xs"
+             href="${ctx}/user/logout.do"
+             onclick="alert('정상적으로 로그아웃 되었습니다.');">로그아웃</a>
+
           <a class="bs-nav-avatar" href="${ctx}/users/logoutUser.do" title="로그아웃">
-			⏻
+            ⏻
           </a>
+
         </c:when>
         <c:otherwise>
           <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/users/loginUserForm.do">로그인</a>
-        
-          <a class="bs-btn bs-btn-primary bs-btn-sm"   href="${ctx}/users/registerUserForm.do">회원가입</a>
+          <a class="bs-btn bs-btn-primary       bs-btn-sm" href="${ctx}/users/registerUserForm.do">회원가입</a>
         </c:otherwise>
       </c:choose>
     </div>
@@ -106,13 +149,13 @@
       <div class="bs-ticker-inner">
         <span class="bs-ticker-item">MATCH · 서울FC 3:1 강남UTD</span>
         <span class="bs-ticker-dot"></span>
-        <span class="bs-ticker-item">이번주 MOM · 축구왕최강자 · 서울FC · 득표 12회</span>
+        <span class="bs-ticker-item">이번주 MOM · ${MOM} · 서울FC · 득표 12회</span>
         <span class="bs-ticker-dot"></span>
         <span class="bs-ticker-item">이달의 명예회원 · 매너왕박지성 · 매너점수 38</span>
         <span class="bs-ticker-dot"></span>
         <span class="bs-ticker-item">MATCH · 서울FC 3:1 강남UTD</span>
         <span class="bs-ticker-dot"></span>
-        <span class="bs-ticker-item">이번주 MOM · 축구왕최강자 · 서울FC · 득표 12회</span>
+        <span class="bs-ticker-item">이번주 MOM · ${MOM} · 서울FC · 득표 12회</span>
         <span class="bs-ticker-dot"></span>
         <span class="bs-ticker-item">이달의 명예회원 · 매너왕박지성 · 매너점수 38</span>
       </div>
@@ -142,3 +185,8 @@
       <main class="kt-main ${mainNarrow eq true ? 'kt-main--narrow' : ''}">
     </c:otherwise>
   </c:choose>
+
+<%--
+  ↓ footer.jsp 또는 </body> 직전에 아래 스크립트 태그 추가
+  <script src="${ctx}/js/notification-dropdown.js"></script>
+--%>

@@ -3,6 +3,8 @@ package kr.record.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -338,7 +340,53 @@ public class RecordDAO {
 
 					return list;
 				}
-		//일주일 매치 가져오기
+		//이번달 MOM 가져오기
+				
+			public String getTopMomMonth()throws Exception
+			{
+				Connection conn = null;
+				PreparedStatement pstmt = null;
+				String sql = null;
+				ResultSet rs = null;
+				String result = null;
+				
+				
+
+				try
+				{
+					conn = DBUtil.getConnection();
+					LocalDate today = LocalDate.now();
+					DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM");
+
+					String today_date = today.format(formatter);
+					sql = """
+							SELECT COUNT(m.target_user_num) AS counter,
+							u.nickname
+							FROM mom_votes m
+							JOIN users u
+							ON u.user_num = m.user_num
+							GROUP BY u.nickname
+							ORDER BY counter DESC;
+							
+							""";
+					pstmt = conn.prepareStatement(sql);
+					rs = pstmt.executeQuery();
+					
+					if(rs.next())
+					{
+						result = rs.getString(2);
+					}
+				}
+				catch(Exception e)
+				{
+					throw new Exception(e);
+				}
+				finally
+				{
+					DBUtil.executeClose(rs, pstmt, conn);
+				}
+				return result;
+			}
 				
 				
 }

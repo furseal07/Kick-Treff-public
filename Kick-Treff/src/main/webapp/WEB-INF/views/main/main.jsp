@@ -75,7 +75,7 @@
         <div class="mp-lm-body">
           <div class="mp-lm-team">
             <div class="mp-lm-tn"><c:out value="${heroLastMatch.homeClubName}"/></div>
-            <div class="mp-lm-logo"><c:out value="${heroLastMatch.homeLogo}"/></div>
+            <div class="mp-lm-logo"><img src= "${ctx}/upload/${heroLastMatch.homeLogo}"></div>
           </div>
           <div class="mp-lm-score">
             <span class="mp-lm-num">${heroLastMatch.homeScore}</span>
@@ -400,6 +400,7 @@
 <script>
 function setOption(option){
 
+	 saveScroll();
     const params = new URLSearchParams(location.search);
 
     params.set('option', option);
@@ -411,6 +412,7 @@ function setOption(option){
 <script>
 function setOption2(moption){
 
+	 saveScroll();
     const params = new URLSearchParams(location.search);
 
     params.set('moption', moption);
@@ -422,6 +424,7 @@ function setOption2(moption){
 <script>
 function setDate(date){
 
+	 saveScroll();
     const params = new URLSearchParams(location.search);
 
     params.set('date', date);
@@ -430,6 +433,36 @@ function setDate(date){
         '${ctx}/main/main.do?' + params.toString();
 }
 </script>
+<script>
+/* =========================
+   스크롤 위치 저장
+========================= */
+function saveScroll(){
+    sessionStorage.setItem(
+        'mainScrollY',
+        window.scrollY
+    );
+}
 
+/* =========================
+   페이지 로드 시 복원
+========================= */
+window.addEventListener('load', function(){
+
+    const scrollY =
+        sessionStorage.getItem('mainScrollY');
+
+    if(scrollY !== null){
+
+        window.scrollTo({
+            top: parseInt(scrollY),
+            behavior: 'auto'
+        });
+
+        // 한번 복원 후 제거
+        sessionStorage.removeItem('mainScrollY');
+    }
+});
+</script>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

@@ -154,3 +154,214 @@ ul
   font-weight: bold;
 }
 
+* ═══════════════════════════════════════════════
+   KICK-TREFF · 알림 드롭다운 (Frosted Glass)
+   components.css 또는 layout.css 하단에 추가
+   ═══════════════════════════════════════════════ */
+ 
+/* ── 래퍼: 상대 위치 기준점 ── */
+.bs-notif-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+ 
+/* ── 트리거 버튼 ── */
+.bs-nav-notif {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 18px;
+  line-height: 1;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+}
+ 
+/* ── 미읽음 배지 ── */
+.notif-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  background: #c8ff00;
+  color: #0d0d0d;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  display: none;              /* JS에서 카운트 있을 때만 flex */
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  font-family: 'DM Mono', monospace;
+  line-height: 1;
+}
+ 
+/* ── 드롭다운 패널 ── */
+.bs-notif-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 300px;
+  z-index: 9999;
+ 
+  /* Frosted Glass */
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+ 
+  /* 등장 애니메이션 */
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .18s ease, transform .18s ease;
+  pointer-events: none;
+}
+ 
+.bs-notif-dropdown.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+ 
+/* ── 헤더 ── */
+.bs-notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+ 
+.bs-notif-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: .01em;
+}
+ 
+.bs-notif-count-badge {
+  background: #c8ff00;
+  color: #0d0d0d;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 9px;
+  font-family: 'DM Mono', monospace;
+}
+ 
+/* ── 목록 ── */
+.bs-notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 340px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+.bs-notif-list::-webkit-scrollbar { width: 4px; }
+.bs-notif-list::-webkit-scrollbar-track { background: transparent; }
+.bs-notif-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+ 
+/* ── 알림 행 ── */
+.bs-notif-item {
+  display: flex;
+  gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  align-items: flex-start;
+  transition: background .15s;
+}
+.bs-notif-item:hover           { background: rgba(255, 255, 255, 0.06); }
+.bs-notif-item.unread          { background: rgba(200, 255, 0, 0.04); }
+.bs-notif-item:last-child      { border-bottom: none; }
+ 
+/* ── 아이콘 원형 ── */
+.bs-notif-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  background: rgba(200, 255, 0, 0.13);
+  border: 1px solid rgba(200, 255, 0, 0.28);
+}
+.bs-notif-icon.type-match  { background: rgba(200,255,0,0.13);  border-color: rgba(200,255,0,0.28); }
+.bs-notif-icon.type-team   { background: rgba(200,255,0,0.13);  border-color: rgba(200,255,0,0.28); }
+.bs-notif-icon.type-rank   { background: rgba(200,255,0,0.13);  border-color: rgba(200,255,0,0.28); }
+.bs-notif-icon.type-community { background: rgba(100,160,255,0.13); border-color: rgba(100,160,255,0.28); }
+.bs-notif-icon.type-eval   { background: rgba(255,100,80,0.13); border-color: rgba(255,100,80,0.28); }
+ 
+/* ── 텍스트 영역 ── */
+.bs-notif-body { flex: 1; min-width: 0; }
+.bs-notif-msg {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.bs-notif-time {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 3px;
+  font-family: 'DM Mono', monospace;
+}
+ 
+/* ── 미읽음 점 ── */
+.bs-notif-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c8ff00;
+  flex-shrink: 0;
+  margin-top: 6px;
+  box-shadow: 0 0 6px rgba(200, 255, 0, 0.55);
+}
+ 
+/* ── 로딩 / 빈 상태 ── */
+.bs-notif-state {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+}
+ 
+/* ── 푸터 ── */
+.bs-notif-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.bs-notif-read-all {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: 'DM Sans', 'Pretendard', sans-serif;
+  transition: color .15s;
+}
+.bs-notif-read-all:hover { color: rgba(255, 255, 255, 0.65); }
+ 
+.bs-notif-all-link {
+  font-size: 11px;
+  color: #c8ff00;
+  text-decoration: none;
+  opacity: .8;
+  transition: opacity .15s;
+}
+.bs-notif-all-link:hover { opacity: 1; }
+

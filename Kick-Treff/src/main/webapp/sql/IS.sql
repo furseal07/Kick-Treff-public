@@ -37,7 +37,7 @@ create table USERS(
 	birth_date date not null,
 	zipcode varchar2(5) not null,
 	address_basic varchar2(200) not null,
-	address_detail varchar2(400) not null,
+	address_detail varchar2(200) not null,
 	profile_image varchar2(400),
 	role number(1) default 1 not null,
 	status number(1) default 1 not null,
@@ -72,7 +72,7 @@ create table clubs(
 	created_at date default sysdate not null,
 	photo varchar2(400),
 	status number(1) default 1 not null,
-	updated_at date,d
+	updated_at date,
 	
 	constraint clubs_fk foreign key (user_num) references USERS (user_num)
 );
@@ -120,7 +120,7 @@ create table stadiums (
     open_time    number(2) not null,
     close_time   number(2) not null,
     fee          number(7) not null,
-    user_num	 number,
+    user_num	 number,   --심판
     constraint stadiums_pk primary key (stadium_num),
     constraint stadiums_fk1 foreign key (user_num) references USERS (user_num)
 );
@@ -133,11 +133,12 @@ create table stadium_reservations (
     user_num     number not null,
     res_date     date not null,
     res_time     varchar2(50) not null,
-    status       number(1) not null,			--수정 default 1로
-    ref_num      number(2),
+    status       number(1) default 1 not null,			--수정 default 1로
+    ref_num      number,
     constraint stadium_reservations_pk primary key (res_num),
     constraint stadium_reservations_fk1 foreign key (stadium_num) references stadiums (stadium_num),
     constraint stadium_reservations_fk2 foreign key (user_num) references users (user_num)
+    
 );
 
 
@@ -193,11 +194,11 @@ create table match_attendance (
 
 create table match_results (
     result_num   number not null,
-    match_num    number(5) not null,
+    match_num    number not null,
     home_score   number(2) default 0 not null,
     away_score   number(2) default 0 not null,
-    win_club     number(5),
-    recorded_by  number not null,
+    win_club     number,
+    recorded_by  number not null, --ref_num
     created_at  date default sysdate not null,
     constraint match_results_pk primary key (result_num),
     constraint match_results_fk1 foreign key (match_num) references matches (match_num),
@@ -209,8 +210,8 @@ create table match_results (
 
 create table match_player_records (
     record_num   number not null,
-    match_num    number(5) not null,
-    user_num     number(5) not null,
+    match_num    number not null,
+    user_num     number not null,
     goal         number(2) default 0,
     assist       number(2) default 0,
     yellow_cards number(2) default 0,
@@ -223,10 +224,10 @@ create table match_player_records (
 
 
 create table mom_votes (
-    vote_id        number(5) not null,
-    match_num      number(5) not null,
-    user_num       number(5) not null,
-    target_user_num number(5) not null,
+    vote_id        number not null,
+    match_num      number not null,
+    user_num       number not null,
+    target_user_num number not null,
     created_at     date default sysdate not null,
     constraint mom_votes_pk primary key (vote_id),
     constraint mom_votes_fk1 foreign key (match_num) references matches (match_num),
@@ -236,10 +237,10 @@ create table mom_votes (
 
 
 create table manner_votes (
-    manner_id      number(5) not null,
-    match_num      number(5) not null,
-    voter_id       number(5) not null,
-    target_user_id number(5) not null,
+    manner_id      number not null,
+    match_num      number not null,
+    voter_id       number not null,
+    target_user_id number not null,
     created_at     date default sysdate not null,
     constraint manner_votes_pk primary key (manner_id),
     constraint manner_votes_fk1 foreign key (match_num) references matches (match_num),
@@ -249,10 +250,10 @@ create table manner_votes (
 
 
 create table match_reviews (
-    review_num      number(5) not null,
-    match_num       number(5) not null,
-    user_num        number(5) not null,
-    target_club_num number(5) not null,
+    review_num      number not null,
+    match_num       number not null,
+    user_num        number not null,
+    target_club_num number not null,
     rating          number(1) not null,
     content         varchar2(4000),
     created_at      date default sysdate not null,
@@ -271,7 +272,7 @@ create table post (
     category    number(1) default 1 not null,
     title       varchar2(50) not null,
     content     varchar2(4000) not null,
-    view_count  number default 0,
+    view_count  number(5) default 0,
     created_at   date default sysdate not null,
     updated_at  date,
     constraint post_pk primary key (board_num),
@@ -296,7 +297,7 @@ create table comments (
 
 
 create table point_item (
-    item_num         number(5) not null,
+    item_num         number not null,
     item_name        varchar2(50) not null,
     item_description varchar2(2000),
     price_point      number(7) not null,
@@ -305,7 +306,7 @@ create table point_item (
 );
 
 create table point_transaction (
-    transaction_num number(5) not null,
+    transaction_num number not null,
     user_num        number not null,
     point_amount    number(7) not null,
     transaction_type number(1) not null,
@@ -316,7 +317,7 @@ create table point_transaction (
 );
 
 create table member_item (
-    member_item_num number(5) not null,
+    member_item_num number not null,
     item_num        number not null,
     user_num        number not null,
     created_at    date default sysdate not null,
@@ -328,7 +329,7 @@ create table member_item (
 
 
 create table notice (
-    notice_num  number(5) not null,
+    notice_num  number not null,
     title       varchar2(50) not null,
     content     varchar2(4000) not null,
     created_at  date default sysdate not null,
@@ -338,7 +339,7 @@ create table notice (
 
 
 create table inquiry (
-    inquiry_num number(5) not null,
+    inquiry_num number not null,
     user_num    number not null,
     title       varchar2(50) not null,
     content     varchar2(4000) not null,
@@ -352,7 +353,7 @@ create table inquiry (
 
 
 create table report (
-    report_num  number(5) not null,
+    report_num  number not null,
     user_num    number not null,
     target_id   number not null,
     report_type varchar2(1) not null,
@@ -368,7 +369,7 @@ create table report (
 
 
 create table notification (
-    notification_num number(5) not null,
+    notification_num number not null,
     user_num         number not null,
     title            varchar2(50) not null,
     content          varchar2(4000) not null,
@@ -382,7 +383,7 @@ create table notification (
 
 
 create table zboard_chatroom (
-    chatroom_num number(5) not null,
+    chatroom_num number not null,
     board_num    number not null,
     writer_num   number not null,
     reader_num   number not null,
@@ -395,7 +396,7 @@ create table zboard_chatroom (
 
 
 create table zboard_chat (
-    chat_num     number(5) not null,
+    chat_num     number not null,
     chatroom_num number not null,
     user_num     number not null,
     message      varchar2(4000) not null,

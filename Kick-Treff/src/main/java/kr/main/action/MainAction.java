@@ -183,6 +183,11 @@ public class MainAction implements Action {
 
        request.setAttribute("scheduleByTime", scheduleByTime);
 
+       
+       //티커 정보
+       
+   	request.setAttribute("MOM", "알로하");
+       
         return "main/main.jsp";
     }
 }
