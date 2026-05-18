@@ -3,7 +3,10 @@ package kr.match.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import kr.match.vo.MatchApplicationVO;
@@ -1053,31 +1056,49 @@ public class MatchDAO {
 	}
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+	//이번달 매치 가져오기
+	public int getMonthlyMatch() throws Exception
+	{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		ResultSet rs = null;
+		int count  =0;
+		LocalDate today = LocalDate.now();
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM");
+
+		String today_date = today.format(formatter);
+
+		try {
+		    conn = DBUtil.getConnection();
+
+		    sql = """
+		        SELECT COUNT(*)
+		        FROM matches m
+		        JOIN stadium_reservations sr
+		            ON m.res_num = sr.res_num
+		        WHERE TO_CHAR(sr.res_date, 'MM') = ?
+		    """;
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, today_date);
+			rs = pstmt.executeQuery();
+			
+			if(rs.next())
+			{
+				count = rs.getInt(1);
+			}
+		}
+		catch (Exception e)
+		{
+			throw new Exception(e);
+			
+		}
+		finally
+		{
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return count;
+	}
 	
 	
 	

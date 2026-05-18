@@ -97,15 +97,15 @@
     </div>
     <div class="left-stats">
       <div class="ls-item">
-        <div class="ls-val lime">247</div>
+        <div class="ls-val lime">${totalClubCount}</div>
         <div class="ls-label">등록 팀</div>
       </div>
       <div class="ls-item">
-        <div class="ls-val">1,842</div>
+        <div class="ls-val">${totalUserCount}</div>
         <div class="ls-label">플레이어</div>
       </div>
       <div class="ls-item">
-        <div class="ls-val">86</div>
+        <div class="ls-val">${totalGameCount}</div>
         <div class="ls-label">이번달 경기</div>
       </div>
     </div>
