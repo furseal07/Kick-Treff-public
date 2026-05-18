@@ -25,7 +25,7 @@ public class CommunityListAction implements Action{
 		if(keyword == null) keyword = "";
 		
 		if(pageNum == null) pageNum = "1";
-		
+		String pageUrl = request.getContextPath() + "/com/community/list.do";
 		CommunityDAO dao = CommunityDAO.getInstance();
 		int count = dao.getBoardCount(keyfield, keyword,category);
 
@@ -34,7 +34,7 @@ public class CommunityListAction implements Action{
 		    count,
 		    10,
 		    10,
-		    "/com/community/list.do"
+		    pageUrl
 		);
 
 		List<CommunityVO> list = null;

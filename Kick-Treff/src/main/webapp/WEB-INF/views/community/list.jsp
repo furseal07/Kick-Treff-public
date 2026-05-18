@@ -23,7 +23,7 @@
 <c:set var="currentSort" value="${empty param.sort ? 'latest' : param.sort}" />
 <c:set var="currentKeyfield" value="${empty param.keyfield ? 'title' : param.keyfield}" />
 <c:set var="displayCount" value="${empty totalCount ? (empty postList ? 247 : fn:length(postList)) : totalCount}" />
-
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/pages/paging-util.css">
 <div class="cm-page">
 
   <%-- LEFT CATEGORY NAV --%>
