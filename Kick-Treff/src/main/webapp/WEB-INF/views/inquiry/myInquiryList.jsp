@@ -47,8 +47,8 @@
     </div>
     <div class="mi-hero-right">
       <div class="mi-hero-stat">
-        <div class="mi-hero-num"><c:out value="${displayTotal}" /></div>
-        <div class="mi-hero-label">TOTAL</div>
+       
+       
       </div>
     </div>
   </div>
@@ -127,9 +127,9 @@
 
       <%-- 상태 탭 --%>
       <div class="mi-tabs">
-        <a class="mi-tab ${empty param.status ? 'on' : ''}" href="${ctx}/cs/myInquiryList.do">전체</a>
-        <a class="mi-tab ${param.status eq '1' ? 'on' : ''}" href="${ctx}/cs/myInquiryList.do?status=1">답변 대기</a>
-        <a class="mi-tab ${param.status eq '2' ? 'on' : ''}" href="${ctx}/cs/myInquiryList.do?status=2">답변 완료</a>
+        <a class="mi-tab ${empty param.status ? 'on' : ''}" href="${ctx}/com/inquiry/inquiryList.do">전체</a>
+        <a class="mi-tab ${param.status eq '1' ? 'on' : ''}" href="${ctx}/com/inquiry/inquiryList.do?status=1">답변 대기</a>
+        <a class="mi-tab ${param.status eq '2' ? 'on' : ''}" href="${ctx}/com/inquiry/inquiryList.do?status=2">답변 완료</a>
       </div>
 
       <%-- 목록 --%>

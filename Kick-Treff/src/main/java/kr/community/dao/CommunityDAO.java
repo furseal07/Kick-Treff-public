@@ -174,14 +174,22 @@ public class CommunityDAO {
 			
 			try {
 				conn = DBUtil.getConnection();
-				sql = "INSERT INTO post (board_num, user_num, club_num,category,title,content"
-						+ " ,view_count,created_at) VALUES (post_seq.nextval,?,NULL,?,?,?,0,SYSDATE)";
+				sql = "INSERT INTO post ("
+					    + "board_num, user_num, club_num, category, title, content, "
+					    + "view_count, created_at, updated_at, image1, image2, image3"
+					    + ") VALUES ("
+					    + "post_seq.nextval, ?, NULL, ?, ?, ?, "
+					    + "0, SYSDATE, NULL, ?, ?, ?"
+					    + ")";
 				
 				pstmt = conn.prepareStatement(sql);
 				pstmt.setLong(1, board.getUser_num());
-				pstmt.setInt(2,board.getCategory());
+				pstmt.setInt(2, board.getCategory());
 				pstmt.setString(3, board.getTitle());
 				pstmt.setString(4, board.getContent());
+				pstmt.setString(5, board.getImage1());
+				pstmt.setString(6, board.getImage2());
+				pstmt.setString(7, board.getImage3());
 				pstmt.executeUpdate();
 				
 			}catch(Exception e) {
