@@ -53,7 +53,18 @@ public class MyInquiryListAction implements Action{
 				keyword
 			);
 		}
-
+		int pendingCount = dao.getMyInquiryStatusCount(user_num, 1);
+		int completedCount = dao.getMyInquiryStatusCount(user_num, 2);
+		if ("1".equals(status)) {          // 답변 대기 탭
+		    pendingCount = count;
+		    completedCount = 0;
+		} else if ("2".equals(status)) {   // 답변 완료 탭
+		    pendingCount = 0;
+		    completedCount = count;
+		} else {                           // 전체 탭
+		    pendingCount = dao.getMyInquiryStatusCount(user_num, 1);
+		    completedCount = dao.getMyInquiryStatusCount(user_num, 2);
+		}
 		request.setAttribute("count", count);
 		request.setAttribute("list", list);
 
@@ -65,7 +76,8 @@ public class MyInquiryListAction implements Action{
 		request.setAttribute("status", status);
 		request.setAttribute("searchType", searchType);
 		request.setAttribute("keyword", keyword);
-
+		request.setAttribute("pendingCount", pendingCount);
+		request.setAttribute("completedCount", completedCount);
 		return "inquiry/myInquiryList.jsp";
 	}
 

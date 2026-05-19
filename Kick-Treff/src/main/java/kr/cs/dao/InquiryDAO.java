@@ -299,6 +299,35 @@ public class InquiryDAO {
 			return count;
 		}
 
+		//문의 상태 갯수 구하기
+		public int getMyInquiryStatusCount(long user_num, int status) throws Exception {
+		    Connection conn = null;
+		    PreparedStatement pstmt = null;
+		    ResultSet rs = null;
+		    String sql = null;
+		    int count = 0;
+
+		    try {
+		        conn = DBUtil.getConnection();
+
+		        sql = "SELECT COUNT(*) FROM inquiry WHERE user_num=? AND status=?";
+
+		        pstmt = conn.prepareStatement(sql);
+		        pstmt.setLong(1, user_num);
+		        pstmt.setInt(2, status);
+
+		        rs = pstmt.executeQuery();
+
+		        if(rs.next()) {
+		            count = rs.getInt(1);
+		        }
+		    } finally {
+		        DBUtil.executeClose(rs, pstmt, conn);
+		    }
+
+		    return count;
+		}
+		
 		// 문의 삭제
 		public void deleteInquiry(int inquiry_num) throws Exception {
 		    Connection conn = null;
