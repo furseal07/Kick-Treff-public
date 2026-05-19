@@ -39,10 +39,12 @@
 
 </div><%-- /.kt-page --%>
 
+<%-- 페이지 전용 JS --%>
 <c:if test="${not empty pageJs}">
   <script src="${ctx}/js/${pageJs}"></script>
 </c:if>
 
+<%-- ★ 알림 드롭다운 JS --%>
 <script src="${ctx}/js/notification-dropdown.js"></script>
 
 </body>

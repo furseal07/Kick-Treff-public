@@ -166,4 +166,54 @@ public class NotiDAO {
 		
 	}
 	
+	//최근 알림
+	public List<NotiVO> getRecentNoti (long user_num)throws Exception
+	{
+		List<NotiVO> list = new ArrayList<>();
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		String sql = null;
+		int counter = 0;
+		
+		try
+		{
+			conn = DBUtil.getConnection();
+			sql = """
+					select * from notification where user_num = ?
+					order by noti_date desc;
+					
+					
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, user_num);
+			
+			while(rs.next())
+			{
+				if(counter == 5)
+				{
+					break;
+				}
+				NotiVO vo = new NotiVO();
+				vo.setNotification_num(rs.getLong("noti_num"));
+				vo.setContent(rs.getString("content"));
+				vo.setNotification_type(rs.getInt("notification_type"));
+				vo.setIs_read(rs.getInt("is_read"));
+				vo.setCreated_at(rs.getDate("created_at"));
+				list.add(vo);
+			}
+			
+			
+		}
+		catch(Exception e)
+		{
+			throw new Exception(e);
+		}
+		finally
+		{
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return list;
+	}
+	
 }

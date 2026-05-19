@@ -1,32 +1,39 @@
+/**
+ * KICK-TREFF · 알림 드롭다운
+ * footer.jsp </body> 직전에 포함
+ */
 (function () {
   'use strict';
  
-  const wrap     = document.getElementById('notifWrap');
-  const btn      = document.getElementById('notifBtn');
-  const dropdown = document.getElementById('notifDropdown');
-  const list     = document.getElementById('notifList');
-  const badge    = document.getElementById('notifBadge');
-  const countBadge = document.getElementById('notifCountBadge');
-  const readAllBtn = document.getElementById('notifReadAll');
+  /* contextPath: header.jsp의 <meta name="ctx"> 에서 읽음 */
+  var CTX = (document.querySelector('meta[name="ctx"]') || {}).content || '';
+ 
+  var wrap      = document.getElementById('notifWrap');
+  var btn       = document.getElementById('notifBtn');
+  var dropdown  = document.getElementById('notifDropdown');
+  var list      = document.getElementById('notifList');
+  var badge     = document.getElementById('notifBadge');
+  var countBadge= document.getElementById('notifCountBadge');
+  var readAllBtn= document.getElementById('notifReadAll');
  
   /* 비로그인 시 요소 없으면 종료 */
   if (!btn || !dropdown) return;
  
-  let loaded = false;
+  var loaded = false;
  
   /* ── 타입별 아이콘 매핑 ── */
-  const ICON_MAP = {
+  var ICON_MAP = {
     MATCH:     { emoji: '⚽', cls: 'type-match' },
     TEAM:      { emoji: '🏅', cls: 'type-team' },
     RANK:      { emoji: '📈', cls: 'type-rank' },
     COMMUNITY: { emoji: '💬', cls: 'type-community' },
-    EVAL:      { emoji: '⚠️', cls: 'type-eval' },
+    EVAL:      { emoji: '⚠️', cls: 'type-eval' }
   };
  
   /* ── 열기 / 닫기 ── */
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
-    const opening = !dropdown.classList.contains('is-open');
+    var opening = !dropdown.classList.contains('is-open');
     dropdown.classList.toggle('is-open', opening);
     btn.setAttribute('aria-expanded', String(opening));
     if (opening && !loaded) fetchNotifications();
@@ -53,7 +60,7 @@
   function fetchNotifications() {
     list.innerHTML = '<li class="bs-notif-state">불러오는 중...</li>';
  
-    fetch('/notifications/recent?limit=5', {
+    fetch(CTX + '/notifications/recent.do?limit=5', {
       headers: { 'X-Requested-With': 'XMLHttpRequest' }
     })
       .then(function (r) {
@@ -93,13 +100,13 @@
         + '</li>';
     }).join('');
  
-    /* 클릭 이벤트 */
+    /* 클릭 / 키보드 이벤트 */
     list.querySelectorAll('.bs-notif-item').forEach(function (el) {
       function activate() {
         var id  = el.dataset.id;
         var url = el.dataset.url;
         markRead(id, el);
-        if (url && url !== '#') { location.href = url; }
+        if (url && url !== '#') { location.href = CTX + url; }
       }
       el.addEventListener('click', activate);
       el.addEventListener('keydown', function (e) {
@@ -111,7 +118,7 @@
   /* ── 단건 읽음 처리 ── */
   function markRead(id, el) {
     if (!el.classList.contains('unread')) return;
-    fetch('/notifications/' + id + '/read', {
+    fetch(CTX + '/notifications/markRead.do?id=' + id, {
       method: 'POST',
       headers: { 'X-Requested-With': 'XMLHttpRequest' }
     }).then(function () {
@@ -125,7 +132,7 @@
   /* ── 전체 읽음 ── */
   if (readAllBtn) {
     readAllBtn.addEventListener('click', function () {
-      fetch('/notifications/read-all', {
+      fetch(CTX + '/notifications/readAll.do', {
         method: 'POST',
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
       }).then(function () {
@@ -159,7 +166,7 @@
   /* ── 유틸: HTML 이스케이프 ── */
   function esc(str) {
     return String(str).replace(/[&<>"']/g, function (c) {
-      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'": '&#39;' }[c];
     });
   }
  
@@ -173,7 +180,7 @@
   }
  
   /* ── 페이지 로드 시 미읽음 카운트만 먼저 ── */
-  fetch('/notifications/unread-count', {
+  fetch(CTX + '/notifications/unreadCount.do', {
     headers: { 'X-Requested-With': 'XMLHttpRequest' }
   })
     .then(function (r) { return r.json(); })
@@ -181,3 +188,4 @@
     .catch(function () { /* 실패해도 무시 */ });
  
 })();
+ 
