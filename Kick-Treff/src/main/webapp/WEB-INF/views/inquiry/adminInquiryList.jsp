@@ -89,8 +89,8 @@
     </div>
     <div class="ail-stat-value">
       <c:choose>
-        <c:when test="${not empty totalCount}">${totalCount}</c:when>
-        <c:otherwise>${listCount}</c:otherwise>
+        <c:when test="${not empty totalCount}">${count}</c:when>
+        <c:otherwise>${count}</c:otherwise>
       </c:choose>
     </div>
   </div>

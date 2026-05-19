@@ -27,6 +27,35 @@
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
+<style>
+/* textarea 대신 div(contenteditable)를 사용하기 위한 보정 스타일 */
+#contentEditor {
+  min-height: 300px;
+  white-space: pre-wrap;
+  overflow-y: auto;
+}
+
+#contentEditor:empty:before {
+  content: attr(data-placeholder);
+  color: #777;
+}
+
+#contentEditor .cw-inline-image-wrap {
+  margin: 14px 0;
+}
+
+#contentEditor .cw-inline-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #444;
+}
+
+#upload {
+  display: none;
+}
+</style>
+
 <div class="cw-page">
 
   <%-- LEFT: community navigation --%>
@@ -37,7 +66,7 @@
         <span class="cw-left-icon">📝</span>
         <span class="cw-left-text">자유게시판</span>
       </a>
-      <a class="cw-left-item" href="${ctx}/com/community/list.do?category=4">
+      <a class="cw-left-item" href="${ctx}/com/community/list.do?category=1">
         <span class="cw-left-icon">🤝</span>
         <span class="cw-left-text">팀원 모집</span>
       </a>
@@ -98,7 +127,7 @@
     </c:if>
 
     <section class="cw-form-card">
-      <form class="cw-form" id="communityWriteForm" method="post" action="${ctx}/com/community/write.do">
+      <form class="cw-form" id="communityWriteForm" method="post" action="${ctx}/com/community/write.do"  enctype="multipart/form-data">
 
         <div class="cw-form-head">
           <div>
@@ -113,7 +142,7 @@
             <label class="cw-label" for="category">카테고리 <span>*</span></label>
             <select class="cw-select" id="category" name="category" required>
               <option value="0" <c:if test="${post.category eq 0 or param.category eq '0'}">selected</c:if>>자유</option>
-              <option value="1" <c:if test="${post.category eq 4 or param.category eq '1'}">selected</c:if>>팀원 모집</option>
+              <option value="4" <c:if test="${post.category eq 1 or param.category eq '4'}">selected</c:if>>팀원 모집</option>
               <option value="2" <c:if test="${post.category eq 2 or param.category eq '2'}">selected</c:if>>정보</option>
               <option value="3" <c:if test="${post.category eq 3 or param.category eq '3'}">selected</c:if>>경기 후기</option>
             </select>
@@ -139,16 +168,29 @@
 
         <div class="cw-field">
           <div class="cw-label-row">
-            <label class="cw-label" for="content">본문 <span>*</span></label>
+            <label class="cw-label" for="contentEditor">본문 <span>*</span></label>
             <span class="cw-count"><em id="contentCount">0</em>/4000</span>
           </div>
-          <textarea class="cw-textarea"
-                    id="content"
-                    name="content"
-                    maxlength="4000"
-                    placeholder="내용을 입력하세요. 과도한 비방, 욕설, 개인정보 노출은 제한될 수 있습니다."
-                    required><c:out value="${post.content}" /></textarea>
-          <div class="cw-help">줄바꿈은 그대로 유지됩니다. HTML 태그는 화면에서 문자로 처리하는 것을 권장합니다.</div>
+
+          <%-- textarea 안에는 이미지가 들어갈 수 없어서 contenteditable div를 사용 --%>
+          <div class="cw-textarea"
+               id="contentEditor"
+               contenteditable="true"
+               data-placeholder="내용을 입력하세요. 과도한 비방, 욕설, 개인정보 노출은 제한될 수 있습니다."><c:out value="${post.content}" escapeXml="false" /></div>
+
+          <%-- 실제 서버로 전송되는 본문 값 --%>
+          <input type="hidden" id="content" name="content">
+
+          <div class="cw-help">사진을 첨부하면 본문 영역 안에 이미지가 삽입됩니다.</div>
+
+          <div class="upload-area">
+            <label for="upload" class="upload-btn">사진 첨부</label>
+            <input type="file"
+                   id="upload"
+                   name="upload"
+                   accept="image/jpeg,image/png"
+                   multiple>
+          </div>
         </div>
 
         <div class="cw-preview" id="previewBox">
@@ -222,7 +264,10 @@
   document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('communityWriteForm');
     const title = document.getElementById('title');
-    const content = document.getElementById('content');
+    const editor = document.getElementById('contentEditor');
+    const hiddenContent = document.getElementById('content');
+    const upload = document.getElementById('upload');
+
     const titleCount = document.getElementById('titleCount');
     const contentCount = document.getElementById('contentCount');
     const previewTitle = document.getElementById('previewTitle');
@@ -230,28 +275,58 @@
     const previewToggle = document.getElementById('previewToggle');
     const draftBtn = document.getElementById('draftBtn');
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+    const MAX_CONTENT_LENGTH = 4000;
+    const MAX_FILE_COUNT = 3;
+    const MAX_FILE_SIZE = 5 * 1024 * 1024;
+    const ALLOWED_TYPES = ['image/jpeg', 'image/png'];
+
+    function getContentText() {
+      return editor.innerText.replace(/\u00a0/g, ' ').trim();
     }
 
     function updateCount() {
       titleCount.textContent = title.value.length;
-      contentCount.textContent = content.value.length;
+      contentCount.textContent = getContentText().length;
     }
 
     function updatePreview() {
       const titleText = title.value.trim();
-      const contentText = content.value.trim();
+      const contentHtml = editor.innerHTML.trim();
 
       previewTitle.textContent = titleText.length > 0 ? titleText : '제목 미리보기';
-      previewContent.innerHTML = contentText.length > 0
-        ? escapeHtml(contentText).replace(/\n/g, '<br>')
+      previewContent.innerHTML = contentHtml.length > 0
+        ? contentHtml
         : '본문 미리보기가 여기에 표시됩니다.';
+    }
+
+    function placeCaretAtEnd(element) {
+      element.focus();
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      range.collapse(false);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+
+    function insertImageToEditor(src) {
+      placeCaretAtEnd(editor);
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'cw-inline-image-wrap';
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = '첨부 이미지';
+      img.className = 'cw-inline-image';
+
+      wrapper.appendChild(img);
+      editor.appendChild(document.createElement('br'));
+      editor.appendChild(wrapper);
+      editor.appendChild(document.createElement('br'));
+
+      updateCount();
+      updatePreview();
     }
 
     title.addEventListener('input', function() {
@@ -259,9 +334,48 @@
       updatePreview();
     });
 
-    content.addEventListener('input', function() {
+    editor.addEventListener('input', function() {
+      if (getContentText().length > MAX_CONTENT_LENGTH) {
+        alert('본문은 4000자 이하로 입력하세요.');
+      }
       updateCount();
       updatePreview();
+    });
+
+    upload.addEventListener('change', function(e) {
+      const files = Array.from(e.target.files);
+      const currentImageCount = editor.querySelectorAll('img').length;
+
+      if (currentImageCount + files.length > MAX_FILE_COUNT) {
+        alert('이미지는 최대 3개까지 첨부할 수 있습니다.');
+        upload.value = '';
+        return;
+      }
+     
+
+      for (const file of files) {
+        if (!ALLOWED_TYPES.includes(file.type)) {
+          alert('jpg, jpeg, png 파일만 첨부할 수 있습니다.');
+          upload.value = '';
+          return;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+          alert('이미지 1개당 최대 5MB까지 첨부할 수 있습니다.');
+          upload.value = '';
+          return;
+        }
+      }
+
+      files.forEach(function(file) {
+        const reader = new FileReader();
+
+        reader.onload = function(event) {
+          insertImageToEditor(event.target.result);
+        };
+
+        reader.readAsDataURL(file);
+      });
     });
 
     previewToggle.addEventListener('click', updatePreview);
@@ -269,7 +383,9 @@
     draftBtn.addEventListener('click', function() {
       if (confirm('입력한 내용을 초기화하시겠습니까?')) {
         title.value = '';
-        content.value = '';
+        editor.innerHTML = '';
+        hiddenContent.value = '';
+        upload.value = '';
         updateCount();
         updatePreview();
         title.focus();
@@ -277,6 +393,8 @@
     });
 
     form.addEventListener('submit', function(e) {
+      const contentText = getContentText();
+
       if (title.value.trim().length < 2) {
         e.preventDefault();
         alert('제목은 2자 이상 입력하세요.');
@@ -284,18 +402,30 @@
         return;
       }
 
-      if (content.value.trim().length < 10) {
+      if (contentText.length < 10) {
         e.preventDefault();
         alert('본문은 10자 이상 입력하세요.');
-        content.focus();
+        editor.focus();
         return;
       }
+
+      if (contentText.length > MAX_CONTENT_LENGTH) {
+        e.preventDefault();
+        alert('본문은 4000자 이하로 입력하세요.');
+        editor.focus();
+        return;
+      }
+
+      hiddenContent.value = getContentText();
     });
 
     updateCount();
     updatePreview();
   });
 })();
-</script>
 
+
+
+
+</script>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

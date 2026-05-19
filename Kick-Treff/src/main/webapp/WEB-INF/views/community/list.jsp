@@ -25,7 +25,12 @@
 <c:set var="displayCount" value="${empty totalCount ? (empty postList ? 247 : fn:length(postList)) : totalCount}" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pages/paging-util.css">
 <div class="cm-page">
-
+<c:if test="${not empty sessionScope.resultMsg}">
+<script>
+    alert('${sessionScope.resultMsg}');
+</script>
+<c:remove var="resultMsg" scope="session"/>
+</c:if>
   <%-- LEFT CATEGORY NAV --%>
   <aside class="cm-left" aria-label="커뮤니티 메뉴">
     <div class="cm-left-section">
