@@ -378,19 +378,82 @@ function clearFilter(targetId) {
                 <div class="ml-mc-teams">
                   <div class="ml-mc-team">
                     <div class="ml-mc-logo">
-                        <c:if test="${not empty m.home_photo}">
-                            <img src="${ctx}/upload/${m.home_photo}" style="width:100%; border-radius:50%;">
-                        </c:if>
-                    </div>
+					  <c:choose>
+					    <c:when test="${not empty m.home_photo}">
+					
+					      <c:choose>
+					        <%-- 외부 URL --%>
+					        <c:when test="${fn:startsWith(m.home_photo, 'http://') or fn:startsWith(m.home_photo, 'https://')}">
+					          <c:set var="homePhotoSrc" value="${m.home_photo}" />
+					        </c:when>
+					
+					        <%-- /upload/a.png, /uploads/club/a.png --%>
+					        <c:when test="${fn:startsWith(m.home_photo, '/')}">
+					          <c:set var="homePhotoSrc" value="${ctx}${m.home_photo}" />
+					        </c:when>
+					
+					        <%-- upload/a.png, uploads/club/a.png --%>
+					        <c:when test="${fn:startsWith(m.home_photo, 'upload/') or fn:startsWith(m.home_photo, 'uploads/')}">
+					          <c:set var="homePhotoSrc" value="${ctx}/${m.home_photo}" />
+					        </c:when>
+					
+					        <%-- 파일명만 있는 경우 --%>
+					        <c:otherwise>
+					          <c:set var="homePhotoSrc" value="${ctx}/upload/${m.home_photo}" />
+					        </c:otherwise>
+					      </c:choose>
+					
+					      <img src="${homePhotoSrc}" alt="${m.home_name}"
+					           style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+					           onerror="this.remove();this.parentElement.textContent='H';">
+					
+					    </c:when>
+					    <c:otherwise>H</c:otherwise>
+					  </c:choose>
+					</div>
                     <div class="ml-mc-tn"><c:out value="${m.home_name}"/></div>
                   </div>
                   <div class="ml-mc-vs">VS</div>
                   <div class="ml-mc-team">
                     <div class="ml-mc-logo ${empty m.away_name ? 'empty' : ''}">
-                        <c:if test="${not empty m.away_photo}">
-                            <img src="${ctx}/upload/${m.away_photo}" style="width:100%; border-radius:50%;">
-                        </c:if>
-                    </div>
+					  <c:choose>
+					    <c:when test="${not empty m.away_photo}">
+					
+					      <c:choose>
+					        <%-- 외부 URL --%>
+					        <c:when test="${fn:startsWith(m.away_photo, 'http://') or fn:startsWith(m.away_photo, 'https://')}">
+					          <c:set var="awayPhotoSrc" value="${m.away_photo}" />
+					        </c:when>
+					
+					        <%-- /upload/a.png, /uploads/club/a.png --%>
+					        <c:when test="${fn:startsWith(m.away_photo, '/')}">
+					          <c:set var="awayPhotoSrc" value="${ctx}${m.away_photo}" />
+					        </c:when>
+					
+					        <%-- upload/a.png, uploads/club/a.png --%>
+					        <c:when test="${fn:startsWith(m.away_photo, 'upload/') or fn:startsWith(m.away_photo, 'uploads/')}">
+					          <c:set var="awayPhotoSrc" value="${ctx}/${m.away_photo}" />
+					        </c:when>
+					
+					        <%-- 파일명만 있는 경우 --%>
+					        <c:otherwise>
+					          <c:set var="awayPhotoSrc" value="${ctx}/upload/${m.away_photo}" />
+					        </c:otherwise>
+					      </c:choose>
+					
+					      <img src="${awayPhotoSrc}" alt="${m.away_name}"
+					           style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+					           onerror="this.remove();this.parentElement.textContent='A';">
+					
+					    </c:when>
+					    <c:otherwise>
+					      <c:choose>
+					        <c:when test="${empty m.away_name}">?</c:when>
+					        <c:otherwise>A</c:otherwise>
+					      </c:choose>
+					    </c:otherwise>
+					  </c:choose>
+					</div>
                     <div class="ml-mc-tn ${empty m.away_name ? 'empty' : ''}">
                       <c:choose>
                         <c:when test="${empty m.away_name}">모집중</c:when>

@@ -100,15 +100,36 @@
     <%-- 홈팀 --%>
     <div class="md-team">
       <div class="md-logo">
-        <c:choose>
-          <c:when test="${not empty detail.home_photo}">
-            <img src="${ctx}/upload/${detail.home_photo}" alt="홈팀 로고">
-          </c:when>
-          <c:otherwise>
-            <span>H</span>
-          </c:otherwise>
-        </c:choose>
-      </div>
+		  <c:choose>
+		    <c:when test="${not empty detail.home_photo}">
+		
+		      <c:choose>
+		        <c:when test="${fn:startsWith(detail.home_photo, 'http://') or fn:startsWith(detail.home_photo, 'https://')}">
+		          <c:set var="detailHomePhotoSrc" value="${detail.home_photo}" />
+		        </c:when>
+		
+		        <c:when test="${fn:startsWith(detail.home_photo, '/')}">
+		          <c:set var="detailHomePhotoSrc" value="${ctx}${detail.home_photo}" />
+		        </c:when>
+		
+		        <c:when test="${fn:startsWith(detail.home_photo, 'upload/') or fn:startsWith(detail.home_photo, 'uploads/')}">
+		          <c:set var="detailHomePhotoSrc" value="${ctx}/${detail.home_photo}" />
+		        </c:when>
+		
+		        <c:otherwise>
+		          <c:set var="detailHomePhotoSrc" value="${ctx}/upload/${detail.home_photo}" />
+		        </c:otherwise>
+		      </c:choose>
+		
+		      <img src="${detailHomePhotoSrc}" alt="홈팀 로고"
+		           onerror="this.remove();this.parentElement.innerHTML='<span>H</span>';">
+		
+		    </c:when>
+		    <c:otherwise>
+		      <span>H</span>
+		    </c:otherwise>
+		  </c:choose>
+		</div>
 
       <div class="md-team-name">
         <c:out value="${detail.home_name}" />
@@ -135,15 +156,36 @@
     <%-- 어웨이팀 --%>
     <div class="md-team">
       <div class="md-logo ${empty detail.away_name ? 'empty' : ''}">
-        <c:choose>
-          <c:when test="${not empty detail.away_photo}">
-            <img src="${ctx}/upload/${detail.away_photo}" alt="어웨이팀 로고">
-          </c:when>
-          <c:otherwise>
-            <span>A</span>
-          </c:otherwise>
-        </c:choose>
-      </div>
+		  <c:choose>
+		    <c:when test="${not empty detail.away_photo}">
+		
+		      <c:choose>
+		        <c:when test="${fn:startsWith(detail.away_photo, 'http://') or fn:startsWith(detail.away_photo, 'https://')}">
+		          <c:set var="detailAwayPhotoSrc" value="${detail.away_photo}" />
+		        </c:when>
+		
+		        <c:when test="${fn:startsWith(detail.away_photo, '/')}">
+		          <c:set var="detailAwayPhotoSrc" value="${ctx}${detail.away_photo}" />
+		        </c:when>
+		
+		        <c:when test="${fn:startsWith(detail.away_photo, 'upload/') or fn:startsWith(detail.away_photo, 'uploads/')}">
+		          <c:set var="detailAwayPhotoSrc" value="${ctx}/${detail.away_photo}" />
+		        </c:when>
+		
+		        <c:otherwise>
+		          <c:set var="detailAwayPhotoSrc" value="${ctx}/upload/${detail.away_photo}" />
+		        </c:otherwise>
+		      </c:choose>
+		
+		      <img src="${detailAwayPhotoSrc}" alt="어웨이팀 로고"
+		           onerror="this.remove();this.parentElement.innerHTML='<span>A</span>';">
+		
+		    </c:when>
+		    <c:otherwise>
+		      <span>A</span>
+		    </c:otherwise>
+		  </c:choose>
+		</div>
 
       <div class="md-team-name ${empty detail.away_name ? 'empty' : ''}">
         <c:choose>
@@ -324,15 +366,36 @@
                   <c:forEach var="p" items="${homeList}">
                     <div class="md-player">
                       <div class="md-player-img">
-                        <c:choose>
-                          <c:when test="${not empty p.profile_image}">
-                            <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
-                          </c:when>
-                          <c:otherwise>
-                            <span>U</span>
-                          </c:otherwise>
-                        </c:choose>
-                      </div>
+						  <c:choose>
+						    <c:when test="${not empty p.profile_image}">
+						
+						      <c:choose>
+						        <c:when test="${fn:startsWith(p.profile_image, 'http://') or fn:startsWith(p.profile_image, 'https://')}">
+						          <c:set var="playerProfileSrc" value="${p.profile_image}" />
+						        </c:when>
+						
+						        <c:when test="${fn:startsWith(p.profile_image, '/')}">
+						          <c:set var="playerProfileSrc" value="${ctx}${p.profile_image}" />
+						        </c:when>
+						
+						        <c:when test="${fn:startsWith(p.profile_image, 'upload/') or fn:startsWith(p.profile_image, 'uploads/')}">
+						          <c:set var="playerProfileSrc" value="${ctx}/${p.profile_image}" />
+						        </c:when>
+						
+						        <c:otherwise>
+						          <c:set var="playerProfileSrc" value="${ctx}/upload/${p.profile_image}" />
+						        </c:otherwise>
+						      </c:choose>
+						
+						      <img src="${playerProfileSrc}" alt="프로필"
+						           onerror="this.remove();this.parentElement.innerHTML='<span>U</span>';">
+						
+						    </c:when>
+						    <c:otherwise>
+						      <span>U</span>
+						    </c:otherwise>
+						  </c:choose>
+						</div>
                       <div class="md-player-name">
                         <c:out value="${p.nickname}" />
                       </div>
@@ -364,17 +427,37 @@
               <c:otherwise>
                 <div class="md-player-list">
                   <c:forEach var="p" items="${awayList}">
-                    <div class="md-player">
-                      <div class="md-player-img">
-                        <c:choose>
-                          <c:when test="${not empty p.profile_image}">
-                            <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
-                          </c:when>
-                          <c:otherwise>
-                            <span>U</span>
-                          </c:otherwise>
-                        </c:choose>
-                      </div>
+                    <div class="md-player-img">
+					  <c:choose>
+					    <c:when test="${not empty p.profile_image}">
+					
+					      <c:choose>
+					        <c:when test="${fn:startsWith(p.profile_image, 'http://') or fn:startsWith(p.profile_image, 'https://')}">
+					          <c:set var="playerProfileSrc" value="${p.profile_image}" />
+					        </c:when>
+					
+					        <c:when test="${fn:startsWith(p.profile_image, '/')}">
+					          <c:set var="playerProfileSrc" value="${ctx}${p.profile_image}" />
+					        </c:when>
+					
+					        <c:when test="${fn:startsWith(p.profile_image, 'upload/') or fn:startsWith(p.profile_image, 'uploads/')}">
+					          <c:set var="playerProfileSrc" value="${ctx}/${p.profile_image}" />
+					        </c:when>
+					
+					        <c:otherwise>
+					          <c:set var="playerProfileSrc" value="${ctx}/upload/${p.profile_image}" />
+					        </c:otherwise>
+					      </c:choose>
+					
+					      <img src="${playerProfileSrc}" alt="프로필"
+					           onerror="this.remove();this.parentElement.innerHTML='<span>U</span>';">
+					
+					    </c:when>
+					    <c:otherwise>
+					      <span>U</span>
+					    </c:otherwise>
+					  </c:choose>
+					</div>
                       <div class="md-player-name">
                         <c:out value="${p.nickname}" />
                       </div>

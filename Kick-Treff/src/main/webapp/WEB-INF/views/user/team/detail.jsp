@@ -19,29 +19,48 @@
     <div class="utd-hero-bg"></div>
 
     <div class="utd-logo-wrap">
-      <c:choose>
-        <c:when test="${not empty club.photo}">
-          <c:choose>
-            <c:when test="${fn:startsWith(club.photo, '/')}">
-              <img class="utd-logo-img" src="${ctx}${club.photo}" alt="클럽 로고">
-            </c:when>
-            <c:otherwise>
-              <img class="utd-logo-img" src="${ctx}/${club.photo}" alt="클럽 로고">
-            </c:otherwise>
-          </c:choose>
-        </c:when>
-        <c:otherwise>
-          <div class="utd-logo-default">
-            <c:choose>
-              <c:when test="${not empty club.name}">
-                <c:out value="${fn:substring(club.name, 0, 1)}" />
-              </c:when>
-              <c:otherwise>FC</c:otherwise>
-            </c:choose>
-          </div>
-        </c:otherwise>
-      </c:choose>
-    </div>
+	  <c:choose>
+	    <c:when test="${not empty club.photo}">
+	
+	      <c:choose>
+	        <%-- 외부 URL --%>
+	        <c:when test="${fn:startsWith(club.photo, 'http://') or fn:startsWith(club.photo, 'https://')}">
+	          <img class="utd-logo-img" src="${club.photo}" alt="클럽 로고"
+	               onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;utd-logo-default&quot;>FC</div>';">
+	        </c:when>
+	
+	        <%-- /upload/a.png, /uploads/club/a.png --%>
+	        <c:when test="${fn:startsWith(club.photo, '/')}">
+	          <img class="utd-logo-img" src="${ctx}${club.photo}" alt="클럽 로고"
+	               onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;utd-logo-default&quot;>FC</div>';">
+	        </c:when>
+	
+	        <%-- upload/a.png, uploads/club/a.png --%>
+	        <c:when test="${fn:startsWith(club.photo, 'upload/') or fn:startsWith(club.photo, 'uploads/')}">
+	          <img class="utd-logo-img" src="${ctx}/${club.photo}" alt="클럽 로고"
+	               onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;utd-logo-default&quot;>FC</div>';">
+	        </c:when>
+	
+	        <%-- 파일명만 있는 경우: abc.png --%>
+	        <c:otherwise>
+	          <img class="utd-logo-img" src="${ctx}/upload/${club.photo}" alt="클럽 로고"
+	               onerror="this.remove();this.parentElement.innerHTML='<div class=&quot;utd-logo-default&quot;>FC</div>';">
+	        </c:otherwise>
+	      </c:choose>
+	
+	    </c:when>
+	    <c:otherwise>
+	      <div class="utd-logo-default">
+	        <c:choose>
+	          <c:when test="${not empty club.name}">
+	            <c:out value="${fn:substring(club.name, 0, 1)}" />
+	          </c:when>
+	          <c:otherwise>FC</c:otherwise>
+	        </c:choose>
+	      </div>
+	    </c:otherwise>
+	  </c:choose>
+	</div>
 
     <div class="utd-hero-main">
       <div class="utd-eyebrow">USER DASHBOARD · CLUB PROFILE</div>
@@ -265,22 +284,41 @@
               <c:forEach var="m" items="${club.memberList}">
                 <div class="utd-member">
                   <div class="utd-member-avatar">
-                    <c:choose>
-                      <c:when test="${not empty m.profileImage}">
-                        <c:choose>
-                          <c:when test="${fn:startsWith(m.profileImage, '/')}">
-                            <img src="${ctx}${m.profileImage}" alt="프로필">
-                          </c:when>
-                          <c:otherwise>
-                            <img src="${ctx}/${m.profileImage}" alt="프로필">
-                          </c:otherwise>
-                        </c:choose>
-                      </c:when>
-                      <c:otherwise>
-                        <span><c:out value="${fn:substring(m.nickname, 0, 1)}" /></span>
-                      </c:otherwise>
-                    </c:choose>
-                  </div>
+					  <c:choose>
+					    <c:when test="${not empty m.profileImage}">
+					
+					      <c:choose>
+					        <%-- 외부 URL --%>
+					        <c:when test="${fn:startsWith(m.profileImage, 'http://') or fn:startsWith(m.profileImage, 'https://')}">
+					          <img src="${m.profileImage}" alt="프로필"
+					               onerror="this.remove();this.parentElement.innerHTML='<span>${fn:substring(m.nickname, 0, 1)}</span>';">
+					        </c:when>
+					
+					        <%-- /upload/a.png, /uploads/profile/a.png --%>
+					        <c:when test="${fn:startsWith(m.profileImage, '/')}">
+					          <img src="${ctx}${m.profileImage}" alt="프로필"
+					               onerror="this.remove();this.parentElement.innerHTML='<span>${fn:substring(m.nickname, 0, 1)}</span>';">
+					        </c:when>
+					
+					        <%-- upload/a.png, uploads/profile/a.png --%>
+					        <c:when test="${fn:startsWith(m.profileImage, 'upload/') or fn:startsWith(m.profileImage, 'uploads/')}">
+					          <img src="${ctx}/${m.profileImage}" alt="프로필"
+					               onerror="this.remove();this.parentElement.innerHTML='<span>${fn:substring(m.nickname, 0, 1)}</span>';">
+					        </c:when>
+					
+					        <%-- 파일명만 있는 경우: abc.png --%>
+					        <c:otherwise>
+					          <img src="${ctx}/upload/${m.profileImage}" alt="프로필"
+					               onerror="this.remove();this.parentElement.innerHTML='<span>${fn:substring(m.nickname, 0, 1)}</span>';">
+					        </c:otherwise>
+					      </c:choose>
+					
+					    </c:when>
+					    <c:otherwise>
+					      <span><c:out value="${fn:substring(m.nickname, 0, 1)}" /></span>
+					    </c:otherwise>
+					  </c:choose>
+					</div>
                   <div class="utd-member-info">
                     <div class="name"><c:out value="${m.nickname}" /></div>
                     <div class="role">

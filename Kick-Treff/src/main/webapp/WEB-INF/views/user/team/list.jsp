@@ -245,22 +245,39 @@
         <div class="mtb-left">
           <span class="mtb-tag">내 소속팀</span>
           <div class="mtb-logo">
-            <c:choose>
-              <c:when test="${not empty myClub.photo}">
-				  <c:choose>
-				    <c:when test="${fn:startsWith(myClub.photo, '/')}">
-				      <img src="${ctx}${myClub.photo}" alt="${myClub.name}"
-				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
-				    </c:when>
-				    <c:otherwise>
-				      <img src="${ctx}/${myClub.photo}" alt="${myClub.name}"
-				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
-				    </c:otherwise>
-				  </c:choose>
-				</c:when>
-              <c:otherwise>🔵</c:otherwise>
-            </c:choose>
-          </div>
+			  <c:choose>
+			    <c:when test="${not empty myClub.photo}">
+			
+			      <c:choose>
+			        <%-- 외부 URL --%>
+			        <c:when test="${fn:startsWith(myClub.photo, 'http://') or fn:startsWith(myClub.photo, 'https://')}">
+			          <c:set var="myClubPhotoSrc" value="${myClub.photo}" />
+			        </c:when>
+			
+			        <%-- /upload/a.png, /uploads/club/a.png --%>
+			        <c:when test="${fn:startsWith(myClub.photo, '/')}">
+			          <c:set var="myClubPhotoSrc" value="${ctx}${myClub.photo}" />
+			        </c:when>
+			
+			        <%-- upload/a.png, uploads/club/a.png --%>
+			        <c:when test="${fn:startsWith(myClub.photo, 'upload/') or fn:startsWith(myClub.photo, 'uploads/')}">
+			          <c:set var="myClubPhotoSrc" value="${ctx}/${myClub.photo}" />
+			        </c:when>
+			
+			        <%-- a.png 파일명만 있는 경우: 기존 FileUtil 기준 /upload 폴더 --%>
+			        <c:otherwise>
+			          <c:set var="myClubPhotoSrc" value="${ctx}/upload/${myClub.photo}" />
+			        </c:otherwise>
+			      </c:choose>
+			
+			      <img src="${myClubPhotoSrc}" alt="${myClub.name}"
+			           style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			           onerror="this.remove();this.parentElement.textContent='⚽';">
+			
+			    </c:when>
+			    <c:otherwise>🔵</c:otherwise>
+			  </c:choose>
+			</div>
           <div>
             <div class="mtb-name"><c:out value="${myClub.name}"/></div>
             <div class="mtb-meta">
@@ -349,14 +366,39 @@
                 <%-- 팀 정보 --%>
                 <div class="tc-identity">
                   <div class="tc-logo">
-                    <c:choose>
-                      <c:when test="${not empty club.photo}">
-                        <img src="${club.photo}" alt="${club.name}"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
-                      </c:when>
-                      <c:otherwise>⚽</c:otherwise>
-                    </c:choose>
-                  </div>
+				  <c:choose>
+				    <c:when test="${not empty club.photo}">
+				
+				      <c:choose>
+				        <%-- 외부 URL --%>
+				        <c:when test="${fn:startsWith(club.photo, 'http://') or fn:startsWith(club.photo, 'https://')}">
+				          <c:set var="clubPhotoSrc" value="${club.photo}" />
+				        </c:when>
+				
+				        <%-- /upload/a.png, /uploads/club/a.png --%>
+				        <c:when test="${fn:startsWith(club.photo, '/')}">
+				          <c:set var="clubPhotoSrc" value="${ctx}${club.photo}" />
+				        </c:when>
+				
+				        <%-- upload/a.png, uploads/club/a.png --%>
+				        <c:when test="${fn:startsWith(club.photo, 'upload/') or fn:startsWith(club.photo, 'uploads/')}">
+				          <c:set var="clubPhotoSrc" value="${ctx}/${club.photo}" />
+				        </c:when>
+				
+				        <%-- a.png 파일명만 있는 경우: 기존 FileUtil 기준 /upload 폴더 --%>
+				        <c:otherwise>
+				          <c:set var="clubPhotoSrc" value="${ctx}/upload/${club.photo}" />
+				        </c:otherwise>
+				      </c:choose>
+				
+				      <img src="${clubPhotoSrc}" alt="${club.name}"
+				           style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+				           onerror="this.remove();this.parentElement.textContent='⚽';">
+				
+				    </c:when>
+				    <c:otherwise>⚽</c:otherwise>
+				  </c:choose>
+				</div>
                   <div class="tc-info">
                     <div class="tc-name"><c:out value="${club.name}"/></div>
                     <div class="tc-region">📍 <c:out value="${club.region}"/></div>

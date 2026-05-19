@@ -39,22 +39,41 @@
 
     <div class="td-logo-wrap">
       <div class="td-logo">
-        <c:choose>
-          <c:when test="${not empty club.photo}">
-            <c:choose>
-              <c:when test="${fn:startsWith(club.photo, '/')}">
-                <img src="${ctx}${club.photo}" alt="${club.name} 로고">
-              </c:when>
-              <c:otherwise>
-                <img src="${ctx}/${club.photo}" alt="${club.name} 로고">
-              </c:otherwise>
-            </c:choose>
-          </c:when>
-          <c:otherwise>
-            <span>⚽</span>
-          </c:otherwise>
-        </c:choose>
-      </div>
+		  <c:choose>
+		    <c:when test="${not empty club.photo}">
+		
+		      <c:choose>
+		        <%-- 외부 URL --%>
+		        <c:when test="${fn:startsWith(club.photo, 'http://') or fn:startsWith(club.photo, 'https://')}">
+		          <img src="${club.photo}" alt="${club.name} 로고"
+		               onerror="this.remove();this.parentElement.innerHTML='<span>⚽</span>';">
+		        </c:when>
+		
+		        <%-- /upload/a.png, /uploads/club/a.png --%>
+		        <c:when test="${fn:startsWith(club.photo, '/')}">
+		          <img src="${ctx}${club.photo}" alt="${club.name} 로고"
+		               onerror="this.remove();this.parentElement.innerHTML='<span>⚽</span>';">
+		        </c:when>
+		
+		        <%-- upload/a.png, uploads/club/a.png --%>
+		        <c:when test="${fn:startsWith(club.photo, 'upload/') or fn:startsWith(club.photo, 'uploads/')}">
+		          <img src="${ctx}/${club.photo}" alt="${club.name} 로고"
+		               onerror="this.remove();this.parentElement.innerHTML='<span>⚽</span>';">
+		        </c:when>
+		
+		        <%-- 파일명만 있는 경우: abc.png --%>
+		        <c:otherwise>
+		          <img src="${ctx}/upload/${club.photo}" alt="${club.name} 로고"
+		               onerror="this.remove();this.parentElement.innerHTML='<span>⚽</span>';">
+		        </c:otherwise>
+		      </c:choose>
+		
+		    </c:when>
+		    <c:otherwise>
+		      <span>⚽</span>
+		    </c:otherwise>
+		  </c:choose>
+		</div>
       <c:choose>
         <c:when test="${club.status eq 1}">
           <div class="td-status open"><span></span>모집중</div>
@@ -282,22 +301,41 @@
               <c:forEach var="m" items="${club.memberList}">
                 <div class="td-member">
                   <div class="td-member-avatar ${m.role eq 2 ? 'leader' : ''}">
-                    <c:choose>
-                      <c:when test="${not empty m.profileImage}">
-                        <c:choose>
-                          <c:when test="${fn:startsWith(m.profileImage, '/')}">
-                            <img src="${ctx}${m.profileImage}" alt="${m.nickname}">
-                          </c:when>
-                          <c:otherwise>
-                            <img src="${ctx}/${m.profileImage}" alt="${m.nickname}">
-                          </c:otherwise>
-                        </c:choose>
-                      </c:when>
-                      <c:otherwise>
-                        <span><c:out value="${fn:substring(m.nickname, 0, 1)}" /></span>
-                      </c:otherwise>
-                    </c:choose>
-                  </div>
+					  <c:choose>
+					    <c:when test="${not empty m.profileImage}">
+					
+					      <c:choose>
+					        <%-- 외부 URL --%>
+					        <c:when test="${fn:startsWith(m.profileImage, 'http://') or fn:startsWith(m.profileImage, 'https://')}">
+					          <img src="${m.profileImage}" alt="${m.nickname}"
+					               onerror="this.remove();this.parentElement.innerHTML='<span>${fn:substring(m.nickname, 0, 1)}</span>';">
+					        </c:when>
+					
+					        <%-- /upload/a.png, /uploads/profile/a.png --%>
+					        <c:when test="${fn:startsWith(m.profileImage, '/')}">
+					          <img src="${ctx}${m.profileImage}" alt="${m.nickname}"
+					               onerror="this.remove();this.parentElement.innerHTML='<span>${fn:substring(m.nickname, 0, 1)}</span>';">
+					        </c:when>
+					
+					        <%-- upload/a.png, uploads/profile/a.png --%>
+					        <c:when test="${fn:startsWith(m.profileImage, 'upload/') or fn:startsWith(m.profileImage, 'uploads/')}">
+					          <img src="${ctx}/${m.profileImage}" alt="${m.nickname}"
+					               onerror="this.remove();this.parentElement.innerHTML='<span>${fn:substring(m.nickname, 0, 1)}</span>';">
+					        </c:when>
+					
+					        <%-- 파일명만 있는 경우: abc.png --%>
+					        <c:otherwise>
+					          <img src="${ctx}/upload/${m.profileImage}" alt="${m.nickname}"
+					               onerror="this.remove();this.parentElement.innerHTML='<span>${fn:substring(m.nickname, 0, 1)}</span>';">
+					        </c:otherwise>
+					      </c:choose>
+					
+					    </c:when>
+					    <c:otherwise>
+					      <span><c:out value="${fn:substring(m.nickname, 0, 1)}" /></span>
+					    </c:otherwise>
+					  </c:choose>
+					</div>
                   <div class="td-member-info">
                     <div class="name"><c:out value="${m.nickname}" /></div>
                     <div class="role"><c:out value="${m.role eq 2 ? '클럽장' : '팀원'}" /></div>
