@@ -119,6 +119,13 @@
   font-size: 32px;
   transition: border-color 0.15s;
 }
+.wb-team-logo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
 .wb-right:hover .wb-team-logo { border-color: var(--bs-lime); }
 .wb-team-name {
   font-family: var(--bs-font-display);

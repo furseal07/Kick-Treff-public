@@ -93,6 +93,7 @@ public class DashBoardDAO {
             	    "         c.club_num, " +
             	    "         c.name AS club_name, " +
             	    "         c.region, " +
+            	    "         c.photo AS club_photo, " +
             	    "         cm.role AS member_role " +
             	    "    FROM USERS u " +
             	    "    LEFT JOIN User_Position up " +
@@ -141,6 +142,7 @@ public class DashBoardDAO {
                     club.setClubNum(clubNum);
                     club.setClubName(rs.getString("club_name"));
                     club.setRegion(rs.getString("region"));
+                    club.setClubPhoto(rs.getString("club_photo"));
 
                     int memberRole = rs.getInt("member_role");
                     club.setRoleLabel(memberRole == 2 ? "CAPTAIN" : "MEMBER");

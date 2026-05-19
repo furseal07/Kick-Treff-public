@@ -26,30 +26,34 @@
 	       aria-label="마이페이지로 이동">
 	      <c:choose>
 			  <c:when test="${not empty dashboard.profileImage}">
+			
 			    <c:choose>
+			      <%-- 외부 URL --%>
+			      <c:when test="${fn:startsWith(dashboard.profileImage, 'http://') or fn:startsWith(dashboard.profileImage, 'https://')}">
+			        <c:set var="dashboardProfileSrc" value="${dashboard.profileImage}" />
+			      </c:when>
 			
-			      <%-- DB에 /uploads/profile/user13.png 처럼 저장된 경우 --%>
+			      <%-- /upload/a.png, /uploads/profile/a.png --%>
 			      <c:when test="${fn:startsWith(dashboard.profileImage, '/')}">
-			        <img class="wb-avatar-img"
-			             src="${ctx}${dashboard.profileImage}"
-			             alt="프로필 이미지">
+			        <c:set var="dashboardProfileSrc" value="${ctx}${dashboard.profileImage}" />
 			      </c:when>
 			
-			      <%-- DB에 uploads/profile/user13.png 처럼 저장된 경우 --%>
-			      <c:when test="${fn:contains(dashboard.profileImage, '/')}">
-			        <img class="wb-avatar-img"
-			             src="${ctx}/${dashboard.profileImage}"
-			             alt="프로필 이미지">
+			      <%-- upload/a.png, uploads/profile/a.png --%>
+			      <c:when test="${fn:startsWith(dashboard.profileImage, 'upload/') or fn:startsWith(dashboard.profileImage, 'uploads/')}">
+			        <c:set var="dashboardProfileSrc" value="${ctx}/${dashboard.profileImage}" />
 			      </c:when>
 			
-			      <%-- DB에 user13.png 처럼 파일명만 저장된 경우 --%>
+			      <%-- 파일명만 있는 경우 --%>
 			      <c:otherwise>
-			        <img class="wb-avatar-img"
-			             src="${ctx}/uploads/profile/${dashboard.profileImage}"
-			             alt="프로필 이미지">
+			        <c:set var="dashboardProfileSrc" value="${ctx}/upload/${dashboard.profileImage}" />
 			      </c:otherwise>
-			
 			    </c:choose>
+			
+			    <img class="wb-avatar-img"
+			         src="${dashboardProfileSrc}"
+			         alt="프로필 이미지"
+			         onerror="this.remove();this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;wb-avatar-default&quot;>👤</div>');">
+			
 			  </c:when>
 			
 			  <c:otherwise>
@@ -107,7 +111,41 @@
 		  <div class="wb-right">
 		    <a class="wb-team-main"
 		       href="${ctx}/user/team/detail.do?club_num=${dashboard.myClub.clubNum}">
-		      <div class="wb-team-logo">⚽</div>
+		      <div class="wb-team-logo">
+				  <c:choose>
+				    <c:when test="${not empty dashboard.myClub.clubPhoto}">
+				
+				      <c:choose>
+				        <%-- 외부 URL --%>
+				        <c:when test="${fn:startsWith(dashboard.myClub.clubPhoto, 'http://') or fn:startsWith(dashboard.myClub.clubPhoto, 'https://')}">
+				          <c:set var="dashboardClubPhotoSrc" value="${dashboard.myClub.clubPhoto}" />
+				        </c:when>
+				
+				        <%-- /upload/a.png, /uploads/club/a.png --%>
+				        <c:when test="${fn:startsWith(dashboard.myClub.clubPhoto, '/')}">
+				          <c:set var="dashboardClubPhotoSrc" value="${ctx}${dashboard.myClub.clubPhoto}" />
+				        </c:when>
+				
+				        <%-- upload/a.png, uploads/club/a.png --%>
+				        <c:when test="${fn:startsWith(dashboard.myClub.clubPhoto, 'upload/') or fn:startsWith(dashboard.myClub.clubPhoto, 'uploads/')}">
+				          <c:set var="dashboardClubPhotoSrc" value="${ctx}/${dashboard.myClub.clubPhoto}" />
+				        </c:when>
+				
+				        <%-- 파일명만 있는 경우 --%>
+				        <c:otherwise>
+				          <c:set var="dashboardClubPhotoSrc" value="${ctx}/upload/${dashboard.myClub.clubPhoto}" />
+				        </c:otherwise>
+				      </c:choose>
+				
+				      <img src="${dashboardClubPhotoSrc}"
+				           alt="${fn:escapeXml(dashboard.myClub.clubName)} 로고"
+				           onerror="this.remove();this.parentElement.textContent='⚽';">
+				
+				    </c:when>
+				
+				    <c:otherwise>⚽</c:otherwise>
+				  </c:choose>
+				</div>
 		      <div class="wb-team-name">
 		        <c:out value="${dashboard.myClub.clubName}"/>
 		      </div>
@@ -293,44 +331,48 @@
 	
 	                            <div class="ci-avatar-wrap">
 	                                <c:choose>
-										<c:when test="${not empty c.partnerProfileImage}">
-										    <c:choose>
-										
-										        <%-- /uploads/profile/user05.png --%>
-										        <c:when test="${fn:startsWith(c.partnerProfileImage, '/')}">
-										            <img class="ci-avatar"
-										                 src="${ctx}${c.partnerProfileImage}"
-										                 alt="상대 프로필">
-										        </c:when>
-										
-										        <%-- uploads/profile/user05.png --%>
-										        <c:when test="${fn:contains(c.partnerProfileImage, '/')}">
-										            <img class="ci-avatar"
-										                 src="${ctx}/${c.partnerProfileImage}"
-										                 alt="상대 프로필">
-										        </c:when>
-										
-										        <%-- user05.png --%>
-										        <c:otherwise>
-										            <img class="ci-avatar"
-										                 src="${ctx}/uploads/profile/${c.partnerProfileImage}"
-										                 alt="상대 프로필">
-										        </c:otherwise>
-										
-										    </c:choose>
-										</c:when>
-	
-	                                    <c:otherwise>
-	                                        <div class="ci-avatar ci-avatar-default">
-	                                            <c:choose>
-	                                                <c:when test="${not empty c.partnerName}">
-	                                                    <c:out value="${fn:substring(c.partnerName, 0, 1)}" />
-	                                                </c:when>
-	                                                <c:otherwise>U</c:otherwise>
-	                                            </c:choose>
-	                                        </div>
-	                                    </c:otherwise>
-	                                </c:choose>
+									  <c:when test="${not empty c.partnerProfileImage}">
+									
+									    <c:choose>
+									      <%-- 외부 URL --%>
+									      <c:when test="${fn:startsWith(c.partnerProfileImage, 'http://') or fn:startsWith(c.partnerProfileImage, 'https://')}">
+									        <c:set var="chatPartnerProfileSrc" value="${c.partnerProfileImage}" />
+									      </c:when>
+									
+									      <%-- /upload/a.png, /uploads/profile/a.png --%>
+									      <c:when test="${fn:startsWith(c.partnerProfileImage, '/')}">
+									        <c:set var="chatPartnerProfileSrc" value="${ctx}${c.partnerProfileImage}" />
+									      </c:when>
+									
+									      <%-- upload/a.png, uploads/profile/a.png --%>
+									      <c:when test="${fn:startsWith(c.partnerProfileImage, 'upload/') or fn:startsWith(c.partnerProfileImage, 'uploads/')}">
+									        <c:set var="chatPartnerProfileSrc" value="${ctx}/${c.partnerProfileImage}" />
+									      </c:when>
+									
+									      <%-- 파일명만 있는 경우 --%>
+									      <c:otherwise>
+									        <c:set var="chatPartnerProfileSrc" value="${ctx}/upload/${c.partnerProfileImage}" />
+									      </c:otherwise>
+									    </c:choose>
+									
+									    <img class="ci-avatar"
+									         src="${chatPartnerProfileSrc}"
+									         alt="상대 프로필"
+									         onerror="this.remove();this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;ci-avatar ci-avatar-default&quot;>👤</div>');">
+									
+									  </c:when>
+									
+									  <c:otherwise>
+									    <div class="ci-avatar ci-avatar-default">
+									      <c:choose>
+									        <c:when test="${not empty c.partnerName}">
+									          <c:out value="${fn:substring(c.partnerName, 0, 1)}" />
+									        </c:when>
+									        <c:otherwise>U</c:otherwise>
+									      </c:choose>
+									    </div>
+									  </c:otherwise>
+									</c:choose>
 	
 	                                <c:if test="${c.unreadCount > 0}">
 	                                    <span class="ci-avatar-dot"></span>

@@ -47,7 +47,15 @@ public class DashBoardVO {
         private String clubName;
         private String region;
         private String roleLabel;     // CAPTAIN / MEMBER
+        private String clubPhoto;
         
+        
+		public String getClubPhoto() {
+			return clubPhoto;
+		}
+		public void setClubPhoto(String clubPhoto) {
+			this.clubPhoto = clubPhoto;
+		}
 		public int getClubNum() {
 			return clubNum;
 		}
