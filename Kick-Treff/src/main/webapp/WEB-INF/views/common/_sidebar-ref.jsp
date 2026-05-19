@@ -12,16 +12,16 @@
       <span class="sb-dot"></span>대시보드
     </a>
 
-    <a class="sb-item ${activeSide eq 'ref-today' ? 'on' : ''}" href="${ctx}/ref/dashboard.do#today">
-      <span class="sb-dot"></span>오늘 기록 대상
-    </a>
+    <a class="sb-item ${activeSide eq 'ref-matches' ? 'on' : ''}" href="${ctx}/ref/refMatchesList.do">
+ 	 <span class="sb-dot"></span>내 심판 경기
+	</a>
 
-    <a class="sb-item ${activeSide eq 'ref-pending' ? 'on' : ''}" href="${ctx}/ref/dashboard.do#pending">
-      <span class="sb-dot"></span>기록 입력 대기
-      <c:if test="${not empty pendingRecordCount and pendingRecordCount > 0}">
-        <span class="sb-badge red">${pendingRecordCount}</span>
-      </c:if>
-    </a>
+    <a class="sb-item ${activeSide eq 'ref-pending' ? 'on' : ''}" href="${ctx}/ref/refRecordPendingList.do">
+		<span class="sb-dot"></span>기록 입력 대기
+		<c:if test="${not empty pendingRecordCount and pendingRecordCount > 0}">
+	  	<span class="sb-badge red">${pendingRecordCount}</span>
+		</c:if>
+	</a>
 
     <a class="sb-item ${activeSide eq 'ref-upcoming' ? 'on' : ''}" href="${ctx}/ref/dashboard.do#upcoming">
       <span class="sb-dot"></span>이번 주 경기 예정

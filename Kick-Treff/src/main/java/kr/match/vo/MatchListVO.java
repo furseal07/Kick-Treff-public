@@ -38,10 +38,31 @@ public class MatchListVO {
 	private int home_score; // 홈팀 점수
 	private int away_score; // 상대팀 점수
 	
+	private String win_name;
+	
+	private int can_record;		//경기 기록가능?
 	
 	
 	
 	
+	
+	
+	
+	public int getCan_record() {
+		return can_record;
+	}
+	public void setCan_record(int can_record) {
+		this.can_record = can_record;
+	}
+	public String getWin_name() {
+		return win_name;
+	}
+	public void setWin_name(String win_name) {
+		this.win_name = win_name;
+	}
+	public void setAway_score(int away_score) {
+		this.away_score = away_score;
+	}
 	public int getHome_score() {
 		return home_score;
 	}
