@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%--
   ════════════════════════════════════════════════════════════════
    COM-MAIN · com/main.jsp
@@ -75,7 +76,55 @@
         <div class="mp-lm-body">
           <div class="mp-lm-team">
             <div class="mp-lm-tn"><c:out value="${heroLastMatch.homeClubName}"/></div>
-            <div class="mp-lm-logo"><img src= "${ctx}/upload/${heroLastMatch.homeLogo}"></div>
+            <div class="mp-lm-logo">
+			  <c:choose>
+			    <c:when test="${not empty heroLastMatch.homeLogo}">
+			      <c:set var="homeLogoVal" value="${heroLastMatch.homeLogo}" />
+			      <c:set var="homeLogoLower" value="${fn:toLowerCase(homeLogoVal)}" />
+			
+			      <c:choose>
+			        <%-- 외부 URL --%>
+			        <c:when test="${fn:startsWith(homeLogoVal, 'http://') or fn:startsWith(homeLogoVal, 'https://')}">
+			          <img src="${homeLogoVal}" alt="홈팀 로고"
+			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			               onerror="this.remove();this.parentElement.textContent='⚽';">
+			        </c:when>
+			
+			        <%-- /upload/a.png, /uploads/club/a.png --%>
+			        <c:when test="${fn:startsWith(homeLogoVal, '/')}">
+			          <img src="${ctx}${homeLogoVal}" alt="홈팀 로고"
+			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			               onerror="this.remove();this.parentElement.textContent='⚽';">
+			        </c:when>
+			
+			        <%-- upload/a.png, uploads/club/a.png --%>
+			        <c:when test="${fn:startsWith(homeLogoVal, 'upload/') or fn:startsWith(homeLogoVal, 'uploads/')}">
+			          <img src="${ctx}/${homeLogoVal}" alt="홈팀 로고"
+			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			               onerror="this.remove();this.parentElement.textContent='⚽';">
+			        </c:when>
+			
+			        <%-- 파일명만 있는 경우: a.png, a.jpg --%>
+			        <c:when test="${fn:endsWith(homeLogoLower, '.jpg')
+			                    or fn:endsWith(homeLogoLower, '.jpeg')
+			                    or fn:endsWith(homeLogoLower, '.png')
+			                    or fn:endsWith(homeLogoLower, '.gif')
+			                    or fn:endsWith(homeLogoLower, '.webp')}">
+			          <img src="${ctx}/upload/${homeLogoVal}" alt="홈팀 로고"
+			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			               onerror="this.remove();this.parentElement.textContent='⚽';">
+			        </c:when>
+			
+			        <%-- 🔵, 🟢 같은 이모지/문자 --%>
+			        <c:otherwise>
+			          <c:out value="${homeLogoVal}" />
+			        </c:otherwise>
+			      </c:choose>
+			    </c:when>
+			
+			    <c:otherwise>⚽</c:otherwise>
+			  </c:choose>
+			</div>
           </div>
           <div class="mp-lm-score">
             <span class="mp-lm-num">${heroLastMatch.homeScore}</span>
@@ -84,7 +133,55 @@
           </div>
           <div class="mp-lm-team">
             <div class="mp-lm-tn"><c:out value="${heroLastMatch.awayClubName}"/></div>
-            <div class="mp-lm-logo"><c:out value="${heroLastMatch.awayLogo}"/></div>
+            <div class="mp-lm-logo">
+			  <c:choose>
+			    <c:when test="${not empty heroLastMatch.awayLogo}">
+			      <c:set var="awayLogoVal" value="${heroLastMatch.awayLogo}" />
+			      <c:set var="awayLogoLower" value="${fn:toLowerCase(awayLogoVal)}" />
+			
+			      <c:choose>
+			        <%-- 외부 URL --%>
+			        <c:when test="${fn:startsWith(awayLogoVal, 'http://') or fn:startsWith(awayLogoVal, 'https://')}">
+			          <img src="${awayLogoVal}" alt="어웨이팀 로고"
+			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			               onerror="this.remove();this.parentElement.textContent='⚽';">
+			        </c:when>
+			
+			        <%-- /upload/a.png, /uploads/club/a.png --%>
+			        <c:when test="${fn:startsWith(awayLogoVal, '/')}">
+			          <img src="${ctx}${awayLogoVal}" alt="어웨이팀 로고"
+			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			               onerror="this.remove();this.parentElement.textContent='⚽';">
+			        </c:when>
+			
+			        <%-- upload/a.png, uploads/club/a.png --%>
+			        <c:when test="${fn:startsWith(awayLogoVal, 'upload/') or fn:startsWith(awayLogoVal, 'uploads/')}">
+			          <img src="${ctx}/${awayLogoVal}" alt="어웨이팀 로고"
+			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			               onerror="this.remove();this.parentElement.textContent='⚽';">
+			        </c:when>
+			
+			        <%-- 파일명만 있는 경우 --%>
+			        <c:when test="${fn:endsWith(awayLogoLower, '.jpg')
+			                    or fn:endsWith(awayLogoLower, '.jpeg')
+			                    or fn:endsWith(awayLogoLower, '.png')
+			                    or fn:endsWith(awayLogoLower, '.gif')
+			                    or fn:endsWith(awayLogoLower, '.webp')}">
+			          <img src="${ctx}/upload/${awayLogoVal}" alt="어웨이팀 로고"
+			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+			               onerror="this.remove();this.parentElement.textContent='⚽';">
+			        </c:when>
+			
+			        <%-- 이모지/문자 --%>
+			        <c:otherwise>
+			          <c:out value="${awayLogoVal}" />
+			        </c:otherwise>
+			      </c:choose>
+			    </c:when>
+			
+			    <c:otherwise>⚽</c:otherwise>
+			  </c:choose>
+			</div>
           </div>
         </div>
         <div class="mp-lm-footer">
@@ -362,14 +459,92 @@
                     <a class="mp-sc-match" href="${ctx}/match/detail.do?matchNum=${m.match_num}">
                 		<span class="mp-sc-level">LV.<c:out value="${m.tier}"/></span>
                       <div class="mp-sc-team home">
-                        <span class="mp-sc-logo"><c:out value="${m.home_photo}"/></span>
-                        <span class="mp-sc-tn"><c:out value="${m.home_name}"/></span>
-                      </div>
+						  <span class="mp-sc-logo">
+						    <c:choose>
+						      <c:when test="${not empty m.home_photo}">
+						        <c:set var="mainHomePhoto" value="${m.home_photo}" />
+						
+						        <c:choose>
+						          <%-- 외부 URL --%>
+						          <c:when test="${fn:startsWith(mainHomePhoto, 'http://') or fn:startsWith(mainHomePhoto, 'https://')}">
+						            <img src="${mainHomePhoto}" alt="홈팀 로고"
+						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+						                 onerror="this.remove();this.parentElement.textContent='H';">
+						          </c:when>
+						
+						          <%-- /upload/a.png, /uploads/club/a.png --%>
+						          <c:when test="${fn:startsWith(mainHomePhoto, '/')}">
+						            <img src="${ctx}${mainHomePhoto}" alt="홈팀 로고"
+						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+						                 onerror="this.remove();this.parentElement.textContent='H';">
+						          </c:when>
+						
+						          <%-- upload/a.png, uploads/club/a.png --%>
+						          <c:when test="${fn:startsWith(mainHomePhoto, 'upload/') or fn:startsWith(mainHomePhoto, 'uploads/')}">
+						            <img src="${ctx}/${mainHomePhoto}" alt="홈팀 로고"
+						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+						                 onerror="this.remove();this.parentElement.textContent='H';">
+						          </c:when>
+						
+						          <%-- 파일명만 있는 경우 --%>
+						          <c:otherwise>
+						            <img src="${ctx}/upload/${mainHomePhoto}" alt="홈팀 로고"
+						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+						                 onerror="this.remove();this.parentElement.textContent='H';">
+						          </c:otherwise>
+						        </c:choose>
+						      </c:when>
+						
+						      <c:otherwise>H</c:otherwise>
+						    </c:choose>
+						  </span>
+						
+						  <span class="mp-sc-tn"><c:out value="${m.home_name}"/></span>
+						</div>
                       <div class="mp-sc-vs">vs</div>
                       <div class="mp-sc-team away">
-                        <span class="mp-sc-logo"><c:out value="${m.away_photo}"/></span>
-                        <span class="mp-sc-tn"><c:out value="${m.away_name}"/></span>
-                      </div>
+						  <span class="mp-sc-logo">
+						    <c:choose>
+						      <c:when test="${not empty m.away_photo}">
+						        <c:set var="mainAwayPhoto" value="${m.away_photo}" />
+						
+						        <c:choose>
+						          <%-- 외부 URL --%>
+						          <c:when test="${fn:startsWith(mainAwayPhoto, 'http://') or fn:startsWith(mainAwayPhoto, 'https://')}">
+						            <img src="${mainAwayPhoto}" alt="어웨이팀 로고"
+						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+						                 onerror="this.remove();this.parentElement.textContent='A';">
+						          </c:when>
+						
+						          <%-- /upload/a.png, /uploads/club/a.png --%>
+						          <c:when test="${fn:startsWith(mainAwayPhoto, '/')}">
+						            <img src="${ctx}${mainAwayPhoto}" alt="어웨이팀 로고"
+						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+						                 onerror="this.remove();this.parentElement.textContent='A';">
+						          </c:when>
+						
+						          <%-- upload/a.png, uploads/club/a.png --%>
+						          <c:when test="${fn:startsWith(mainAwayPhoto, 'upload/') or fn:startsWith(mainAwayPhoto, 'uploads/')}">
+						            <img src="${ctx}/${mainAwayPhoto}" alt="어웨이팀 로고"
+						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+						                 onerror="this.remove();this.parentElement.textContent='A';">
+						          </c:when>
+						
+						          <%-- 파일명만 있는 경우 --%>
+						          <c:otherwise>
+						            <img src="${ctx}/upload/${mainAwayPhoto}" alt="어웨이팀 로고"
+						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+						                 onerror="this.remove();this.parentElement.textContent='A';">
+						          </c:otherwise>
+						        </c:choose>
+						      </c:when>
+						
+						      <c:otherwise>A</c:otherwise>
+						    </c:choose>
+						  </span>
+						
+						  <span class="mp-sc-tn"><c:out value="${m.away_name}"/></span>
+						</div>
                      <div class="mp-sc-score">
   						${m.home_score}:${m.away_score}
 					 </div>
