@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <c:set var="pageTitle" value="매치 개설" />
 <c:set var="pageCss" value="match-create2.css" />
@@ -10,10 +11,39 @@
 <div class="mc2-page">
 
 	<%-- 선택된 구장 배너 --%>
-	<div class="mc2-stadium-banner">
+	<c:set var="stadiumBannerPhotoSrc" value="" />
+
 		<c:if test="${not empty stadium.photo}">
-			<img src="${ctx}/upload/${stadium.photo}" class="mc2-banner-img">
+		  <c:choose>
+		    <%-- 외부 URL --%>
+		    <c:when test="${fn:startsWith(stadium.photo, 'http://') or fn:startsWith(stadium.photo, 'https://')}">
+		      <c:set var="stadiumBannerPhotoSrc" value="${stadium.photo}" />
+		    </c:when>
+		
+		    <%-- /upload/a.png, /uploads/stadium/a.png --%>
+		    <c:when test="${fn:startsWith(stadium.photo, '/')}">
+		      <c:set var="stadiumBannerPhotoSrc" value="${ctx}${stadium.photo}" />
+		    </c:when>
+		
+		    <%-- upload/a.png, uploads/stadium/a.png --%>
+		    <c:when test="${fn:startsWith(stadium.photo, 'upload/') or fn:startsWith(stadium.photo, 'uploads/')}">
+		      <c:set var="stadiumBannerPhotoSrc" value="${ctx}/${stadium.photo}" />
+		    </c:when>
+		
+		    <%-- 파일명만 있는 경우 --%>
+		    <c:otherwise>
+		      <c:set var="stadiumBannerPhotoSrc" value="${ctx}/upload/${stadium.photo}" />
+		    </c:otherwise>
+		  </c:choose>
 		</c:if>
+		
+		<div class="mc2-stadium-banner">
+		    <c:if test="${not empty stadiumBannerPhotoSrc}">
+		        <img src="${stadiumBannerPhotoSrc}"
+		             class="mc2-banner-img"
+		             alt="구장 사진"
+		             onerror="this.style.display='none';">
+		    </c:if>
 		<div class="mc2-banner-overlay"></div>
 		<div class="mc2-banner-info">
 			<div class="mc2-banner-eyebrow">SELECTED STADIUM</div>

@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/adm/referee/list.do");
+			                  +"/adm/stadium/detail.do?stadium_num=1");
 %>

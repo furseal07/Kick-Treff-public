@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <c:set var="isUpdate" value="${mode eq 'update'}" />
 <c:set var="pageTitle"  value="${isUpdate ? '관리자 구장 수정' : '관리자 구장 등록'}" />
@@ -185,9 +186,43 @@
 
       <div class="as-photo-form">
         <div class="as-photo-preview">
-          <img src="${ctx}${stadium.displayPhoto}" alt="구장 이미지"
-               onerror="this.style.display='none'; this.parentNode.classList.add('no-img');">
-        </div>
+		  <c:choose>
+		    <c:when test="${not empty stadium.displayPhoto}">
+		
+		      <c:choose>
+		        <%-- 외부 URL --%>
+		        <c:when test="${fn:startsWith(stadium.displayPhoto, 'http://') or fn:startsWith(stadium.displayPhoto, 'https://')}">
+		          <c:set var="stadiumFormPhotoSrc" value="${stadium.displayPhoto}" />
+		        </c:when>
+		
+		        <%-- /upload/a.png, /uploads/stadium/a.png, /images/default-stadium.jpg --%>
+		        <c:when test="${fn:startsWith(stadium.displayPhoto, '/')}">
+		          <c:set var="stadiumFormPhotoSrc" value="${ctx}${stadium.displayPhoto}" />
+		        </c:when>
+		
+		        <%-- upload/a.png, uploads/stadium/a.png, images/default-stadium.jpg --%>
+		        <c:when test="${fn:startsWith(stadium.displayPhoto, 'upload/') 
+		                    or fn:startsWith(stadium.displayPhoto, 'uploads/')
+		                    or fn:startsWith(stadium.displayPhoto, 'images/')}">
+		          <c:set var="stadiumFormPhotoSrc" value="${ctx}/${stadium.displayPhoto}" />
+		        </c:when>
+		
+		        <%-- 파일명만 있는 경우 --%>
+		        <c:otherwise>
+		          <c:set var="stadiumFormPhotoSrc" value="${ctx}/upload/${stadium.displayPhoto}" />
+		        </c:otherwise>
+		      </c:choose>
+		
+		      <img src="${stadiumFormPhotoSrc}" alt="구장 이미지"
+		           onerror="this.style.display='none'; this.parentNode.classList.add('no-img');">
+		
+		    </c:when>
+		
+		    <c:otherwise>
+		      <span>🏟️</span>
+		    </c:otherwise>
+		  </c:choose>
+		</div>
 
         <div class="as-photo-fields">
           <div class="form-group">

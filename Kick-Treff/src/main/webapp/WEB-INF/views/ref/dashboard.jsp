@@ -24,14 +24,40 @@
 
       <div class="rd-ref-card">
         <div class="rd-ref-avatar">
-          <c:choose>
-            <c:when test="${not empty dashboard.displayProfileImage}">
-              <img src="${ctx}${dashboard.displayProfileImage}" alt="심판 프로필"
-                   onerror="this.style.display='none'; this.parentNode.classList.add('no-img');">
-            </c:when>
-            <c:otherwise>REF</c:otherwise>
-          </c:choose>
-        </div>
+		  <c:choose>
+		    <c:when test="${not empty dashboard.displayProfileImage}">
+		
+		      <c:choose>
+		        <%-- 외부 URL --%>
+		        <c:when test="${fn:startsWith(dashboard.displayProfileImage, 'http://') or fn:startsWith(dashboard.displayProfileImage, 'https://')}">
+		          <c:set var="refProfileSrc" value="${dashboard.displayProfileImage}" />
+		        </c:when>
+		
+		        <%-- /upload/a.png, /uploads/profile/a.png, /images/default-profile.png --%>
+		        <c:when test="${fn:startsWith(dashboard.displayProfileImage, '/')}">
+		          <c:set var="refProfileSrc" value="${ctx}${dashboard.displayProfileImage}" />
+		        </c:when>
+		
+		        <%-- upload/a.png, uploads/profile/a.png, images/default-profile.png --%>
+		        <c:when test="${fn:startsWith(dashboard.displayProfileImage, 'upload/') 
+		                    or fn:startsWith(dashboard.displayProfileImage, 'uploads/')
+		                    or fn:startsWith(dashboard.displayProfileImage, 'images/')}">
+		          <c:set var="refProfileSrc" value="${ctx}/${dashboard.displayProfileImage}" />
+		        </c:when>
+		
+		        <%-- 파일명만 있는 경우 --%>
+		        <c:otherwise>
+		          <c:set var="refProfileSrc" value="${ctx}/upload/${dashboard.displayProfileImage}" />
+		        </c:otherwise>
+		      </c:choose>
+		
+		      <img src="${refProfileSrc}" alt="심판 프로필"
+		           onerror="this.style.display='none'; this.parentNode.classList.add('no-img');">
+		
+		    </c:when>
+		    <c:otherwise>REF</c:otherwise>
+		  </c:choose>
+		</div>
         <div class="rd-ref-info">
           <strong><c:out value="${dashboard.displayName}" /></strong>
           <span>@<c:out value="${dashboard.displayLoginId}" /> · REF #<c:out value="${dashboard.refUserNum}" /></span>

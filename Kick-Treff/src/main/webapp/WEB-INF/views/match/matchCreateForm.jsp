@@ -1,6 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <c:set var="pageTitle" value="매치 개설" />
 <c:set var="activeNav" value="match" />
@@ -90,7 +91,7 @@ window.onload = function () {
             const s_stype = this.dataset.type == '1' ? '축구' : '풋살';
             const open_time = this.dataset.openTime;
             const close_time = this.dataset.closeTime;
-            const photo = this.dataset.photo;
+            const photoSrc = this.dataset.photoSrc;
             
             // 2. 맨 위쪽 '선택된 구장 정보' 영역의 글자를 싹 바꿔치기합니다.
             document.getElementById('selectedName').innerText = name;
@@ -106,13 +107,20 @@ window.onload = function () {
             document.getElementById('applyBtnWrap').classList.remove('hidden');
             
             const selectedImage = document.getElementById('selectedImage');
+            selectedImage.innerHTML = '';
 
-            if (photo && photo.trim() !== '') {
-                selectedImage.innerHTML =
-                    '<img src="${ctx}/upload/' + photo + '" alt="구장 사진">';
+            if (photoSrc && photoSrc.trim() !== '') {
+                const img = document.createElement('img');
+                img.src = photoSrc;
+                img.alt = '구장 사진';
+
+                img.onerror = function() {
+                    selectedImage.innerHTML = '<div class="selected-no-img">NO IMAGE</div>';
+                };
+
+                selectedImage.appendChild(img);
             } else {
-                selectedImage.innerHTML =
-                    '<div class="selected-no-img">NO IMAGE</div>';
+                selectedImage.innerHTML = '<div class="selected-no-img">NO IMAGE</div>';
             }
         });
     });
@@ -249,27 +257,55 @@ window.onload = function () {
       <c:otherwise>
         <div class="stadium-grid">
           <c:forEach var="s" items="${list}">
-            <div class="stadium-card"
-                 data-stadium-num="${s.stadium_num}"
-                 data-name="${s.name}"
-                 data-address="${s.address}"
-                 data-phone="${s.phone}"
-                 data-fee="${s.fee}"
-                 data-type="${s.s_type}"
-                 data-open-time="${s.open_time}"
-                 data-close-time="${s.close_time}"
-                 data-photo="${s.photo}"
-                 data-descri="${s.descri}">
+
+			  <c:set var="stadiumPhotoSrc" value="" />
+			
+			  <c:if test="${not empty s.photo}">
+			    <c:choose>
+			      <%-- 외부 URL --%>
+			      <c:when test="${fn:startsWith(s.photo, 'http://') or fn:startsWith(s.photo, 'https://')}">
+			        <c:set var="stadiumPhotoSrc" value="${s.photo}" />
+			      </c:when>
+			
+			      <%-- /upload/a.png, /uploads/stadium/a.png --%>
+			      <c:when test="${fn:startsWith(s.photo, '/')}">
+			        <c:set var="stadiumPhotoSrc" value="${ctx}${s.photo}" />
+			      </c:when>
+			
+			      <%-- upload/a.png, uploads/stadium/a.png --%>
+			      <c:when test="${fn:startsWith(s.photo, 'upload/') or fn:startsWith(s.photo, 'uploads/')}">
+			        <c:set var="stadiumPhotoSrc" value="${ctx}/${s.photo}" />
+			      </c:when>
+			
+			      <%-- 파일명만 있는 경우 --%>
+			      <c:otherwise>
+			        <c:set var="stadiumPhotoSrc" value="${ctx}/upload/${s.photo}" />
+			      </c:otherwise>
+			    </c:choose>
+			  </c:if>
+			
+			  <div class="stadium-card"
+			       data-stadium-num="${s.stadium_num}"
+			       data-name="${s.name}"
+			       data-address="${s.address}"
+			       data-phone="${s.phone}"
+			       data-fee="${s.fee}"
+			       data-type="${s.s_type}"
+			       data-open-time="${s.open_time}"
+			       data-close-time="${s.close_time}"
+			       data-photo-src="${stadiumPhotoSrc}"
+			       data-descri="${s.descri}">
 
               <div class="stadium-thumb">
-                <c:choose>
-                  <c:when test="${not empty s.photo}">
-                    <img src="${ctx}/upload/${s.photo}" alt="구장 사진">
-                  </c:when>
-                  <c:otherwise>
-                    <div class="stadium-no-img">NO IMAGE</div>
-                  </c:otherwise>
-                </c:choose>
+				  <c:choose>
+				    <c:when test="${not empty stadiumPhotoSrc}">
+				      <img src="${stadiumPhotoSrc}" alt="구장 사진"
+				           onerror="this.style.display='none';">
+				    </c:when>
+				    <c:otherwise>
+				      <div class="stadium-no-img">NO IMAGE</div>
+				    </c:otherwise>
+				  </c:choose>
 
                 <div class="stadium-type">
                   <c:choose>
