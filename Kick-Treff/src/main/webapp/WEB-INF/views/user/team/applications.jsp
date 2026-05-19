@@ -196,20 +196,45 @@
           <article class="join-app-card status-${app.statusClass}">
 
             <div class="club-logo-wrap">
-              <c:choose>
-                <c:when test="${not empty app.clubPhoto}">
-                  <img class="club-logo"
-                       src="${ctx}${app.clubPhoto}"
-                       alt="${fn:escapeXml(app.clubName)} 로고">
-                </c:when>
-
-                <c:otherwise>
-                  <div class="club-logo fallback">
-                    <c:out value="${fn:substring(app.clubName, 0, 1)}" />
-                  </div>
-                </c:otherwise>
-              </c:choose>
-            </div>
+			  <c:choose>
+			    <c:when test="${not empty app.clubPhoto}">
+			
+			      <c:choose>
+			        <%-- 외부 URL --%>
+			        <c:when test="${fn:startsWith(app.clubPhoto, 'http://') or fn:startsWith(app.clubPhoto, 'https://')}">
+			          <c:set var="appClubPhotoSrc" value="${app.clubPhoto}" />
+			        </c:when>
+			
+			        <%-- /upload/a.png, /uploads/club/a.png --%>
+			        <c:when test="${fn:startsWith(app.clubPhoto, '/')}">
+			          <c:set var="appClubPhotoSrc" value="${ctx}${app.clubPhoto}" />
+			        </c:when>
+			
+			        <%-- upload/a.png, uploads/club/a.png --%>
+			        <c:when test="${fn:startsWith(app.clubPhoto, 'upload/') or fn:startsWith(app.clubPhoto, 'uploads/')}">
+			          <c:set var="appClubPhotoSrc" value="${ctx}/${app.clubPhoto}" />
+			        </c:when>
+			
+			        <%-- 파일명만 있는 경우 --%>
+			        <c:otherwise>
+			          <c:set var="appClubPhotoSrc" value="${ctx}/upload/${app.clubPhoto}" />
+			        </c:otherwise>
+			      </c:choose>
+			
+			      <img class="club-logo"
+			           src="${appClubPhotoSrc}"
+			           alt="${fn:escapeXml(app.clubName)} 로고"
+			           onerror="this.remove();this.parentElement.textContent='⚽';">
+			
+			    </c:when>
+			
+			    <c:otherwise>
+			      <div class="club-logo fallback">
+			        <c:out value="${fn:substring(app.clubName, 0, 1)}" />
+			      </div>
+			    </c:otherwise>
+			  </c:choose>
+			</div>
 
             <div class="join-app-main">
 

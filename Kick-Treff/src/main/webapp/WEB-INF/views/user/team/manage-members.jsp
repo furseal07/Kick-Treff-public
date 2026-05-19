@@ -253,24 +253,43 @@
                       aria-label="선수 프로필 보기">
 
                 <c:choose>
-                  <c:when test="${not empty member.profileImage and fn:startsWith(member.profileImage, 'http')}">
-                    <img class="member-avatar"
-                         src="${member.profileImage}"
-                         alt="${fn:escapeXml(member.nickname)} 프로필">
-                  </c:when>
-
-                  <c:when test="${not empty member.profileImage}">
-                    <img class="member-avatar"
-                         src="${ctx}${member.profileImage}"
-                         alt="${fn:escapeXml(member.nickname)} 프로필">
-                  </c:when>
-
-                  <c:otherwise>
-                    <span class="member-avatar fallback">
-                      <c:out value="${fn:substring(member.nickname, 0, 1)}" />
-                    </span>
-                  </c:otherwise>
-                </c:choose>
+				  <c:when test="${not empty member.profileImage}">
+				
+				    <c:choose>
+				      <%-- 외부 URL --%>
+				      <c:when test="${fn:startsWith(member.profileImage, 'http://') or fn:startsWith(member.profileImage, 'https://')}">
+				        <c:set var="memberProfileSrc" value="${member.profileImage}" />
+				      </c:when>
+				
+				      <%-- /upload/a.png, /uploads/profile/a.png --%>
+				      <c:when test="${fn:startsWith(member.profileImage, '/')}">
+				        <c:set var="memberProfileSrc" value="${ctx}${member.profileImage}" />
+				      </c:when>
+				
+				      <%-- upload/a.png, uploads/profile/a.png --%>
+				      <c:when test="${fn:startsWith(member.profileImage, 'upload/') or fn:startsWith(member.profileImage, 'uploads/')}">
+				        <c:set var="memberProfileSrc" value="${ctx}/${member.profileImage}" />
+				      </c:when>
+				
+				      <%-- 파일명만 있는 경우 --%>
+				      <c:otherwise>
+				        <c:set var="memberProfileSrc" value="${ctx}/upload/${member.profileImage}" />
+				      </c:otherwise>
+				    </c:choose>
+				
+				    <img class="member-avatar"
+				         src="${memberProfileSrc}"
+				         alt="${fn:escapeXml(member.nickname)} 프로필"
+				         onerror="this.style.display='none';">
+				
+				  </c:when>
+				
+				  <c:otherwise>
+				    <span class="member-avatar fallback">
+				      <c:out value="${fn:substring(member.nickname, 0, 1)}" />
+				    </span>
+				  </c:otherwise>
+				</c:choose>
               </button>
 
               <button type="button"
@@ -455,24 +474,43 @@
 
               <div class="modal-profile-head">
                 <c:choose>
-                  <c:when test="${not empty member.profileImage and fn:startsWith(member.profileImage, 'http')}">
-                    <img class="modal-avatar"
-                         src="${member.profileImage}"
-                         alt="${fn:escapeXml(member.nickname)} 프로필">
-                  </c:when>
-
-                  <c:when test="${not empty member.profileImage}">
-                    <img class="modal-avatar"
-                         src="${ctx}${member.profileImage}"
-                         alt="${fn:escapeXml(member.nickname)} 프로필">
-                  </c:when>
-
-                  <c:otherwise>
-                    <div class="modal-avatar fallback">
-                      <c:out value="${fn:substring(member.nickname, 0, 1)}" />
-                    </div>
-                  </c:otherwise>
-                </c:choose>
+				  <c:when test="${not empty member.profileImage}">
+				
+				    <c:choose>
+				      <%-- 외부 URL --%>
+				      <c:when test="${fn:startsWith(member.profileImage, 'http://') or fn:startsWith(member.profileImage, 'https://')}">
+				        <c:set var="memberModalProfileSrc" value="${member.profileImage}" />
+				      </c:when>
+				
+				      <%-- /upload/a.png, /uploads/profile/a.png --%>
+				      <c:when test="${fn:startsWith(member.profileImage, '/')}">
+				        <c:set var="memberModalProfileSrc" value="${ctx}${member.profileImage}" />
+				      </c:when>
+				
+				      <%-- upload/a.png, uploads/profile/a.png --%>
+				      <c:when test="${fn:startsWith(member.profileImage, 'upload/') or fn:startsWith(member.profileImage, 'uploads/')}">
+				        <c:set var="memberModalProfileSrc" value="${ctx}/${member.profileImage}" />
+				      </c:when>
+				
+				      <%-- 파일명만 있는 경우 --%>
+				      <c:otherwise>
+				        <c:set var="memberModalProfileSrc" value="${ctx}/upload/${member.profileImage}" />
+				      </c:otherwise>
+				    </c:choose>
+				
+				    <img class="modal-avatar"
+				         src="${memberModalProfileSrc}"
+				         alt="${fn:escapeXml(member.nickname)} 프로필"
+				         onerror="this.style.display='none';">
+				
+				  </c:when>
+				
+				  <c:otherwise>
+				    <div class="modal-avatar fallback">
+				      <c:out value="${fn:substring(member.nickname, 0, 1)}" />
+				    </div>
+				  </c:otherwise>
+				</c:choose>
 
                 <div>
                   <div class="modal-kicker">SQUAD PLAYER PROFILE</div>

@@ -36,34 +36,49 @@
             </a>
 
             <div class="room-partner-avatar-wrap">
-                <c:choose>
-                    <c:when test="${not empty room.partnerProfileImage}">
-                        <c:choose>
-                            <c:when test="${fn:startsWith(room.partnerProfileImage, '/')}">
-                                <img class="room-partner-avatar"
-                                     src="${ctx}${room.partnerProfileImage}"
-                                     alt="상대 프로필">
-                            </c:when>
-
-                            <c:otherwise>
-                                <img class="room-partner-avatar"
-                                     src="${ctx}/${room.partnerProfileImage}"
-                                     alt="상대 프로필">
-                            </c:otherwise>
-                        </c:choose>
-                    </c:when>
-
-                    <c:otherwise>
-                        <div class="room-partner-avatar room-partner-avatar-default">
-                            <c:out value="${room.partnerInitial}" />
-                        </div>
-                    </c:otherwise>
-                </c:choose>
-
-                <c:if test="${canSend}">
-                    <span class="room-online-dot"></span>
-                </c:if>
-            </div>
+			    <c:choose>
+			        <c:when test="${not empty room.partnerProfileImage}">
+			
+			            <c:choose>
+			                <%-- 외부 URL --%>
+			                <c:when test="${fn:startsWith(room.partnerProfileImage, 'http://') or fn:startsWith(room.partnerProfileImage, 'https://')}">
+			                    <c:set var="roomPartnerProfileSrc" value="${room.partnerProfileImage}" />
+			                </c:when>
+			
+			                <%-- /upload/a.png, /uploads/profile/a.png --%>
+			                <c:when test="${fn:startsWith(room.partnerProfileImage, '/')}">
+			                    <c:set var="roomPartnerProfileSrc" value="${ctx}${room.partnerProfileImage}" />
+			                </c:when>
+			
+			                <%-- upload/a.png, uploads/profile/a.png --%>
+			                <c:when test="${fn:startsWith(room.partnerProfileImage, 'upload/') or fn:startsWith(room.partnerProfileImage, 'uploads/')}">
+			                    <c:set var="roomPartnerProfileSrc" value="${ctx}/${room.partnerProfileImage}" />
+			                </c:when>
+			
+			                <%-- 파일명만 있는 경우 --%>
+			                <c:otherwise>
+			                    <c:set var="roomPartnerProfileSrc" value="${ctx}/upload/${room.partnerProfileImage}" />
+			                </c:otherwise>
+			            </c:choose>
+			
+			            <img class="room-partner-avatar"
+			                 src="${roomPartnerProfileSrc}"
+			                 alt="상대 프로필"
+			                 onerror="this.remove();this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;room-partner-avatar room-partner-avatar-default&quot;>👤</div>');">
+			
+			        </c:when>
+			
+			        <c:otherwise>
+			            <div class="room-partner-avatar room-partner-avatar-default">
+			                <c:out value="${room.partnerInitial}" />
+			            </div>
+			        </c:otherwise>
+			    </c:choose>
+			
+			    <c:if test="${canSend}">
+			        <span class="room-online-dot"></span>
+			    </c:if>
+			</div>
 
             <div class="room-partner-info">
                 <div class="room-eyebrow">
@@ -145,30 +160,45 @@
                                 <%-- 상대방 메시지일 때만 프로필 표시 --%>
                                 <c:if test="${not msg.mine}">
                                     <div class="msg-avatar-wrap">
-                                        <c:choose>
-                                            <c:when test="${not empty msg.senderProfileImage}">
-                                                <c:choose>
-                                                    <c:when test="${fn:startsWith(msg.senderProfileImage, '/')}">
-                                                        <img class="msg-avatar"
-                                                             src="${ctx}${msg.senderProfileImage}"
-                                                             alt="상대 프로필">
-                                                    </c:when>
-
-                                                    <c:otherwise>
-                                                        <img class="msg-avatar"
-                                                             src="${ctx}/${msg.senderProfileImage}"
-                                                             alt="상대 프로필">
-                                                    </c:otherwise>
-                                                </c:choose>
-                                            </c:when>
-
-                                            <c:otherwise>
-                                                <div class="msg-avatar msg-avatar-default">
-                                                    <c:out value="${msg.senderInitial}" />
-                                                </div>
-                                            </c:otherwise>
-                                        </c:choose>
-                                    </div>
+									    <c:choose>
+									        <c:when test="${not empty msg.senderProfileImage}">
+									
+									            <c:choose>
+									                <%-- 외부 URL --%>
+									                <c:when test="${fn:startsWith(msg.senderProfileImage, 'http://') or fn:startsWith(msg.senderProfileImage, 'https://')}">
+									                    <c:set var="msgSenderProfileSrc" value="${msg.senderProfileImage}" />
+									                </c:when>
+									
+									                <%-- /upload/a.png, /uploads/profile/a.png --%>
+									                <c:when test="${fn:startsWith(msg.senderProfileImage, '/')}">
+									                    <c:set var="msgSenderProfileSrc" value="${ctx}${msg.senderProfileImage}" />
+									                </c:when>
+									
+									                <%-- upload/a.png, uploads/profile/a.png --%>
+									                <c:when test="${fn:startsWith(msg.senderProfileImage, 'upload/') or fn:startsWith(msg.senderProfileImage, 'uploads/')}">
+									                    <c:set var="msgSenderProfileSrc" value="${ctx}/${msg.senderProfileImage}" />
+									                </c:when>
+									
+									                <%-- 파일명만 있는 경우 --%>
+									                <c:otherwise>
+									                    <c:set var="msgSenderProfileSrc" value="${ctx}/upload/${msg.senderProfileImage}" />
+									                </c:otherwise>
+									            </c:choose>
+									
+									            <img class="msg-avatar"
+									                 src="${msgSenderProfileSrc}"
+									                 alt="상대 프로필"
+									                 onerror="this.remove();this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;msg-avatar msg-avatar-default&quot;>U</div>');">
+									
+									        </c:when>
+									
+									        <c:otherwise>
+									            <div class="msg-avatar msg-avatar-default">
+									                <c:out value="${msg.senderInitial}" />
+									            </div>
+									        </c:otherwise>
+									    </c:choose>
+									</div>
                                 </c:if>
 
 
@@ -328,11 +358,25 @@
             return '';
         }
 
+        path = String(path).trim();
+
+        if (path.length === 0) {
+            return '';
+        }
+
+        if (path.indexOf('http://') === 0 || path.indexOf('https://') === 0) {
+            return path;
+        }
+
         if (path.charAt(0) === '/') {
             return ctx + path;
         }
 
-        return ctx + '/' + path;
+        if (path.indexOf('upload/') === 0 || path.indexOf('uploads/') === 0) {
+            return ctx + '/' + path;
+        }
+
+        return ctx + '/upload/' + path;
     }
 
     function appendMessage(msg) {
@@ -354,6 +398,19 @@
                 img.className = 'msg-avatar';
                 img.alt = '상대 프로필';
                 img.src = normalizeProfileSrc(msg.senderProfileImage);
+
+                img.onerror = function() {
+                    var fallback = document.createElement('div');
+                    fallback.className = 'msg-avatar msg-avatar-default';
+                    fallback.textContent = msg.senderInitial || 'U';
+
+                    if (this.parentElement) {
+                        this.parentElement.insertBefore(fallback, this);
+                    }
+
+                    this.remove();
+                };
+
                 avatarWrap.appendChild(img);
             } else {
                 var avatar = document.createElement('div');

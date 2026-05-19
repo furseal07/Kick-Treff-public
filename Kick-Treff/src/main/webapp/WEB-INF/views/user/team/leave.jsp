@@ -109,26 +109,45 @@
     <article class="club-leave-card">
       <div class="club-card-top">
         <div class="club-logo-wrap">
-          <c:choose>
-            <c:when test="${not empty leaveInfo.clubPhoto and fn:startsWith(leaveInfo.clubPhoto, 'http')}">
-              <img class="club-logo"
-                   src="${leaveInfo.clubPhoto}"
-                   alt="${fn:escapeXml(leaveInfo.clubName)} 로고">
-            </c:when>
-
-            <c:when test="${not empty leaveInfo.clubPhoto}">
-              <img class="club-logo"
-                   src="${ctx}${leaveInfo.clubPhoto}"
-                   alt="${fn:escapeXml(leaveInfo.clubName)} 로고">
-            </c:when>
-
-            <c:otherwise>
-              <div class="club-logo fallback">
-                <c:out value="${fn:substring(leaveInfo.clubName, 0, 1)}" />
-              </div>
-            </c:otherwise>
-          </c:choose>
-        </div>
+		  <c:choose>
+		    <c:when test="${not empty leaveInfo.clubPhoto}">
+		
+		      <c:choose>
+		        <%-- 외부 URL --%>
+		        <c:when test="${fn:startsWith(leaveInfo.clubPhoto, 'http://') or fn:startsWith(leaveInfo.clubPhoto, 'https://')}">
+		          <c:set var="leaveClubPhotoSrc" value="${leaveInfo.clubPhoto}" />
+		        </c:when>
+		
+		        <%-- /upload/a.png, /uploads/club/a.png --%>
+		        <c:when test="${fn:startsWith(leaveInfo.clubPhoto, '/')}">
+		          <c:set var="leaveClubPhotoSrc" value="${ctx}${leaveInfo.clubPhoto}" />
+		        </c:when>
+		
+		        <%-- upload/a.png, uploads/club/a.png --%>
+		        <c:when test="${fn:startsWith(leaveInfo.clubPhoto, 'upload/') or fn:startsWith(leaveInfo.clubPhoto, 'uploads/')}">
+		          <c:set var="leaveClubPhotoSrc" value="${ctx}/${leaveInfo.clubPhoto}" />
+		        </c:when>
+		
+		        <%-- 파일명만 있는 경우 --%>
+		        <c:otherwise>
+		          <c:set var="leaveClubPhotoSrc" value="${ctx}/upload/${leaveInfo.clubPhoto}" />
+		        </c:otherwise>
+		      </c:choose>
+		
+		      <img class="club-logo"
+		           src="${leaveClubPhotoSrc}"
+		           alt="${fn:escapeXml(leaveInfo.clubName)} 로고"
+		           onerror="this.remove();this.parentElement.textContent='⚽';">
+		
+		    </c:when>
+		
+		    <c:otherwise>
+		      <div class="club-logo fallback">
+		        <c:out value="${fn:substring(leaveInfo.clubName, 0, 1)}" />
+		      </div>
+		    </c:otherwise>
+		  </c:choose>
+		</div>
 
         <div class="club-title-area">
           <div class="club-kicker">MY CLUB</div>

@@ -38,15 +38,40 @@
 
             <div class="ma-club">
               <div class="ma-club-img">
-                <c:choose>
-                  <c:when test="${not empty a.applicant_club_photo}">
-                    <img src="${ctx}/upload/${a.applicant_club_photo}" alt="클럽 사진">
-                  </c:when>
-                  <c:otherwise>
-                    <span>CLUB</span>
-                  </c:otherwise>
-                </c:choose>
-              </div>
+				  <c:choose>
+				    <c:when test="${not empty a.applicant_club_photo}">
+				
+				      <c:choose>
+				        <%-- 외부 URL --%>
+				        <c:when test="${fn:startsWith(a.applicant_club_photo, 'http://') or fn:startsWith(a.applicant_club_photo, 'https://')}">
+				          <c:set var="applicantClubPhotoSrc" value="${a.applicant_club_photo}" />
+				        </c:when>
+				
+				        <%-- /upload/a.png, /uploads/club/a.png --%>
+				        <c:when test="${fn:startsWith(a.applicant_club_photo, '/')}">
+				          <c:set var="applicantClubPhotoSrc" value="${ctx}${a.applicant_club_photo}" />
+				        </c:when>
+				
+				        <%-- upload/a.png, uploads/club/a.png --%>
+				        <c:when test="${fn:startsWith(a.applicant_club_photo, 'upload/') or fn:startsWith(a.applicant_club_photo, 'uploads/')}">
+				          <c:set var="applicantClubPhotoSrc" value="${ctx}/${a.applicant_club_photo}" />
+				        </c:when>
+				
+				        <%-- 파일명만 있는 경우 --%>
+				        <c:otherwise>
+				          <c:set var="applicantClubPhotoSrc" value="${ctx}/upload/${a.applicant_club_photo}" />
+				        </c:otherwise>
+				      </c:choose>
+				
+				      <img src="${applicantClubPhotoSrc}" alt="클럽 사진"
+				           onerror="this.remove();this.parentElement.innerHTML='<span>CLUB</span>';">
+				
+				    </c:when>
+				    <c:otherwise>
+				      <span>CLUB</span>
+				    </c:otherwise>
+				  </c:choose>
+				</div>
 
               <div>
                 <div class="ma-club-name">

@@ -36,15 +36,40 @@
 
             <div class="ma-club">
               <div class="ma-club-img">
-                <c:choose>
-                  <c:when test="${not empty a.home_photo}">
-                    <img src="${ctx}/upload/${a.home_photo}" alt="홈팀 로고">
-                  </c:when>
-                  <c:otherwise>
-                    <span>HOME</span>
-                  </c:otherwise>
-                </c:choose>
-              </div>
+				  <c:choose>
+				    <c:when test="${not empty a.home_photo}">
+				
+				      <c:choose>
+				        <%-- 외부 URL --%>
+				        <c:when test="${fn:startsWith(a.home_photo, 'http://') or fn:startsWith(a.home_photo, 'https://')}">
+				          <c:set var="homePhotoSrc" value="${a.home_photo}" />
+				        </c:when>
+				
+				        <%-- /upload/a.png, /uploads/club/a.png --%>
+				        <c:when test="${fn:startsWith(a.home_photo, '/')}">
+				          <c:set var="homePhotoSrc" value="${ctx}${a.home_photo}" />
+				        </c:when>
+				
+				        <%-- upload/a.png, uploads/club/a.png --%>
+				        <c:when test="${fn:startsWith(a.home_photo, 'upload/') or fn:startsWith(a.home_photo, 'uploads/')}">
+				          <c:set var="homePhotoSrc" value="${ctx}/${a.home_photo}" />
+				        </c:when>
+				
+				        <%-- 파일명만 있는 경우 --%>
+				        <c:otherwise>
+				          <c:set var="homePhotoSrc" value="${ctx}/upload/${a.home_photo}" />
+				        </c:otherwise>
+				      </c:choose>
+				
+				      <img src="${homePhotoSrc}" alt="홈팀 로고"
+				           onerror="this.remove();this.parentElement.innerHTML='<span>HOME</span>';">
+				
+				    </c:when>
+				    <c:otherwise>
+				      <span>HOME</span>
+				    </c:otherwise>
+				  </c:choose>
+				</div>
 
               <div>
                 <div class="ma-club-name">

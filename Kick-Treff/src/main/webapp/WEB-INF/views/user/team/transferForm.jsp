@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%--
   LDR-TEAM-04.01  팀장 권한 양도 폼
   URL  : /user/team/transferForm.do?club_num=...
@@ -100,19 +101,44 @@
 
                                 <%-- 프로필 이미지 --%>
                                 <div class="tf-member-avatar">
-                                    <c:choose>
-                                        <c:when test="${not empty m.profileImage}">
-                                            <img src="${ctx}${m.profileImage}"
-                                                 alt="${m.nickname}"
-                                                 class="tf-avatar-img">
-                                        </c:when>
-                                        <c:otherwise>
-                                            <span class="tf-avatar-initial">
-                                                ${m.nickname.charAt(0)}
-                                            </span>
-                                        </c:otherwise>
-                                    </c:choose>
-                                </div>
+								    <c:choose>
+								        <c:when test="${not empty m.profileImage}">
+								
+								            <c:choose>
+								                <%-- 외부 URL --%>
+								                <c:when test="${fn:startsWith(m.profileImage, 'http://') or fn:startsWith(m.profileImage, 'https://')}">
+								                    <c:set var="transferProfileSrc" value="${m.profileImage}" />
+								                </c:when>
+								
+								                <%-- /upload/a.png, /uploads/profile/a.png --%>
+								                <c:when test="${fn:startsWith(m.profileImage, '/')}">
+								                    <c:set var="transferProfileSrc" value="${ctx}${m.profileImage}" />
+								                </c:when>
+								
+								                <%-- upload/a.png, uploads/profile/a.png --%>
+								                <c:when test="${fn:startsWith(m.profileImage, 'upload/') or fn:startsWith(m.profileImage, 'uploads/')}">
+								                    <c:set var="transferProfileSrc" value="${ctx}/${m.profileImage}" />
+								                </c:when>
+								
+								                <%-- 파일명만 있는 경우 --%>
+								                <c:otherwise>
+								                    <c:set var="transferProfileSrc" value="${ctx}/upload/${m.profileImage}" />
+								                </c:otherwise>
+								            </c:choose>
+								
+								            <img src="${transferProfileSrc}"
+								                 alt="${m.nickname}"
+								                 class="tf-avatar-img"
+								                 onerror="this.style.display='none';">
+								
+								        </c:when>
+								        <c:otherwise>
+								            <span class="tf-avatar-initial">
+								                ${m.nickname.charAt(0)}
+								            </span>
+								        </c:otherwise>
+								    </c:choose>
+								</div>
 
                                 <%-- 닉네임 --%>
                                 <div class="tf-member-name">${m.nickname}</div>

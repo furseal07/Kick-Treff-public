@@ -123,15 +123,40 @@
             <div class="tbd-author-row">
                 <div class="tbd-author">
                     <div class="tbd-avatar">
-                        <c:choose>
-                            <c:when test="${not empty board.profileImage}">
-                                <img src="${ctx}/upload/${fn:escapeXml(board.profileImage)}" alt="작성자 프로필">
-                            </c:when>
-                            <c:otherwise>
-                                <c:out value="${fn:substring(board.nickname, 0, 1)}" />
-                            </c:otherwise>
-                        </c:choose>
-                    </div>
+					    <c:choose>
+					        <c:when test="${not empty board.profileImage}">
+					
+					            <c:choose>
+					                <%-- 외부 URL --%>
+					                <c:when test="${fn:startsWith(board.profileImage, 'http://') or fn:startsWith(board.profileImage, 'https://')}">
+					                    <c:set var="boardProfileSrc" value="${board.profileImage}" />
+					                </c:when>
+					
+					                <%-- /upload/a.png, /uploads/profile/a.png --%>
+					                <c:when test="${fn:startsWith(board.profileImage, '/')}">
+					                    <c:set var="boardProfileSrc" value="${ctx}${board.profileImage}" />
+					                </c:when>
+					
+					                <%-- upload/a.png, uploads/profile/a.png --%>
+					                <c:when test="${fn:startsWith(board.profileImage, 'upload/') or fn:startsWith(board.profileImage, 'uploads/')}">
+					                    <c:set var="boardProfileSrc" value="${ctx}/${board.profileImage}" />
+					                </c:when>
+					
+					                <%-- a.png 파일명만 있는 경우 --%>
+					                <c:otherwise>
+					                    <c:set var="boardProfileSrc" value="${ctx}/upload/${board.profileImage}" />
+					                </c:otherwise>
+					            </c:choose>
+					
+					            <img src="${boardProfileSrc}" alt="작성자 프로필"
+					                 onerror="this.remove();this.parentElement.textContent='👤';">
+					
+					        </c:when>
+					        <c:otherwise>
+					            <c:out value="${fn:substring(board.nickname, 0, 1)}" />
+					        </c:otherwise>
+					    </c:choose>
+					</div>
 
                     <div class="tbd-author-info">
                         <div class="tbd-author-name">
@@ -303,15 +328,40 @@
                         <div class="tbd-comment">
 
                             <div class="tbd-avatar">
-                                <c:choose>
-                                    <c:when test="${not empty comment.profileImage}">
-                                        <img src="${ctx}/upload/${fn:escapeXml(comment.profileImage)}" alt="댓글 작성자 프로필">
-                                    </c:when>
-                                    <c:otherwise>
-                                        <c:out value="${fn:substring(comment.nickname, 0, 1)}" />
-                                    </c:otherwise>
-                                </c:choose>
-                            </div>
+							    <c:choose>
+							        <c:when test="${not empty comment.profileImage}">
+							
+							            <c:choose>
+							                <%-- 외부 URL --%>
+							                <c:when test="${fn:startsWith(comment.profileImage, 'http://') or fn:startsWith(comment.profileImage, 'https://')}">
+							                    <c:set var="commentProfileSrc" value="${comment.profileImage}" />
+							                </c:when>
+							
+							                <%-- /upload/a.png, /uploads/profile/a.png --%>
+							                <c:when test="${fn:startsWith(comment.profileImage, '/')}">
+							                    <c:set var="commentProfileSrc" value="${ctx}${comment.profileImage}" />
+							                </c:when>
+							
+							                <%-- upload/a.png, uploads/profile/a.png --%>
+							                <c:when test="${fn:startsWith(comment.profileImage, 'upload/') or fn:startsWith(comment.profileImage, 'uploads/')}">
+							                    <c:set var="commentProfileSrc" value="${ctx}/${comment.profileImage}" />
+							                </c:when>
+							
+							                <%-- a.png 파일명만 있는 경우 --%>
+							                <c:otherwise>
+							                    <c:set var="commentProfileSrc" value="${ctx}/upload/${comment.profileImage}" />
+							                </c:otherwise>
+							            </c:choose>
+							
+							            <img src="${commentProfileSrc}" alt="댓글 작성자 프로필"
+							                 onerror="this.remove();this.parentElement.textContent='👤';">
+							
+							        </c:when>
+							        <c:otherwise>
+							            <c:out value="${fn:substring(comment.nickname, 0, 1)}" />
+							        </c:otherwise>
+							    </c:choose>
+							</div>
 
                             <div class="tbd-comment-main">
                                 <div class="tbd-comment-head">

@@ -254,18 +254,43 @@
                       aria-label="신청자 프로필 보기">
 
                 <c:choose>
-                  <c:when test="${not empty app.userProfileImage}">
-                    <img class="applicant-avatar"
-                         src="${ctx}${app.userProfileImage}"
-                         alt="${fn:escapeXml(app.userNickname)} 프로필">
-                  </c:when>
-
-                  <c:otherwise>
-                    <span class="applicant-avatar fallback">
-                      <c:out value="${fn:substring(app.userNickname, 0, 1)}" />
-                    </span>
-                  </c:otherwise>
-                </c:choose>
+				  <c:when test="${not empty app.userProfileImage}">
+				
+				    <c:choose>
+				      <%-- 외부 URL --%>
+				      <c:when test="${fn:startsWith(app.userProfileImage, 'http://') or fn:startsWith(app.userProfileImage, 'https://')}">
+				        <c:set var="appUserProfileSrc" value="${app.userProfileImage}" />
+				      </c:when>
+				
+				      <%-- /upload/a.png, /uploads/profile/a.png --%>
+				      <c:when test="${fn:startsWith(app.userProfileImage, '/')}">
+				        <c:set var="appUserProfileSrc" value="${ctx}${app.userProfileImage}" />
+				      </c:when>
+				
+				      <%-- upload/a.png, uploads/profile/a.png --%>
+				      <c:when test="${fn:startsWith(app.userProfileImage, 'upload/') or fn:startsWith(app.userProfileImage, 'uploads/')}">
+				        <c:set var="appUserProfileSrc" value="${ctx}/${app.userProfileImage}" />
+				      </c:when>
+				
+				      <%-- 파일명만 있는 경우 --%>
+				      <c:otherwise>
+				        <c:set var="appUserProfileSrc" value="${ctx}/upload/${app.userProfileImage}" />
+				      </c:otherwise>
+				    </c:choose>
+				
+				    <img class="applicant-avatar"
+				         src="${appUserProfileSrc}"
+				         alt="${fn:escapeXml(app.userNickname)} 프로필"
+				         onerror="this.style.display='none';">
+				
+				  </c:when>
+				
+				  <c:otherwise>
+				    <span class="applicant-avatar fallback">
+				      <c:out value="${fn:substring(app.userNickname, 0, 1)}" />
+				    </span>
+				  </c:otherwise>
+				</c:choose>
               </button>
 
               <button type="button"
@@ -415,18 +440,43 @@
 
               <div class="modal-profile-head">
                 <c:choose>
-                  <c:when test="${not empty app.userProfileImage}">
-                    <img class="modal-avatar"
-                         src="${ctx}${app.userProfileImage}"
-                         alt="${fn:escapeXml(app.userNickname)} 프로필">
-                  </c:when>
-
-                  <c:otherwise>
-                    <div class="modal-avatar fallback">
-                      <c:out value="${fn:substring(app.userNickname, 0, 1)}" />
-                    </div>
-                  </c:otherwise>
-                </c:choose>
+				  <c:when test="${not empty app.userProfileImage}">
+				
+				    <c:choose>
+				      <%-- 외부 URL --%>
+				      <c:when test="${fn:startsWith(app.userProfileImage, 'http://') or fn:startsWith(app.userProfileImage, 'https://')}">
+				        <c:set var="appModalProfileSrc" value="${app.userProfileImage}" />
+				      </c:when>
+				
+				      <%-- /upload/a.png, /uploads/profile/a.png --%>
+				      <c:when test="${fn:startsWith(app.userProfileImage, '/')}">
+				        <c:set var="appModalProfileSrc" value="${ctx}${app.userProfileImage}" />
+				      </c:when>
+				
+				      <%-- upload/a.png, uploads/profile/a.png --%>
+				      <c:when test="${fn:startsWith(app.userProfileImage, 'upload/') or fn:startsWith(app.userProfileImage, 'uploads/')}">
+				        <c:set var="appModalProfileSrc" value="${ctx}/${app.userProfileImage}" />
+				      </c:when>
+				
+				      <%-- 파일명만 있는 경우 --%>
+				      <c:otherwise>
+				        <c:set var="appModalProfileSrc" value="${ctx}/upload/${app.userProfileImage}" />
+				      </c:otherwise>
+				    </c:choose>
+				
+				    <img class="modal-avatar"
+				         src="${appModalProfileSrc}"
+				         alt="${fn:escapeXml(app.userNickname)} 프로필"
+				         onerror="this.style.display='none';">
+				
+				  </c:when>
+				
+				  <c:otherwise>
+				    <div class="modal-avatar fallback">
+				      <c:out value="${fn:substring(app.userNickname, 0, 1)}" />
+				    </div>
+				  </c:otherwise>
+				</c:choose>
 
                 <div>
                   <div class="modal-kicker">APPLICANT PROFILE</div>

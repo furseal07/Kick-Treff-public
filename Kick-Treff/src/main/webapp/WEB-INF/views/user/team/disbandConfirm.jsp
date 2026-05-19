@@ -1,5 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+
 <%--
   LDR-TEAM-03.01  클럽 해체 확인 폼
   URL  : /user/team/disbandForm.do?club_num=...  (GET)
@@ -61,15 +63,49 @@
     <%-- ── 해체 대상 클럽 정보 카드 ── --%>
     <div class="db-club-card">
         <div class="db-club-logo">
-            <c:choose>
-                <c:when test="${not empty club.photo}">
-                    <img src="${ctx}${club.photo}" alt="${club.name}" class="db-logo-img">
-                </c:when>
-                <c:otherwise>
-                    <span class="db-logo-initial">${not empty club.name ? club.name.charAt(0) : '?'}</span>
-                </c:otherwise>
-            </c:choose>
-        </div>
+		    <c:choose>
+		        <c:when test="${not empty club.photo}">
+		
+		            <c:choose>
+		                <%-- 외부 URL --%>
+		                <c:when test="${fn:startsWith(club.photo, 'http://') or fn:startsWith(club.photo, 'https://')}">
+		                    <c:set var="disbandClubPhotoSrc" value="${club.photo}" />
+		                </c:when>
+		
+		                <%-- /upload/a.png, /uploads/club/a.png --%>
+		                <c:when test="${fn:startsWith(club.photo, '/')}">
+		                    <c:set var="disbandClubPhotoSrc" value="${ctx}${club.photo}" />
+		                </c:when>
+		
+		                <%-- upload/a.png, uploads/club/a.png --%>
+		                <c:when test="${fn:startsWith(club.photo, 'upload/') or fn:startsWith(club.photo, 'uploads/')}">
+		                    <c:set var="disbandClubPhotoSrc" value="${ctx}/${club.photo}" />
+		                </c:when>
+		
+		                <%-- 파일명만 있는 경우 --%>
+		                <c:otherwise>
+		                    <c:set var="disbandClubPhotoSrc" value="${ctx}/upload/${club.photo}" />
+		                </c:otherwise>
+		            </c:choose>
+		
+		            <img src="${disbandClubPhotoSrc}"
+		                 alt="${club.name}"
+		                 class="db-logo-img"
+		                 onerror="this.remove();this.parentElement.textContent='⚽';">
+		
+		        </c:when>
+		        <c:otherwise>
+		            <span class="db-logo-initial">
+		                <c:choose>
+		                    <c:when test="${not empty club.name}">
+		                        <c:out value="${fn:substring(club.name, 0, 1)}" />
+		                    </c:when>
+		                    <c:otherwise>?</c:otherwise>
+		                </c:choose>
+		            </span>
+		        </c:otherwise>
+		    </c:choose>
+		</div>
         <div class="db-club-info">
             <div class="db-club-name">${club.name}</div>
             <div class="db-club-meta">

@@ -184,33 +184,49 @@
 
                             <!-- 프로필 이미지 -->
                             <div class="chat-avatar-wrap">
-                                <c:choose>
-                                    <c:when test="${not empty room.partnerProfileImage}">
-                                        <c:choose>
-                                            <c:when test="${fn:startsWith(room.partnerProfileImage, '/')}">
-                                                <img class="chat-avatar"
-                                                     src="${ctx}${room.partnerProfileImage}"
-                                                     alt="상대 프로필">
-                                            </c:when>
-                                            <c:otherwise>
-                                                <img class="chat-avatar"
-                                                     src="${ctx}/${room.partnerProfileImage}"
-                                                     alt="상대 프로필">
-                                            </c:otherwise>
-                                        </c:choose>
-                                    </c:when>
-
-                                    <c:otherwise>
-                                        <div class="chat-avatar chat-avatar-default">
-                                            <c:out value="${room.partnerInitial}" />
-                                        </div>
-                                    </c:otherwise>
-                                </c:choose>
-
-                                <c:if test="${room.unread}">
-                                    <span class="chat-avatar-dot"></span>
-                                </c:if>
-                            </div>
+							    <c:choose>
+							        <c:when test="${not empty room.partnerProfileImage}">
+							
+							            <c:choose>
+							                <%-- 외부 URL --%>
+							                <c:when test="${fn:startsWith(room.partnerProfileImage, 'http://') or fn:startsWith(room.partnerProfileImage, 'https://')}">
+							                    <c:set var="partnerProfileSrc" value="${room.partnerProfileImage}" />
+							                </c:when>
+							
+							                <%-- /upload/a.png, /uploads/profile/a.png --%>
+							                <c:when test="${fn:startsWith(room.partnerProfileImage, '/')}">
+							                    <c:set var="partnerProfileSrc" value="${ctx}${room.partnerProfileImage}" />
+							                </c:when>
+							
+							                <%-- upload/a.png, uploads/profile/a.png --%>
+							                <c:when test="${fn:startsWith(room.partnerProfileImage, 'upload/') or fn:startsWith(room.partnerProfileImage, 'uploads/')}">
+							                    <c:set var="partnerProfileSrc" value="${ctx}/${room.partnerProfileImage}" />
+							                </c:when>
+							
+							                <%-- 파일명만 있는 경우 --%>
+							                <c:otherwise>
+							                    <c:set var="partnerProfileSrc" value="${ctx}/upload/${room.partnerProfileImage}" />
+							                </c:otherwise>
+							            </c:choose>
+							
+							            <img class="chat-avatar"
+							                 src="${partnerProfileSrc}"
+							                 alt="상대 프로필"
+							                 onerror="this.remove();this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;chat-avatar chat-avatar-default&quot;>👤</div>');">
+							
+							        </c:when>
+							
+							        <c:otherwise>
+							            <div class="chat-avatar chat-avatar-default">
+							                <c:out value="${room.partnerInitial}" />
+							            </div>
+							        </c:otherwise>
+							    </c:choose>
+							
+							    <c:if test="${room.unread}">
+							        <span class="chat-avatar-dot"></span>
+							    </c:if>
+							</div>
 
 
                             <!-- 채팅방 본문 -->
