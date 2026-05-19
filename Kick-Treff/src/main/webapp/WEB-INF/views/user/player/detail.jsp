@@ -40,44 +40,49 @@
 
             <!-- 프로필 이미지 -->
             <div class="pd-avatar-wrap">
-                <c:choose>
-                    <c:when test="${not empty player.profileImage}">
-                        <c:choose>
-
-                            <%-- /uploads/profile/user01.png --%>
-                            <c:when test="${fn:startsWith(player.profileImage, '/')}">
-                                <img class="pd-avatar-img"
-                                     src="${ctx}${player.profileImage}"
-                                     alt="선수 프로필 이미지">
-                            </c:when>
-
-                            <%-- uploads/profile/user01.png --%>
-                            <c:when test="${fn:contains(player.profileImage, '/')}">
-                                <img class="pd-avatar-img"
-                                     src="${ctx}/${player.profileImage}"
-                                     alt="선수 프로필 이미지">
-                            </c:when>
-
-                            <%-- user01.png --%>
-                            <c:otherwise>
-                                <img class="pd-avatar-img"
-                                     src="${ctx}/uploads/profile/${player.profileImage}"
-                                     alt="선수 프로필 이미지">
-                            </c:otherwise>
-                        </c:choose>
-                    </c:when>
-
-                    <c:otherwise>
-                        <div class="pd-avatar-default">
-                            <c:out value="${player.initial}" />
-                        </div>
-                    </c:otherwise>
-                </c:choose>
-
-                <c:if test="${player.canChat}">
-                    <span class="pd-avatar-dot"></span>
-                </c:if>
-            </div>
+			    <c:choose>
+			        <c:when test="${not empty player.profileImage}">
+			
+			            <c:choose>
+			                <%-- 외부 URL --%>
+			                <c:when test="${fn:startsWith(player.profileImage, 'http://') or fn:startsWith(player.profileImage, 'https://')}">
+			                    <c:set var="detailProfileSrc" value="${player.profileImage}" />
+			                </c:when>
+			
+			                <%-- /upload/a.png, /uploads/profile/a.png --%>
+			                <c:when test="${fn:startsWith(player.profileImage, '/')}">
+			                    <c:set var="detailProfileSrc" value="${ctx}${player.profileImage}" />
+			                </c:when>
+			
+			                <%-- upload/a.png, uploads/profile/a.png --%>
+			                <c:when test="${fn:startsWith(player.profileImage, 'upload/') or fn:startsWith(player.profileImage, 'uploads/')}">
+			                    <c:set var="detailProfileSrc" value="${ctx}/${player.profileImage}" />
+			                </c:when>
+			
+			                <%-- 파일명만 있는 경우 --%>
+			                <c:otherwise>
+			                    <c:set var="detailProfileSrc" value="${ctx}/upload/${player.profileImage}" />
+			                </c:otherwise>
+			            </c:choose>
+			
+			            <img class="pd-avatar-img"
+			                 src="${detailProfileSrc}"
+			                 alt="선수 프로필 이미지"
+			                 onerror="this.parentElement.insertAdjacentHTML('afterbegin','<div class=&quot;pd-avatar-default&quot;>👤</div>');this.remove();">
+			
+			        </c:when>
+			
+			        <c:otherwise>
+			            <div class="pd-avatar-default">
+			                <c:out value="${player.initial}" />
+			            </div>
+			        </c:otherwise>
+			    </c:choose>
+			
+			    <c:if test="${player.canChat}">
+			        <span class="pd-avatar-dot"></span>
+			    </c:if>
+			</div>
 
 
             <!-- 기본 정보 -->
@@ -314,30 +319,35 @@
                             <div class="pd-club-logo-wrap">
                                 <c:choose>
                                     <c:when test="${not empty player.clubPhoto}">
-                                        <c:choose>
 
-                                            <%-- /uploads/club/club01.png --%>
-                                            <c:when test="${fn:startsWith(player.clubPhoto, '/')}">
-                                                <img class="pd-club-logo"
-                                                     src="${ctx}${player.clubPhoto}"
-                                                     alt="클럽 로고">
-                                            </c:when>
-
-                                            <%-- uploads/club/club01.png --%>
-                                            <c:when test="${fn:contains(player.clubPhoto, '/')}">
-                                                <img class="pd-club-logo"
-                                                     src="${ctx}/${player.clubPhoto}"
-                                                     alt="클럽 로고">
-                                            </c:when>
-
-                                            <%-- club01.png --%>
-                                            <c:otherwise>
-                                                <img class="pd-club-logo"
-                                                     src="${ctx}/uploads/club/${player.clubPhoto}"
-                                                     alt="클럽 로고">
-                                            </c:otherwise>
-                                        </c:choose>
-                                    </c:when>
+									    <c:choose>
+									        <%-- 외부 URL --%>
+									        <c:when test="${fn:startsWith(player.clubPhoto, 'http://') or fn:startsWith(player.clubPhoto, 'https://')}">
+									            <c:set var="detailClubPhotoSrc" value="${player.clubPhoto}" />
+									        </c:when>
+									
+									        <%-- /upload/a.png, /uploads/club/a.png --%>
+									        <c:when test="${fn:startsWith(player.clubPhoto, '/')}">
+									            <c:set var="detailClubPhotoSrc" value="${ctx}${player.clubPhoto}" />
+									        </c:when>
+									
+									        <%-- upload/a.png, uploads/club/a.png --%>
+									        <c:when test="${fn:startsWith(player.clubPhoto, 'upload/') or fn:startsWith(player.clubPhoto, 'uploads/')}">
+									            <c:set var="detailClubPhotoSrc" value="${ctx}/${player.clubPhoto}" />
+									        </c:when>
+									
+									        <%-- 파일명만 있는 경우 --%>
+									        <c:otherwise>
+									            <c:set var="detailClubPhotoSrc" value="${ctx}/upload/${player.clubPhoto}" />
+									        </c:otherwise>
+									    </c:choose>
+									
+									    <img class="pd-club-logo"
+									         src="${detailClubPhotoSrc}"
+									         alt="클럽 로고"
+									         onerror="this.parentElement.innerHTML='<div class=&quot;pd-club-logo pd-club-logo-default&quot;>FC</div>';">
+									
+									</c:when>
 
                                     <c:otherwise>
                                         <div class="pd-club-logo pd-club-logo-default">
