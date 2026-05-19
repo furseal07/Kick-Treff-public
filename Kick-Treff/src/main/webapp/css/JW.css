@@ -154,13 +154,14 @@ ul
   font-weight: bold;
 }
 
-* ═══════════════════════════════════════════════
+/* ═══════════════════════════════════════════════
    KICK-TREFF · 알림 드롭다운 (Frosted Glass)
    components.css 또는 layout.css 하단에 추가
    ═══════════════════════════════════════════════ */
  
 /* ── 래퍼: 상대 위치 기준점 ── */
-.bs-notif-wrap {
+.bs-notif-wrap
+ {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -183,21 +184,17 @@ ul
 /* ── 미읽음 배지 ── */
 .notif-badge {
   position: absolute;
-  top: -2px;
-  right: -2px;
-  min-width: 16px;
-  height: 16px;
-  background: #c8ff00;
-  color: #0d0d0d;
-  border-radius: 10px;
-  font-size: 9px;
-  font-weight: 700;
-  display: none;              /* JS에서 카운트 있을 때만 flex */
-  align-items: center;
-  justify-content: center;
-  padding: 0 4px;
-  font-family: 'DM Mono', monospace;
-  line-height: 1;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: #E24B4A;
+  border: 2px solid #000000;
+  display: none;
+  pointer-events: none;
+  flex-shrink: 0;
 }
  
 /* ── 드롭다운 패널 ── */
@@ -364,4 +361,5 @@ ul
   transition: opacity .15s;
 }
 .bs-notif-all-link:hover { opacity: 1; }
+
 

@@ -4,23 +4,24 @@
  */
 (function () {
   'use strict';
- 
-  /* contextPath: header.jsp의 <meta name="ctx"> 에서 읽음 */
+
+  /* contextPath: header.jsp <meta name="ctx"> 에서 읽음 */
   var CTX = (document.querySelector('meta[name="ctx"]') || {}).content || '';
- 
-  var wrap      = document.getElementById('notifWrap');
-  var btn       = document.getElementById('notifBtn');
-  var dropdown  = document.getElementById('notifDropdown');
-  var list      = document.getElementById('notifList');
-  var badge     = document.getElementById('notifBadge');
-  var countBadge= document.getElementById('notifCountBadge');
-  var readAllBtn= document.getElementById('notifReadAll');
- 
+
+  var wrap       = document.getElementById('notifWrap');
+  var btn        = document.getElementById('notifBtn');
+  var dropdown   = document.getElementById('notifDropdown');
+  var list       = document.getElementById('notifList');
+  var badge      = document.getElementById('notifBadge');
+  var countBadge = document.getElementById('notifCountBadge');
+  var readAllBtn = document.getElementById('notifReadAll');
+
+  var _unreadCount = 0;
   /* 비로그인 시 요소 없으면 종료 */
   if (!btn || !dropdown) return;
- 
+
   var loaded = false;
- 
+
   /* ── 타입별 아이콘 매핑 ── */
   var ICON_MAP = {
     MATCH:     { emoji: '⚽', cls: 'type-match' },
@@ -29,7 +30,7 @@
     COMMUNITY: { emoji: '💬', cls: 'type-community' },
     EVAL:      { emoji: '⚠️', cls: 'type-eval' }
   };
- 
+
   /* ── 열기 / 닫기 ── */
   btn.addEventListener('click', function (e) {
     e.stopPropagation();
@@ -38,7 +39,7 @@
     btn.setAttribute('aria-expanded', String(opening));
     if (opening && !loaded) fetchNotifications();
   });
- 
+
   /* ── 외부 클릭 시 닫기 ── */
   document.addEventListener('click', function (e) {
     if (wrap && !wrap.contains(e.target)) {
@@ -46,7 +47,7 @@
       btn.setAttribute('aria-expanded', 'false');
     }
   });
- 
+
   /* ── ESC로 닫기 ── */
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
@@ -55,11 +56,11 @@
       btn.focus();
     }
   });
- 
+
   /* ── 알림 목록 fetch ── */
   function fetchNotifications() {
     list.innerHTML = '<li class="bs-notif-state">불러오는 중...</li>';
- 
+
     fetch(CTX + '/notifications/recent.do?limit=5', {
       headers: { 'X-Requested-With': 'XMLHttpRequest' }
     })
@@ -68,6 +69,7 @@
         return r.json();
       })
       .then(function (data) {
+        if (data.result === 'logout') return; /* 세션 만료 시 조용히 종료 */
         loaded = true;
         renderList(data.notifications || []);
         updateBadge(data.unreadCount || 0);
@@ -76,19 +78,18 @@
         list.innerHTML = '<li class="bs-notif-state">알림을 불러올 수 없습니다.</li>';
       });
   }
- 
+
   /* ── 목록 렌더링 ── */
   function renderList(items) {
     if (!items.length) {
       list.innerHTML = '<li class="bs-notif-state">새 알림이 없습니다.</li>';
       return;
     }
- 
+
     list.innerHTML = items.map(function (n) {
       var icon = ICON_MAP[n.type] || { emoji: '🔔', cls: 'type-match' };
       return '<li class="bs-notif-item' + (n.isRead ? '' : ' unread') + '"'
         + ' data-id="' + esc(String(n.id)) + '"'
-        + ' data-url="' + esc(n.linkUrl || '#') + '"'
         + ' tabindex="0" role="button"'
         + ' aria-label="' + esc(n.message) + '">'
         + '<span class="bs-notif-icon ' + icon.cls + '" aria-hidden="true">' + icon.emoji + '</span>'
@@ -99,14 +100,12 @@
         + (n.isRead ? '' : '<span class="bs-notif-dot" aria-hidden="true"></span>')
         + '</li>';
     }).join('');
- 
+
     /* 클릭 / 키보드 이벤트 */
     list.querySelectorAll('.bs-notif-item').forEach(function (el) {
       function activate() {
-        var id  = el.dataset.id;
-        var url = el.dataset.url;
+        var id = el.dataset.id;
         markRead(id, el);
-        if (url && url !== '#') { location.href = CTX + url; }
       }
       el.addEventListener('click', activate);
       el.addEventListener('keydown', function (e) {
@@ -114,62 +113,61 @@
       });
     });
   }
- 
+
   /* ── 단건 읽음 처리 ── */
   function markRead(id, el) {
     if (!el.classList.contains('unread')) return;
     fetch(CTX + '/notifications/markRead.do?id=' + id, {
       method: 'POST',
       headers: { 'X-Requested-With': 'XMLHttpRequest' }
-    }).then(function () {
-      el.classList.remove('unread');
-      var dot = el.querySelector('.bs-notif-dot');
-      if (dot) dot.remove();
-      updateBadge(Math.max(0, currentUnread() - 1));
-    });
+    }).then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.result !== 'success') return;
+        el.classList.remove('unread');
+        var dot = el.querySelector('.bs-notif-dot');
+        if (dot) dot.remove();
+        updateBadge(Math.max(0, currentUnread() - 1));
+      });
   }
- 
+
   /* ── 전체 읽음 ── */
   if (readAllBtn) {
     readAllBtn.addEventListener('click', function () {
       fetch(CTX + '/notifications/readAll.do', {
         method: 'POST',
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
-      }).then(function () {
-        list.querySelectorAll('.bs-notif-item.unread').forEach(function (el) {
-          el.classList.remove('unread');
-          var dot = el.querySelector('.bs-notif-dot');
-          if (dot) dot.remove();
+      }).then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.result !== 'success') return;
+          list.querySelectorAll('.bs-notif-item.unread').forEach(function (el) {
+            el.classList.remove('unread');
+            var dot = el.querySelector('.bs-notif-dot');
+            if (dot) dot.remove();
+          });
+          updateBadge(0);
         });
-        updateBadge(0);
-      });
     });
   }
- 
+
   /* ── 배지 업데이트 ── */
   function updateBadge(count) {
-    var label = count > 9 ? '9+' : String(count);
+    _unreadCount = count;
     if (badge) {
-      badge.textContent = label;
-      badge.style.display = count > 0 ? 'flex' : 'none';
-    }
-    if (countBadge) {
-      countBadge.textContent = label;
-      countBadge.style.display = count > 0 ? 'inline-block' : 'none';
+      badge.textContent = '';
+      badge.style.display = count > 0 ? 'block' : 'none';
     }
   }
- 
+
   function currentUnread() {
-    return parseInt((badge && badge.textContent) || '0', 10) || 0;
+    return _unreadCount;
   }
- 
   /* ── 유틸: HTML 이스케이프 ── */
   function esc(str) {
     return String(str).replace(/[&<>"']/g, function (c) {
-      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'": '&#39;' }[c];
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
- 
+
   /* ── 유틸: 상대 시간 ── */
   function relativeTime(iso) {
     var diff = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
@@ -178,14 +176,15 @@
     if (diff < 86400) return Math.floor(diff / 3600) + '시간 전';
     return Math.floor(diff / 86400) + '일 전';
   }
- 
+
   /* ── 페이지 로드 시 미읽음 카운트만 먼저 ── */
   fetch(CTX + '/notifications/unreadCount.do', {
     headers: { 'X-Requested-With': 'XMLHttpRequest' }
   })
     .then(function (r) { return r.json(); })
-    .then(function (d) { updateBadge(d.unreadCount || 0); })
+    .then(function (data) {
+      if (data.result === 'success') updateBadge(data.unreadCount || 0);
+    })
     .catch(function () { /* 실패해도 무시 */ });
- 
+
 })();
- 

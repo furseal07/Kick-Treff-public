@@ -181,13 +181,13 @@ public class NotiDAO {
 			conn = DBUtil.getConnection();
 			sql = """
 					select * from notification where user_num = ?
-					order by noti_date desc;
+					order by created_at desc
 					
 					
 					""";
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, user_num);
-			
+			rs =pstmt.executeQuery();
 			while(rs.next())
 			{
 				if(counter == 5)
@@ -195,12 +195,13 @@ public class NotiDAO {
 					break;
 				}
 				NotiVO vo = new NotiVO();
-				vo.setNotification_num(rs.getLong("noti_num"));
+				vo.setNotification_num(rs.getLong("notification_num"));
 				vo.setContent(rs.getString("content"));
 				vo.setNotification_type(rs.getInt("notification_type"));
 				vo.setIs_read(rs.getInt("is_read"));
 				vo.setCreated_at(rs.getDate("created_at"));
 				list.add(vo);
+				counter++;
 			}
 			
 			
@@ -216,4 +217,22 @@ public class NotiDAO {
 		return list;
 	}
 	
+	public void markRead(long noti_num, Long user_num) {
+	    String sql = null;
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    try {
+	        conn = DBUtil.getConnection();
+	        sql = " UPDATE notification SET is_read = 1 WHERE notification_num = ? AND user_num = ?";
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, noti_num);
+	        pstmt.setLong(2, user_num);
+	        pstmt.executeUpdate();
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
+	
+}
 }

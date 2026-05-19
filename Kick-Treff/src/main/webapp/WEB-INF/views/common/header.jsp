@@ -84,15 +84,21 @@
           <div class="bs-notif-wrap" id="notifWrap">
 
             <%-- 트리거 버튼 --%>
-            <button class="bs-nav-notif"
-                    id="notifBtn"
-                    aria-label="알림"
-                    aria-haspopup="true"
-                    aria-expanded="false"
-                    aria-controls="notifDropdown">
-              🔔
-              <span class="notif-badge" id="notifBadge" aria-live="polite"></span>
-            </button>
+         <button class="bs-nav-notif"
+        id="notifBtn"
+        aria-label="알림"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="notifDropdown">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.5"
+       stroke-linecap="round" stroke-linejoin="round"
+       aria-hidden="true">
+    <path d="M6 10a6 6 0 0 1 12 0c0 3.5 1.5 5 1.5 5H4.5S6 13.5 6 10Z"/>
+    <path d="M10 18a2 2 0 0 0 4 0"/>
+  </svg>
+  <span class="notif-badge" id="notifBadge" aria-live="polite"></span>
+</button>
 
             <%-- 드롭다운 패널 --%>
             <div class="bs-notif-dropdown"
@@ -118,7 +124,7 @@
                 <button class="bs-notif-read-all" id="notifReadAll" type="button">
                   모두 읽음
                 </button>
-                <a class="bs-notif-all-link" href="${ctx}/notifications">
+                <a class="bs-notif-all-link" href="${ctx}/user/notification/list.do"">
                   전체보기 →
                 </a>
               </div>
