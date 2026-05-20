@@ -180,7 +180,7 @@
           <%-- 컨트롤러에서 postList를 넘긴 경우 --%>
           <c:if test="${not empty postList}">
             <c:forEach var="post" items="${postList}" varStatus="st">
-              <tr onclick="location.href='${ctx}/community/detail.do?boardNum=${post.board_num}'">
+              <tr onclick="location.href='${ctx}/com/community/detail.do?board_num=${post.board_num}'">
                 <td class="cm-td-num"><span class="cm-post-num"><c:out value="${post.board_num}" /></span></td>
                 <td>
 			  	  <c:choose>

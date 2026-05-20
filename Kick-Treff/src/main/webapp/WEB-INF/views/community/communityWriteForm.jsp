@@ -92,7 +92,7 @@
         <span class="cw-left-icon">?</span>
         <span class="cw-left-text">FAQ</span>
       </a>
-      <a class="cw-left-item" href="${ctx}/cs/inquiryWriteForm.do">
+      <a class="cw-left-item" href="${ctx}/com/inquiry/inquiryList.do">
         <span class="cw-left-icon">💬</span>
         <span class="cw-left-text">1:1 문의</span>
       </a>
@@ -142,7 +142,7 @@
             <label class="cw-label" for="category">카테고리 <span>*</span></label>
             <select class="cw-select" id="category" name="category" required>
               <option value="0" <c:if test="${post.category eq 0 or param.category eq '0'}">selected</c:if>>자유</option>
-              <option value="4" <c:if test="${post.category eq 1 or param.category eq '4'}">selected</c:if>>팀원 모집</option>
+              <option value="1" <c:if test="${post.category eq 1 or param.category eq '1'}">selected</c:if>>팀원 모집</option>
               <option value="2" <c:if test="${post.category eq 2 or param.category eq '2'}">selected</c:if>>정보</option>
               <option value="3" <c:if test="${post.category eq 3 or param.category eq '3'}">selected</c:if>>경기 후기</option>
             </select>

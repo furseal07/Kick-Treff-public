@@ -198,4 +198,59 @@ public class CommunityDAO {
 				DBUtil.executeClose(null, pstmt, conn);
 			}
 		}
+		
+		
+		//조회수 증가
+		public void updateReadCount(long board_num) throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			String sql = null;
+			
+			try {
+				conn = DBUtil.getConnection();
+				sql = "UPDATE post SET view_count = view_count + 1 WHERE board_num=?";
+				pstmt = conn.prepareStatement(sql);
+				pstmt.setLong(1, board_num);
+				pstmt.executeUpdate();
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(null, pstmt, conn);
+			}
+		}
+		
+		//상세조회
+		public CommunityVO getBoardDetail(long board_num) throws Exception{
+			Connection conn = null;
+			PreparedStatement pstmt = null;
+			ResultSet rs = null;
+			String sql = null;
+			CommunityVO community = null;
+			try {
+				conn = DBUtil.getConnection();
+				sql = "SELECT p.*,u.nickname FROM post p JOIN users u ON p.user_num = u.user_num WHERE p.board_num=?";
+				pstmt = conn.prepareStatement(sql);
+				pstmt.setLong(1, board_num);
+				rs = pstmt.executeQuery();
+				
+				if(rs.next()) {
+					community = new CommunityVO();
+					community.setBoard_num(rs.getLong("board_num"));
+					community.setUser_num(rs.getLong("user_num"));
+					community.setClub_num(rs.getLong("club_num"));
+					community.setCategory(rs.getInt("category"));
+					community.setTitle(rs.getString("title"));
+					community.setContent(rs.getString("content"));
+					community.setView_count(rs.getInt("view_count"));
+					community.setCreated_at(rs.getDate("created_at"));
+					community.setUpdated_at(rs.getDate("updated_at"));
+					community.setNickname(rs.getString("nickname"));
+				}
+			}catch(Exception e) {
+				throw new Exception(e);
+			}finally {
+				DBUtil.executeClose(rs, pstmt, conn);
+			}
+			return community;
+		}
 }

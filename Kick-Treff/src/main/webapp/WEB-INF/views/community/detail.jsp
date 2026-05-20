@@ -147,7 +147,7 @@
     </div>
 
     <c:choose>
-      <c:when test="${empty post}">
+      <c:when test="${empty community}">
         <section class="cd-empty-card">
           <div class="cd-empty-icon">⚽</div>
           <h2 class="cd-empty-title">게시글을 찾을 수 없습니다</h2>
@@ -161,13 +161,13 @@
           <header class="cd-article-head">
             <div class="cd-badge-row">
               <c:choose>
-                <c:when test="${post.category eq 1 or post.category eq 4}">
+                <c:when test="${community.category eq 1 or communityt.category eq 4}">
                   <span class="cd-cat cd-cat-recruit">팀원 모집</span>
                 </c:when>
-                <c:when test="${post.category eq 2}">
+                <c:when test="${community.category eq 2}">
                   <span class="cd-cat cd-cat-info">정보</span>
                 </c:when>
-                <c:when test="${post.category eq 3}">
+                <c:when test="${community.category eq 3}">
                   <span class="cd-cat cd-cat-review">경기 후기</span>
                 </c:when>
                 <c:otherwise>
@@ -175,23 +175,23 @@
                 </c:otherwise>
               </c:choose>
 
-              <span class="cd-badge">BOARD #<c:out value="${post.board_num}" /></span>
-              <c:if test="${not empty post.updated_at}">
+              <span class="cd-badge">BOARD #<c:out value="${community.board_num}" /></span>
+              <c:if test="${not empty community.updated_at}">
                 <span class="cd-badge cd-badge-lime">수정됨</span>
               </c:if>
             </div>
 
             <div class="cd-title-row">
-              <h2 class="cd-title"><c:out value="${post.title}" /></h2>
+              <h2 class="cd-title"><c:out value="${community.title}" /></h2>
               <c:if test="${isWriter}">
                 <div class="cd-post-actions">
-                  <a class="cd-btn cd-btn-outline cd-btn-sm" href="${updateUrl}?boardNum=${post.board_num}">수정</a>
+                  <a class="cd-btn cd-btn-outline cd-btn-sm" href="${updateUrl}?boardNum=${community.board_num}">수정</a>
                   <form class="cd-inline-form"
                         action="${deleteUrl}"
                         method="post"
                         onsubmit="return confirm('정말 이 게시글을 삭제하시겠습니까? 삭제 후 복구할 수 없습니다.');">
-                    <input type="hidden" name="boardNum" value="${post.board_num}">
-                    <input type="hidden" name="board_num" value="${post.board_num}">
+                    <input type="hidden" name="boardNum" value="${community.board_num}">
+                    <input type="hidden" name="board_num" value="${community.board_num}">
                     <button class="cd-btn cd-btn-danger cd-btn-sm" type="submit">삭제</button>
                   </form>
                 </div>
@@ -202,24 +202,24 @@
               <div class="cd-author">
                 <div class="cd-avatar">
                   <c:choose>
-                    <c:when test="${not empty post.nickname}">
-                      <c:out value="${fn:substring(post.nickname, 0, 1)}" />
+                    <c:when test="${not empty community.nickname}">
+                      <c:out value="${fn:substring(community.nickname, 0, 1)}" />
                     </c:when>
                     <c:otherwise>U</c:otherwise>
                   </c:choose>
                 </div>
                 <div>
-                  <div class="cd-author-name"><c:out value="${post.nickname}" default="알 수 없음" /></div>
-                  <div class="cd-author-sub">USER #<c:out value="${post.user_num}" /></div>
+                  <div class="cd-author-name"><c:out value="${community.nickname}" default="알 수 없음" /></div>
+                  <div class="cd-author-sub">USER #<c:out value="${community.user_num}" /></div>
                 </div>
               </div>
 
               <div class="cd-meta-list">
-                <span class="cd-meta-item">작성일 <strong><fmt:formatDate value="${post.created_at}" pattern="yyyy.MM.dd" /></strong></span>
+                <span class="cd-meta-item">작성일 <strong><fmt:formatDate value="${community.created_at}" pattern="yyyy.MM.dd" /></strong></span>
                 <c:if test="${not empty post.updated_at}">
-                  <span class="cd-meta-item">수정일 <strong><fmt:formatDate value="${post.updated_at}" pattern="yyyy.MM.dd" /></strong></span>
+                  <span class="cd-meta-item">수정일 <strong><fmt:formatDate value="${community.updated_at}" pattern="yyyy.MM.dd" /></strong></span>
                 </c:if>
-                <span class="cd-meta-item">조회 <strong><c:out value="${post.view_count}" /></strong></span>
+                <span class="cd-meta-item">조회 <strong><c:out value="${community.view_count}" /></strong></span>
                 <span class="cd-meta-item">댓글 <strong><c:out value="${commentTotal}" /></strong></span>
               </div>
             </div>
@@ -227,26 +227,26 @@
 
           <section class="cd-content-box">
             <div class="cd-content-label">CONTENT</div>
-            <div class="cd-content"><c:out value="${post.content}" /></div>
+            <div class="cd-content"><c:out value="${community.content}" /></div>
 
-            <c:if test="${not empty post.image1 or not empty post.image2 or not empty post.image3}">
+            <c:if test="${not empty community.image1 or not empty community.image2 or not empty community.image3}">
               <div class="cd-image-grid" aria-label="첨부 이미지">
-                <c:if test="${not empty post.image1}">
-                  <a class="cd-image-link" href="${ctx}/upload/community/${fn:escapeXml(post.image1)}" target="_blank" rel="noopener">
-                    <img src="${ctx}/upload/community/${fn:escapeXml(post.image1)}" alt="첨부 이미지 1">
-                    <span><c:out value="${post.image1}" /></span>
+                <c:if test="${not empty community.image1}">
+                  <a class="cd-image-link" href="${ctx}/upload/community/${fn:escapeXml(community.image1)}" target="_blank" rel="noopener">
+                    <img src="${ctx}/upload/community/${fn:escapeXml(community.image1)}" alt="첨부 이미지 1">
+                    <span><c:out value="${community.image1}" /></span>
                   </a>
                 </c:if>
-                <c:if test="${not empty post.image2}">
-                  <a class="cd-image-link" href="${ctx}/upload/community/${fn:escapeXml(post.image2)}" target="_blank" rel="noopener">
-                    <img src="${ctx}/upload/community/${fn:escapeXml(post.image2)}" alt="첨부 이미지 2">
-                    <span><c:out value="${post.image2}" /></span>
+                <c:if test="${not empty community.image2}">
+                  <a class="cd-image-link" href="${ctx}/upload/community/${fn:escapeXml(community.image2)}" target="_blank" rel="noopener">
+                    <img src="${ctx}/upload/community/${fn:escapeXml(community.image2)}" alt="첨부 이미지 2">
+                    <span><c:out value="${community.image2}" /></span>
                   </a>
                 </c:if>
-                <c:if test="${not empty post.image3}">
-                  <a class="cd-image-link" href="${ctx}/upload/community/${fn:escapeXml(post.image3)}" target="_blank" rel="noopener">
-                    <img src="${ctx}/upload/community/${fn:escapeXml(post.image3)}" alt="첨부 이미지 3">
-                    <span><c:out value="${post.image3}" /></span>
+                <c:if test="${not empty community.image3}">
+                  <a class="cd-image-link" href="${ctx}/upload/community/${fn:escapeXml(community.image3)}" target="_blank" rel="noopener">
+                    <img src="${ctx}/upload/community/${fn:escapeXml(community.image3)}" alt="첨부 이미지 3">
+                    <span><c:out value="${community.image3}" /></span>
                   </a>
                 </c:if>
               </div>
@@ -260,13 +260,13 @@
                 <a class="cd-btn cd-btn-report" href="${reportPostUrl}">부적절한 글 신고</a>
               </c:if>
               <c:if test="${isWriter}">
-                <a class="cd-btn cd-btn-outline" href="${updateUrl}?boardNum=${post.board_num}">수정하기</a>
+                <a class="cd-btn cd-btn-outline" href="${updateUrl}?boardNum=${community.board_num}">수정하기</a>
                 <form class="cd-inline-form"
                       action="${deleteUrl}"
                       method="post"
                       onsubmit="return confirm('정말 이 게시글을 삭제하시겠습니까? 삭제 후 복구할 수 없습니다.');">
-                  <input type="hidden" name="boardNum" value="${post.board_num}">
-                  <input type="hidden" name="board_num" value="${post.board_num}">
+                  <input type="hidden" name="boardNum" value="${community.board_num}">
+                  <input type="hidden" name="board_num" value="${community.board_num}">
                   <button class="cd-btn cd-btn-danger" type="submit">삭제하기</button>
                 </form>
               </c:if>
