@@ -1,5 +1,18 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%--로그인된 유저 로그인페이지 안뜨게 하기 --%>
+<%
+response.setHeader("Cache-Control","no-cache, no-store, must-revalidate");
+response.setHeader("Pragma","no-cache");
+response.setDateHeader("Expires", 0);
+
+// 이미 로그인된 유저면 서버에서 바로 리다이렉트
+if (session.getAttribute("user_num") != null) {
+    response.sendRedirect(request.getContextPath() + "/main/main.do");
+    return;
+}
+%>
+
 <%--
   ════════════════════════════════════════════════════════════════
    COM-LOGIN · login.jsp

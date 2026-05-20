@@ -28,13 +28,7 @@ public class UsersVO {
 	
 	//정상 상태와 일반/심판 계정의 비밀번호 일치 확인 메서드
 	public boolean isCheckedPassword(String userPasswd) {
-		//회원 상태(status) [ACTIVE =1/SUSPENDED = 2/DELETED =3]
-		//Role Code: 권한(role)[1=일반/3=심판/9=관리자]
-		System.out.println(status);
-		if(BCrypt.checkpw(userPasswd, passwd) && status == 1) {
-			return true;
-		}
-		return false;
+	    return BCrypt.checkpw(userPasswd, passwd); 
 	}
 
 	
