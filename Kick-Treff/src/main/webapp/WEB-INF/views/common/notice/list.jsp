@@ -12,7 +12,7 @@
 
 <c:set var="currentSearchType" value="${empty param.searchType ? 'both' : param.searchType}" />
 <c:set var="displayCount" value="${empty totalCount ? (empty notices ? 0 : fn:length(notices)) : totalCount}" />
-  
+ 
 <div class="nl-page">
 
   <aside class="nl-left" aria-label="커뮤니티 및 고객센터 메뉴">
@@ -62,7 +62,7 @@
       <span class="nl-left-text">FAQ</span>
     </a>
 
-    <a class="nl-left-item" href="${ctx}/cs/myInquiryList.do">
+    <a class="nl-left-item" href="${ctx}/com/inquiry/inquiryList.do">
       <span class="nl-left-icon">💬</span>
       <span class="nl-left-text">1:1 문의</span>
       <span class="nl-left-count">1</span>
