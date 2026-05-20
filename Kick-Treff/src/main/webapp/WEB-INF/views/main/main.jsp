@@ -16,6 +16,11 @@
 <c:set var="pageTitle" value="홈" />
 <c:set var="activeNav" value="home" />
 <c:set var="pageCss"   value="main.css" />
+
+<%-- 메인 화면 전용 비율 적용용 클래스 --%>
+<c:set var="bodyClass" value="page-main" />
+<c:set var="mainClass" value="kt-main--home" />
+
 <c:set var="pOption" value="${empty param.option ? 'goal' : param.option}" />
 <c:set var="MainOption" value="${empty param.moption ? 'individual' : param.moption }"/>
 

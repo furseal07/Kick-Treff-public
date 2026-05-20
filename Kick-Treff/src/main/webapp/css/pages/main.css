@@ -652,3 +652,356 @@
   letter-spacing: 0.5px;
   z-index: 5;
 }
+/* =========================================================
+   MAIN LANDING WIDE RATIO
+   스크린샷 기준 메인 화면 와이드 비율
+   - 1920px 화면 기준 본문 폭 약 1580px
+   - 좌우 여백 약 150~170px
+   - HERO 좌/우 2컬럼 넓게 배치
+========================================================= */
+
+/* 메인 화면에서만 일반 kt-main 1280px 제한 해제 */
+body.page-main .kt-main.kt-main--home {
+  width: min(calc(100% - 48px), 1800px);
+  max-width: 1580px;
+  padding: 88px 0 80px;
+}
+
+/* 메인 페이지 전체 여백 초기화 */
+body.page-main .mp-page {
+  margin-bottom: 0;
+}
+
+/* HERO 전체 비율 */
+body.page-main .mp-hero {
+  grid-template-columns: minmax(0, 1fr) 620px;
+  gap: clamp(56px, 6vw, 112px);
+  align-items: center;
+  min-height: calc(100vh - 80px - 44px - 88px);
+  padding: 0 0 76px;
+  margin-bottom: 40px;
+}
+
+/* 왼쪽 HERO 텍스트 영역 */
+body.page-main .mp-hero-left {
+  min-width: 0;
+}
+
+/* 상단 작은 문구 */
+body.page-main .mp-hero-eyebrow {
+  margin-bottom: 26px;
+  font-size: 12px;
+  letter-spacing: 3.2px;
+}
+
+/* 메인 타이틀 크기 */
+body.page-main .mp-hero-title {
+  font-size: clamp(76px, 5.7vw, 112px);
+  line-height: 0.94;
+  letter-spacing: 1.5px;
+  margin-bottom: 34px;
+}
+
+/* 형광 배경 타이틀 여백 */
+body.page-main .mp-hero-title .hl {
+  padding: 0 14px;
+  line-height: 1.05;
+}
+
+/* 설명 문구 */
+body.page-main .mp-hero-desc {
+  font-size: 16px;
+  line-height: 1.85;
+  margin-bottom: 38px;
+}
+
+/* CTA 버튼 비율 */
+body.page-main .mp-hero-ctas {
+  gap: 16px;
+}
+
+body.page-main .mp-btn-start,
+body.page-main .mp-btn-about {
+  height: 62px;
+  padding-left: 34px;
+  padding-right: 34px;
+  font-size: 16px;
+}
+
+/* 오른쪽 위젯 영역 */
+body.page-main .mp-hero-right {
+  width: 620px;
+  max-width: 100%;
+  gap: 18px;
+}
+
+/* 지난 매치 카드 비율 */
+body.page-main .mp-last-match {
+  width: 100%;
+  min-height: 304px;
+}
+
+/* 지난 매치 헤더 */
+body.page-main .mp-lm-header {
+  min-height: 64px;
+  padding: 0 28px;
+}
+
+/* 지난 매치 본문 */
+body.page-main .mp-lm-body {
+  min-height: 180px;
+  padding: 34px 30px;
+  gap: 22px;
+}
+
+/* 팀명 */
+body.page-main .mp-lm-tn {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+/* 로고 */
+body.page-main .mp-lm-logo {
+  width: 72px;
+  height: 72px;
+  font-size: 30px;
+}
+
+/* 스코어 */
+body.page-main .mp-lm-num {
+  font-size: 68px;
+}
+
+body.page-main .mp-lm-sep {
+  font-size: 48px;
+}
+
+/* 지난 매치 하단 정보 */
+body.page-main .mp-lm-footer {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 통계 카드 */
+body.page-main .mp-stats {
+  min-height: 132px;
+}
+
+body.page-main .mp-stat-card {
+  padding: 32px 20px;
+}
+
+body.page-main .mp-stat-value {
+  font-size: 58px;
+  margin-bottom: 10px;
+}
+
+body.page-main .mp-stat-label {
+  font-size: 12px;
+}
+
+/* 아래 RANKING + SCHEDULE 영역도 와이드에 맞춤 */
+body.page-main .mp-grid {
+  grid-template-columns: 430px minmax(0, 1fr);
+  gap: 28px;
+  margin-bottom: 56px;
+}
+/* =========================================================
+   MAIN HEADER / TICKER RATIO
+   메인 화면에서만 상단 네비와 티커를 스크린샷 비율로 확대
+========================================================= */
+
+body.page-main .bs-navbar {
+  height: 80px;
+}
+
+/* 로고 박스: 스크린샷 기준 좌측 약 210px */
+body.page-main .bs-nav-logo {
+  width: 210px;
+  justify-content: center;
+  padding: 0 26px;
+}
+
+body.page-main .bs-nav-wordmark {
+  font-size: 30px;
+  letter-spacing: 3.4px;
+}
+
+/* 메뉴 간격 */
+body.page-main .bs-nav-link {
+  padding: 0 28px;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+}
+
+/* 오른쪽 로그인/회원가입 영역 */
+body.page-main .bs-nav-right {
+  padding: 0 26px;
+  gap: 16px;
+}
+
+/* 로그인/회원가입 버튼 높이 보정 */
+body.page-main .bs-nav-right .bs-btn {
+  min-height: 46px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+/* 티커 높이 */
+body.page-main .bs-ticker {
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+body.page-main .bs-ticker-inner {
+  gap: 46px;
+  align-items: center;
+}
+
+body.page-main .bs-ticker-item {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+body.page-main .bs-ticker-dot {
+  width: 5px;
+  height: 5px;
+}
+/* 지난 매치 캐러셀 안정화 */
+body.page-main .mp-carousel-wrap {
+  overflow: hidden;
+}
+
+body.page-main .mp-carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+body.page-main .mp-carousel-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.35s ease;
+}
+
+body.page-main .mp-carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+}
+/* 1400px 이하: 오른쪽 카드 조금 축소 */
+@media (max-width: 1400px) {
+  body.page-main .kt-main.kt-main--home {
+    width: min(calc(100% - 40px), 1280px);
+    padding-top: 64px;
+  }
+
+  body.page-main .mp-hero {
+    grid-template-columns: minmax(0, 1fr) 520px;
+    gap: 48px;
+  }
+
+  body.page-main .mp-hero-right {
+    width: 520px;
+  }
+
+  body.page-main .mp-hero-title {
+    font-size: clamp(68px, 6vw, 94px);
+  }
+
+  body.page-main .mp-lm-num {
+    font-size: 56px;
+  }
+
+  body.page-main .mp-lm-logo {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+/* 1100px 이하: HERO 1컬럼 전환 */
+@media (max-width: 1100px) {
+  body.page-main .bs-navbar {
+    height: 64px;
+  }
+
+  body.page-main .bs-nav-logo {
+    width: auto;
+  }
+
+  body.page-main .bs-nav-link {
+    padding: 0 14px;
+    font-size: 12px;
+  }
+
+  body.page-main .bs-ticker {
+    height: 36px;
+  }
+
+  body.page-main .kt-main.kt-main--home {
+    width: calc(100% - 32px);
+    padding-top: 44px;
+  }
+
+  body.page-main .mp-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 40px;
+    padding-bottom: 52px;
+  }
+
+  body.page-main .mp-hero-right {
+    width: 100%;
+  }
+
+  body.page-main .mp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 700px) {
+  body.page-main .kt-main.kt-main--home {
+    width: calc(100% - 24px);
+    padding-top: 32px;
+  }
+
+  body.page-main .mp-hero-title {
+    font-size: 48px;
+  }
+
+  body.page-main .mp-hero-title .hl {
+    padding: 0 8px;
+  }
+
+  body.page-main .mp-hero-ctas {
+    flex-direction: column;
+  }
+
+  body.page-main .mp-btn-start,
+  body.page-main .mp-btn-about {
+    width: 100%;
+    justify-content: center;
+  }
+
+  body.page-main .mp-lm-body {
+    padding: 28px 16px;
+    gap: 12px;
+  }
+
+  body.page-main .mp-lm-num {
+    font-size: 44px;
+  }
+
+  body.page-main .mp-lm-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  body.page-main .mp-stats {
+    grid-template-columns: 1fr;
+  }
+}

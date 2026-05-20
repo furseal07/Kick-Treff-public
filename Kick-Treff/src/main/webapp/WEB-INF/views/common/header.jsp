@@ -58,9 +58,11 @@
 <c:if test="${not empty pagingCss}">
   <link rel="stylesheet" href="${ctx}/css/pages/${pagingCss}">
 </c:if>
+<%-- Split-Flap 티커 CSS: pageCss보다 뒤에 둬서 main.css보다 우선 적용 --%>
+<link rel="stylesheet" href="${ctx}/css/ticker-flap.css?v=1">
 </head>
 
-<body>
+<body class="${bodyClass}">
 <div class="kt-page">
 
   <%-- ══════════════════ 상단 네비게이션 ══════════════════ --%>
@@ -151,23 +153,9 @@
   </header>
 
   <%-- ══════════════════ 티커 (사이드바 없는 페이지에서만) ══════════════════ --%>
-  <c:if test="${not hasSidebar and ticker ne false}">
-    <div class="bs-ticker">
-      <div class="bs-ticker-inner">
-        <span class="bs-ticker-item">MATCH · 서울FC 3:1 강남UTD</span>
-        <span class="bs-ticker-dot"></span>
-        <span class="bs-ticker-item">이번주 MOM · ${MOM} · 서울FC · 득표 12회</span>
-        <span class="bs-ticker-dot"></span>
-        <span class="bs-ticker-item">이달의 명예회원 · 매너왕박지성 · 매너점수 38</span>
-        <span class="bs-ticker-dot"></span>
-        <span class="bs-ticker-item">MATCH · 서울FC 3:1 강남UTD</span>
-        <span class="bs-ticker-dot"></span>
-        <span class="bs-ticker-item">이번주 MOM · ${MOM} · 서울FC · 득표 12회</span>
-        <span class="bs-ticker-dot"></span>
-        <span class="bs-ticker-item">이달의 명예회원 · 매너왕박지성 · 매너점수 38</span>
-      </div>
-    </div>
-  </c:if>
+	<c:if test="${not hasSidebar and ticker ne false}">
+	  <%@ include file="/WEB-INF/views/common/ticker-flap.jsp" %>
+	</c:if>
 
   <%-- ══════════════════ 본문 영역 분기 ══════════════════ --%>
   <c:choose>
@@ -189,7 +177,7 @@
     </c:when>
     <%-- 풀폭 페이지 --%>
     <c:otherwise>
-      <main class="kt-main ${mainNarrow eq true ? 'kt-main--narrow' : ''}">
+      <main class="kt-main ${mainNarrow eq true ? 'kt-main--narrow' : ''} ${mainClass}">
     </c:otherwise>
   </c:choose>
 
