@@ -1704,11 +1704,4 @@ public class MatchDAO {
 			DBUtil.executeClose(rs, pstmt, conn);
 		}
 	}
-	
-	
-
-	
-	
-	
-	
 }

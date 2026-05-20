@@ -65,7 +65,7 @@ public class NoticeDetailAction implements Action {
         request.setAttribute("nextNotice", nextNotice);
         request.setAttribute("recentNotices", recentNotices);
 
-        return "notice/noticeDetail.jsp";
+        return "common/notice/noticeDetail.jsp";
     }
 
     private Map<String, Object> createNotice(

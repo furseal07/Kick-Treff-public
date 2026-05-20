@@ -139,10 +139,15 @@
 
                   <%-- 경기 완료 --%>
                   <c:when test="${m.status == 3}">
-                    <span class="rd-action-badge info">
-                      ${m.home_score} : ${m.away_score}
-                    </span>
-                  </c:when>
+					  <span class="rd-action-badge info">
+					    ${m.home_score} : ${m.away_score}
+					  </span>
+					
+					  <a class="rd-action-badge urgent"
+					     href="${ctx}/ref/recordUpdateForm.do?match_num=${m.match_num}">
+					    결과 수정 →
+					  </a>
+				   </c:when>
 
                   <%-- 확정 + 경기시간 지남 + 결과 없음 --%>
                   <c:when test="${m.can_record == 1}">
