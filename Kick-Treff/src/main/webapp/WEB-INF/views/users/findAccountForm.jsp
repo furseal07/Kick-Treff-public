@@ -469,14 +469,30 @@ $(function(){
   }
 
   document.querySelectorAll('.fa-form').forEach(function(form) {
-    form.addEventListener('submit', function(event) {
-      if (!validateRequired(form)) {
-        event.preventDefault();
-        const first = form.querySelector('.fa-input.error');
-        if (first) first.focus();
-      }
-    });
-  });
+	  form.addEventListener('submit', function(event) {
+
+	    let valid = validateRequired(form);
+
+	    // 비밀번호 검증 추가
+	    if (newPw && newPwCheck) {
+	      const score = scorePassword(newPw.value);
+
+	      if (score < 4 || newPw.value !== newPwCheck.value) {
+	        valid = false;
+
+	        renderStrength();
+	        renderMatch();
+	      }
+	    }
+
+	    if (!valid) {
+	      event.preventDefault();
+
+	      const first = form.querySelector('.error');
+	      if (first) first.focus();
+	    }
+	  });
+	});
 
   const newPw = document.getElementById('newPasswd');
   const newPwCheck = document.getElementById('newPasswdCheck');
