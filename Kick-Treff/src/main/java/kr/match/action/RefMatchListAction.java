@@ -15,28 +15,28 @@ public class RefMatchListAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session = request.getSession();
-	     Long user_num = (Long) session.getAttribute("user_num");
+	    Long user_num = (Long) session.getAttribute("user_num");
 	     
-	     if(user_num == null) {
+	    if(user_num == null) {
 	    	 return "redirect:/users/loginForm.do";
-	     }
+	    }
 	     
-	     UsersDAO userDAO = UsersDAO.getInstance();
-	     int myRole = userDAO.getMyRole(user_num);
+	    UsersDAO userDAO = UsersDAO.getInstance();
+	    int myRole = userDAO.getMyRole(user_num);
 	     
-	     if(myRole != 3) {
+	    if(myRole != 3) {
 	    	 request.setAttribute("notice_msg", "접근 권한이 없습니다.");
 	    	 request.setAttribute("notice_url", request.getContextPath()+"/match/list.do");
 	    	 return "common/alert_view.jsp";
-	     }
-	     String recordFilter = request.getParameter("recordFilter");
-	     MatchDAO dao = MatchDAO.getInstance();
+	    }
+	    String recordFilter = request.getParameter("recordFilter");
+	    MatchDAO dao = MatchDAO.getInstance();
 	     
-	     List<MatchListVO> list = dao.getRefMatchList(user_num, recordFilter);
+	    List<MatchListVO> list = dao.getRefMatchList(user_num, recordFilter);
 	     
-	     request.setAttribute("list", list);
-	     request.setAttribute("recordFilter", recordFilter);
-	     request.setAttribute("activeSide", "ref-matches");
+	    request.setAttribute("list", list);
+	    request.setAttribute("recordFilter", recordFilter);
+	    request.setAttribute("activeSide", "ref-matches");
 	     
 		return "ref/refMatchList.jsp";
 	}

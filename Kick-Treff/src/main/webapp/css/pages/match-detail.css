@@ -661,3 +661,188 @@
     margin: 0;
     padding: 0;
 }
+
+.md-record-wait {
+  border: 1px solid var(--bs-border);
+  background: rgba(255,255,255,.035);
+  padding: 22px;
+}
+
+.md-record-wait strong {
+  display: block;
+  color: var(--bs-white);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.md-record-wait p {
+  margin-top: 8px;
+  color: var(--bs-gray-80);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.md-record-summary {
+  display: grid;
+  gap: 16px;
+}
+
+.md-record-group {
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black);
+}
+
+.md-record-group-title {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--bs-border);
+  color: var(--bs-lime);
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 900;
+}
+
+.md-record-list {
+  display: grid;
+  gap: 0;
+}
+
+.md-record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.md-record-item:last-child {
+  border-bottom: 0;
+}
+
+.md-record-item strong {
+  display: block;
+  color: var(--bs-white);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.md-record-item span {
+  display: block;
+  margin-top: 4px;
+  color: var(--bs-gray-80);
+  font-size: 12px;
+}
+
+.md-record-item em {
+  min-width: 72px;
+  text-align: right;
+  color: var(--bs-lime);
+  font-style: normal;
+  font-weight: 900;
+}
+
+.md-record-empty {
+  padding: 16px;
+  color: var(--bs-gray-80);
+  font-size: 13px;
+}
+
+/* 상세 상단 경기 기록 요약 - 한 줄형 */
+.md-meta-card.md-record-meta.full {
+  grid-column: 1 / -1;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid #333;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.015)),
+    #0a0a0a;
+}
+
+.md-record-line-left {
+  min-width: 0;
+}
+
+.md-meta-card.md-record-meta.full .md-meta-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 900;
+}
+
+.md-meta-card.md-record-meta.full strong {
+  display: block;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 1000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.md-meta-card.md-record-meta.full em {
+  min-width: 82px;
+  height: 38px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid #333;
+  background: #111;
+  color: #fff;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 1000;
+}
+
+/* MOM */
+.md-meta-card.md-record-meta.full.mom {
+  border-color: rgba(182, 255, 0, 0.45);
+  background:
+    radial-gradient(circle at 0% 50%, rgba(182,255,0,.16), transparent 36%),
+    linear-gradient(135deg, rgba(182,255,0,.08), rgba(255,255,255,.015)),
+    #0a0a0a;
+}
+
+.md-meta-card.md-record-meta.full.mom .md-meta-label,
+.md-meta-card.md-record-meta.full.mom em {
+  color: #b6ff00;
+}
+
+.md-meta-card.md-record-meta.full.mom em {
+  border-color: rgba(182, 255, 0, 0.45);
+  background: rgba(182, 255, 0, 0.08);
+}
+
+/* 득점왕 */
+.md-meta-card.md-record-meta.full.goal {
+  border-color: rgba(182, 255, 0, 0.28);
+}
+
+.md-meta-card.md-record-meta.full.goal .md-meta-label,
+.md-meta-card.md-record-meta.full.goal em {
+  color: #b6ff00;
+}
+
+/* 도움왕 */
+.md-meta-card.md-record-meta.full.assist {
+  border-color: rgba(126, 200, 255, 0.35);
+}
+
+.md-meta-card.md-record-meta.full.assist .md-meta-label,
+.md-meta-card.md-record-meta.full.assist em {
+  color: #7ec8ff;
+}
+
+.md-meta-card.md-record-meta.full.assist em {
+  border-color: rgba(126, 200, 255, 0.45);
+  background: rgba(126, 200, 255, 0.08);
+}

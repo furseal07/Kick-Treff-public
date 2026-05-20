@@ -1,11 +1,14 @@
 package kr.match.action;
 
+import java.util.List;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import kr.controller.Action;
 import kr.match.dao.MatchDAO;
 import kr.match.vo.MatchDetailVO;
+import kr.match.vo.MatchPlayerRecordVO;
 import kr.users.dao.UsersDAO;
 
 public class InsertMatchResultFormAction implements Action {
@@ -31,9 +34,11 @@ public class InsertMatchResultFormAction implements Action {
 	    
 	    MatchDAO matchDAO = MatchDAO.getInstance();
 	    MatchDetailVO detail = matchDAO.getMatchDetail(match_num);
+	    List<MatchPlayerRecordVO> list = matchDAO.getPlayerRecordList(match_num);
 	    
 	    request.setAttribute("detail", detail);
 	    request.setAttribute("activeSide", "ref-pending");
+	    request.setAttribute("playerList", list);
 	    
 		return "ref/matchRecordForm.jsp";
 	}

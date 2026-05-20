@@ -3,6 +3,7 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 
+<c:set var="ctx" value="${pageContext.request.contextPath}" />
 <c:set var="pageTitle" value="경기 결과 기입" />
 <c:set var="activeNav" value="match" />
 <c:set var="useSidebar" value="ref" />
@@ -17,7 +18,7 @@
     <div>
       <div class="rr-eyebrow">MATCH RESULT RECORD</div>
       <h1>경기 결과 기입</h1>
-      <p>확정된 경기의 최종 점수를 입력하세요. 저장하면 경기는 경기완료 상태로 변경됩니다.</p>
+      <p>경기 최종 점수와 참가 선수 개인 기록을 함께 입력하세요.</p>
     </div>
   </section>
 
@@ -25,7 +26,7 @@
 
     <div class="rr-match-info">
       <div class="rr-title">
-        경기 제목:<c:out value="${detail.match_title}" />
+        경기 제목 : <c:out value="${detail.match_title}" />
       </div>
 
       <div class="rr-meta">
@@ -46,12 +47,14 @@
     <form method="post"
           action="${ctx}/ref/record.do"
           class="rr-form"
-          onsubmit="return confirm('경기 결과를 저장하시겠습니까? 저장 후 경기완료 상태로 변경됩니다.');">
+          onsubmit="return confirm('경기 결과와 선수 기록을 저장하시겠습니까? 저장 후 경기완료 상태로 변경됩니다.');">
 
       <input type="hidden" name="match_num" value="${detail.match_num}">
 
+      <%-- 경기 점수 입력 --%>
       <div class="rr-score-row">
 
+        <%-- 홈팀 --%>
         <div class="rr-team-box">
           <div class="rr-logo">
             <c:choose>
@@ -79,6 +82,7 @@
 
         <div class="rr-vs">VS</div>
 
+        <%-- 어웨이팀 --%>
         <div class="rr-team-box">
           <div class="rr-logo">
             <c:choose>
@@ -118,9 +122,139 @@
         <span>승리팀은 입력한 점수에 따라 자동으로 계산됩니다.</span>
       </div>
 
+      <%-- 선수 개인 기록 입력 --%>
+      <section class="rr-player-section">
+        <div class="rr-player-head">
+          <div>
+            <div class="rr-eyebrow">PLAYER RECORDS</div>
+            <h2>선수 개인 기록</h2>
+          </div>
+          <p>참가 확정 선수의 골, 도움, 경고, 퇴장을 입력하세요.</p>
+        </div>
+
+        <c:choose>
+          <c:when test="${empty playerList}">
+            <div class="rr-empty">
+              참가 확정 선수가 없습니다.
+            </div>
+          </c:when>
+
+          <c:otherwise>
+		  <div class="rr-player-team-list">
+		
+		    <c:set var="prevClubName" value="" />
+		
+		    <c:forEach var="p" items="${playerList}" varStatus="st">
+		
+		      <%-- 클럽명이 바뀔 때마다 팀 헤더 출력 --%>
+		      <c:if test="${st.first or prevClubName ne p.club_name}">
+		        <div class="rr-team-record-head">
+		          <div class="rr-team-record-title">
+		            <c:choose>
+		              <c:when test="${p.club_name eq detail.home_name}">
+		                HOME TEAM
+		              </c:when>
+		              <c:when test="${p.club_name eq detail.away_name}">
+		                AWAY TEAM
+		              </c:when>
+		              <c:otherwise>
+		                TEAM
+		              </c:otherwise>
+		            </c:choose>
+		          </div>
+		
+		          <strong>
+		            <c:out value="${p.club_name}" />
+		          </strong>
+		        </div>
+		
+		        <div class="rr-record-table">
+		          <div class="rr-record-header">
+		            <div>선수</div>
+		            <div>골</div>
+		            <div>도움</div>
+		            <div>경고</div>
+		            <div>퇴장</div>
+		          </div>
+		        </div>
+		      </c:if>
+		
+		      <div class="rr-record-row">
+		
+		        <input type="hidden" name="user_num" value="${p.user_num}">
+		
+		        <div class="rr-record-player">
+		          <div class="rr-player-img">
+		            <c:choose>
+		              <c:when test="${not empty p.profile_image}">
+		                <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
+		              </c:when>
+		              <c:otherwise>
+		                <span>U</span>
+		              </c:otherwise>
+		            </c:choose>
+		          </div>
+		
+		          <div class="rr-player-text">
+		            <strong>
+		              <c:out value="${p.name}" />
+		            </strong>
+		            <span>
+		              <c:out value="${p.club_name}" />
+		            </span>
+		          </div>
+		        </div>
+		
+		        <div class="rr-stat-box goal">
+		          <input type="number"
+		                 name="goal"
+		                 value="${p.goal}"
+		                 min="0"
+		                 max="99"
+		                 required>
+		        </div>
+		
+		        <div class="rr-stat-box assist">
+		          <input type="number"
+		                 name="assist"
+		                 value="${p.assist}"
+		                 min="0"
+		                 max="99"
+		                 required>
+		        </div>
+		
+		        <div class="rr-stat-box yellow">
+		          <input type="number"
+		                 name="yellow_cards"
+		                 value="${p.yellow_cards}"
+		                 min="0"
+		                 max="99"
+		                 required>
+		        </div>
+		
+		        <div class="rr-stat-box red">
+		          <input type="number"
+		                 name="red_cards"
+		                 value="${p.red_cards}"
+		                 min="0"
+		                 max="99"
+		                 required>
+		        </div>
+		
+		      </div>
+		
+		      <c:set var="prevClubName" value="${p.club_name}" />
+		
+		    </c:forEach>
+		
+		  </div>
+		</c:otherwise>
+        </c:choose>
+      </section>
+
       <div class="rr-actions">
         <a href="${ctx}/ref/recordPending.do" class="rr-btn outline">취소</a>
-        <button type="submit" class="rr-btn primary">결과 저장</button>
+        <button type="submit" class="rr-btn primary">경기 기록 저장</button>
       </div>
 
     </form>
