@@ -8,6 +8,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+import kr.match.vo.MatchListVO;
 import kr.record.vo.RecordVO;
 import kr.util.DBUtil;
 
@@ -388,5 +389,97 @@ public class RecordDAO {
 				return result;
 			}
 				
+			//최신으로 완료된 경기 가져오기
+			public List<MatchListVO> getLatestMatches()throws Exception
+			{
+				Connection conn = null;
+				PreparedStatement pstmt = null;
+				String sql = null;
+				ResultSet rs = null;
+				List<MatchListVO> list = null;
+				int counter = 0;
+				
+				try
+				{
+					conn = DBUtil.getConnection();
+					sql = """
+							SELECT
+							m.match_num,
+							sr.res_date,
+							sr.res_time,
+							m.status,
+							m.tier,
+							s.name,
+
+						
+						    hc.club_num AS home_club_num,
+						    hc.name AS home_team_name,
+						    hc.photo AS home_team_photo,
+
+						    
+						    ac.club_num AS away_club_num,
+						    ac.name AS away_team_name,
+						    ac.photo AS away_team_photo,
+						
+						    
+						    NVL(mr.home_score, 0) AS home_score,
+						    NVL(mr.away_score, 0) AS away_score
+
+							FROM matches m
+							
+							JOIN stadium_reservations sr
+							    ON m.res_num = sr.res_num
+							
+							JOIN clubs hc
+							    ON m.home_num = hc.club_num
+							
+							JOIN clubs ac
+							    ON m.away_num = ac.club_num
+							    
+							JOIN stadiums s
+								on sr.stadium_num = s.stadium_num
+							
+							LEFT JOIN match_results mr
+							    ON m.match_num = mr.match_num
+							
+							WHERE m.away_num IS NOT NULL
+							and m.status in (3)
+							
+							ORDER BY sr.res_date, sr.res_time
+							""";
+							pstmt = conn.prepareStatement(sql);
+							rs = pstmt.executeQuery();
+							list = new ArrayList<>();
+							
+							while(rs.next() && counter != 5)
+							{
+								MatchListVO match = new MatchListVO();
+								match.setMatch_num(rs.getLong("match_num"));
+								match.setRes_date(rs.getDate("res_date"));
+								match.setRes_time(rs.getString("res_time"));
+								match.setHome_name(rs.getString("home_team_name"));
+								match.setAway_name(rs.getString("away_team_name"));
+								match.setStadiumName(rs.getString("name"));
+								match.setHome_photo(rs.getString("home_team_photo"));
+								match.setAway_photo(rs.getString("away_team_photo"));
+								match.setHome_score(rs.getInt("home_score"));
+								match.setAway_Score(rs.getInt("away_score"));
+								list.add(match);
+								counter++;
+							}
+							
+				}
+				catch(Exception e)
+				{
+					throw new Exception(e);
+				}
+				finally
+				{
+					DBUtil.executeClose(rs, pstmt, conn);
+				}
+				
+				return list;
+			}
+			 
 				
 }

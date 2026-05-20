@@ -1,5 +1,6 @@
 package kr.notification.action;
 
+import java.util.Collections;
 import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,8 +26,7 @@ public class NotificationListAction implements Action{
 		
 		String readParam = request.getParameter("read");
 		String typeParam = request.getParameter("type");
-		String sort = request.getParameter("sort");
-		String keyword = request.getParameter("keyword");
+		String sortParam = request.getParameter("sort");
 
 		// ===== read 변환 =====
 		Integer read = Integer.MAX_VALUE; // null = 전체
@@ -59,6 +59,10 @@ public class NotificationListAction implements Action{
 		}
 		
 		List<NotiVO> list = dao.getFilteredNotiCount(user_num, read, type);
+		
+		if ("oldest".equals(sortParam)) {
+		    Collections.reverse(list);
+		}
 		
 		List<NotiVO> unread_list = dao.getFilteredNotiCount(user_num, 0, 0);
 		List<NotiVO> match_list = dao.getFilteredNotiCount(user_num, Integer.MAX_VALUE, 2);
