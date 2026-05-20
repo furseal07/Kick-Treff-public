@@ -56,14 +56,7 @@
       </p>
     </div>
 
-    <div class="nu-hero-right">
-      <div class="nu-status-card">
-        <div class="nu-status-icon">✎</div>
-        <div>
-      
-        </div>
-      </div>
-    </div>
+  
   </section>
 
   <c:if test="${empty notice and empty noticeId}">
@@ -187,18 +180,7 @@
           </ul>
         </section>
 
-        <section class="nu-side-card dark">
-          <div class="nu-side-title">빠른 이동</div>
-          <a class="nu-quick" href="${ctx}/adm/notice/list.do">
-            <span>📋</span> 관리자 공지 목록 <em>→</em>
-          </a>
-          <a class="nu-quick" href="${ctx}/cs/noticeDetail.do?notice_num=${noticeId}" target="_blank">
-            <span>📢</span> 사용자 상세 보기 <em>→</em>
-          </a>
-          <a class="nu-quick" href="${ctx}/com/notice/list.do" target="_blank">
-            <span>🌐</span> 사용자 공지 목록 <em>→</em>
-          </a>
-        </section>
+      
       </aside>
 
     </div>

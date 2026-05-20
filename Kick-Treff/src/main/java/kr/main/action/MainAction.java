@@ -47,17 +47,27 @@ public class MainAction implements Action {
         // ═══════════════════════════════════════════════
         // 1. HERO — 지난 매치 결과
         // ═══════════════════════════════════════════════
-        Map<String, Object> heroLastMatch = new HashMap<>();
-        heroLastMatch.put("matchNum",     500);
-        heroLastMatch.put("homeClubName", "마포 FC");
-        heroLastMatch.put("homeLogo",     "🔵");
-        heroLastMatch.put("awayClubName", "강남 UTD");
-        heroLastMatch.put("awayLogo",     "🟢");
-        heroLastMatch.put("homeScore",    3);
-        heroLastMatch.put("awayScore",    1);
-        heroLastMatch.put("dateLabel",    "06.02 (월) 14:00");
-        heroLastMatch.put("venueLabel",   "월드컵경기장");
-        request.setAttribute("heroLastMatch", heroLastMatch);
+    	
+    	List<MatchListVO> list = RecordDAO.getInstance().getLatestMatches();
+
+    	List<Map<String, Object>> lastMatchList = new ArrayList<>();
+
+    	for (MatchListVO match : list) {
+    	    Map<String, Object> m = new HashMap<>();
+    	    m.put("matchNum",     match.getMatch_num());
+    	    m.put("homeClubName", match.getHome_name());
+    	    m.put("homeLogo",     match.getHome_photo());
+    	    m.put("awayClubName", match.getAway_name());
+    	    m.put("awayLogo",     match.getAway_photo());
+    	    m.put("homeScore",    match.getHome_score());
+    	    m.put("awayScore",    match.getAway_score());
+    	    m.put("dateLabel",    match.getRes_date() + " " + match.getRes_time());
+    	    m.put("venueLabel",   match.getStadiumName());
+    	    lastMatchList.add(m);
+    	}
+
+    	request.setAttribute("lastMatchList", lastMatchList);
+    	request.setAttribute("heroLastMatch", lastMatchList.isEmpty() ? null : lastMatchList.get(0));
         
         UsersDAO dao = UsersDAO.getInstance();
         ClubDAO dao2 = ClubDAO.getInstance();

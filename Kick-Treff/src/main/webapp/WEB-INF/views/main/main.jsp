@@ -68,127 +68,122 @@
     <div class="mp-hero-right">
 
       <%-- 지난 MATCH 결과 --%>
-      <div class="mp-last-match">
-        <div class="mp-lm-header">
-          <span class="mp-lm-icon">🏆</span>
-          <span class="mp-lm-title">지난 MATCH 결과</span>
-        </div>
-        <div class="mp-lm-body">
-          <div class="mp-lm-team">
-            <div class="mp-lm-tn"><c:out value="${heroLastMatch.homeClubName}"/></div>
-            <div class="mp-lm-logo">
-			  <c:choose>
-			    <c:when test="${not empty heroLastMatch.homeLogo}">
-			      <c:set var="homeLogoVal" value="${heroLastMatch.homeLogo}" />
-			      <c:set var="homeLogoLower" value="${fn:toLowerCase(homeLogoVal)}" />
-			
-			      <c:choose>
-			        <%-- 외부 URL --%>
-			        <c:when test="${fn:startsWith(homeLogoVal, 'http://') or fn:startsWith(homeLogoVal, 'https://')}">
-			          <img src="${homeLogoVal}" alt="홈팀 로고"
-			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-			               onerror="this.remove();this.parentElement.textContent='⚽';">
-			        </c:when>
-			
-			        <%-- /upload/a.png, /uploads/club/a.png --%>
-			        <c:when test="${fn:startsWith(homeLogoVal, '/')}">
-			          <img src="${ctx}${homeLogoVal}" alt="홈팀 로고"
-			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-			               onerror="this.remove();this.parentElement.textContent='⚽';">
-			        </c:when>
-			
-			        <%-- upload/a.png, uploads/club/a.png --%>
-			        <c:when test="${fn:startsWith(homeLogoVal, 'upload/') or fn:startsWith(homeLogoVal, 'uploads/')}">
-			          <img src="${ctx}/${homeLogoVal}" alt="홈팀 로고"
-			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-			               onerror="this.remove();this.parentElement.textContent='⚽';">
-			        </c:when>
-			
-			        <%-- 파일명만 있는 경우: a.png, a.jpg --%>
-			        <c:when test="${fn:endsWith(homeLogoLower, '.jpg')
-			                    or fn:endsWith(homeLogoLower, '.jpeg')
-			                    or fn:endsWith(homeLogoLower, '.png')
-			                    or fn:endsWith(homeLogoLower, '.gif')
-			                    or fn:endsWith(homeLogoLower, '.webp')}">
-			          <img src="${ctx}/upload/${homeLogoVal}" alt="홈팀 로고"
-			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-			               onerror="this.remove();this.parentElement.textContent='⚽';">
-			        </c:when>
-			
-			        <%-- 🔵, 🟢 같은 이모지/문자 --%>
-			        <c:otherwise>
-			          <c:out value="${homeLogoVal}" />
-			        </c:otherwise>
-			      </c:choose>
-			    </c:when>
-			
-			    <c:otherwise>⚽</c:otherwise>
-			  </c:choose>
-			</div>
+      <%-- 지난 MATCH 결과 캐러셀 --%>
+<div class="mp-last-match mp-carousel-wrap">
+  <div class="mp-lm-header">
+    <span class="mp-lm-icon">🏆</span>
+    <span class="mp-lm-title">지난 MATCH 결과</span>
+    <div class="mp-carousel-nav">
+      <button class="mp-carousel-btn" id="carouselPrev" aria-label="이전">&#8249;</button>
+      <span class="mp-carousel-indicator" id="carouselIndicator"></span>
+      <button class="mp-carousel-btn" id="carouselNext" aria-label="다음">&#8250;</button>
+    </div>
+  </div>
+
+  <div class="mp-carousel-viewport">
+    <div class="mp-carousel-track" id="carouselTrack">
+
+      <c:forEach var="lm" items="${lastMatchList}">
+        <div class="mp-carousel-slide">
+          <div class="mp-lm-body">
+
+            <%-- 홈팀 --%>
+            <div class="mp-lm-team">
+              <div class="mp-lm-tn"><c:out value="${lm.homeClubName}"/></div>
+              <div class="mp-lm-logo">
+                <c:choose>
+                  <c:when test="${not empty lm.homeLogo}">
+                    <c:set var="hLogo" value="${lm.homeLogo}" />
+                    <c:choose>
+                      <c:when test="${fn:startsWith(hLogo, 'http://') or fn:startsWith(hLogo, 'https://')}">
+                        <img src="${hLogo}" alt="홈팀 로고"
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                             onerror="this.parentElement.textContent='⚽';">
+                      </c:when>
+                      <c:when test="${fn:startsWith(hLogo, '/')}">
+                        <img src="${ctx}${hLogo}" alt="홈팀 로고"
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                             onerror="this.parentElement.textContent='⚽';">
+                      </c:when>
+                      <c:when test="${fn:startsWith(hLogo, 'upload/') or fn:startsWith(hLogo, 'uploads/')}">
+                        <img src="${ctx}/${hLogo}" alt="홈팀 로고"
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                             onerror="this.parentElement.textContent='⚽';">
+                      </c:when>
+                      <c:when test="${fn:endsWith(fn:toLowerCase(hLogo), '.jpg')
+                                  or fn:endsWith(fn:toLowerCase(hLogo), '.jpeg')
+                                  or fn:endsWith(fn:toLowerCase(hLogo), '.png')
+                                  or fn:endsWith(fn:toLowerCase(hLogo), '.gif')
+                                  or fn:endsWith(fn:toLowerCase(hLogo), '.webp')}">
+                        <img src="${ctx}/upload/${hLogo}" alt="홈팀 로고"
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                             onerror="this.parentElement.textContent='⚽';">
+                      </c:when>
+                      <c:otherwise><c:out value="${hLogo}" /></c:otherwise>
+                    </c:choose>
+                  </c:when>
+                  <c:otherwise>⚽</c:otherwise>
+                </c:choose>
+              </div>
+            </div>
+
+            <%-- 스코어 --%>
+            <div class="mp-lm-score">
+              <span class="mp-lm-num">${lm.homeScore}</span>
+              <span class="mp-lm-sep">:</span>
+              <span class="mp-lm-num">${lm.awayScore}</span>
+            </div>
+
+            <%-- 어웨이팀 --%>
+            <div class="mp-lm-team">
+              <div class="mp-lm-tn"><c:out value="${lm.awayClubName}"/></div>
+              <div class="mp-lm-logo">
+                <c:choose>
+                  <c:when test="${not empty lm.awayLogo}">
+                    <c:set var="aLogo" value="${lm.awayLogo}" />
+                    <c:choose>
+                      <c:when test="${fn:startsWith(aLogo, 'http://') or fn:startsWith(aLogo, 'https://')}">
+                        <img src="${aLogo}" alt="어웨이팀 로고"
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                             onerror="this.parentElement.textContent='⚽';">
+                      </c:when>
+                      <c:when test="${fn:startsWith(aLogo, '/')}">
+                        <img src="${ctx}${aLogo}" alt="어웨이팀 로고"
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                             onerror="this.parentElement.textContent='⚽';">
+                      </c:when>
+                      <c:when test="${fn:startsWith(aLogo, 'upload/') or fn:startsWith(aLogo, 'uploads/')}">
+                        <img src="${ctx}/${aLogo}" alt="어웨이팀 로고"
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                             onerror="this.parentElement.textContent='⚽';">
+                      </c:when>
+                      <c:when test="${fn:endsWith(fn:toLowerCase(aLogo), '.jpg')
+                                  or fn:endsWith(fn:toLowerCase(aLogo), '.jpeg')
+                                  or fn:endsWith(fn:toLowerCase(aLogo), '.png')
+                                  or fn:endsWith(fn:toLowerCase(aLogo), '.gif')
+                                  or fn:endsWith(fn:toLowerCase(aLogo), '.webp')}">
+                        <img src="${ctx}/upload/${aLogo}" alt="어웨이팀 로고"
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
+                             onerror="this.parentElement.textContent='⚽';">
+                      </c:when>
+                      <c:otherwise><c:out value="${aLogo}" /></c:otherwise>
+                    </c:choose>
+                  </c:when>
+                  <c:otherwise>⚽</c:otherwise>
+                </c:choose>
+              </div>
+            </div>
+
+          </div><%-- /mp-lm-body --%>
+          <div class="mp-lm-footer">
+            <c:out value="${lm.dateLabel}"/> · <c:out value="${lm.venueLabel}"/>
           </div>
-          <div class="mp-lm-score">
-            <span class="mp-lm-num">${heroLastMatch.homeScore}</span>
-            <span class="mp-lm-sep">:</span>
-            <span class="mp-lm-num">${heroLastMatch.awayScore}</span>
-          </div>
-          <div class="mp-lm-team">
-            <div class="mp-lm-tn"><c:out value="${heroLastMatch.awayClubName}"/></div>
-            <div class="mp-lm-logo">
-			  <c:choose>
-			    <c:when test="${not empty heroLastMatch.awayLogo}">
-			      <c:set var="awayLogoVal" value="${heroLastMatch.awayLogo}" />
-			      <c:set var="awayLogoLower" value="${fn:toLowerCase(awayLogoVal)}" />
-			
-			      <c:choose>
-			        <%-- 외부 URL --%>
-			        <c:when test="${fn:startsWith(awayLogoVal, 'http://') or fn:startsWith(awayLogoVal, 'https://')}">
-			          <img src="${awayLogoVal}" alt="어웨이팀 로고"
-			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-			               onerror="this.remove();this.parentElement.textContent='⚽';">
-			        </c:when>
-			
-			        <%-- /upload/a.png, /uploads/club/a.png --%>
-			        <c:when test="${fn:startsWith(awayLogoVal, '/')}">
-			          <img src="${ctx}${awayLogoVal}" alt="어웨이팀 로고"
-			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-			               onerror="this.remove();this.parentElement.textContent='⚽';">
-			        </c:when>
-			
-			        <%-- upload/a.png, uploads/club/a.png --%>
-			        <c:when test="${fn:startsWith(awayLogoVal, 'upload/') or fn:startsWith(awayLogoVal, 'uploads/')}">
-			          <img src="${ctx}/${awayLogoVal}" alt="어웨이팀 로고"
-			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-			               onerror="this.remove();this.parentElement.textContent='⚽';">
-			        </c:when>
-			
-			        <%-- 파일명만 있는 경우 --%>
-			        <c:when test="${fn:endsWith(awayLogoLower, '.jpg')
-			                    or fn:endsWith(awayLogoLower, '.jpeg')
-			                    or fn:endsWith(awayLogoLower, '.png')
-			                    or fn:endsWith(awayLogoLower, '.gif')
-			                    or fn:endsWith(awayLogoLower, '.webp')}">
-			          <img src="${ctx}/upload/${awayLogoVal}" alt="어웨이팀 로고"
-			               style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-			               onerror="this.remove();this.parentElement.textContent='⚽';">
-			        </c:when>
-			
-			        <%-- 이모지/문자 --%>
-			        <c:otherwise>
-			          <c:out value="${awayLogoVal}" />
-			        </c:otherwise>
-			      </c:choose>
-			    </c:when>
-			
-			    <c:otherwise>⚽</c:otherwise>
-			  </c:choose>
-			</div>
-          </div>
-        </div>
-        <div class="mp-lm-footer">
-          <c:out value="${heroLastMatch.dateLabel}"/> ·
-          <c:out value="${heroLastMatch.venueLabel}"/>
-        </div>
-      </div>
+        </div><%-- /mp-carousel-slide --%>
+      </c:forEach>
+
+    </div><%-- /mp-carousel-track --%>
+  </div><%-- /mp-carousel-viewport --%>
+</div><%-- /mp-last-match --%>
 
       <%-- 통계 카운터 (2분할) --%>
       <div class="mp-stats">
@@ -640,4 +635,45 @@ window.addEventListener('load', function(){
 });
 </script>
 
+<script>
+/* ── 지난 매치 캐러셀 ── */
+(function () {
+  var track     = document.getElementById('carouselTrack');
+  var indicator = document.getElementById('carouselIndicator');
+  var prevBtn   = document.getElementById('carouselPrev');
+  var nextBtn   = document.getElementById('carouselNext');
+  if (!track) return;
+
+  var slides  = track.querySelectorAll('.mp-carousel-slide');
+  var total   = slides.length;
+  var current = 0;
+  var autoTimer;
+
+  function goTo(idx) {
+    current = (idx + total) % total;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    indicator.textContent = (current + 1) + ' / ' + total;
+  }
+
+  function startAuto() {
+    autoTimer = setInterval(function () { goTo(current + 1); }, 4000);
+  }
+  function stopAuto() { clearInterval(autoTimer); }
+
+  prevBtn.addEventListener('click', function () { stopAuto(); goTo(current - 1); startAuto(); });
+  nextBtn.addEventListener('click', function () { stopAuto(); goTo(current + 1); startAuto(); });
+
+  // 터치 스와이프
+  var startX = 0;
+  track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    var diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) { stopAuto(); goTo(current + (diff > 0 ? 1 : -1)); startAuto(); }
+  }, { passive: true });
+
+  goTo(0);
+  startAuto();
+})();
+
+</script>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

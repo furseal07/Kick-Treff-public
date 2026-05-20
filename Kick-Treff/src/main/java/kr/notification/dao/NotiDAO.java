@@ -107,7 +107,7 @@ public class NotiDAO {
 				}
 			}
 			
-			sql = "select * from notification where user_num = ?" + sub_sql + sub_sql2;
+			sql = "select * from notification where user_num = ?" + sub_sql + sub_sql2 + "order by created_at";
 			pstmt = conn.prepareStatement(sql);
 			pstmt.setLong(1, user_num);
 			
@@ -123,7 +123,7 @@ public class NotiDAO {
 				targ.setContent(rs.getString("content"));
 				targ.setNotification_type(rs.getInt("notification_type"));
 				targ.setIs_read(rs.getInt("is_read"));
-				targ.setCreated_at(rs.getDate("created_at"));
+				targ.setCreated_at(rs.getTimestamp("created_at"));
 				list.add(targ);
 			}
 			
@@ -199,7 +199,7 @@ public class NotiDAO {
 				vo.setContent(rs.getString("content"));
 				vo.setNotification_type(rs.getInt("notification_type"));
 				vo.setIs_read(rs.getInt("is_read"));
-				vo.setCreated_at(rs.getDate("created_at"));
+				vo.setCreated_at(rs.getTimestamp("created_at"));
 				list.add(vo);
 				counter++;
 			}

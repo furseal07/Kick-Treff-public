@@ -39,15 +39,15 @@
 
       <div class="si-stat-strip" aria-label="서비스 주요 수치">
         <div class="si-stat">
-          <div class="si-stat-num">247</div>
+          <div class="si-stat-num">${totalClubCount}</div>
           <div class="si-stat-label">등록 팀</div>
         </div>
         <div class="si-stat">
-          <div class="si-stat-num">1,842</div>
+          <div class="si-stat-num">${totalUserCount }</div>
           <div class="si-stat-label">플레이어</div>
         </div>
         <div class="si-stat">
-          <div class="si-stat-num">86</div>
+          <div class="si-stat-num">${totalGameCount}</div>
           <div class="si-stat-label">이번 달 경기</div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 package kr.notification.vo;
 
 import java.sql.Date;
+import java.sql.Timestamp;
 
 public class NotiVO {
 	private long notification_num;
@@ -9,7 +10,7 @@ public class NotiVO {
 	private String content;
 	private int notification_type;
 	private int is_read;
-	private Date created_at;
+	private Timestamp created_at;
 	
 	public long getNotification_num() {
 		return notification_num;
@@ -47,10 +48,10 @@ public class NotiVO {
 	public void setIs_read(int is_read) {
 		this.is_read = is_read;
 	}
-	public Date getCreated_at() {
+	public Timestamp getCreated_at() {
 		return created_at;
 	}
-	public void setCreated_at(Date created_at) {
+	public void setCreated_at(Timestamp created_at) {
 		this.created_at = created_at;
 	}
 	
