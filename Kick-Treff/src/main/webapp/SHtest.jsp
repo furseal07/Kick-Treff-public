@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/adm/stadium/detail.do?stadium_num=1");
+			                  +"/com/community/detail.do");
 %>
