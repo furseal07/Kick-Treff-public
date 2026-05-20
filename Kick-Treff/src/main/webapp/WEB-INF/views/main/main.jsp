@@ -207,7 +207,7 @@
   <section class="mp-grid">
 
     <%-- ─ 좌측: TOP 10 RANKING ─ --%>
-    <div class="mp-panel mp-ranking">
+    <div class="mp-panel mp-ranking" id="mainRankingPanel">
       <div class="mp-panel-head">
         <div class="mp-panel-title">
           <span class="mp-rk-icon">🔥</span>
@@ -217,8 +217,8 @@
 
       <%-- 개인/팀 탭 --%>
       <div class="mp-rk-tabs">
-        <button class="mp-rk-tab ${MainOption eq 'individual' ? 'on' : ''}" onclick="setOption2('individual')">개인</button>
-        <button class="mp-rk-tab ${MainOption eq 'team' ? 'on' : ''}" onclick="setOption2('team')">팀</button>
+        <button type="button" class="mp-rk-tab ${MainOption eq 'individual' ? 'on' : ''}" onclick="setOption2('individual')">개인</button>
+		<button type="button" class="mp-rk-tab ${MainOption eq 'team' ? 'on' : ''}" onclick="setOption2('team')">팀</button>
       </div>
 
       <%-- 골/어시/MOM 탭 --%>
@@ -411,7 +411,7 @@
 
 </div>
 
-      <a class="mp-rk-more" href="${ctx}/rank/list.do">
+      <a class="mp-rk-more" href="${ctx}/com/rank/list.do">
         전체 랭킹 보기 →
       </a>
     </div>
@@ -559,7 +559,7 @@
         </c:otherwise>
       </c:choose>
 
-      <a class="mp-sc-more" href="${ctx}/match/list.do">
+      <a class="mp-sc-more" href="${ctx}/com/match/list.do">
         전체 경기 보기 →
       </a>
     </div>
@@ -568,72 +568,172 @@
 
 </div>
 <script>
+/* =========================================================
+   TOP 10 RANKING 탭 AJAX 전환
+   - 개인/팀/골/어시/MOM 클릭 시 전체 페이지 새로고침 X
+   - 현재 스크롤 위치 유지
+   - 서버에서 갱신된 main.jsp를 받아 랭킹 패널만 교체
+========================================================= */
+
+var mainRankingRequestSeq = 0;
+
 function setOption(option){
-
-	 saveScroll();
-    const params = new URLSearchParams(location.search);
-
-    params.set('option', option);
-
-    location.href =
-        '${ctx}/main/main.do?' + params.toString();
+    changeMainRanking('option', option);
 }
-</script>
-<script>
+
 function setOption2(moption){
-
-	 saveScroll();
-    const params = new URLSearchParams(location.search);
-
-    params.set('moption', moption);
-
-    location.href =
-        '${ctx}/main/main.do?' + params.toString();
+    changeMainRanking('moption', moption);
 }
-</script>
-<script>
-function setDate(date){
 
-	 saveScroll();
-    const params = new URLSearchParams(location.search);
+function changeMainRanking(paramName, paramValue){
+    var rankingPanel = document.getElementById('mainRankingPanel');
 
-    params.set('date', date);
+    /*
+      혹시 fetch나 DOMParser를 지원하지 않는 브라우저면
+      기존 방식으로 이동하되 스크롤만 복원한다.
+    */
+    if(!rankingPanel || !window.fetch || !window.DOMParser){
+        moveMainWithScroll(paramName, paramValue);
+        return;
+    }
 
-    location.href =
-        '${ctx}/main/main.do?' + params.toString();
+    var keepScrollY = window.scrollY || window.pageYOffset || 0;
+
+    var params = new URLSearchParams(window.location.search);
+    params.set(paramName, paramValue);
+
+    /*
+      현재 선택 상태 유지용
+      예: 골 선택 중 팀 버튼을 누르면 팀 + 골 상태 유지
+    */
+    if(!params.get('option')){
+        params.set('option', '${pOption}');
+    }
+
+    if(!params.get('moption')){
+        params.set('moption', '${MainOption}');
+    }
+
+    var requestUrl = '${ctx}/main/main.do?' + params.toString();
+
+    /*
+      빠르게 여러 번 클릭했을 때
+      마지막 요청 결과만 반영하기 위한 번호
+    */
+    var currentSeq = ++mainRankingRequestSeq;
+
+    rankingPanel.classList.add('is-loading');
+
+    fetch(requestUrl, {
+        method: 'GET',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(function(response){
+        if(!response.ok){
+            throw new Error('ranking request failed: ' + response.status);
+        }
+
+        return response.text();
+    })
+    .then(function(html){
+        /*
+          여러 버튼을 빠르게 누른 경우,
+          이전 요청 결과는 무시
+        */
+        if(currentSeq !== mainRankingRequestSeq){
+            return;
+        }
+
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var nextRankingPanel = doc.getElementById('mainRankingPanel');
+
+        if(!nextRankingPanel){
+            throw new Error('mainRankingPanel not found');
+        }
+
+        /*
+          핵심:
+          페이지 전체 교체 X
+          TOP 10 RANKING 내부만 교체
+        */
+        rankingPanel.innerHTML = nextRankingPanel.innerHTML;
+
+        /*
+          주소창의 option/moption 값은 조용히 변경
+          페이지 새로고침은 하지 않음
+        */
+        window.history.replaceState(null, '', requestUrl);
+
+        /*
+          혹시 브라우저가 위치를 흔들어도
+          클릭 전 위치로 다시 고정
+        */
+        window.scrollTo(0, keepScrollY);
+    })
+    .catch(function(){
+        /*
+          AJAX 실패 시 안전하게 기존 페이지 이동 방식 사용
+          대신 스크롤 위치는 복원
+        */
+        sessionStorage.setItem('mainScrollY', String(keepScrollY));
+        window.location.href = requestUrl;
+    })
+    .finally(function(){
+        if(currentSeq === mainRankingRequestSeq){
+            rankingPanel.classList.remove('is-loading');
+        }
+    });
 }
-</script>
-<script>
-/* =========================
-   스크롤 위치 저장
-========================= */
-function saveScroll(){
+
+function moveMainWithScroll(paramName, paramValue){
     sessionStorage.setItem(
         'mainScrollY',
-        window.scrollY
+        String(window.scrollY || window.pageYOffset || 0)
     );
+
+    var params = new URLSearchParams(window.location.search);
+    params.set(paramName, paramValue);
+
+    window.location.href = '${ctx}/main/main.do?' + params.toString();
 }
 
-/* =========================
-   페이지 로드 시 복원
-========================= */
-window.addEventListener('load', function(){
+/*
+  경기 일정 날짜 버튼은 랭킹이 아니라 일정 영역이므로
+  기존처럼 페이지 이동 유지.
+  단, 스크롤 위치는 복원.
+*/
+function setDate(date){
+    sessionStorage.setItem(
+        'mainScrollY',
+        String(window.scrollY || window.pageYOffset || 0)
+    );
 
-    const scrollY =
-        sessionStorage.getItem('mainScrollY');
+    var params = new URLSearchParams(window.location.search);
+    params.set('date', date);
+
+    window.location.href = '${ctx}/main/main.do?' + params.toString();
+}
+
+/*
+  setDate 또는 AJAX 실패 fallback으로 페이지 이동한 경우
+  이전 스크롤 위치 복원
+*/
+window.addEventListener('load', function(){
+    var scrollY = sessionStorage.getItem('mainScrollY');
 
     if(scrollY !== null){
-
         window.scrollTo({
-            top: parseInt(scrollY),
+            top: parseInt(scrollY, 10),
             behavior: 'auto'
         });
 
-        // 한번 복원 후 제거
         sessionStorage.removeItem('mainScrollY');
     }
 });
 </script>
+
 
 <script>
 /* ── 지난 매치 캐러셀 ── */

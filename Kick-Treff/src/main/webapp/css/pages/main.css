@@ -627,3 +627,28 @@
   .mp-sc-status { display: none; }
   .mp-sc-tn { font-size: 11px; }
 }
+/* TOP 10 RANKING AJAX 갱신 중 상태 */
+.mp-ranking.is-loading {
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.mp-ranking.is-loading .mp-rk-list {
+  position: relative;
+}
+
+.mp-ranking.is-loading .mp-rk-list::after {
+  content: '랭킹 갱신 중...';
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border: 1px solid var(--bs-border);
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--bs-lime);
+  font-size: 11px;
+  font-family: var(--bs-font-mono);
+  letter-spacing: 0.5px;
+  z-index: 5;
+}
