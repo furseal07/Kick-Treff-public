@@ -26,8 +26,15 @@ public class MatchRecordAction implements Action {
         if (home_score < 0 || away_score < 0) {
             return "redirect:/ref/match/recordForm.do?match_num=" + match_num;
         }
+        String userNums[] = request.getParameterValues("user_num");
+	    String goals[] = request.getParameterValues("goal");
+	    String assists[] = request.getParameterValues("assist");
+	    String yellowCards[] = request.getParameterValues("yellow_cards");
+	    String redCards[] = request.getParameterValues("red_cards");
+	    		
+	    MatchDAO dao = MatchDAO.getInstance();
+	    dao.savePlayerRecords(match_num, userNums, goals, assists, yellowCards, redCards);
 
-        MatchDAO dao = MatchDAO.getInstance();
 
         // 경기 결과 저장
         dao.insertMatchResult(match_num, home_score, away_score, user_num);

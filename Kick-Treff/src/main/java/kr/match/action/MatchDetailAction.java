@@ -9,51 +9,132 @@ import kr.controller.Action;
 import kr.match.dao.MatchDAO;
 import kr.match.vo.MatchAttendanceVO;
 import kr.match.vo.MatchDetailVO;
+import kr.match.vo.MatchPlayerRecordVO;
 import kr.team.dao.ClubDAO;
 import kr.team.vo.ClubMembersVO;
 
 public class MatchDetailAction implements Action {
 
-	@Override
-	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
-		HttpSession session = request.getSession();
-		Long user_num = (Long)session.getAttribute("user_num");
-		long match_num = Long.parseLong(request.getParameter("match_num"));
-		
-		boolean hasApplied = false;
-		Integer role = null;
+    @Override
+    public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+
+        HttpSession session = request.getSession();
+        Long user_num = (Long) session.getAttribute("user_num");
+
+        long match_num = Long.parseLong(request.getParameter("match_num"));
+
+        MatchDAO dao = MatchDAO.getInstance();
+
+        boolean hasApplied = false;
+        Integer role = null;
         Long club_num = null;
-        
+
+        // 로그인한 사용자의 클럽/역할/신청 여부 조회
         if (user_num != null) {
             ClubDAO clubDAO = ClubDAO.getInstance();
             ClubMembersVO member = clubDAO.getMyClubNum(user_num);
-            
+
             if (member != null) {
                 role = member.getRole();
                 club_num = member.getClub_num();
-                MatchDAO dao = MatchDAO.getInstance();
-                hasApplied = dao.hasMatchApplication(match_num, club_num);
+
+                if (club_num != null) {
+                    hasApplied = dao.hasMatchApplication(match_num, club_num);
+                }
             }
         }
-		
-        
-		
-		MatchDAO dao = MatchDAO.getInstance();
-		MatchDetailVO detail = dao.getMatchDetail(match_num);
-		
-		Long home_num = detail.getHome_num();
-		Long away_num = detail.getAway_num();
-		
-		List<MatchAttendanceVO> homeList = dao.getAttendanceList(match_num, home_num);
-		List<MatchAttendanceVO> awayList = dao.getAttendanceList(match_num, away_num);
-		
-		request.setAttribute("hasApplied", hasApplied);
-		request.setAttribute("club_num", club_num);
-		request.setAttribute("role", role);
-		request.setAttribute("detail", detail);
-		request.setAttribute("homeList", homeList);
-		request.setAttribute("awayList", awayList);
-		return "match/matchDetail.jsp";
-	}
 
+        // 매치 상세 조회
+        MatchDetailVO detail = dao.getMatchDetail(match_num);
+
+        if (detail == null) {
+            request.setAttribute("notice_msg", "존재하지 않는 경기입니다.");
+            request.setAttribute("notice_url", request.getContextPath() + "/com/match/list.do");
+            return "common/alert_view.jsp";
+        }
+
+        Long home_num = detail.getHome_num();
+        Long away_num = detail.getAway_num();
+
+        // 참가자 목록 조회
+        List<MatchAttendanceVO> homeList = null;
+        List<MatchAttendanceVO> awayList = null;
+
+        if (home_num != null) {
+            homeList = dao.getAttendanceList(match_num, home_num);
+        }
+
+        if (away_num != null) {
+            awayList = dao.getAttendanceList(match_num, away_num);
+        }
+
+        // 선수 개인 기록 조회
+        List<MatchPlayerRecordVO> playerRecordList =
+                dao.getMatchPlayerRecordResultList(match_num);
+
+        boolean hasPlayerRecord =
+                playerRecordList != null && !playerRecordList.isEmpty();
+
+        // 경기 시간이 지났는지 여부
+        boolean matchTimePassed = dao.isMatchTimePassed(
+                detail.getRes_date(),
+                detail.getRes_time()
+        );
+
+        // MOM / 득점왕 / 도움왕 계산
+        String momName = null;
+        String goalKingName = null;
+        String assistKingName = null;
+
+        int maxPoint = 0;
+        int maxGoal = 0;
+        int maxAssist = 0;
+
+        if (hasPlayerRecord) {
+            for (MatchPlayerRecordVO record : playerRecordList) {
+
+                int goal = record.getGoal();
+                int assist = record.getAssist();
+                int point = goal + assist;
+
+                // MOM은 일단 골 + 도움 기준
+                if (point > maxPoint) {
+                    maxPoint = point;
+                    momName = record.getName();
+                }
+
+                if (goal > maxGoal) {
+                    maxGoal = goal;
+                    goalKingName = record.getName();
+                }
+
+                if (assist > maxAssist) {
+                    maxAssist = assist;
+                    assistKingName = record.getName();
+                }
+            }
+        }
+
+        request.setAttribute("hasApplied", hasApplied);
+        request.setAttribute("club_num", club_num);
+        request.setAttribute("role", role);
+
+        request.setAttribute("detail", detail);
+        request.setAttribute("homeList", homeList);
+        request.setAttribute("awayList", awayList);
+
+        request.setAttribute("playerRecordList", playerRecordList);
+        request.setAttribute("hasPlayerRecord", hasPlayerRecord);
+        request.setAttribute("matchTimePassed", matchTimePassed);
+
+        request.setAttribute("momName", momName);
+        request.setAttribute("goalKingName", goalKingName);
+        request.setAttribute("assistKingName", assistKingName);
+
+        request.setAttribute("maxPoint", maxPoint);
+        request.setAttribute("maxGoal", maxGoal);
+        request.setAttribute("maxAssist", maxAssist);
+
+        return "match/matchDetail.jsp";
+    }
 }

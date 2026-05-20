@@ -14,6 +14,7 @@ import kr.match.vo.MatchApplicationVO;
 import kr.match.vo.MatchAttendanceVO;
 import kr.match.vo.MatchDetailVO;
 import kr.match.vo.MatchListVO;
+import kr.match.vo.MatchPlayerRecordVO;
 import kr.match.vo.MatchesVO;
 import kr.match.vo.Stadium_ReservationVO;
 import kr.util.DBUtil;
@@ -1637,55 +1638,75 @@ public class MatchDAO {
 		return list;
 	}
 	
-	//경기 결과 수정
-	public void updateMatchResult(long match_num,int home_score,int away_score,long user_num) throws Exception{
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		PreparedStatement pstmt2 = null;
-		ResultSet rs = null;
-		String sql = null;
-		
-		try {
-			conn = DBUtil.getConnection();
-			
-			conn.setAutoCommit(false);
-			
-			sql = """
-					select home_num, away_num from matches where match_num = ?
-					""";
-			
-			pstmt = conn.prepareStatement(sql);
-			pstmt.setLong(1, match_num);
-			rs = pstmt.executeQuery();
-			
-			long home_num = 0;
-			long away_num = 0;
-			
-			if(rs.next()) {
-				home_num = rs.getLong("home_num");
-				away_num = rs.getLong("away_num");
-			}
-			
-			Long win_club = null;
-			
-			if (home_score > away_score) {
+	// 경기 결과 + 선수 개인 기록 수정
+	public void updateFullMatchRecord(
+	        long match_num,
+	        int home_score,
+	        int away_score,
+	        long user_num,
+	        String[] userNums,
+	        String[] goals,
+	        String[] assists,
+	        String[] yellowCards,
+	        String[] redCards) throws Exception {
+
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    PreparedStatement pstmt2 = null;
+	    PreparedStatement pstmt3 = null;
+	    PreparedStatement pstmt4 = null;
+	    ResultSet rs = null;
+	    String sql = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        conn.setAutoCommit(false);
+
+	        // 1. 홈팀/어웨이팀 번호 조회
+	        sql = """
+	            SELECT home_num, away_num
+	            FROM matches
+	            WHERE match_num = ?
+	            """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, match_num);
+	        rs = pstmt.executeQuery();
+
+	        long home_num = 0;
+	        long away_num = 0;
+
+	        if (rs.next()) {
+	            home_num = rs.getLong("home_num");
+	            away_num = rs.getLong("away_num");
+	        } else {
+	            throw new Exception("경기 정보를 찾을 수 없습니다.");
+	        }
+
+	        // 2. 승리팀 다시 계산
+	        Long win_club = null;
+
+	        if (home_score > away_score) {
 	            win_club = home_num;
 	        } else if (home_score < away_score) {
 	            win_club = away_num;
 	        }
-			
-			sql = """
-					update match_results 
-						set home_score = ?,
-							away_score = ?,
-							win_club = ?,
-							recorded_by = ?
-						where match_num = ?
-					""";
-			pstmt2 = conn.prepareStatement(sql);
-			pstmt2.setInt(1, home_score);
-			pstmt2.setInt(2, away_score);
-			if (win_club == null) {
+
+	        // 3. 경기 결과 수정
+	        sql = """
+	            UPDATE match_results
+	            SET home_score = ?,
+	                away_score = ?,
+	                win_club = ?,
+	                recorded_by = ?
+	            WHERE match_num = ?
+	            """;
+
+	        pstmt2 = conn.prepareStatement(sql);
+	        pstmt2.setInt(1, home_score);
+	        pstmt2.setInt(2, away_score);
+
+	        if (win_club == null) {
 	            pstmt2.setNull(3, java.sql.Types.NUMERIC);
 	        } else {
 	            pstmt2.setLong(3, win_club);
@@ -1693,15 +1714,287 @@ public class MatchDAO {
 
 	        pstmt2.setLong(4, user_num);
 	        pstmt2.setLong(5, match_num);
-	        
-	        pstmt2.executeUpdate();
+
+	        int updateCount = pstmt2.executeUpdate();
+
+	        if (updateCount == 0) {
+	            throw new Exception("수정할 경기 결과가 없습니다.");
+	        }
+
+	        // 4. 기존 선수 기록 삭제
+	        sql = """
+	            DELETE FROM match_player_records
+	            WHERE match_num = ?
+	            """;
+
+	        pstmt3 = conn.prepareStatement(sql);
+	        pstmt3.setLong(1, match_num);
+	        pstmt3.executeUpdate();
+
+	        // 5. 선수 기록 다시 INSERT
+	        if (userNums != null && userNums.length > 0) {
+	            sql = """
+	                INSERT INTO match_player_records
+	                    (record_num, match_num, user_num, goal, assist, yellow_cards, red_cards)
+	                VALUES
+	                    (match_player_records_seq.NEXTVAL, ?, ?, ?, ?, ?, ?)
+	                """;
+
+	            pstmt4 = conn.prepareStatement(sql);
+
+	            for (int i = 0; i < userNums.length; i++) {
+	                long player_user_num = Long.parseLong(userNums[i]);
+	                int goal = Integer.parseInt(goals[i]);
+	                int assist = Integer.parseInt(assists[i]);
+	                int yellow = Integer.parseInt(yellowCards[i]);
+	                int red = Integer.parseInt(redCards[i]);
+
+	                pstmt4.setLong(1, match_num);
+	                pstmt4.setLong(2, player_user_num);
+	                pstmt4.setInt(3, goal);
+	                pstmt4.setInt(4, assist);
+	                pstmt4.setInt(5, yellow);
+	                pstmt4.setInt(6, red);
+
+	                pstmt4.addBatch();
+	            }
+
+	            pstmt4.executeBatch();
+	        }
+
+	        conn.commit();
+
+	    } catch (Exception e) {
+	        if (conn != null) {
+	            conn.rollback();
+	        }
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(null, pstmt4, null);
+	        DBUtil.executeClose(null, pstmt3, null);
+	        DBUtil.executeClose(null, pstmt2, null);
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+	}
+	
+	//선수 개인 기록 입력 대상 조회
+	public List<MatchPlayerRecordVO> getPlayerRecordList(long match_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		List<MatchPlayerRecordVO> list = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					select
+						a.match_num, a.user_num,
+						u.nickname as name, u.profile_image,
+						c.name as club_name, c.photo as club_photo,
+						nvl(pr.goal,0) as goal,
+						nvl(pr.assist,0) as assist,
+						nvl(pr.yellow_cards,0) as yellow_cards,
+						nvl(pr.red_cards,0) as red_cards
+					from match_attendance a
+					join users u on a.user_num = u.user_num
+					join clubs c on a.club_num = c.club_num
+					left join match_player_records pr
+						 on pr.match_num = a.match_num
+						 and pr.user_num = a.user_num
+					where a.match_num = ?
+					and a.status = 2
+					order by a.club_num asc, u.nickname asc
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			
+			rs = pstmt.executeQuery();
+			list = new ArrayList<MatchPlayerRecordVO>();
+			
+			while(rs.next()) {
+				MatchPlayerRecordVO vo = new MatchPlayerRecordVO();
+				
+				vo.setMatch_num(rs.getLong("match_num"));
+	            vo.setUser_num(rs.getLong("user_num"));
+
+	            vo.setName(rs.getString("name"));
+	            vo.setProfile_image(rs.getString("profile_image"));
+	            vo.setClub_name(rs.getString("club_name"));
+	            vo.setClub_photo(rs.getString("club_photo"));
+
+	            vo.setGoal(rs.getInt("goal"));
+	            vo.setAssist(rs.getInt("assist"));
+	            vo.setYellow_cards(rs.getInt("yellow_cards"));
+	            vo.setRed_cards(rs.getInt("red_cards"));
+
+	            list.add(vo);
+			}
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(rs, pstmt, conn);
+		}
+		return list;
+	}
+	
+	
+	//선수 개인 기록 저장
+	public void savePlayerRecords(long match_num, String userNums[], String goals[],String assists[],String yellowCards[], String redCards[]) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		PreparedStatement pstmt2 = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			conn.setAutoCommit(false);
+			
+			sql = """
+					delete from match_player_records where match_num = ?
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			pstmt.executeUpdate();
+			
+			sql = """
+					insert into match_player_records (record_num, match_num, user_num, goal,assist,yellow_cards,red_cards)
+					values (match_player_records_seq.nextval,?,?,?,?,?,?)
+					""";
+			
+			pstmt2 = conn.prepareStatement(sql);
+			
+			for (int i = 0; i<userNums.length; i++) {
+				long user_num = Long.parseLong(userNums[i]);
+				int goal = Integer.parseInt(goals[i]);
+				int assist = Integer.parseInt(assists[i]);
+				int yellow = Integer.parseInt(yellowCards[i]);
+				int red = Integer.parseInt(redCards[i]);
+				
+				pstmt2.setLong(1, match_num);
+				pstmt2.setLong(2, user_num);
+				pstmt2.setInt(3, goal);
+				pstmt2.setInt(4, assist);
+				pstmt2.setInt(5, yellow);
+				pstmt2.setInt(6, red);
+				
+				pstmt2.addBatch();
+			}
+			pstmt2.executeBatch();
 			conn.commit();
 		}catch(Exception e) {
 			conn.rollback();
 			throw new Exception(e);
 		}finally {
 			DBUtil.executeClose(null, pstmt2, null);
-			DBUtil.executeClose(rs, pstmt, conn);
+			DBUtil.executeClose(null, pstmt, conn);
 		}
 	}
+	
+	// 경기 상세 - 저장된 선수 개인 기록 조회
+	public List<MatchPlayerRecordVO> getMatchPlayerRecordResultList(long match_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    List<MatchPlayerRecordVO> list = null;
+	    String sql = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        sql = """
+	            SELECT
+	                pr.record_num,
+	                pr.match_num,
+	                pr.user_num,
+	                pr.goal,
+	                pr.assist,
+	                pr.yellow_cards,
+	                pr.red_cards,
+	                pr.created_at,
+	                u.nickname AS name,
+	                u.profile_image,
+	                c.name AS club_name,
+	                c.photo AS club_photo
+	            FROM match_player_records pr
+	            JOIN users u ON pr.user_num = u.user_num
+	            JOIN match_attendance a
+	                 ON pr.match_num = a.match_num
+	                AND pr.user_num = a.user_num
+	            JOIN clubs c ON a.club_num = c.club_num
+	            WHERE pr.match_num = ?
+	            ORDER BY c.club_num ASC, u.nickname ASC
+	            """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, match_num);
+
+	        rs = pstmt.executeQuery();
+	        list = new ArrayList<MatchPlayerRecordVO>();
+
+	        while (rs.next()) {
+	            MatchPlayerRecordVO vo = new MatchPlayerRecordVO();
+
+	            vo.setRecord_num(rs.getLong("record_num"));
+	            vo.setMatch_num(rs.getLong("match_num"));
+	            vo.setUser_num(rs.getLong("user_num"));
+
+	            vo.setGoal(rs.getInt("goal"));
+	            vo.setAssist(rs.getInt("assist"));
+	            vo.setYellow_cards(rs.getInt("yellow_cards"));
+	            vo.setRed_cards(rs.getInt("red_cards"));
+	            vo.setCreated_at(rs.getDate("created_at"));
+
+	            vo.setName(rs.getString("name"));
+	            vo.setProfile_image(rs.getString("profile_image"));
+	            vo.setClub_name(rs.getString("club_name"));
+	            vo.setClub_photo(rs.getString("club_photo"));
+
+	            list.add(vo);
+	        }
+
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return list;
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 }
