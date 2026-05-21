@@ -27,7 +27,7 @@
     <div class="si-hero-bg" aria-hidden="true"></div>
 
     <div class="si-hero-left">
-      <div class="si-eyebrow">COM · MAIN · SERVICE INTRO</div>
+      <div class="si-eyebrow">SERVICE INTRO</div>
       <h1 class="si-hero-title">
         FOOTBALL<br>
         MEETS <span>CONTROL</span>
@@ -252,10 +252,164 @@
     </div>
     <div class="si-contact-actions">
       <a class="si-btn si-btn-primary" href="${ctx}/com/notice/list.do">공지사항 보기</a>
-      <a class="si-btn si-btn-ghost" href="${ctx}/cs/myInquiryList.do">1:1 문의하기</a>
+      <c:choose>
+		  <%-- 비로그인 상태 --%>
+		  <c:when test="${empty sessionScope.loginUser and empty sessionScope.user_num}">
+		    <a class="si-btn si-btn-ghost"
+		       href="${ctx}/users/loginUserForm.do"
+		       onclick="alert('로그인 후 이용 가능합니다.');">
+		      1:1 문의하기
+		    </a>
+		  </c:when>
+		
+		  <%-- 로그인 상태 --%>
+		  <c:otherwise>
+		    <a class="si-btn si-btn-ghost"
+		       href="${ctx}/com/inquiry/inquiryWriteForm.do">
+		      1:1 문의하기
+		    </a>
+		  </c:otherwise>
+		</c:choose>
     </div>
   </section>
 
 </div>
+
+<script>
+/* =========================================================
+   SERVICE INTRO SCROLL REVEAL
+   서비스 소개 페이지 스크롤 등장 효과
+========================================================= */
+(function () {
+  var page = document.querySelector('.si-page');
+  if (!page) return;
+
+  /*
+    JS가 실행된 경우에만 reveal-ready를 붙인다.
+    그래서 JS 오류나 구형 브라우저에서도 콘텐츠가 안 사라지지 않음.
+  */
+  page.classList.add('reveal-ready');
+
+  var targets = document.querySelectorAll(
+    '.si-section, .si-contact'
+  );
+
+  if (!targets.length) return;
+
+  /*
+    IntersectionObserver 미지원 브라우저 대응
+  */
+  if (!('IntersectionObserver' in window)) {
+    for (var i = 0; i < targets.length; i++) {
+      targets[i].classList.add('is-visible');
+    }
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+
+        /*
+          한 번만 등장.
+          위아래로 스크롤해도 반복 애니메이션 안 됨.
+        */
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.16,
+    rootMargin: '0px 0px -80px 0px'
+  });
+
+  for (var i = 0; i < targets.length; i++) {
+    observer.observe(targets[i]);
+  }
+})();
+</script>
+
+<script>
+/* =========================================================
+   SERVICE INTRO HERO CONSOLE AUTO HIGHLIGHT
+   01 → 02 → 03 → 04 순서로 라임 강조 이동
+========================================================= */
+(function () {
+  var consoleBox = document.querySelector('.si-console');
+  if (!consoleBox) return;
+
+  var lines = consoleBox.querySelectorAll('.si-feature-line');
+  if (!lines.length) return;
+
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /*
+    모션 최소화 설정이면 첫 번째만 유지
+  */
+  if (reduceMotion) {
+    lines[0].classList.add('on');
+    return;
+  }
+
+  var index = 0;
+  var timer = null;
+
+  function activateLine(nextIndex) {
+    for (var i = 0; i < lines.length; i++) {
+      lines[i].classList.remove('on');
+    }
+
+    lines[nextIndex].classList.add('on');
+    index = nextIndex;
+  }
+
+  function startAutoMove() {
+    if (timer) return;
+
+    timer = setInterval(function () {
+      var nextIndex = (index + 1) % lines.length;
+      activateLine(nextIndex);
+    }, 1400);
+  }
+
+  function stopAutoMove() {
+    if (!timer) return;
+
+    clearInterval(timer);
+    timer = null;
+  }
+
+  /*
+    첫 상태 보정
+    JSP에 이미 첫 번째 on이 있어도 안전하게 다시 맞춤
+  */
+  activateLine(0);
+
+  /*
+    콘솔이 화면에 보일 때만 움직이게 처리
+    페이지 성능도 좋고, 스크롤 내려가면 불필요하게 계속 돌지 않음
+  */
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          startAutoMove();
+        } else {
+          stopAutoMove();
+        }
+      });
+    }, {
+      threshold: 0.35
+    });
+
+    observer.observe(consoleBox);
+  } else {
+    startAutoMove();
+  }
+})();
+</script>
+
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
