@@ -808,200 +808,42 @@ body.page-main .mp-grid {
   gap: 28px;
   margin-bottom: 56px;
 }
-/* =========================================================
-   MAIN HEADER / TICKER RATIO
-   메인 화면에서만 상단 네비와 티커를 스크린샷 비율로 확대
-========================================================= */
 
-body.page-main .bs-navbar {
-  height: 80px;
-}
+/* ════════════════════════════════════════════════════════════════
+   메인 히어로 - 회전 축구공 배경 (.mp-hero-right 내부)
+   ════════════════════════════════════════════════════════════════ */
 
-/* 로고 박스: 스크린샷 기준 좌측 약 210px */
-body.page-main .bs-nav-logo {
-  width: 210px;
-  justify-content: center;
-  padding: 0 26px;
-}
+/* 가로 스크롤 방지 — 캔버스가 우측 컬럼 바깥으로 크게 빠지기 때문 */
+.mp-page { overflow: hidden; }
 
-body.page-main .bs-nav-wordmark {
-  font-size: 30px;
-  letter-spacing: 3.4px;
-}
-
-/* 메뉴 간격 */
-body.page-main .bs-nav-link {
-  padding: 0 28px;
-  font-size: 14px;
-  letter-spacing: 1.5px;
-}
-
-/* 오른쪽 로그인/회원가입 영역 */
-body.page-main .bs-nav-right {
-  padding: 0 26px;
-  gap: 16px;
-}
-
-/* 로그인/회원가입 버튼 높이 보정 */
-body.page-main .bs-nav-right .bs-btn {
-  min-height: 46px;
-  padding-left: 22px;
-  padding-right: 22px;
-}
-
-/* 티커 높이 */
-body.page-main .bs-ticker {
-  height: 44px;
-  padding: 0;
-  display: flex;
-  align-items: center;
-}
-
-body.page-main .bs-ticker-inner {
-  gap: 46px;
-  align-items: center;
-}
-
-body.page-main .bs-ticker-item {
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-body.page-main .bs-ticker-dot {
-  width: 5px;
-  height: 5px;
-}
-/* 지난 매치 캐러셀 안정화 */
-body.page-main .mp-carousel-wrap {
+/* hero 영역 자체를 absolute 기준점으로 + 밖으로 튀어나간 부분 잘라냄 */
+.mp-hero {
+  position: relative;
   overflow: hidden;
+  padding: 16px 0 50px;   /* 기존 40px에서 줄임 */
+  min-height: 760px;      /* 필요하면 높이 확보 */
 }
 
-body.page-main .mp-carousel-viewport {
-  width: 100%;
-  overflow: hidden;
+/* 캔버스 520px 중 1/4(=130px)만 컬럼 안에 보이고 나머지는 우측 밖 */
+.kt-ball {
+  position: absolute;
+  z-index: 0;
+  right: -150px;
+  top: -130px;             /* 공을 위로 올림 */
+  transform: none;        /* 중앙정렬 제거 */
+  pointer-events: none;
+  opacity: 0.92;
+  display: block;
 }
 
-body.page-main .mp-carousel-track {
-  display: flex;
-  width: 100%;
-  transition: transform 0.35s ease;
+/* hero 안의 좌/우 컬럼을 캔버스 위로 */
+.mp-hero-left,
+.mp-hero-right {
+  position: relative;
+  z-index: 1;
 }
 
-body.page-main .mp-carousel-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  min-width: 100%;
-}
-/* 1400px 이하: 오른쪽 카드 조금 축소 */
-@media (max-width: 1400px) {
-  body.page-main .kt-main.kt-main--home {
-    width: min(calc(100% - 40px), 1280px);
-    padding-top: 64px;
-  }
-
-  body.page-main .mp-hero {
-    grid-template-columns: minmax(0, 1fr) 520px;
-    gap: 48px;
-  }
-
-  body.page-main .mp-hero-right {
-    width: 520px;
-  }
-
-  body.page-main .mp-hero-title {
-    font-size: clamp(68px, 6vw, 94px);
-  }
-
-  body.page-main .mp-lm-num {
-    font-size: 56px;
-  }
-
-  body.page-main .mp-lm-logo {
-    width: 62px;
-    height: 62px;
-  }
-}
-
-/* 1100px 이하: HERO 1컬럼 전환 */
+/* 좁은 화면에서는 ball 숨김 */
 @media (max-width: 1100px) {
-  body.page-main .bs-navbar {
-    height: 64px;
-  }
-
-  body.page-main .bs-nav-logo {
-    width: auto;
-  }
-
-  body.page-main .bs-nav-link {
-    padding: 0 14px;
-    font-size: 12px;
-  }
-
-  body.page-main .bs-ticker {
-    height: 36px;
-  }
-
-  body.page-main .kt-main.kt-main--home {
-    width: calc(100% - 32px);
-    padding-top: 44px;
-  }
-
-  body.page-main .mp-hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    gap: 40px;
-    padding-bottom: 52px;
-  }
-
-  body.page-main .mp-hero-right {
-    width: 100%;
-  }
-
-  body.page-main .mp-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* 모바일 */
-@media (max-width: 700px) {
-  body.page-main .kt-main.kt-main--home {
-    width: calc(100% - 24px);
-    padding-top: 32px;
-  }
-
-  body.page-main .mp-hero-title {
-    font-size: 48px;
-  }
-
-  body.page-main .mp-hero-title .hl {
-    padding: 0 8px;
-  }
-
-  body.page-main .mp-hero-ctas {
-    flex-direction: column;
-  }
-
-  body.page-main .mp-btn-start,
-  body.page-main .mp-btn-about {
-    width: 100%;
-    justify-content: center;
-  }
-
-  body.page-main .mp-lm-body {
-    padding: 28px 16px;
-    gap: 12px;
-  }
-
-  body.page-main .mp-lm-num {
-    font-size: 44px;
-  }
-
-  body.page-main .mp-lm-logo {
-    width: 52px;
-    height: 52px;
-  }
-
-  body.page-main .mp-stats {
-    grid-template-columns: 1fr;
-  }
+  .kt-ball { display: none; }
 }

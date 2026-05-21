@@ -31,6 +31,11 @@
        1. HERO 영역
        ══════════════════════════════════════════════════════════════ --%>
   <section class="mp-hero">
+  
+  	<%-- 회전 축구공 배경 (카드 뒤에 배치) --%>
+      <canvas id="ktBall" class="kt-ball" width="520" height="520"
+              role="img" aria-label="회전하는 축구공"></canvas>
+  
     <%-- 좌측: 빅 타이틀 + CTA --%>
     <div class="mp-hero-left">
       <div class="mp-hero-eyebrow">
@@ -71,7 +76,7 @@
 
     <%-- 우측: 지난 매치 위젯 + 통계 --%>
     <div class="mp-hero-right">
-
+    
       <%-- 지난 MATCH 결과 --%>
       <%-- 지난 MATCH 결과 캐러셀 --%>
 <div class="mp-last-match mp-carousel-wrap">
@@ -781,4 +786,5 @@ window.addEventListener('load', function(){
 })();
 
 </script>
+<script src="${ctx}/js/soccer-ball.js"></script>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
