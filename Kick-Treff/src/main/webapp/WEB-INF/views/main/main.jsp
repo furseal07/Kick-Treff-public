@@ -892,4 +892,48 @@ window.addEventListener('load', function(){
 
 </script>
 <script src="${ctx}/js/soccer-ball.js"></script>
+<script>
+/* =========================================================
+   TOP 10 RANKING + 경기 일정 스크롤 등장 효과
+========================================================= */
+(function () {
+  var grid = document.querySelector('.mp-grid');
+
+  if (!grid) return;
+
+  /*
+    JS가 실행된 경우에만 reveal-ready를 붙인다.
+    그래서 JS가 꺼져도 콘텐츠가 안 보이는 문제는 없음.
+  */
+  grid.classList.add('reveal-ready');
+
+  /*
+    구형 브라우저 대응:
+    IntersectionObserver가 없으면 그냥 바로 보이게 처리
+  */
+  if (!('IntersectionObserver' in window)) {
+    grid.classList.add('is-visible');
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        grid.classList.add('is-visible');
+
+        /*
+          한 번만 나타나게 한다.
+          다시 위로 올렸다 내려도 반복 안 됨.
+        */
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.18,
+    rootMargin: '0px 0px -80px 0px'
+  });
+
+  observer.observe(grid);
+})();
+</script>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
