@@ -854,3 +854,354 @@ body.signup-body {
     padding: 8px 0 18px;
   }
 }
+/* =========================================================
+   SIGNUP READABILITY PATCH
+   회원가입 페이지 한글 가독성 개선
+   - JOIN KICK-TREFF 같은 큰 영문 타이틀은 유지
+   - 입력폼/라벨/버튼/안내문구는 Pretendard 계열로 변경
+========================================================= */
+
+body.signup-body {
+  --signup-readable-font:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "Segoe UI",
+    sans-serif;
+}
+
+/* 전체 기본 한글 폰트 */
+body.signup-body,
+body.signup-body .signup-page,
+body.signup-body .signup-form {
+  font-family: var(--signup-readable-font);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 브랜드 로고/영문 대형 타이틀은 기존 감성 유지 */
+body.signup-body .signup-wordmark,
+body.signup-body .signup-left-title,
+body.signup-body .progress-pct {
+  font-family: var(--bs-font-display);
+}
+
+/* 상단 메뉴 */
+body.signup-body .signup-nl {
+  font-family: var(--signup-readable-font);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+body.signup-body .signup-nl.on,
+body.signup-body .signup-nl:hover {
+  color: #fff;
+}
+
+/* 상단 로그인/회원가입 버튼 */
+body.signup-body .signup-btn-login,
+body.signup-body .signup-btn-join {
+  font-family: var(--signup-readable-font);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  min-height: 38px;
+}
+
+/* 티커 */
+body.signup-body .t-label {
+  font-family: var(--signup-readable-font);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.signup-body .t-val {
+  font-family: var(--signup-readable-font);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* 왼쪽 소개 영역 */
+body.signup-body .signup-left-eyebrow {
+  font-family: var(--signup-readable-font);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.signup-body .signup-left-desc {
+  font-family: var(--signup-readable-font);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* 왼쪽 입력 단계 목록 */
+body.signup-body .fi-num {
+  font-family: var(--signup-readable-font);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+body.signup-body .fi-name {
+  font-family: var(--signup-readable-font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+body.signup-body .fi-req,
+body.signup-body .fi-opt {
+  font-family: var(--signup-readable-font);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+/* 왼쪽 하단 로그인 안내 */
+body.signup-body .signup-left-bottom p {
+  font-family: var(--signup-readable-font);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+body.signup-body .signup-left-link {
+  font-family: var(--signup-readable-font);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 진행률 */
+body.signup-body .progress-text {
+  font-family: var(--signup-readable-font);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 섹션 제목: 기본 정보 / 계정 정보 / 포지션 등 */
+body.signup-body .sec-title {
+  font-family: var(--signup-readable-font);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  text-transform: none;
+  line-height: 1.2;
+}
+
+body.signup-body .sec-badge {
+  font-family: var(--signup-readable-font);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 폼 행: 라벨 영역 조금 넓힘 */
+body.signup-body .form-row {
+  grid-template-columns: 260px 1fr;
+  min-height: 82px;
+}
+
+/* 라벨 */
+body.signup-body .row-label {
+  font-family: var(--signup-readable-font);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+body.signup-body .row-req,
+body.signup-body .row-opt {
+  font-family: var(--signup-readable-font);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+/* 라벨 설명 */
+body.signup-body .row-label-desc {
+  font-family: var(--signup-readable-font);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+/* 입력창 */
+body.signup-body .f-input,
+body.signup-body .f-select {
+  max-width: 560px;
+  min-height: 52px;
+  padding: 13px 18px;
+
+  font-family: var(--signup-readable-font);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  line-height: 1.35;
+}
+
+body.signup-body .f-input::placeholder {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+/* 입력창 옆 중복확인/주소검색 버튼 */
+body.signup-body .action-btn {
+  min-height: 52px;
+  padding: 0 20px;
+
+  font-family: var(--signup-readable-font);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 피드백 문구 */
+body.signup-body .f-feedback,
+body.signup-body .pw-label,
+body.signup-body .pos-tip {
+  font-family: var(--signup-readable-font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  line-height: 1.55;
+}
+
+/* 성별 버튼 */
+body.signup-body .gender-btn {
+  min-height: 48px;
+  padding: 0 30px;
+
+  font-family: var(--signup-readable-font);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 포지션 버튼 */
+body.signup-body .pos-pill {
+  font-family: var(--signup-readable-font);
+  width: 118px;
+  padding: 13px 0;
+}
+
+body.signup-body .pos-pill .p-code {
+  font-family: var(--signup-readable-font);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+body.signup-body .pos-pill .p-name {
+  font-family: var(--signup-readable-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+/* 약관 영역 */
+body.signup-body .agree-all-label {
+  font-family: var(--signup-readable-font);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+body.signup-body .agree-sub {
+  font-family: var(--signup-readable-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+body.signup-body .agree-text {
+  font-family: var(--signup-readable-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.1px;
+}
+
+body.signup-body .a-req,
+body.signup-body .a-opt {
+  font-family: var(--signup-readable-font);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+/* 제출 버튼 */
+body.signup-body .btn-submit {
+  font-family: var(--signup-readable-font);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+  min-height: 64px;
+}
+
+body.signup-body .btn-back {
+  font-family: var(--signup-readable-font);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 하단 안내 */
+body.signup-body .submit-note,
+body.signup-body .form-global-error {
+  font-family: var(--signup-readable-font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  line-height: 1.65;
+}
+
+/* 모바일/작은 화면 대응 */
+@media (max-width: 1280px) {
+  body.signup-body .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  body.signup-body .row-label {
+    font-size: 15px;
+  }
+
+  body.signup-body .f-input,
+  body.signup-body .f-select {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  body.signup-body .input-btn-row,
+  body.signup-body .addr-search-row,
+  body.signup-body .birth-row {
+    max-width: 100%;
+  }
+}
