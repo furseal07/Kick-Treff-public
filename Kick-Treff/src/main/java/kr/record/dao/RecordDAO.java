@@ -40,19 +40,33 @@ public class RecordDAO {
 			{
 				conn = DBUtil.getConnection();
 				sql = """
-						SELECT u.user_num,
-						u.nickname,
-						c.name,
-						NVL(SUM(mpr.goal),0) AS t_goal
-						FROM users u
-						LEFT JOIN match_player_records mpr
-						ON u.user_num = mpr.user_num
-						JOIN clubs_member cm
-						ON u.user_num = cm.user_num
-						JOIN clubs c
-						ON cm.clubs_num = c.club_num
-						GROUP BY u.user_num, u.nickname, c.name
-						ORDER BY t_goal DESC, u.nickname DESC
+			SELECT 
+    u.user_num,
+    u.nickname,
+    CASE 
+        WHEN c.status = 3 OR c.name IS NULL 
+        THEN '무소속'
+        ELSE c.name
+    END AS club_name,
+    NVL(SUM(mpr.goal), 0) AS t_goal
+FROM users u
+LEFT JOIN match_player_records mpr
+    ON u.user_num = mpr.user_num
+LEFT JOIN clubs_member cm
+    ON u.user_num = cm.user_num
+LEFT JOIN clubs c
+    ON cm.clubs_num = c.club_num
+GROUP BY 
+    u.user_num,
+    u.nickname,
+    CASE 
+        WHEN c.status = 3 OR c.name IS NULL 
+        THEN '무소속'
+        ELSE c.name
+    END
+ORDER BY 
+    t_goal DESC,
+    u.nickname DESC
 						""";
 				pstmt = conn.prepareStatement(sql);
 				rs = pstmt.executeQuery();
@@ -63,7 +77,7 @@ public class RecordDAO {
 					if(cnt == 11) break;
 					RecordVO t = new RecordVO();
 					t.setNickName(rs.getString("nickname"));
-					t.setClubName(rs.getString("name"));
+					t.setClubName(rs.getString("club_name"));
 					t.setTotalGoal(rs.getInt("t_goal"));
 					t.setRank(cnt++);
 					list.add(t);
@@ -96,7 +110,11 @@ public class RecordDAO {
 				sql = """
 						SELECT u.user_num,
 						u.nickname,
-						c.name,
+						CASE 
+						WHEN c.status = 3 OR c.name IS NULL 
+						THEN '무소속'
+						ELSE c.name
+						END AS club_name,
 						NVL(SUM(mpr.assist),0) AS t_assist
 						FROM users u
 						LEFT JOIN match_player_records mpr
@@ -105,7 +123,11 @@ public class RecordDAO {
 						ON u.user_num = cm.user_num
 						JOIN clubs c
 						ON cm.clubs_num = c.club_num
-						GROUP BY u.user_num, u.nickname, c.name
+						GROUP BY u.user_num, u.nickname,  CASE 
+					    WHEN c.status = 3 OR c.name IS NULL 
+						THEN '무소속'
+						ELSE c.name
+						END
 						ORDER BY t_assist DESC, u.nickname DESC
 						""";
 				pstmt = conn.prepareStatement(sql);
@@ -117,7 +139,7 @@ public class RecordDAO {
 					if(cnt == 11) break;
 					RecordVO t = new RecordVO();
 					t.setNickName(rs.getString("nickname"));
-					t.setClubName(rs.getString("name"));
+					t.setClubName(rs.getString("club_name"));
 					t.setAssist_score(rs.getInt("t_assist"));
 					t.setRank(cnt++);
 					list.add(t);
@@ -151,7 +173,11 @@ public class RecordDAO {
 						sql = """
 								SELECT u.user_num,
 								u.nickname,
-								c.name,
+								CASE 
+								WHEN c.status = 3 OR c.name IS NULL 
+								THEN '무소속'
+								ELSE c.name
+								END AS club_name,
 								NVL(count(m.target_user_num),0) AS t_mom
 								FROM users u
 								LEFT JOIN mom_votes m
@@ -160,7 +186,11 @@ public class RecordDAO {
 								ON u.user_num = cm.user_num
 								JOIN clubs c
 								ON cm.clubs_num = c.club_num
-								GROUP BY u.user_num, u.nickname, c.name
+								GROUP BY u.user_num, u.nickname, CASE 
+								WHEN c.status = 3 OR c.name IS NULL 
+								THEN '무소속'
+								ELSE c.name
+								END
 								ORDER BY t_mom DESC, u.nickname DESC
 								""";
 						pstmt = conn.prepareStatement(sql);
@@ -172,7 +202,7 @@ public class RecordDAO {
 							if(cnt == 11) break;
 							RecordVO t = new RecordVO();
 							t.setNickName(rs.getString("nickname"));
-							t.setClubName(rs.getString("name"));
+							t.setClubName(rs.getString("club_name"));
 							t.setMom_score(rs.getInt("t_mom"));
 							t.setRank(cnt++);
 							list.add(t);
@@ -210,6 +240,7 @@ public class RecordDAO {
 							JOIN match_player_records mpr
 							ON cm.user_num = mpr.user_num
 							Join clubs c on c.club_num = cm.clubs_num
+							where c.status != 3
 							GROUP BY c.name, c.region 
 							Order by total_goal desc, c.name desc
 								""";
@@ -260,6 +291,7 @@ public class RecordDAO {
 							JOIN match_player_records mpr
 							ON cm.user_num = mpr.user_num
 							Join clubs c on c.club_num = cm.clubs_num
+							where c.status != 3
 							GROUP BY c.name, c.region
 							order by total_assist desc
 								""";
@@ -312,6 +344,7 @@ public class RecordDAO {
 								ON cm.clubs_num = c.club_num
 								LEFT JOIN mom_votes m
 								ON cm.user_num = m.target_user_num
+								where c.status != 3
 								GROUP BY c.name, c.region
 								ORDER BY total_mom DESC, c.name desc
 								""";
@@ -444,6 +477,8 @@ public class RecordDAO {
 							
 							WHERE m.away_num IS NOT NULL
 							and m.status in (3)
+							and hc.status != 3
+							and ac.status != 3
 							
 							ORDER BY sr.res_date, sr.res_time
 							""";

@@ -1121,6 +1121,8 @@ public class MatchDAO {
 					
 					WHERE m.away_num IS NOT NULL
 					AND TO_CHAR(sr.res_date, 'FMMM/FMDD') = ?
+					and hc.status != 3
+					and ac.status != 3
 					
 					ORDER BY sr.res_date, sr.res_time
 					""";
