@@ -790,3 +790,20 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
 .bs-ticker--flap.cat-board .bs-ticker-stage {
   background: transparent;
 }
+/* 티커 한글 가독성 보정 */
+.bs-ticker--flap.cat-board .bs-ticker-cat,
+.bs-ticker--flap.cat-board .flap-cell {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "Segoe UI",
+    sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.bs-ticker--flap.cat-board .flap-cell {
+  font-size: 17px;
+}

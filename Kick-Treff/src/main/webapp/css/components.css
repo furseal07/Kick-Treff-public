@@ -708,3 +708,27 @@
 }
 .bs-tab:hover { color: var(--bs-white); }
 .bs-tab.active { color: var(--bs-lime); border-bottom-color: var(--bs-lime); }
+/* =========================================================
+   HEADER LOGIN / JOIN BUTTON READABILITY PATCH
+   상단 로그인 / 회원가입 버튼 글자 크기 확대
+========================================================= */
+
+.bs-nav-right .bs-btn-outline-white.bs-btn-sm,
+.bs-nav-right .bs-btn-primary.bs-btn-sm {
+  height: 38px;
+  padding: 0 20px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+}

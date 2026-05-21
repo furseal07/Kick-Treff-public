@@ -847,3 +847,252 @@ body.page-main .mp-grid {
 @media (max-width: 1100px) {
   .kt-ball { display: none; }
 }
+/* =========================================================
+   MAIN PAGE READABILITY FONT PATCH
+   - 영문 대형 타이틀은 유지
+   - 한글 UI/본문/팀명/버튼은 가독성 폰트로 변경
+========================================================= */
+
+body.page-main {
+  --kt-readable-font:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "Segoe UI",
+    sans-serif;
+}
+
+/* 메인 전체 기본 한글 폰트 */
+body.page-main .mp-page {
+  font-family: var(--kt-readable-font);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 큰 영문 타이틀은 기존 감성 유지 */
+body.page-main .mp-hero-title,
+body.page-main .mp-hero-title .hl {
+  font-family: var(--bs-font-display);
+}
+
+/* 상단 작은 소개 문구 */
+body.page-main .mp-hero-eyebrow {
+  font-family: var(--kt-readable-font);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  line-height: 1.5;
+}
+
+/* 설명 문구 */
+body.page-main .mp-hero-desc {
+  font-family: var(--kt-readable-font);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.2px;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* CTA 버튼 */
+body.page-main .mp-btn-start,
+body.page-main .mp-btn-about {
+  font-family: var(--kt-readable-font);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* 지난 MATCH 결과 카드 헤더 */
+body.page-main .mp-lm-title {
+  font-family: var(--kt-readable-font);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  text-transform: none;
+}
+
+/* 지난 매치 팀명 */
+body.page-main .mp-lm-tn {
+  font-family: var(--kt-readable-font);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1.35;
+  text-transform: none;
+}
+
+/* 스코어는 숫자라 기존 디스플레이 폰트 유지 */
+body.page-main .mp-lm-num,
+body.page-main .mp-lm-sep,
+body.page-main .mp-stat-value {
+  font-family: var(--bs-font-display);
+}
+
+/* 지난 매치 하단 날짜/구장 정보 */
+body.page-main .mp-lm-footer {
+  font-family: var(--kt-readable-font);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 1);
+}
+
+/* 통계 라벨 */
+body.page-main .mp-stat-label {
+  font-family: var(--kt-readable-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(255, 255, 255, 1);
+}
+
+/* 패널 제목: TOP 10 RANKING / 경기 일정 */
+body.page-main .mp-panel-title {
+  font-family: var(--kt-readable-font);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+body.page-main .mp-panel-sub {
+  font-family: var(--kt-readable-font);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+/* 랭킹 탭, 날짜 탭 */
+body.page-main .mp-rk-tab,
+body.page-main .mp-rk-stab,
+body.page-main .mp-sc-dtab {
+  font-family: var(--kt-readable-font);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+}
+
+/* 랭킹 순위 */
+body.page-main .mp-rk-rank {
+  font-family: var(--kt-readable-font);
+  font-weight: 900;
+}
+
+/* 랭킹 이름 */
+body.page-main .mp-rk-name {
+  font-family: var(--kt-readable-font);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1.35;
+}
+
+/* 랭킹 소속팀/지역 */
+body.page-main .mp-rk-club {
+  font-family: var(--kt-readable-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* 랭킹 점수 */
+body.page-main .mp-rk-score {
+  font-family: var(--kt-readable-font);
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+/* 전체 랭킹 보기 / 더보기 */
+body.page-main .mp-rk-more,
+body.page-main .mp-sc-more {
+  font-family: var(--kt-readable-font);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* 경기 시간 */
+body.page-main .mp-sc-time {
+  font-family: var(--kt-readable-font);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+/* 경기 일정 팀명 */
+body.page-main .mp-sc-tn {
+  font-family: var(--kt-readable-font);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1.35;
+}
+
+/* LV, VS, 상태 뱃지 */
+body.page-main .mp-sc-level,
+body.page-main .mp-sc-vs,
+body.page-main .mp-sc-status {
+  font-family: var(--kt-readable-font);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+/* 경기 스코어 */
+body.page-main .mp-sc-score {
+  font-family: var(--kt-readable-font);
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+/* 빈 상태 문구 */
+body.page-main .mp-empty-msg {
+  font-family: var(--kt-readable-font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  color: rgba(255, 255, 255, 0.42);
+}
+/* 경기 일정 AJAX 갱신 중 상태 */
+.mp-schedule.is-loading {
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.mp-schedule.is-loading .mp-sc-list,
+.mp-schedule.is-loading .mp-empty {
+  position: relative;
+}
+
+.mp-schedule.is-loading .mp-sc-list::after,
+.mp-schedule.is-loading .mp-empty::after {
+  content: '일정 갱신 중...';
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border: 1px solid var(--bs-border);
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--bs-lime);
+  font-size: 11px;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  z-index: 5;
+}

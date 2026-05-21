@@ -428,7 +428,7 @@
 
 
     <%-- ─ 우측: 경기 일정 ─ --%>
-    <div class="mp-panel mp-schedule">
+    <div class="mp-panel mp-schedule" id="mainSchedulePanel">
       <div class="mp-panel-head">
         <div class="mp-panel-title">경기 일정</div>
       </div>
@@ -709,21 +709,126 @@ function moveMainWithScroll(paramName, paramValue){
     window.location.href = '${ctx}/main/main.do?' + params.toString();
 }
 
-/*
-  경기 일정 날짜 버튼은 랭킹이 아니라 일정 영역이므로
-  기존처럼 페이지 이동 유지.
-  단, 스크롤 위치는 복원.
-*/
+/* =========================================================
+경기 일정 날짜 탭 AJAX 전환
+- 날짜 클릭 시 전체 페이지 새로고침 X
+- 현재 스크롤 위치 유지
+- 경기 일정 패널만 교체
+========================================================= */
+
+var mainScheduleRequestSeq = 0;
+
 function setDate(date){
-    sessionStorage.setItem(
-        'mainScrollY',
-        String(window.scrollY || window.pageYOffset || 0)
-    );
+ changeMainSchedule(date);
+}
 
-    var params = new URLSearchParams(window.location.search);
-    params.set('date', date);
+function changeMainSchedule(date){
+ var schedulePanel = document.getElementById('mainSchedulePanel');
 
-    window.location.href = '${ctx}/main/main.do?' + params.toString();
+ /*
+   fetch / DOMParser 미지원이면 기존 이동 방식 사용
+   대신 스크롤 위치는 복원
+ */
+ if(!schedulePanel || !window.fetch || !window.DOMParser){
+     moveMainDateWithScroll(date);
+     return;
+ }
+
+ var keepScrollY = window.scrollY || window.pageYOffset || 0;
+
+ var params = new URLSearchParams(window.location.search);
+ params.set('date', date);
+
+ /*
+   랭킹 선택값도 유지
+   날짜 누를 때 개인/팀, 골/어시/MOM 선택이 초기화되지 않게 함
+ */
+ if(!params.get('option')){
+     params.set('option', '${pOption}');
+ }
+
+ if(!params.get('moption')){
+     params.set('moption', '${MainOption}');
+ }
+
+ var requestUrl = '${ctx}/main/main.do?' + params.toString();
+
+ /*
+   날짜를 빠르게 여러 번 눌렀을 때
+   마지막 요청 결과만 화면에 반영
+ */
+ var currentSeq = ++mainScheduleRequestSeq;
+
+ schedulePanel.classList.add('is-loading');
+
+ fetch(requestUrl, {
+     method: 'GET',
+     headers: {
+         'X-Requested-With': 'XMLHttpRequest'
+     }
+ })
+ .then(function(response){
+     if(!response.ok){
+         throw new Error('schedule request failed: ' + response.status);
+     }
+
+     return response.text();
+ })
+ .then(function(html){
+     if(currentSeq !== mainScheduleRequestSeq){
+         return;
+     }
+
+     var doc = new DOMParser().parseFromString(html, 'text/html');
+     var nextSchedulePanel = doc.getElementById('mainSchedulePanel');
+
+     if(!nextSchedulePanel){
+         throw new Error('mainSchedulePanel not found');
+     }
+
+     /*
+       핵심:
+       페이지 전체 교체 X
+       경기 일정 패널 내부만 교체
+     */
+     schedulePanel.innerHTML = nextSchedulePanel.innerHTML;
+
+     /*
+       주소창 date 값만 조용히 변경
+       새로고침은 하지 않음
+     */
+     window.history.replaceState(null, '', requestUrl);
+
+     /*
+       혹시 위치가 흔들려도 클릭 전 위치로 고정
+     */
+     window.scrollTo(0, keepScrollY);
+ })
+ .catch(function(){
+     /*
+       AJAX 실패 시 기존 방식으로 이동
+       그래도 스크롤은 복원
+     */
+     sessionStorage.setItem('mainScrollY', String(keepScrollY));
+     window.location.href = requestUrl;
+ })
+ .finally(function(){
+     if(currentSeq === mainScheduleRequestSeq){
+         schedulePanel.classList.remove('is-loading');
+     }
+ });
+}
+
+function moveMainDateWithScroll(date){
+ sessionStorage.setItem(
+     'mainScrollY',
+     String(window.scrollY || window.pageYOffset || 0)
+ );
+
+ var params = new URLSearchParams(window.location.search);
+ params.set('date', date);
+
+ window.location.href = '${ctx}/main/main.do?' + params.toString();
 }
 
 /*
