@@ -530,6 +530,177 @@
           <h2>참가 인원</h2>
           <span>ROSTER</span>
         </div>
+        <%-- MOM / 매너 투표 --%>
+		<c:if test="${detail.status == 3 and isParticipant}">
+		  <div class="md-panel md-vote-panel">
+		    <div class="md-panel-head">
+		      <h2>경기 투표</h2>
+		      <span>VOTE</span>
+		    </div>
+		
+		    <div class="md-vote-wrap">
+		
+		      <%-- MOM 투표 --%>
+		      <div class="md-vote-box">
+		        <div class="md-vote-title">
+		          <span>MOM VOTE</span>
+		          <strong>오늘의 MOM</strong>
+		          <p>전체 참가 선수 중 가장 인상 깊었던 선수를 선택하세요.</p>
+		        </div>
+		
+		        <c:choose>
+		          <c:when test="${hasMomVoted}">
+		            <div class="md-vote-complete">
+		              <strong>MOM 투표 완료</strong>
+		              <p>이미 이 경기의 MOM 투표를 완료했습니다.</p>
+		            </div>
+		          </c:when>
+		
+		          <c:when test="${empty momVoteTargetList}">
+		            <div class="md-vote-empty">
+		              투표 가능한 선수가 없습니다.
+		            </div>
+		          </c:when>
+		
+		          <c:otherwise>
+		            <form method="post"
+		                  action="${ctx}/vote/mom.do"
+		                  class="md-vote-form"
+		                  onsubmit="return confirm('MOM 투표를 완료하시겠습니까?');">
+		
+		              <input type="hidden" name="match_num" value="${detail.match_num}">
+		
+		              <div class="md-vote-player-list">
+		                <c:forEach var="p" items="${momVoteTargetList}">
+		                  <label class="md-vote-player">
+		                    <input type="radio"
+		                           name="target_user_num"
+		                           value="${p.user_num}"
+		                           required>
+		
+		                    <div class="md-vote-player-img">
+		                      <c:choose>
+		                        <c:when test="${not empty p.profile_image}">
+		                          <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
+		                        </c:when>
+		                        <c:otherwise>
+		                          <span>U</span>
+		                        </c:otherwise>
+		                      </c:choose>
+		                    </div>
+		
+		                    <div class="md-vote-player-info">
+		                      <strong><c:out value="${p.name}" /></strong>
+		                      <span><c:out value="${p.club_name}" /></span>
+		                    </div>
+		                  </label>
+		                </c:forEach>
+		              </div>
+		
+		              <button type="submit" class="md-vote-btn mom">
+		                MOM 투표하기
+		              </button>
+		            </form>
+		          </c:otherwise>
+		        </c:choose>
+		
+		        <c:if test="${not empty momVoteResultList}">
+		          <div class="md-vote-result">
+		            <div class="md-vote-result-title">MOM 투표 현황</div>
+		
+		            <c:forEach var="r" items="${momVoteResultList}" varStatus="st">
+		              <div class="md-vote-result-row">
+		                <span class="rank">${st.count}</span>
+		                <strong><c:out value="${r.name}" /></strong>
+		                <em>${r.vote_count}표</em>
+		              </div>
+		            </c:forEach>
+		          </div>
+		        </c:if>
+		      </div>
+		
+		      <%-- 매너 투표 --%>
+		      <div class="md-vote-box">
+		        <div class="md-vote-title">
+		          <span>MANNER VOTE</span>
+		          <strong>매너 플레이어</strong>
+		          <p>상대팀 선수 중 가장 매너가 좋았던 선수를 선택하세요.</p>
+		        </div>
+		
+		        <c:choose>
+		          <c:when test="${hasMannerVoted}">
+		            <div class="md-vote-complete">
+		              <strong>매너 투표 완료</strong>
+		              <p>이미 이 경기의 매너 투표를 완료했습니다.</p>
+		            </div>
+		          </c:when>
+		
+		          <c:when test="${empty mannerVoteTargetList}">
+		            <div class="md-vote-empty">
+		              투표 가능한 상대팀 선수가 없습니다.
+		            </div>
+		          </c:when>
+		
+		          <c:otherwise>
+		            <form method="post"
+		                  action="${ctx}/vote/manner.do"
+		                  class="md-vote-form"
+		                  onsubmit="return confirm('매너 투표를 완료하시겠습니까?');">
+		
+		              <input type="hidden" name="match_num" value="${detail.match_num}">
+		
+		              <div class="md-vote-player-list">
+		                <c:forEach var="p" items="${mannerVoteTargetList}">
+		                  <label class="md-vote-player">
+		                    <input type="radio"
+		                           name="target_user_id"
+		                           value="${p.user_num}"
+		                           required>
+		
+		                    <div class="md-vote-player-img">
+		                      <c:choose>
+		                        <c:when test="${not empty p.profile_image}">
+		                          <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
+		                        </c:when>
+		                        <c:otherwise>
+		                          <span>U</span>
+		                        </c:otherwise>
+		                      </c:choose>
+		                    </div>
+		
+		                    <div class="md-vote-player-info">
+		                      <strong><c:out value="${p.name}" /></strong>
+		                      <span><c:out value="${p.club_name}" /></span>
+		                    </div>
+		                  </label>
+		                </c:forEach>
+		              </div>
+		
+		              <button type="submit" class="md-vote-btn manner">
+		                매너 투표하기
+		              </button>
+		            </form>
+		          </c:otherwise>
+		        </c:choose>
+		
+		        <c:if test="${not empty mannerVoteResultList}">
+		          <div class="md-vote-result">
+		            <div class="md-vote-result-title">매너 투표 현황</div>
+		
+		            <c:forEach var="r" items="${mannerVoteResultList}" varStatus="st">
+		              <div class="md-vote-result-row">
+		                <span class="rank">${st.count}</span>
+		                <strong><c:out value="${r.name}" /></strong>
+		                <em>${r.vote_count}표</em>
+		              </div>
+		            </c:forEach>
+		          </div>
+		        </c:if>
+		      </div>
+		
+		    </div>
+		  </div>
+		</c:if>
 
         <div class="md-roster-wrap">
 

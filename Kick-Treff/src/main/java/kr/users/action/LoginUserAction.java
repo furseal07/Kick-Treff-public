@@ -53,6 +53,7 @@ public class LoginUserAction implements Action {
             request.setAttribute("errorMsg", "아이디 또는 비밀번호가 올바르지 않습니다.");
             return "users/login.jsp";
         }
+        
 
         // ⑤ 로그인 성공
         dao.updateLastLogin(vo.getUser_num());
@@ -61,6 +62,15 @@ public class LoginUserAction implements Action {
         session.setAttribute("user_id",     vo.getLogin_id());
         session.setAttribute("user_status", vo.getStatus());
         session.setAttribute("loginUser",   vo);
+        
+        int role = dao.getMyRole(vo.getUser_num());
+        if(role == 3) {
+        	return "redirect:/ref/dashboard.do";
+        }
+        
+        if(role == 9) {
+        	return "redirect:/adm/dashboard.do";
+        }
 
         // 클럽 세션 정보
         ClubDAO clubDao = ClubDAO.getInstance();

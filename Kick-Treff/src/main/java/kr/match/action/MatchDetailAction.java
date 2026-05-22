@@ -12,6 +12,8 @@ import kr.match.vo.MatchDetailVO;
 import kr.match.vo.MatchPlayerRecordVO;
 import kr.team.dao.ClubDAO;
 import kr.team.vo.ClubMembersVO;
+import kr.vote.dao.VoteDAO;
+import kr.vote.vo.MatchVoteVO;
 
 public class MatchDetailAction implements Action {
 
@@ -114,6 +116,48 @@ public class MatchDetailAction implements Action {
                 }
             }
         }
+        
+        VoteDAO voteDAO = VoteDAO.getInstance();
+
+        boolean isParticipant = false;
+        boolean hasMomVoted = false;
+        boolean hasMannerVoted = false;
+
+        List<MatchVoteVO> momVoteTargetList = null;
+        List<MatchVoteVO> mannerVoteTargetList = null;
+        List<MatchVoteVO> momVoteResultList = null;
+        List<MatchVoteVO> mannerVoteResultList = null;
+
+        momVoteResultList = voteDAO.getMomVoteResultList(match_num);
+        mannerVoteResultList = voteDAO.getMannerVoteResultList(match_num);
+
+        if (user_num != null && detail.getStatus() == 3) {
+            isParticipant = voteDAO.isMatchParticipant(match_num, user_num);
+
+            if (isParticipant) {
+                hasMomVoted = voteDAO.hasMomVoted(match_num, user_num);
+                hasMannerVoted = voteDAO.hasMannerVoted(match_num, user_num);
+
+                if (!hasMomVoted) {
+                    momVoteTargetList = voteDAO.getMomVoteTargetList(match_num, user_num);
+                }
+
+                if (!hasMannerVoted) {
+                    mannerVoteTargetList = voteDAO.getMannerVoteTargetList(match_num, user_num);
+                }
+            }
+        }
+        
+        
+        request.setAttribute("isParticipant", isParticipant);
+        request.setAttribute("hasMomVoted", hasMomVoted);
+        request.setAttribute("hasMannerVoted", hasMannerVoted);
+
+        request.setAttribute("momVoteTargetList", momVoteTargetList);
+        request.setAttribute("mannerVoteTargetList", mannerVoteTargetList);
+
+        request.setAttribute("momVoteResultList", momVoteResultList);
+        request.setAttribute("mannerVoteResultList", mannerVoteResultList);
 
         request.setAttribute("hasApplied", hasApplied);
         request.setAttribute("club_num", club_num);

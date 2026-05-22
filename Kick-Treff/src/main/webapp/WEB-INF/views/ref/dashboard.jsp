@@ -191,7 +191,8 @@
                   <c:out value="${m.displayAwayClubName}" />
                 </div>
                 <div class="rd-match-meta">
-                  <span>⏱ <c:out value="${m.displayTimeLabel}" /></span>
+                  <span>⏱<c:out value="${fn:substring(m.displayTimeLabel,0,2)}"/>:00~
+							<c:out value="${fn:substring(m.displayTimeLabel,2,4)}" />:00</span>
                   <span>📍 <c:out value="${m.displayVenue}" /></span>
                   <span><c:out value="${m.sportTypeLabel}" /></span>
                   <span><c:out value="${m.tierLabel}" /></span>
@@ -292,7 +293,8 @@
                   <c:out value="${m.displayAwayClubName}" />
                 </div>
                 <div class="rd-match-meta">
-                  <span>⏱ <c:out value="${m.displayTimeLabel}" /></span>
+                  <span>⏱ <c:out value="${fn:substring(m.displayTimeLabel,0,2)}"/>:00~
+							<c:out value="${fn:substring(m.displayTimeLabel,2,4)}" />:00</span>
                   <span>📍 <c:out value="${m.displayVenue}" /></span>
                   <span><c:out value="${m.sportTypeLabel}" /></span>
                   <span><c:out value="${m.pnum}" />명</span>
