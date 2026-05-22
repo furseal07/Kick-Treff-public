@@ -100,7 +100,7 @@
     <path d="M10 18a2 2 0 0 0 4 0"/>
   </svg>
   <span class="notif-badge" id="notifBadge" aria-live="polite"></span>
-</button>
+</button> 
 
             <%-- 드롭다운 패널 --%>
             <div class="bs-notif-dropdown"
@@ -146,7 +146,9 @@
         </c:when>
         <c:otherwise>
           <a class="bs-btn bs-btn-outline-white bs-btn-sm" href="${ctx}/users/loginUserForm.do">로그인</a>
-          <a class="bs-btn bs-btn-primary       bs-btn-sm" href="${ctx}/users/registerUserForm.do">회원가입</a>
+          <c:if test="${not hideSignupButton}">
+			  <a class="bs-btn bs-btn-primary bs-btn-sm" href="${ctx}/users/registerUserForm.do">회원가입</a>
+			</c:if>
         </c:otherwise>
       </c:choose>
     </div>

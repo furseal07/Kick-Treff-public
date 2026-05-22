@@ -1,6 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
+ 
 <%--
   ════════════════════════════════════════════════════════════════
    COM-AUTH-SIGNUP · registerUserForm.jsp
@@ -15,6 +15,9 @@
 <%-- 공통 헤더를 쓰되 회원가입 전용 body/main 클래스 부여 --%>
 <c:set var="bodyClass" value="signup-body" />
 <c:set var="mainClass" value="kt-main--signup" />
+
+<%-- 회원가입 페이지에서는 헤더의 회원가입 버튼 숨김 --%>
+<c:set var="hideSignupButton" value="${true}" scope="page" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
