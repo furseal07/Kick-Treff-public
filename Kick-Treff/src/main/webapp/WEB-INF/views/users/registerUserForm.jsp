@@ -1,68 +1,22 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
 <%--
   ════════════════════════════════════════════════════════════════
    COM-AUTH-SIGNUP · registerUserForm.jsp
-   회원가입 페이지 (URL: /users/registerUserForm.do)
-
-   기존 RegisterUserAction 파라미터 유지:
-   id, passwd, name, nickname, year, month, day, gender,
-   phone, email, zipcode, address1, address2, mainPosition, subPositions
+   회원가입 페이지
   ════════════════════════════════════════════════════════════════
 --%>
-<c:set var="ctx" value="${pageContext.request.contextPath}" />
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=1920">
-<title>회원가입 · KICK-TREFF</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<c:set var="pageTitle" value="회원가입" />
+<c:set var="activeNav" value="" />
+<c:set var="pageCss" value="signup.css?v=14" />
 
-<link rel="stylesheet" href="${ctx}/css/base.css">
-<link rel="stylesheet" href="${ctx}/css/pages/signup.css">
-</head>
+<%-- 공통 헤더를 쓰되 회원가입 전용 body/main 클래스 부여 --%>
+<c:set var="bodyClass" value="signup-body" />
+<c:set var="mainClass" value="kt-main--signup" />
 
-<body class="signup-body">
-
-<header class="signup-nav">
-  <a class="signup-nav-logo" href="${ctx}/main/main.do">
-    <span class="signup-wordmark">KICK<span class="lime">-</span>TREFF</span>
-  </a>
-  <nav class="signup-nav-links">
-    <a class="signup-nl" href="${ctx}/main/main.do">홈</a>
-    <a class="signup-nl" href="${ctx}/about.do">서비스 소개</a>
-    <a class="signup-nl" href="${ctx}/com/match/list.do">매치</a>
-    <a class="signup-nl" href="${ctx}/team/list.do">팀</a>
-    <a class="signup-nl" href="${ctx}/rank/list.do">랭킹</a>
-    <a class="signup-nl" href="${ctx}/community/list.do">커뮤니티</a>
-  </nav>
-  <div class="signup-nav-right">
-    <a class="signup-btn-login" href="${ctx}/users/loginUserForm.do">로그인</a>
-    <a class="signup-btn-join" href="${ctx}/users/registerUserForm.do">회원가입</a>
-  </div>
-</header>
-
-<div class="signup-ticker-wrap">
-  <div class="signup-ticker-inner">
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">서울FC 3:1 강남UTD</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">이번주 MOM</span><span class="t-val">⚽ 축구왕최강자 · 서울FC · 득표 12회</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">이달의 명예회원</span><span class="t-val">★ 매너왕박지성 · 강남UTD · 매너점수 38</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">번개풋살 2:0 독수리FC</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">마포킥킥 1:1 한강FC</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">서울FC 3:1 강남UTD</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">이번주 MOM</span><span class="t-val">⚽ 축구왕최강자 · 서울FC · 득표 12회</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">이달의 명예회원</span><span class="t-val">★ 매너왕박지성 · 강남UTD · 매너점수 38</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">번개풋살 2:0 독수리FC</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">마포킥킥 1:1 한강FC</span></div>
-  </div>
-</div>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <div class="signup-page">
 
@@ -364,7 +318,7 @@
           </label>
         </div>
       </div>
-      <div class="f-feedback f-hint" id="msg_terms" style="max-width:860px;margin:-20px 0 28px;">필수 약관 2개에 동의해야 가입이 가능합니다.</div>
+      <div class="f-feedback f-hint" id="msg_terms">필수 약관 2개에 동의해야 가입이 가능합니다.</div>
 
       <div class="submit-section">
         <div class="submit-row">
@@ -373,7 +327,6 @@
         </div>
         <div class="submit-note">
           <span class="lime">*</span> 필수 항목을 모두 입력해야 가입이 완료됩니다.&nbsp;&nbsp;·&nbsp;&nbsp;
-          초기 계정 상태 <span class="grn">ACTIVE</span>, 권한 <span class="grn">USR</span>.&nbsp;&nbsp;·&nbsp;&nbsp;
           티어는 팀간 매치 5경기 완료 후 자동 산정됩니다.
         </div>
       </div>
@@ -615,6 +568,121 @@
     updateProgress();
   });
 
+  /* =========================================================
+  REQUIRED FIELD LIVE FEEDBACK
+  회원가입 완료 클릭 후 뜬 빨간 오류 문구를 입력 즉시 정상화
+========================================================= */
+
+function bindRequiredTextLive(id, okText, hintText) {
+ const input = $(id);
+ if (!input) return;
+
+ function run() {
+   const value = input.value.trim();
+
+   if (value.length > 0) {
+     setInputState(input, 'ok');
+     setFeedback(id, okText, 'ok');
+   } else {
+     setInputState(input, '');
+     setFeedback(id, hintText, 'hint');
+   }
+
+   updateProgress();
+ }
+
+ input.addEventListener('input', run);
+ input.addEventListener('change', run);
+}
+
+function validateBirthLive() {
+ const year = $('year').value;
+ const month = $('month').value;
+ const day = $('day').value;
+
+ if (year && month && day) {
+   setFeedback('birth', '✓ 생년월일이 선택되었습니다.', 'ok');
+ } else if (year || month || day) {
+   setFeedback('birth', '생년월일을 모두 선택하세요.', 'warn');
+ } else {
+   setFeedback('birth', '만 14세 미만은 가입이 제한됩니다.', 'hint');
+ }
+
+ updateProgress();
+}
+
+function validatePhoneLive() {
+ const input = $('phone');
+ const value = input.value.trim();
+
+ if (value.length === 0) {
+   setInputState(input, '');
+   setFeedback('phone', 'ID/PW 찾기 본인 확인에 사용됩니다.', 'hint');
+ } else if (validPhone(value)) {
+   setInputState(input, 'ok');
+   setFeedback('phone', '✓ 전화번호가 입력되었습니다.', 'ok');
+ } else {
+   setInputState(input, 'err');
+   setFeedback('phone', '전화번호 형식이 올바르지 않습니다. 예: 010-1234-5678', 'warn');
+ }
+
+ updateProgress();
+}
+
+function validateZipcodeLive() {
+ const input = $('zipcode');
+ const value = input.value.trim();
+
+ if (value.length === 0) {
+   setInputState(input, '');
+   setFeedback('zipcode', '숫자 5자리 우편번호를 입력하세요.', 'hint');
+ } else if (/^[0-9]{5}$/.test(value)) {
+   setInputState(input, 'ok');
+   setFeedback('zipcode', '✓ 우편번호가 입력되었습니다.', 'ok');
+ } else {
+   setInputState(input, 'err');
+   setFeedback('zipcode', '우편번호는 숫자 5자리입니다.', 'warn');
+ }
+
+ updateProgress();
+}
+
+/* 일반 필수 입력값 */
+bindRequiredTextLive(
+ 'name',
+ '✓ 이름이 입력되었습니다.',
+ '본인 확인에 사용됩니다.'
+);
+
+bindRequiredTextLive(
+ 'address1',
+ '✓ 기본 주소가 입력되었습니다.',
+ '주소 찾기 또는 직접 입력이 가능합니다.'
+);
+
+bindRequiredTextLive(
+ 'address2',
+ '✓ 상세 주소가 입력되었습니다.',
+ '동·호수 등 상세 주소를 입력하세요.'
+);
+
+/* 생년월일 */
+['year', 'month', 'day'].forEach(function(id) {
+ const el = $(id);
+ if (!el) return;
+
+ el.addEventListener('change', validateBirthLive);
+ el.addEventListener('input', validateBirthLive);
+});
+
+/* 전화번호 */
+$('phone').addEventListener('input', validatePhoneLive);
+$('phone').addEventListener('change', validatePhoneLive);
+
+/* 우편번호 */
+$('zipcode').addEventListener('input', validateZipcodeLive);
+$('zipcode').addEventListener('change', validateZipcodeLive);
+  
   $('findZipBtn').addEventListener('click', function() {
 	  execDaumPostcode();
   });
@@ -769,7 +837,6 @@
     
     if (valid) {
         alert('회원가입이 완료되었습니다.');
-        form.submit();
     }
   });
 
@@ -876,7 +943,95 @@
         element_layer.style.top = (((window.innerHeight || document.documentElement.clientHeight) - height)/2 - borderWidth) + 'px';
     }
 </script>
-<!-- 우편번호 처리 끝 -->	
+<script>
+/* =========================================================
+   SIGNUP LEFT PANEL SCROLL FOLLOW + FOOTER STOP
+   - 티커 지나기 전: 일반 위치
+   - 티커 지난 후: 헤더 아래 fixed
+   - footer 만나면 위로 밀어서 침범 방지
+========================================================= */
+(function () {
+  var body = document.body;
+  if (!body || !body.classList.contains('signup-body')) return;
 
-</body>
-</html>
+  var root = document.documentElement;
+  var panel = document.querySelector('.signup-left-panel');
+  var nav = document.querySelector('.bs-navbar');
+  var ticker = document.querySelector('.bs-ticker.bs-ticker--flap');
+  var footer = document.querySelector('.bs-footer') || document.querySelector('footer');
+
+  if (!panel) return;
+
+  var navH = 56;
+  var tickerH = 64;
+  var lockPoint = 64;
+  var footerGap = 18;
+
+  function px(value) {
+    return Math.round(value) + 'px';
+  }
+
+  function measure() {
+    navH = nav ? nav.getBoundingClientRect().height : 56;
+    tickerH = ticker ? ticker.getBoundingClientRect().height : 64;
+
+    root.style.setProperty('--signup-nav-h', px(navH));
+    root.style.setProperty('--signup-ticker-h', px(tickerH));
+
+    /*
+      티커가 헤더 뒤로 완전히 지나간 시점부터 fixed 전환
+    */
+    if (ticker) {
+      var tickerTop = ticker.getBoundingClientRect().top + window.pageYOffset;
+      lockPoint = tickerTop + tickerH - navH;
+    } else {
+      lockPoint = tickerH;
+    }
+
+    update();
+  }
+
+  function update() {
+    var y = window.pageYOffset || window.scrollY || 0;
+
+    if (window.innerWidth <= 900) {
+      body.classList.remove('signup-left-is-fixed');
+      root.style.setProperty('--signup-left-footer-push', '0px');
+      return;
+    }
+
+    if (y >= lockPoint) {
+      body.classList.add('signup-left-is-fixed');
+    } else {
+      body.classList.remove('signup-left-is-fixed');
+      root.style.setProperty('--signup-left-footer-push', '0px');
+      return;
+    }
+
+    /*
+      footer 침범 방지
+      fixed 패널의 하단이 footer 상단에 닿으면 패널을 위로 밀어올림
+    */
+    if (footer) {
+      var panelH = panel.getBoundingClientRect().height;
+      var panelBottom = navH + panelH;
+      var footerTopInViewport = footer.getBoundingClientRect().top;
+
+      var overlap = panelBottom + footerGap - footerTopInViewport;
+
+      if (overlap > 0) {
+        root.style.setProperty('--signup-left-footer-push', px(-overlap));
+      } else {
+        root.style.setProperty('--signup-left-footer-push', '0px');
+      }
+    }
+  }
+
+  measure();
+
+  window.addEventListener('load', measure);
+  window.addEventListener('resize', measure);
+  window.addEventListener('scroll', update, { passive: true });
+})();
+</script>
+<%@ include file="/WEB-INF/views/common/footer.jsp" %>

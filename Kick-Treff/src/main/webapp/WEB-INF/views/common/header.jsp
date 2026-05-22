@@ -59,7 +59,7 @@
   <link rel="stylesheet" href="${ctx}/css/pages/${pagingCss}">
 </c:if>
 <%-- Split-Flap 티커 CSS: pageCss보다 뒤에 둬서 main.css보다 우선 적용 --%>
-<link rel="stylesheet" href="${ctx}/css/ticker-flap.css?v=1">
+<link rel="stylesheet" href="${ctx}/css/ticker-flap.css?v=5">
 </head>
 
 <body class="${bodyClass}">

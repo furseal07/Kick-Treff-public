@@ -1,448 +1,10 @@
 @charset "UTF-8";
-/* ════════════════════════════════════════════════════════════
-   KICK-TREFF Header Ticker — Split Flap
-   기존 layout.css의 .bs-ticker / .bs-ticker-inner 흐름형 티커를 대체
-════════════════════════════════════════════════════════════ */
-
-/* 최상위 티커 */
-.bs-ticker.bs-ticker--flap {
-  background: #000 !important;
-  border-top: 2px solid var(--bs-lime, #C9FF00) !important;
-  border-bottom: 1px solid #2E2E2E !important;
-
-  height: 64px !important;
-  padding: 0 !important;
-
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  overflow: hidden !important;
-  white-space: normal !important;
-
-  perspective: 420px;
-}
-
-/* 이전에 main.css에서 body.page-main .bs-ticker 높이를 잡은 경우까지 강제 보정 */
-body.page-main .bs-ticker.bs-ticker--flap {
-  height: 64px !important;
-  padding: 0 !important;
-  background: #000 !important;
-}
 
 /* =========================================================
-   DUAL FLAP TICKER
-   좌/우 2칸 동시 표시
-========================================================= */
-
-.bs-ticker.bs-ticker--flap.dual {
-  height: 64px !important;
-  padding: 0 20px !important;
-}
-
-.bs-ticker--flap.dual .bs-ticker-dual {
-  width: min(1600px, 100%);
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  align-items: center;
-  gap: 20px;
-}
-
-.bs-ticker--flap.dual .bs-ticker-pane {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.bs-ticker--flap.dual .bs-ticker-stage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.bs-ticker--flap.dual .bs-ticker-divider {
-  width: 1px;
-  height: 34px;
-  background: rgba(201, 255, 0, 0.38);
-  box-shadow: 0 0 8px rgba(201, 255, 0, 0.18);
-}
-
-/* 셀 사이즈 약간 축소 */
-.bs-ticker--flap.dual .flap-cell {
-  min-width: 11px;
-  padding: 8px 4px;
-  font-size: 18px;
-}
-
-/* 화면이 좁아지면 줄이기 */
-@media (max-width: 1200px) {
-  .bs-ticker--flap.dual .bs-ticker-dual {
-    gap: 14px;
-  }
-
-  .bs-ticker--flap.dual .flap-cell {
-    min-width: 10px;
-    padding: 7px 3px;
-    font-size: 16px;
-  }
-}
-
-/* 더 좁아지면 세로 2줄로 */
-@media (max-width: 900px) {
-  .bs-ticker.bs-ticker--flap.dual {
-    height: auto !important;
-    padding: 10px 14px !important;
-  }
-
-  .bs-ticker--flap.dual .bs-ticker-dual {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .bs-ticker--flap.dual .bs-ticker-divider {
-    display: none;
-  }
-
-  .bs-ticker--flap.dual .bs-ticker-pane {
-    justify-content: flex-start;
-  }
-  /* =========================================================
-   DUAL LABEL FLAP TICKER
-   [ MATCH ] 내용  |  [ MOM ] 내용
-========================================================= */
-
-.bs-ticker.bs-ticker--flap.dual-label {
-  height: 64px !important;
-  padding: 0 28px !important;
-  background:
-    linear-gradient(90deg, rgba(201,255,0,0.08), transparent 22%, transparent 78%, rgba(201,255,0,0.08)),
-    #050505 !important;
-  border-top: 2px solid var(--bs-lime, #C9FF00) !important;
-  border-bottom: 1px solid #2E2E2E !important;
-}
-
-.bs-ticker--flap.dual-label .bs-ticker-dual {
-  width: min(1600px, 100%);
-  display: grid;
-  grid-template-columns: 1fr 1px 1fr;
-  align-items: center;
-  gap: 28px;
-}
-
-.bs-ticker--flap.dual-label .bs-ticker-pane {
-  min-width: 0;
-  overflow: hidden;
-}
-
-.bs-ticker--flap.dual-label .bs-ticker-line {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-/* MATCH / MOM 라벨 배지 */
-.bs-ticker--flap.dual-label .bs-ticker-label {
-  flex: 0 0 auto;
-  min-width: 70px;
-  height: 30px;
-  padding: 0 12px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  background: var(--bs-lime, #C9FF00);
-  color: #000;
-
-  border: 1px solid var(--bs-lime, #C9FF00);
-  box-shadow:
-    0 0 0 1px rgba(201,255,0,0.18),
-    0 0 16px rgba(201,255,0,0.22);
-
-  font-family: var(--bs-font-mono, 'DM Mono', 'Courier New', monospace);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1.4px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.bs-ticker--flap.dual-label .bs-ticker-label.is-label-change {
-  animation: ktLabelPulse 0.32s ease both;
-}
-
-@keyframes ktLabelPulse {
-  from {
-    transform: translateY(-3px);
-    opacity: 0.35;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-/* 글자 영역 */
-.bs-ticker--flap.dual-label .bs-ticker-stage {
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 100%;
-
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-
-  gap: 2px;
-  overflow: hidden;
-}
-
-/* 가운데 구분선 */
-.bs-ticker--flap.dual-label .bs-ticker-divider {
-  width: 1px;
-  height: 34px;
-  background: rgba(201, 255, 0, 0.42);
-  box-shadow: 0 0 12px rgba(201, 255, 0, 0.26);
-}
-
-/* 두 칸으로 들어가므로 셀은 약간 작게 */
-.bs-ticker--flap.dual-label .flap-cell {
-  min-width: 11px;
-  padding: 8px 4px;
-
-  background: #161616;
-  border: 1px solid #2E2E2E;
-
-  color: var(--bs-lime, #C9FF00);
-
-  font-family: var(--bs-font-mono, 'DM Mono', 'Courier New', monospace);
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1;
-  text-align: center;
-
-  text-shadow: 0 0 6px rgba(201, 255, 0, 0.4);
-}
-
-/* hover 시 약간 살아나는 느낌 */
-.bs-ticker.bs-ticker--flap.dual-label:hover .flap-cell {
-  border-color: rgba(201, 255, 0, 0.35);
-}
-
-.bs-ticker.bs-ticker--flap.dual-label:hover .bs-ticker-label {
-  box-shadow:
-    0 0 0 1px rgba(201,255,0,0.3),
-    0 0 22px rgba(201,255,0,0.35);
-}
-
-/* 1400px 이하 */
-@media (max-width: 1400px) {
-  .bs-ticker--flap.dual-label .bs-ticker-dual {
-    gap: 20px;
-  }
-
-  .bs-ticker--flap.dual-label .bs-ticker-label {
-    min-width: 62px;
-    height: 28px;
-    font-size: 10px;
-    padding: 0 10px;
-  }
-
-  .bs-ticker--flap.dual-label .flap-cell {
-    min-width: 10px;
-    padding: 7px 3px;
-    font-size: 15px;
-  }
-}
-
-/* 1000px 이하: 2칸 유지하되 축소 */
-@media (max-width: 1000px) {
-  .bs-ticker.bs-ticker--flap.dual-label {
-    height: 58px !important;
-    padding: 0 16px !important;
-  }
-
-  .bs-ticker--flap.dual-label .bs-ticker-dual {
-    gap: 14px;
-  }
-
-  .bs-ticker--flap.dual-label .bs-ticker-line {
-    gap: 8px;
-  }
-
-  .bs-ticker--flap.dual-label .bs-ticker-label {
-    min-width: 54px;
-    height: 26px;
-    font-size: 9px;
-  }
-
-  .bs-ticker--flap.dual-label .flap-cell {
-    min-width: 8px;
-    padding: 6px 2px;
-    font-size: 13px;
-  }
-}
-
-/* 모바일: 세로 2줄 */
-@media (max-width: 760px) {
-  .bs-ticker.bs-ticker--flap.dual-label {
-    height: auto !important;
-    padding: 10px 14px !important;
-  }
-
-  .bs-ticker--flap.dual-label .bs-ticker-dual {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .bs-ticker--flap.dual-label .bs-ticker-divider {
-    display: none;
-  }
-
-  .bs-ticker--flap.dual-label .bs-ticker-line {
-    justify-content: flex-start;
-  }
-
-  .bs-ticker--flap.dual-label .bs-ticker-stage {
-    justify-content: flex-start;
-  }
-}
-
-  .bs-ticker--flap.dual .bs-ticker-stage {
-    justify-content: flex-start;
-  }
-}
-
-/* 글자 셀들이 들어가는 무대 */
-.bs-ticker--flap .bs-ticker-stage {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-
-  gap: 2px;
-  max-width: calc(100vw - 32px);
-  overflow: hidden;
-
-  transform-style: preserve-3d;
-}
-
-/* JS가 읽어가는 데이터 영역 */
-.bs-ticker--flap .bs-ticker-data {
-  display: none !important;
-}
-
-/* 한 글자 셀 */
-.bs-ticker--flap .flap-cell {
-  display: inline-block;
-
-  min-width: 12px;
-  padding: 9px 4px;
-
-  background: #161616;
-  border: 1px solid #2E2E2E;
-
-  color: var(--bs-lime, #C9FF00);
-
-  font-family: 'Arial Narrow', 'Barlow Condensed', 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 800;
-  font-size: 20px;
-  line-height: 1;
-  text-align: center;
-
-  text-shadow: 0 0 6px rgba(201, 255, 0, 0.4);
-
-  transform-origin: center;
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-}
-
-/* 들어오는 애니메이션 */
-.bs-ticker--flap .flap-cell.is-flap-in {
-  animation: ktFlapIn 0.42s ease both;
-}
-
-/* 나가는 애니메이션 */
-.bs-ticker--flap .flap-cell.is-flap-out {
-  animation: ktFlapOut 0.32s ease both;
-}
-
-@keyframes ktFlapIn {
-  from {
-    transform: rotateX(-92deg);
-    opacity: 0;
-  }
-
-  to {
-    transform: rotateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes ktFlapOut {
-  from {
-    transform: rotateX(0);
-    opacity: 1;
-  }
-
-  to {
-    transform: rotateX(88deg);
-    opacity: 0;
-  }
-}
-
-/* 모션 최소화 설정 대응 */
-@media (prefers-reduced-motion: reduce) {
-  .bs-ticker--flap .flap-cell.is-flap-in,
-  .bs-ticker--flap .flap-cell.is-flap-out {
-    animation: none;
-    transform: none;
-    opacity: 1;
-  }
-}
-
-/* 태블릿 이하 */
-@media (max-width: 900px) {
-  .bs-ticker.bs-ticker--flap,
-  body.page-main .bs-ticker.bs-ticker--flap {
-    height: 56px !important;
-  }
-
-  .bs-ticker--flap .flap-cell {
-    min-width: 10px;
-    padding: 8px 3px;
-    font-size: 17px;
-  }
-}
-
-/* 모바일 */
-@media (max-width: 600px) {
-  .bs-ticker.bs-ticker--flap,
-  body.page-main .bs-ticker.bs-ticker--flap {
-    height: 48px !important;
-  }
-
-  .bs-ticker--flap .bs-ticker-stage {
-    max-width: calc(100vw - 20px);
-    gap: 1px;
-  }
-
-  .bs-ticker--flap .flap-cell {
-    min-width: 8px;
-    padding: 7px 2px;
-    font-size: 14px;
-  }
-}
-/* =========================================================
-   DUAL CATEGORY BOARD TICKER
-   첨부 ticker-flap 라임 카테고리 태그 스타일 적용
-   [ MATCH ] 내용 | [ MOM ] 내용
+   KICK-TREFF PUBLIC HEADER TICKER
+   메인 / 서비스 소개 / 매치 / 클럽 / 랭킹 / 커뮤니티 / 회원가입 공통
+   구조:
+   <div class="bs-ticker bs-ticker--flap dual cat-board">
 ========================================================= */
 
 .bs-ticker.bs-ticker--flap.cat-board {
@@ -450,40 +12,42 @@ body.page-main .bs-ticker.bs-ticker--flap {
   height: 64px !important;
   padding: 0 24px !important;
 
-  background: #000 !important;
-  border-top: 2px solid var(--bs-lime, #C9FF00) !important;
-  border-bottom: 1px solid #1A1A1A !important;
-
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
 
+  background-color: #050505 !important;
+  background-image:
+    radial-gradient(
+      circle at 1px 1px,
+      rgba(201, 255, 0, 0.18) 1px,
+      transparent 1.5px
+    ) !important;
+  background-size: 4px 4px !important;
+
+  border-top: 2px solid var(--bs-lime, #C9FF00) !important;
+  border-bottom: 1px solid #1A1A1A !important;
+
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.7) !important;
   overflow: hidden !important;
+  white-space: normal !important;
   perspective: 420px;
 }
 
-/* main.css에서 body.page-main .bs-ticker 높이를 잡은 경우까지 보정 */
-body.page-main .bs-ticker.bs-ticker--flap.cat-board {
-  height: 64px !important;
-  padding: 0 24px !important;
-}
-
-/* 2분할 전체 레이아웃 */
+/* 좌 / 중앙선 / 우 */
 .bs-ticker--flap.cat-board .bs-ticker-dual {
   width: min(1600px, calc(100vw - 48px));
-
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
   align-items: center;
   gap: 28px;
 }
 
-/* 각 티커 칸 */
+/* 좌우 큰 영역: 윤곽선 제거 */
 .bs-ticker--flap.cat-board .bs-ticker-pane {
   position: relative;
   min-width: 0;
   height: 64px;
-
   padding: 0 16px 0 108px;
 
   display: flex;
@@ -491,23 +55,21 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
   justify-content: center;
 
   overflow: hidden;
-
-  background: #000;     /* 배경 검정 */
-  border-left: none;    /* 좌측 윤곽선 제거 */
-  border-right: none;   /* 우측 윤곽선 제거 */
-  box-shadow: none;     /* 혹시 남는 효과 제거 */
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 /* 가운데 라임 구분선 */
 .bs-ticker--flap.cat-board .bs-ticker-vline {
   width: 1px;
   height: 36px;
-
   background: rgba(201, 255, 0, 0.42);
-  box-shadow: 0 0 12px rgba(201, 255, 0, 0.25);
+  box-shadow: 0 0 12px rgba(201, 255, 0, 0.3);
 }
 
-/* 라임 카테고리 태그 */
+/* RESULT / MOM / HONOR / RANK 라벨 */
 .bs-ticker--flap.cat-board .bs-ticker-cat {
   position: absolute;
   left: 18px;
@@ -528,22 +90,25 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
   border: 1px solid var(--bs-lime, #C9FF00);
   border-radius: 2px;
 
-  font-family: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "Segoe UI",
+    sans-serif;
+
   font-size: 13px;
   font-weight: 900;
-  letter-spacing: 1.1px;
+  letter-spacing: 0;
   line-height: 1;
   text-align: center;
   text-transform: uppercase;
 
-  box-shadow:
-    0 0 0 1px rgba(201,255,0,0.16),
-    0 0 16px rgba(201,255,0,0.18);
-
+  box-shadow: 0 0 12px rgba(201, 255, 0, 0.5);
   z-index: 2;
 }
 
-/* 태그 변경 시 살짝 튀는 효과 */
 .bs-ticker--flap.cat-board .bs-ticker-cat.is-cat-change {
   animation: ktTickerCatPulse 0.34s ease both;
 }
@@ -560,17 +125,22 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
   }
 }
 
-/* 글자 셀 무대 */
+/* 글자 영역 */
 .bs-ticker--flap.cat-board .bs-ticker-stage {
   width: 100%;
   min-width: 0;
+  max-width: 100%;
 
   display: flex !important;
-  align-items: center;
-  justify-content: flex-start;
+  align-items: center !important;
+  justify-content: flex-start !important;
 
   gap: 2px;
   overflow: hidden;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 
   transform-style: preserve-3d;
 }
@@ -580,7 +150,7 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
   display: none !important;
 }
 
-/* 플랩 셀: 첨부 CSS의 입체 보더 + 라임 텍스트 느낌 */
+/* 한 글자 플랩 셀 */
 .bs-ticker--flap.cat-board .flap-cell {
   position: relative;
   display: inline-block;
@@ -598,34 +168,40 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
 
   color: var(--bs-lime, #C9FF00);
 
-  font-family: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 18px;
-  font-weight: 800;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0;
   line-height: 1;
   text-align: center;
 
-  text-shadow: 0 0 5px rgba(201,255,0,.40);
+  text-shadow: 0 0 8px rgba(201, 255, 0, 0.7);
 
   transform-origin: center;
   backface-visibility: hidden;
   will-change: transform, opacity;
 }
 
-/* 셀 가운데 힌지 라인 */
+/* 플랩 셀 가운데 힌지 라인 */
 .bs-ticker--flap.cat-board .flap-cell::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   top: 50%;
-
   height: 1px;
   background: #000;
-
   pointer-events: none;
 }
 
-/* 분리자, 콜론, 점 같은 문자는 좁게 */
+/* 콜론, 점, 구분자 등 좁은 문자 */
 .bs-ticker--flap.cat-board .flap-cell.is-narrow {
   min-width: 7px;
   padding-left: 2px;
@@ -635,7 +211,7 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
   border-color: #1A1A1A;
 }
 
-/* 공백은 셀 없이 간격만 */
+/* 공백 */
 .bs-ticker--flap.cat-board .flap-gap {
   width: 8px;
   flex: none;
@@ -643,11 +219,11 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
 
 /* 플랩 애니메이션 */
 .bs-ticker--flap.cat-board .flap-cell.is-flap-in {
-  animation: ktCatFlapIn .42s ease both;
+  animation: ktCatFlapIn 0.42s ease both;
 }
 
 .bs-ticker--flap.cat-board .flap-cell.is-flap-out {
-  animation: ktCatFlapOut .32s ease both;
+  animation: ktCatFlapOut 0.32s ease both;
 }
 
 @keyframes ktCatFlapIn {
@@ -674,15 +250,13 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
   }
 }
 
-/* hover 시 라임 강조 */
+/* hover */
 .bs-ticker.bs-ticker--flap.cat-board:hover .bs-ticker-cat {
-  box-shadow:
-    0 0 0 1px rgba(201,255,0,0.25),
-    0 0 22px rgba(201,255,0,0.32);
+  box-shadow: 0 0 18px rgba(201, 255, 0, 0.58);
 }
 
 .bs-ticker.bs-ticker--flap.cat-board:hover .flap-cell {
-  border-color: rgba(201,255,0,0.28);
+  border-color: rgba(201, 255, 0, 0.28);
 }
 
 /* 1400px 이하 */
@@ -716,13 +290,13 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
 
 /* 1000px 이하 */
 @media (max-width: 1000px) {
-  .bs-ticker.bs-ticker--flap.cat-board,
-  body.page-main .bs-ticker.bs-ticker--flap.cat-board {
+  .bs-ticker.bs-ticker--flap.cat-board {
     height: 58px !important;
     padding: 0 16px !important;
   }
 
   .bs-ticker--flap.cat-board .bs-ticker-dual {
+    width: min(1600px, calc(100vw - 32px));
     gap: 12px;
   }
 
@@ -748,10 +322,9 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
   }
 }
 
-/* 모바일: 2줄로 전환 */
+/* 모바일: 세로 2줄 */
 @media (max-width: 760px) {
-  .bs-ticker.bs-ticker--flap.cat-board,
-  body.page-main .bs-ticker.bs-ticker--flap.cat-board {
+  .bs-ticker.bs-ticker--flap.cat-board {
     height: auto !important;
     padding: 10px 14px !important;
   }
@@ -769,72 +342,56 @@ body.page-main .bs-ticker.bs-ticker--flap.cat-board {
   .bs-ticker--flap.cat-board .bs-ticker-pane {
     height: 44px;
     padding-left: 84px;
+    padding-right: 8px;
+    justify-content: flex-start;
   }
 }
 
-/* 접근성: 모션 최소화 */
+/* 모션 최소화 */
 @media (prefers-reduced-motion: reduce) {
   .bs-ticker--flap.cat-board .flap-cell.is-flap-in,
   .bs-ticker--flap.cat-board .flap-cell.is-flap-out,
   .bs-ticker--flap.cat-board .bs-ticker-cat.is-cat-change {
-    animation: none;
+    animation: none !important;
     transform: none;
     opacity: 1;
   }
 
   .bs-ticker--flap.cat-board .bs-ticker-cat.is-cat-change {
-    transform: translateY(-50%);
+    transform: translateY(-50%) !important;
   }
 }
-.bs-ticker--flap.cat-board .bs-ticker-pane,
-.bs-ticker--flap.cat-board .bs-ticker-stage {
-  background: transparent;
-}
-/* 티커 한글 가독성 보정 */
-.bs-ticker--flap.cat-board .bs-ticker-cat,
-.bs-ticker--flap.cat-board .flap-cell {
-  font-family:
-    "Pretendard",
-    "Noto Sans KR",
-    "Apple SD Gothic Neo",
-    "Malgun Gothic",
-    "Segoe UI",
-    sans-serif;
-  font-weight: 900;
-  letter-spacing: 0;
+/* =========================================================
+   TICKER CONTENT CENTER PATCH
+   라벨 왼쪽 고정 + 내용 중앙 정렬
+========================================================= */
+
+.bs-ticker--flap.cat-board .bs-ticker-pane {
+  padding-left: 108px;
+  padding-right: 108px;  /* 오른쪽에도 같은 여백을 줘서 중앙감 보정 */
 }
 
-.bs-ticker--flap.cat-board .flap-cell {
-  font-size: 17px;
+.bs-ticker--flap.cat-board .bs-ticker-stage {
+  justify-content: center !important;
 }
-ker flap.css.add · CSS
-/* ════════════════════════════════════════════════════════════
-   LED MATRIX 도트 + 라임 글로우 (B 옵션)
-   ticker-flap.css 맨 아래에 추가
-════════════════════════════════════════════════════════════ */
- 
-/* 티커 배경 — 라임 도트 매트릭스 + inset 그림자로 깊이감 */
-.bs-ticker.bs-ticker--flap,
-body.page-main .bs-ticker.bs-ticker--flap {
-  background-color: #050505 !important;
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(201, 255, 0, 0.18) 1px, transparent 1.5px) !important;
-  background-size: 4px 4px !important;
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.7);
+@media (max-width: 1000px) {
+  .bs-ticker--flap.cat-board .bs-ticker-pane {
+    padding-left: 84px;
+    padding-right: 20px;
+  }
+
+  .bs-ticker--flap.cat-board .bs-ticker-stage {
+    justify-content: center !important;
+  }
 }
- 
-/* 카테고리 라벨 (MATCH / MOM / NEW / RANK) — 라임 글로우 */
-.bs-ticker--flap.cat-board .bs-ticker-cat {
-  box-shadow: 0 0 12px rgba(201, 255, 0, 0.5) !important;
-}
- 
-/* 가운데 구분선 — 라임 발광 */
-.bs-ticker--flap.cat-board .bs-ticker-vline {
-  background: rgba(201, 255, 0, 0.4) !important;
-  box-shadow: 0 0 6px rgba(201, 255, 0, 0.3);
-}
- 
-/* 플랩 셀 텍스트 — 라임 글로우 */
-.bs-ticker--flap .flap-cell {
-  text-shadow: 0 0 8px rgba(201, 255, 0, 0.7);
+
+@media (max-width: 760px) {
+  .bs-ticker--flap.cat-board .bs-ticker-pane {
+    padding-left: 84px;
+    padding-right: 8px;
+  }
+
+  .bs-ticker--flap.cat-board .bs-ticker-stage {
+    justify-content: flex-start !important;
+  }
 }

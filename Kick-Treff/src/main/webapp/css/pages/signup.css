@@ -41,145 +41,8 @@ body.signup-body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ══ NAVBAR ══ */
-.signup-nav {
-  width: 1920px;
-  height: 68px;
-  background: var(--k);
-  border-bottom: 1px solid var(--k6);
-  display: flex;
-  align-items: stretch;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.signup-nav-logo {
-  width: 240px;
-  padding: 0 32px;
-  border-right: 1px solid var(--k6);
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  text-decoration: none;
-}
-.signup-wordmark {
-  font-family: var(--bs-font-display);
-  font-size: 26px;
-  letter-spacing: 4px;
-  color: var(--w);
-  text-transform: uppercase;
-  line-height: 1;
-}
-.signup-wordmark .lime { color: var(--lime); }
-.signup-nav-links {
-  display: flex;
-  flex: 1;
-  padding: 0 8px;
-}
-.signup-nl {
-  display: flex;
-  align-items: center;
-  padding: 0 24px;
-  font-family: var(--bs-font-heading);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--k4);
-  border-bottom: 3px solid transparent;
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
-}
-.signup-nl:hover { color: rgba(255,255,255,.65); }
-.signup-nl.on {
-  color: var(--w);
-  border-bottom-color: var(--lime);
-}
-.signup-nav-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 32px;
-  border-left: 1px solid var(--k6);
-  flex-shrink: 0;
-}
-.signup-btn-login,
-.signup-btn-join {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--bs-font-heading);
-  font-weight: 800;
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  text-decoration: none;
-}
-.signup-btn-login {
-  background: transparent;
-  border: 1.5px solid var(--k4);
-  color: var(--g6);
-  padding: 9px 20px;
-}
-.signup-btn-login:hover {
-  border-color: var(--g6);
-  color: var(--w);
-}
-.signup-btn-join {
-  background: var(--lime);
-  border: none;
-  color: var(--k);
-  padding: 10px 22px;
-}
 
-/* ══ TICKER ══ */
-.signup-ticker-wrap {
-  width: 1920px;
-  background: var(--lime);
-  overflow: hidden;
-  padding: 7px 0;
-  border-top: 2px solid var(--lime2);
-}
-.signup-ticker-inner {
-  display: inline-flex;
-  animation: signup-tick 36s linear infinite;
-  white-space: nowrap;
-}
-@keyframes signup-tick {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-.t-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 24px;
-}
-.t-label {
-  font-family: var(--bs-font-mono);
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  background: var(--k);
-  color: var(--lime);
-  padding: 3px 8px;
-}
-.t-val {
-  font-family: var(--bs-font-heading);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--k);
-  white-space: nowrap;
-}
-.t-div {
-  width: 1px;
-  height: 16px;
-  background: rgba(0,0,0,.2);
-}
+
 
 /* ══ PAGE LAYOUT ══ */
 .signup-page {
@@ -824,32 +687,36 @@ body.signup-body {
   letter-spacing: .5px;
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 900px) {
   html,
   body.signup-body,
-  .signup-nav,
-  .signup-ticker-wrap,
   .signup-page {
     width: 100%;
   }
+
   .signup-page {
     grid-template-columns: 1fr;
   }
+
   .signup-left-panel {
     position: relative;
     top: auto;
     height: auto;
   }
+
   .signup-right-panel {
     padding: 40px 28px 60px;
   }
+
   .form-row {
     grid-template-columns: 1fr;
   }
+
   .row-label-wrap {
     border-right: none;
     padding: 18px 0 8px;
   }
+
   .row-input-wrap {
     padding: 8px 0 18px;
   }
@@ -912,23 +779,6 @@ body.signup-body .signup-btn-join {
   letter-spacing: 0;
   text-transform: none;
   min-height: 38px;
-}
-
-/* 티커 */
-body.signup-body .t-label {
-  font-family: var(--signup-readable-font);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-body.signup-body .t-val {
-  font-family: var(--signup-readable-font);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: -0.1px;
-  text-transform: none;
 }
 
 /* 왼쪽 소개 영역 */
@@ -1184,7 +1034,7 @@ body.signup-body .form-global-error {
 }
 
 /* 모바일/작은 화면 대응 */
-@media (max-width: 1280px) {
+@media (max-width: 900px) {
   body.signup-body .form-row {
     grid-template-columns: 1fr;
   }
@@ -1204,4 +1054,805 @@ body.signup-body .form-global-error {
   body.signup-body .birth-row {
     max-width: 100%;
   }
+}
+
+
+/* =========================================================
+   SIGNUP LEFT PANEL SCROLL FOLLOW FINAL
+   - 처음에는 일반 흐름
+   - 티커가 지나간 뒤부터만 fixed
+   - 티커를 가리지 않음
+========================================================= */
+
+/* 공통 헤더 사용 회원가입 페이지 기본 폭 */
+body.signup-body .kt-main.kt-main--signup {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible !important;
+}
+
+body.signup-body .signup-page {
+  width: 1920px;
+  max-width: 1920px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  align-items: start;
+  overflow: visible !important;
+}
+
+/* 오른쪽 폼은 항상 2번째 컬럼에 고정 */
+body.signup-body .signup-right-panel {
+  grid-column: 2;
+  min-width: 0;
+}
+
+/* 기본 상태: fixed/sticky 아님. 티커를 절대 가리지 않음 */
+body.signup-body .signup-left-panel {
+  grid-column: 1;
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+
+  width: 440px;
+  height: auto !important;
+  min-height: calc(
+    100vh - var(--signup-nav-h, 56px) - var(--signup-ticker-h, 64px)
+  );
+
+  z-index: 20;
+}
+
+/* 스크롤 후 상태: 티커가 사라진 뒤 헤더 아래에 따라붙음 */
+body.signup-body.signup-left-is-fixed .signup-left-panel {
+  position: fixed !important;
+  left: 0;
+  top: var(--signup-nav-h, 56px) !important;
+
+  width: 440px;
+  height: calc(100vh - var(--signup-nav-h, 56px)) !important;
+
+  z-index: 800;
+  box-shadow: 18px 0 34px rgba(0, 0, 0, 0.42);
+  border-right-color: rgba(201, 255, 0, 0.22);
+}
+
+/* 헤더와 티커는 왼쪽 패널보다 위 */
+body.signup-body .bs-navbar {
+  z-index: 1000;
+}
+
+body.signup-body .bs-ticker.bs-ticker--flap {
+  position: relative;
+  z-index: 900;
+}
+
+/* 모바일/좁은 화면에서는 고정 해제 */
+@media (max-width: 900px) {
+  body.signup-body .signup-page {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  body.signup-body .signup-right-panel {
+    grid-column: 1;
+  }
+
+  body.signup-body .signup-left-panel,
+  body.signup-body.signup-left-is-fixed .signup-left-panel {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    height: auto !important;
+    min-height: auto;
+    z-index: 1;
+    box-shadow: none;
+  }
+}
+/* =========================================================
+   SIGNUP LEFT PANEL HEIGHT PATCH
+   왼쪽 회원가입 패널 높이 줄이기
+========================================================= */
+
+body.signup-body {
+  --signup-left-panel-extra-gap: 110px;
+}
+
+body.signup-body .signup-left-panel {
+  height: calc(
+    100vh - var(--signup-nav-h, 56px) - var(--signup-ticker-h, 64px) - var(--signup-left-panel-extra-gap)
+  ) !important;
+  min-height: auto !important;
+  max-height: calc(
+    100vh - var(--signup-nav-h, 56px) - var(--signup-ticker-h, 64px) - var(--signup-left-panel-extra-gap)
+  ) !important;
+  padding-top: 42px !important;
+  padding-bottom: 24px !important;
+  overflow-x: hidden;
+}
+
+body.signup-body.signup-left-is-fixed .signup-left-panel {
+  height: calc(
+    100vh - var(--signup-nav-h, 56px) - var(--signup-left-panel-extra-gap)
+  ) !important;
+  max-height: calc(
+    100vh - var(--signup-nav-h, 56px) - var(--signup-left-panel-extra-gap)
+  ) !important;
+}
+/* =========================================================
+   SIGNUP FINAL RESPONSIVE LAYOUT
+   - 하단 가로 스크롤 제거
+   - 왼쪽 패널 내부 스크롤 제거
+   - 비율 유지하며 화면폭에 맞춤
+   - 티커 지난 뒤 왼쪽 패널 따라오기
+========================================================= */
+
+html,
+body.signup-body {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 100vh;
+  overflow-x: hidden !important;
+}
+
+body.signup-body {
+  --signup-nav-h: 56px;
+  --signup-ticker-h: 64px;
+
+  /* 왼쪽 패널 폭: 화면에 맞춰 자동 조절 */
+  --signup-left-w: clamp(360px, 23vw, 420px);
+
+  /* 왼쪽 패널을 화면 하단까지 꽉 채우지 않고 살짝 줄임 */
+  --signup-left-bottom-gap: 18px;
+}
+
+/* 공통 레이아웃 */
+body.signup-body .kt-page,
+body.signup-body .kt-main,
+body.signup-body .kt-main.kt-main--signup {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* 티커도 1920px 고정 제거 */
+body.signup-body .bs-ticker.bs-ticker--flap.cat-board {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.signup-body .bs-ticker--flap.cat-board .bs-ticker-dual {
+  width: min(1600px, calc(100vw - 48px)) !important;
+}
+
+/* 회원가입 본문: 1920px 고정 제거 */
+body.signup-body .signup-page {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+
+  display: grid !important;
+  grid-template-columns: var(--signup-left-w) minmax(0, 1fr) !important;
+  align-items: start !important;
+
+  overflow: visible !important;
+}
+
+/* 오른쪽 폼 영역 */
+body.signup-body .signup-right-panel {
+  grid-column: 2;
+  min-width: 0 !important;
+
+  padding:
+    clamp(42px, 5vh, 56px)
+    clamp(48px, 8vw, 150px)
+    80px
+    clamp(48px, 6vw, 100px) !important;
+
+  overflow: visible !important;
+}
+
+/* 기본 상태의 왼쪽 패널: 티커를 가리지 않음 */
+body.signup-body .signup-left-panel {
+  grid-column: 1;
+
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+
+  width: var(--signup-left-w) !important;
+  min-width: var(--signup-left-w) !important;
+
+  height: calc(
+    100vh - var(--signup-nav-h) - var(--signup-ticker-h) - var(--signup-left-bottom-gap)
+  ) !important;
+
+  min-height: 0 !important;
+  max-height: calc(
+    100vh - var(--signup-nav-h) - var(--signup-ticker-h) - var(--signup-left-bottom-gap)
+  ) !important;
+
+  padding:
+    clamp(32px, 4.2vh, 50px)
+    clamp(30px, 2.4vw, 46px)
+    clamp(22px, 3vh, 34px) !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+
+  overflow: hidden !important;
+  z-index: 20;
+}
+
+/* 티커를 지난 뒤 따라오는 상태 */
+body.signup-body.signup-left-is-fixed .signup-left-panel {
+  position: fixed !important;
+  left: 0 !important;
+  top: var(--signup-nav-h) !important;
+
+  width: var(--signup-left-w) !important;
+  height: calc(
+    100vh - var(--signup-nav-h) - var(--signup-left-bottom-gap)
+  ) !important;
+
+  max-height: calc(
+    100vh - var(--signup-nav-h) - var(--signup-left-bottom-gap)
+  ) !important;
+
+  z-index: 800;
+  box-shadow: 18px 0 34px rgba(0, 0, 0, 0.42);
+  border-right-color: rgba(201, 255, 0, 0.22);
+}
+
+/* 헤더/티커는 왼쪽 패널보다 위 */
+body.signup-body .bs-navbar {
+  z-index: 1000;
+}
+
+body.signup-body .bs-ticker.bs-ticker--flap {
+  position: relative;
+  z-index: 900;
+}
+
+/* 왼쪽 패널 내부 비율 압축 */
+body.signup-body .signup-left-eyebrow {
+  margin-bottom: clamp(12px, 1.8vh, 18px) !important;
+  font-size: 12px !important;
+}
+
+body.signup-body .signup-left-title {
+  font-size: clamp(52px, 3.75vw, 64px) !important;
+  line-height: 0.9 !important;
+}
+
+body.signup-body .signup-left-desc {
+  margin-top: clamp(14px, 1.8vh, 18px) !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+}
+
+body.signup-body .field-index {
+  margin-top: clamp(20px, 2.6vh, 34px) !important;
+}
+
+body.signup-body .fi-item {
+  padding: clamp(7px, 1vh, 10px) 0 !important;
+  gap: 12px !important;
+}
+
+body.signup-body .fi-num {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 10px !important;
+}
+
+body.signup-body .fi-name {
+  font-size: 14px !important;
+}
+
+body.signup-body .fi-req,
+body.signup-body .fi-opt {
+  font-size: 9px !important;
+  padding: 1px 5px !important;
+}
+
+body.signup-body .signup-left-bottom {
+  margin-top: auto !important;
+  padding-top: 16px !important;
+}
+
+body.signup-body .signup-left-bottom p {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+
+/* 오른쪽 폼이 화면 밖으로 밀리지 않도록 */
+body.signup-body .signup-form,
+body.signup-body .form-section,
+body.signup-body .form-row {
+  min-width: 0 !important;
+}
+
+body.signup-body .f-input,
+body.signup-body .f-select {
+  max-width: 100% !important;
+}
+
+body.signup-body .input-btn-row,
+body.signup-body .addr-search-row,
+body.signup-body .birth-row {
+  max-width: 100% !important;
+}
+
+/* 900px 이하에서는 1열 전환 */
+@media (max-width: 900px) {
+  body.signup-body {
+    --signup-left-w: 100%;
+  }
+
+  body.signup-body .signup-page {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.signup-body .signup-right-panel {
+    grid-column: 1;
+    padding: 40px 28px 60px !important;
+  }
+
+  body.signup-body .signup-left-panel,
+  body.signup-body.signup-left-is-fixed .signup-left-panel {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+
+    overflow: hidden !important;
+    z-index: 1;
+    box-shadow: none !important;
+  }
+}
+/* =========================================================
+   SIGNUP LEFT PANEL FOOTER STOP PATCH
+   fixed 패널이 footer를 뚫고 내려가지 않게 보정
+========================================================= */
+
+body.signup-body {
+  --signup-left-footer-push: 0px;
+}
+
+/* fixed 상태일 때 footer에 닿으면 JS가 위로 밀어줌 */
+body.signup-body.signup-left-is-fixed .signup-left-panel {
+  transform: translateY(var(--signup-left-footer-push, 0px)) !important;
+  transition:
+    transform 0.08s linear,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+
+/* footer가 fixed 패널보다 위 레이어에 오도록 안전 보정 */
+body.signup-body .bs-footer,
+body.signup-body footer {
+  position: relative;
+  z-index: 950;
+}
+
+/* 왼쪽 패널은 헤더/티커보다 낮고 footer보다도 낮게 */
+body.signup-body.signup-left-is-fixed .signup-left-panel {
+  z-index: 800;
+}
+/* =========================================================
+   SIGNUP LEFT PANEL COMPACT FINAL
+   - 왼쪽 패널 사이즈 자체 축소
+   - 내부 스크롤바 제거
+   - footer 침범/하단 잘림 완화
+   - 하단 가로 스크롤 제거
+========================================================= */
+
+html,
+body.signup-body {
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* 조절용 변수 */
+body.signup-body {
+  --signup-nav-h: 56px;
+  --signup-ticker-h: 64px;
+
+  /* 왼쪽 패널 폭 */
+  --signup-left-w: 360px;
+
+  /* 처음 티커 아래에 있을 때 하단 여백 */
+  --signup-left-normal-bottom-gap: 82px;
+
+  /* fixed 상태에서 footer와 겹치지 않도록 남기는 하단 여백 */
+  --signup-left-fixed-bottom-gap: 210px;
+}
+
+/* 공통 레이아웃 1920px 고정 제거 */
+body.signup-body .kt-page,
+body.signup-body .kt-main,
+body.signup-body .kt-main.kt-main--signup {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* 회원가입 전체 레이아웃 */
+body.signup-body .signup-page {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+
+  display: grid !important;
+  grid-template-columns: var(--signup-left-w) minmax(0, 1fr) !important;
+  align-items: start !important;
+
+  overflow: visible !important;
+}
+
+/* 오른쪽 폼 영역 */
+body.signup-body .signup-right-panel {
+  grid-column: 2;
+  min-width: 0 !important;
+
+  padding:
+    clamp(42px, 5vh, 56px)
+    clamp(48px, 8vw, 140px)
+    80px
+    clamp(48px, 6vw, 90px) !important;
+
+  overflow: visible !important;
+}
+
+/* 기본 상태: 티커 아래에 있을 때 */
+body.signup-body .signup-left-panel {
+  grid-column: 1;
+
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+
+  width: var(--signup-left-w) !important;
+  min-width: var(--signup-left-w) !important;
+
+  height: calc(
+    100vh - var(--signup-nav-h) - var(--signup-ticker-h) - var(--signup-left-normal-bottom-gap)
+  ) !important;
+
+  max-height: calc(
+    100vh - var(--signup-nav-h) - var(--signup-ticker-h) - var(--signup-left-normal-bottom-gap)
+  ) !important;
+
+  min-height: 0 !important;
+
+  padding: 34px 34px 24px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  overflow: hidden !important;
+  z-index: 20;
+}
+
+/* 스크롤 후 fixed 상태 */
+body.signup-body.signup-left-is-fixed .signup-left-panel {
+  position: fixed !important;
+  left: 0 !important;
+  top: var(--signup-nav-h) !important;
+  transform: none !important;
+
+  width: var(--signup-left-w) !important;
+  min-width: var(--signup-left-w) !important;
+
+  height: calc(
+    100vh - var(--signup-nav-h) - var(--signup-left-fixed-bottom-gap)
+  ) !important;
+
+  max-height: calc(
+    100vh - var(--signup-nav-h) - var(--signup-left-fixed-bottom-gap)
+  ) !important;
+
+  overflow: hidden !important;
+
+  z-index: 800;
+  box-shadow: 18px 0 34px rgba(0, 0, 0, 0.42);
+  border-right-color: rgba(201, 255, 0, 0.22);
+}
+
+/* 이전 footer push 패치가 남아 있어도 무효화 */
+body.signup-body.signup-left-is-fixed .signup-left-panel {
+  --signup-left-footer-push: 0px;
+}
+
+/* 왼쪽 패널 내부 압축 */
+body.signup-body .signup-left-eyebrow {
+  margin-bottom: 12px !important;
+  font-size: 12px !important;
+}
+
+body.signup-body .signup-left-title {
+  font-size: 54px !important;
+  line-height: 0.88 !important;
+  letter-spacing: -1px !important;
+}
+
+body.signup-body .signup-left-desc {
+  margin-top: 14px !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+
+body.signup-body .field-index {
+  margin-top: 22px !important;
+}
+
+body.signup-body .fi-item {
+  padding: 6px 0 !important;
+  gap: 10px !important;
+}
+
+body.signup-body .fi-num {
+  width: 22px !important;
+  height: 22px !important;
+  font-size: 10px !important;
+}
+
+body.signup-body .fi-name {
+  font-size: 13px !important;
+}
+
+body.signup-body .fi-req,
+body.signup-body .fi-opt {
+  font-size: 9px !important;
+  padding: 1px 5px !important;
+}
+
+/* 기본 상태에서는 로그인 안내 유지 */
+body.signup-body .signup-left-bottom {
+  margin-top: auto !important;
+  padding-top: 14px !important;
+}
+
+body.signup-body .signup-left-bottom p {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+/* 오른쪽 폼이 화면 밖으로 밀리지 않게 */
+body.signup-body .signup-form,
+body.signup-body .form-section,
+body.signup-body .form-row,
+body.signup-body .row-input-wrap,
+body.signup-body .input-btn-row,
+body.signup-body .addr-search-row,
+body.signup-body .birth-row {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+body.signup-body .f-input,
+body.signup-body .f-select {
+  max-width: 100% !important;
+}
+
+/* 티커도 가로 스크롤 유발하지 않게 */
+body.signup-body .bs-ticker.bs-ticker--flap.cat-board {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.signup-body .bs-ticker--flap.cat-board .bs-ticker-dual {
+  width: min(1600px, calc(100vw - 48px)) !important;
+}
+
+/* 모바일/좁은 화면 */
+@media (max-width: 900px) {
+  body.signup-body {
+    --signup-left-w: 100%;
+  }
+
+  body.signup-body .signup-page {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.signup-body .signup-right-panel {
+    grid-column: 1;
+    padding: 40px 28px 60px !important;
+  }
+
+  body.signup-body .signup-left-panel,
+  body.signup-body.signup-left-is-fixed .signup-left-panel {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    height: auto !important;
+    max-height: none !important;
+
+    overflow: hidden !important;
+    box-shadow: none !important;
+  }
+}
+/* =========================================================
+   SIGNUP LEFT BOTTOM LOGIN KEEP PATCH
+   스크롤 후에도 "이미 계정이 있으신가요? 로그인" 유지
+========================================================= */
+
+/* fixed 상태에서도 하단 로그인 안내 숨기지 않기 */
+body.signup-body.signup-left-is-fixed .signup-left-bottom {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 하단 문구 압축 */
+body.signup-body.signup-left-is-fixed .signup-left-bottom p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+/* 로그인 링크 유지 */
+body.signup-body.signup-left-is-fixed .signup-left-link {
+  display: inline-flex !important;
+  align-items: center;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+/* =========================================================
+   SIGNUP TERMS / SUBMIT CENTER PATCH
+   약관 동의 표 + 회원가입 완료 버튼 가운데 정렬
+========================================================= */
+
+/* 약관 동의 표 가운데 정렬 */
+body.signup-body .agree-wrap {
+  width: min(860px, 100%) !important;
+  max-width: 860px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 32px !important;
+}
+
+/* 회원가입 완료 버튼 영역 가운데 정렬 */
+body.signup-body .submit-section {
+  width: min(860px, 100%) !important;
+  max-width: 860px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-top: 8px !important;
+}
+
+body.signup-body .submit-row {
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+
+body.signup-body .btn-back {
+  grid-column: 1;
+}
+
+body.signup-body .btn-submit {
+  grid-column: 2;
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: none !important;
+}
+
+/* 하단 안내 문구도 버튼 기준 가운데로 */
+body.signup-body .submit-note {
+  text-align: center !important;
+}
+/* =========================================================
+   SIGNUP TERMS / SUBMIT ALIGN FINAL
+   - 약관 표 가운데
+   - 약관 안내 문구 가운데
+   - 회원가입 완료 버튼 가운데
+   - 이전 버튼은 왼쪽 유지
+========================================================= */
+
+/* 약관 동의 표 가운데 */
+body.signup-body .agree-wrap {
+  width: min(860px, 100%) !important;
+  max-width: 860px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 32px !important;
+}
+
+/* "필수 약관 2개에 동의해야 가입이 가능합니다." 가운데 */
+body.signup-body #msg_terms {
+  display: block !important;
+  width: min(860px, 100%) !important;
+  max-width: 860px !important;
+
+  /* 기존 inline style margin 덮어쓰기 */
+  margin: -20px auto 28px !important;
+
+  text-align: left !important;
+}
+
+/* 제출 영역은 다시 전체 폭 사용 */
+body.signup-body .submit-section {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-top: 8px !important;
+}
+
+/* 이전 버튼은 왼쪽, 회원가입 완료는 중앙 */
+body.signup-body .submit-row {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 64px !important;
+}
+
+/* 이전 버튼: 기존 왼쪽 위치 유지 */
+body.signup-body .btn-back {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+
+  width: 130px !important;
+  height: 64px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 0 !important;
+  flex: none !important;
+}
+
+/* 회원가입 완료 버튼: 가운데 */
+body.signup-body .btn-submit {
+  width: min(640px, calc(100% - 300px)) !important;
+  min-width: 420px !important;
+  height: 64px !important;
+
+  margin-left: auto !important;
+  margin-right: auto !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 0 24px !important;
+  flex: none !important;
+}
+
+/* 하단 submit-note는 회원가입 완료 버튼 기준으로 가운데 */
+body.signup-body .submit-note {
+  width: min(860px, 100%) !important;
+  max-width: 860px !important;
+  margin: 14px auto 0 !important;
+  text-align: center !important;
 }
