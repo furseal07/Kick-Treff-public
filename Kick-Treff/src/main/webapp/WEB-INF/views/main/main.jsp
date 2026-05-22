@@ -458,7 +458,8 @@
           <div class="mp-sc-list">
             <c:forEach var="entry" items="${scheduleByTime}">
               <div class="mp-sc-time-group">
-                <div class="mp-sc-time"><c:out value="${entry.key}"/></div>
+                <div class="mp-sc-time"><c:out value="${fn:substring(entry,0,2)}"/>:00~
+										<c:out value="${fn:substring(entry,2,4)}" />:00</div>
                 <div class="mp-sc-matches">
                   <c:forEach var="m" items="${entry.value}">
                     <a class="mp-sc-match" href="${ctx}/match/detail.do?matchNum=${m.match_num}">
