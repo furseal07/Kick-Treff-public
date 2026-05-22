@@ -901,7 +901,7 @@ public class ClubDAO {
     	try {
     		conn = DBUtil.getConnection();
     		
-    		sql = "select * from clubs_member where user_num = ?";
+    		sql = "select * from clubs_member where user_num = ? and status = 1";
     		
     		pstmt = conn.prepareStatement(sql);
     		pstmt.setLong(1, user_num);
