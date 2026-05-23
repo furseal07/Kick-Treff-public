@@ -1401,11 +1401,14 @@ public class MatchDAO {
 			 }
 			 
 			 Long win_club = null;
+			 Long lose_club = null;
 			 
 			 if(home_score > away_score) {
 				 win_club = home_num;
+				 lose_club = away_num;
 			 }else if(home_score < away_score) {
 				 win_club = away_num;
+				 lose_club = home_num;
 			 }
 			 
 			 sql = """
@@ -1433,6 +1436,8 @@ public class MatchDAO {
 			 pstmt3 = conn.prepareStatement(sql);
 			 pstmt3.setLong(1, match_num);
 			 pstmt3.executeUpdate();
+			 
+			 applyTierScoreByResult(conn, match_num, win_club, lose_club);
 			 
 			 conn.commit();
 		 }catch(Exception e) {
@@ -1963,26 +1968,152 @@ public class MatchDAO {
 	    } finally {
 	        DBUtil.executeClose(rs, pstmt, conn);
 	    }
-
 	    return list;
+	}
+	
+	//시간이 지난 매치 상태 자동 변경
+	public void updateExpiredMatchStatus() throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					update matches m 
+					set m.status = 
+						case
+							when m.status = 1 then 4
+							when m.status = 2 then 3
+						end
+					where m.status in (1,2)
+					and exists (
+						select 1
+						from stadium_reservations r
+						where r.res_num = m.res_num
+						 and trunc(r.res_date) + (to_number(substr(r.res_time,3,2))/24) <= sysdate
+						 )	
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.executeUpdate();
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+		
+		
+	//클럽 tier_score 변경
+	private void updateClubTierScore(Connection conn,long club_num, int score) throws Exception{
+		PreparedStatement pstmt = null;
+		String sql = null;
+		
+		try {
+			sql = """
+					update clubs
+					set tier_score = greatest(nvl(tier_score,0) + ?,0)
+					where club_num = ?
+					""";
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, score);
+			pstmt.setLong(2, club_num);
+			pstmt.executeUpdate();
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt, null);
+		}
+	}
+	
+	
+	// 개인 tier_score 반영
+	private void applyUserTierScoreByMatch(Connection conn, long match_num) throws Exception {
+	    PreparedStatement pstmt = null;
+	    String sql = null;
+
+	    try {
+	        sql = """
+	            UPDATE users u
+	            SET tier_score = GREATEST(
+	                NVL(u.tier_score, 0) + (
+	                    SELECT
+	                        CASE
+	                            WHEN mr.home_score = mr.away_score THEN 3
+	                            WHEN ma.club_num = mr.win_club THEN 10
+	                            ELSE 0
+	                        END
+	                        + NVL(pr.goal, 0) * 3
+	                        + NVL(pr.assist, 0) * 2
+	                    FROM match_attendance ma
+	                    JOIN match_results mr
+	                      ON ma.match_num = mr.match_num
+	                    LEFT JOIN match_player_records pr
+	                      ON ma.match_num = pr.match_num
+	                     AND ma.user_num = pr.user_num
+	                    WHERE ma.match_num = ?
+	                      AND ma.user_num = u.user_num
+	                      AND ma.status = 2
+	                ),
+	                0
+	            )
+	            WHERE u.user_num IN (
+	                SELECT user_num
+	                FROM match_attendance
+	                WHERE match_num = ?
+	                  AND status = 2
+	            )
+	            """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, match_num);
+	        pstmt.setLong(2, match_num);
+
+	        pstmt.executeUpdate();
+
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, null);
+	    }
+	}
+	
+	// 개인 tier_score 반영 - Action에서 호출용
+	public void applyUserTierScoreByMatch(long match_num) throws Exception {
+	    Connection conn = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        conn.setAutoCommit(false);
+
+	        applyUserTierScoreByMatch(conn, match_num);
+
+	        conn.commit();
+
+	    } catch (Exception e) {
+	        if (conn != null) conn.rollback();
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(null, null, conn);
+	    }
+	}
+	
+	
+	// 승패에 따라 클럽/참가 유저 점수 반영
+	private void applyTierScoreByResult(Connection conn, long match_num, Long winClub, Long loseClub) throws Exception {
+	    // 무승부면 점수 변동 없음
+	    if (winClub == null || loseClub == null) {
+	        return;
+	    }
+
+	    // 승리팀 +20
+	    updateClubTierScore(conn, winClub, 20);
+	    
+	    // 패배팀 -20
+	    updateClubTierScore(conn, loseClub, -20);
 	}
 	
 	
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 }
+

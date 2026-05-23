@@ -39,6 +39,9 @@ public class MatchRecordAction implements Action {
         // 경기 결과 저장
         dao.insertMatchResult(match_num, home_score, away_score, user_num);
         
+        // 선수 기록 저장 후 개인 점수 반영
+        dao.applyUserTierScoreByMatch(match_num);
+        
         request.setAttribute("notice_msg", "경기 기입 완료되었습니다.");
         request.setAttribute("notice_url", request.getContextPath() + "/com/match/detail.do?match_num=" + match_num);
         // 저장 후 상세 페이지로 이동

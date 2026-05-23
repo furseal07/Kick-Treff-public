@@ -27,10 +27,12 @@ public class ListAction implements Action {
 		String tier = request.getParameter("tier");
 		
 		MatchDAO dao = MatchDAO.getInstance();
+		dao.updateExpiredMatchStatus();
 		int count = dao.getMatchCount(sType,status, region, resDate, tier);
 		
 		String addKey = "";
 		if (sType != null && !"".equals(sType)) addKey += "&sType=" + sType;
+		if (status != null && !"".equals(status)) addKey += "&status=" + status;
 		if (region != null && !"".equals(region)) addKey += "&region=" + region;
 		if (resDate != null && !"".equals(resDate)) addKey += "&resDate=" + resDate;
 		if (tier != null && !"".equals(tier)) addKey += "&tier=" + tier;

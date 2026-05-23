@@ -27,6 +27,7 @@ public class InsertMatchApplicationsAction implements Action {
         MatchDetailVO detail = dao.getMatchDetail(match_num);
         
         dao.insertMatchApplication(match_num, club_num);
+        
 
         return "redirect:/com/match/detail.do?match_num=" + match_num;
 	}

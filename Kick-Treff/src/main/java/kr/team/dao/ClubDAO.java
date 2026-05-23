@@ -1590,4 +1590,78 @@ public class ClubDAO {
 
         return sido;
     }
+    
+    
+ // 클럽 티어 점수를 기준으로 티어 번호 반환
+    public int getClubTier(long club_num) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        String sql = null;
+
+        int tierScore = 0;
+        int tier = 1;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            sql = """
+                SELECT tier_score
+                FROM clubs
+                WHERE club_num = ?
+                """;
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setLong(1, club_num);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                tierScore = rs.getInt("tier_score");
+            }
+
+            // tier_score 기준 티어 계산
+            if (tierScore <= 299) {
+                tier = 1;       // Bronze
+            } else if (tierScore <= 599) {
+                tier = 2;       // Silver
+            } else if (tierScore <= 999) {
+                tier = 3;       // Gold
+            } else if (tierScore <= 1499) {
+                tier = 4;       // Platinum
+            } else {
+                tier = 5;       // Diamond
+            }
+
+        } catch (Exception e) {
+            throw new Exception(e);
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return tier;
+    }    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 }

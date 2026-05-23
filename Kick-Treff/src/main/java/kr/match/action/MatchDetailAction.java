@@ -26,14 +26,17 @@ public class MatchDetailAction implements Action {
         long match_num = Long.parseLong(request.getParameter("match_num"));
 
         MatchDAO dao = MatchDAO.getInstance();
-
+        ClubDAO clubDAO = ClubDAO.getInstance();
+        
         boolean hasApplied = false;
         Integer role = null;
         Long club_num = null;
+        
+        Integer myClubTier = null;
+        boolean canApplyByTier = false;
 
         // 로그인한 사용자의 클럽/역할/신청 여부 조회
         if (user_num != null) {
-            ClubDAO clubDAO = ClubDAO.getInstance();
             ClubMembersVO member = clubDAO.getMyClubNum(user_num);
 
             if (member != null) {
@@ -53,6 +56,13 @@ public class MatchDetailAction implements Action {
             request.setAttribute("notice_msg", "존재하지 않는 경기입니다.");
             request.setAttribute("notice_url", request.getContextPath() + "/com/match/list.do");
             return "common/alert_view.jsp";
+        }
+        
+        if(club_num != null) {
+        	int clubTier = clubDAO.getClubTier(club_num);
+        	myClubTier = clubTier;
+        	
+        	canApplyByTier = clubTier<= detail.getTier();
         }
 
         Long home_num = detail.getHome_num();
@@ -167,6 +177,9 @@ public class MatchDetailAction implements Action {
         request.setAttribute("hasApplied", hasApplied);
         request.setAttribute("club_num", club_num);
         request.setAttribute("role", role);
+        
+        request.setAttribute("myClubTier", myClubTier);
+        request.setAttribute("canApplyByTier", canApplyByTier);
 
         request.setAttribute("detail", detail);
         request.setAttribute("homeList", homeList);
