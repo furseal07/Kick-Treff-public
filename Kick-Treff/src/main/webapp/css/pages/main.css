@@ -1180,3 +1180,249 @@ body.page-main .mp-grid.reveal-ready.is-visible .mp-sc-time-group:nth-child(4) {
     transition: none !important;
   }
 }
+/* TOP 10 RANKING 패널은 경기 일정 높이를 따라가지 않게 처리 */
+body.page-main .mp-ranking {
+  align-self: start;
+  height: fit-content;
+}
+
+/* 전체 랭킹 보기 버튼이 빈 공간 아래로 밀리지 않게 처리 */
+body.page-main .mp-ranking .mp-rk-more {
+  margin-top: 0;
+}
+/* TOP 10 RANKING 패널은 경기 일정 높이를 따라가지 않게 처리 */
+body.page-main .mp-ranking {
+  align-self: start;
+  height: fit-content;
+}
+
+/* 전체 랭킹 보기 버튼이 빈 공간 아래로 밀리지 않게 처리 */
+body.page-main .mp-ranking .mp-rk-more {
+  margin-top: 0;
+}
+/* =========================================================
+   MAIN RANKING PANEL HEIGHT FIX
+   - TOP 10 랭킹은 경기 일정 패널 높이에 맞춰 늘어나지 않게 함
+========================================================= */
+body.page-main .mp-ranking {
+  align-self: start;
+  height: fit-content;
+}
+
+body.page-main .mp-ranking .mp-rk-more {
+  margin-top: 0;
+}
+/* =========================================================
+   MAIN SCHEDULE CARD PATCH
+   - 클럽 이미지 강조
+   - VS 가시성 강화
+   - LV 표기를 티어 배지로 변경
+   - 상태 배지 예정/진행중/종료 구분
+========================================================= */
+
+body.page-main .mp-sc-match {
+  grid-template-columns: 112px minmax(210px, 1fr) 74px minmax(210px, 1fr) 92px 86px;
+  gap: 18px;
+  padding: 16px 24px;
+  min-height: 92px;
+  border-top: 1px solid rgba(255, 255, 255, 0.035);
+}
+
+body.page-main .mp-sc-match:first-child {
+  border-top: none;
+}
+
+body.page-main .mp-sc-match:hover {
+  background:
+    linear-gradient(90deg, rgba(201, 255, 0, 0.08), rgba(255, 255, 255, 0.025));
+}
+
+/* 티어 배지 */
+body.page-main .mp-sc-level {
+  min-width: 92px;
+  height: 42px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-family: var(--kt-readable-font);
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.2px;
+  color: var(--bs-white);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+body.page-main .mp-sc-tier-prefix {
+  font-size: 9px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* 티어별 살짝 다른 강조 */
+body.page-main .mp-sc-level.tier-bronze {
+  border-color: rgba(205, 127, 50, 0.65);
+}
+
+body.page-main .mp-sc-level.tier-silver {
+  border-color: rgba(192, 192, 192, 0.72);
+}
+
+body.page-main .mp-sc-level.tier-gold {
+  border-color: rgba(255, 215, 0, 0.72);
+}
+
+body.page-main .mp-sc-level.tier-platinum {
+  border-color: rgba(180, 235, 255, 0.72);
+}
+
+body.page-main .mp-sc-level.tier-diamond {
+  border-color: rgba(120, 210, 255, 0.85);
+}
+
+/* 팀 영역을 카드처럼 */
+body.page-main .mp-sc-team {
+  min-height: 64px;
+  padding: 8px 12px;
+  gap: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+body.page-main .mp-sc-team.away {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  text-align: right;
+}
+
+/* 클럽 이미지 강조 */
+body.page-main .mp-sc-logo {
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(201, 255, 0, 0.55);
+  background: var(--bs-black);
+  box-shadow:
+    0 0 0 4px rgba(201, 255, 0, 0.06),
+    0 10px 24px rgba(0, 0, 0, 0.35);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--bs-lime);
+}
+
+body.page-main .mp-sc-logo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 팀명 */
+body.page-main .mp-sc-tn {
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--bs-white);
+}
+
+/* VS 강조 */
+body.page-main .mp-sc-vs {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  font-family: var(--kt-readable-font);
+  font-size: 16px;
+  font-weight: 1000;
+  letter-spacing: -0.2px;
+  color: var(--bs-black);
+  background: var(--bs-lime);
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 0 22px rgba(201, 255, 0, 0.22);
+}
+
+/* 스코어 */
+body.page-main .mp-sc-score {
+  font-size: 24px;
+  font-weight: 1000;
+  color: var(--bs-white);
+}
+
+/* 상태 배지 */
+body.page-main .mp-sc-status {
+  min-width: 72px;
+  border-radius: 999px;
+  padding: 8px 10px;
+  font-family: var(--kt-readable-font);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-align: center;
+}
+
+body.page-main .mp-sc-status.upcoming {
+  color: #7dbdff;
+  border-color: rgba(125, 189, 255, 0.45);
+  background: rgba(125, 189, 255, 0.10);
+}
+
+body.page-main .mp-sc-status.live {
+  color: #ff4d4d;
+  border-color: rgba(255, 77, 77, 0.5);
+  background: rgba(255, 77, 77, 0.12);
+}
+
+body.page-main .mp-sc-status.done {
+  color: rgba(255, 255, 255, 0.48);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+body.page-main .mp-sc-status.cancel {
+  color: rgba(255, 255, 255, 0.34);
+  border-color: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* 진행중 경기는 살짝 더 강조 */
+body.page-main .mp-sc-match.live {
+  background: linear-gradient(90deg, rgba(255, 77, 77, 0.075), rgba(255, 255, 255, 0.02));
+}
+
+body.page-main .mp-sc-match.live .mp-sc-vs {
+  background: #ff4d4d;
+  color: var(--bs-white);
+  box-shadow: 0 0 24px rgba(255, 77, 77, 0.32);
+}
+
+/* 좁은 화면 대응 */
+@media (max-width: 1100px) {
+  body.page-main .mp-sc-match {
+    grid-template-columns: 96px minmax(160px, 1fr) 58px minmax(160px, 1fr) 78px 76px;
+    gap: 12px;
+    padding: 14px 18px;
+  }
+
+  body.page-main .mp-sc-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  body.page-main .mp-sc-vs {
+    width: 46px;
+    height: 46px;
+    font-size: 14px;
+  }
+
+  body.page-main .mp-sc-tn {
+    font-size: 14px;
+  }
+}

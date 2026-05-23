@@ -42,6 +42,10 @@ public class MatchListVO {
 	
 	private int can_record;		//경기 기록가능?
 	
+	// 메인 경기 일정 표시용
+	private String mainStatusLabel; // 예정 / 진행중 / 종료 / 취소
+	private String mainStatusClass; // upcoming / live / done / cancel
+	
 	
 	
 	
@@ -200,6 +204,39 @@ public class MatchListVO {
 	}
 	public void setAway_photo(String away_photo) {
 		this.away_photo = away_photo;
+	}
+	public String getMainStatusLabel() {
+		return mainStatusLabel;
+	}
+	public void setMainStatusLabel(String mainStatusLabel) {
+		this.mainStatusLabel = mainStatusLabel;
+	}
+	public String getMainStatusClass() {
+		return mainStatusClass;
+	}
+	public void setMainStatusClass(String mainStatusClass) {
+		this.mainStatusClass = mainStatusClass;
 	}	
 	
+	public String getTierLabel() {
+	    switch (tier) {
+	        case 1: return "BRONZE";
+	        case 2: return "SILVER";
+	        case 3: return "GOLD";
+	        case 4: return "PLATINUM";
+	        case 5: return "DIAMOND";
+	        default: return "UNRANKED";
+	    }
+	}
+
+	public String getTierClass() {
+	    switch (tier) {
+	        case 1: return "bronze";
+	        case 2: return "silver";
+	        case 3: return "gold";
+	        case 4: return "platinum";
+	        case 5: return "diamond";
+	        default: return "unranked";
+	    }
+	}
 }

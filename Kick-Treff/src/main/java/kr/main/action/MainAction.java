@@ -1,6 +1,7 @@
 package kr.main.action;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -172,6 +173,11 @@ public class MainAction implements Action {
        //일당 매치 가져오기
        MatchDAO dao1 = MatchDAO.getInstance();
        List<MatchListVO> matchList = dao1.getDailyMatches(selectedDate);
+       
+       // 메인 화면용 경기 상태 계산
+       for (MatchListVO vo : matchList) {
+    	    applyMainScheduleStatus(vo);
+    	}
 
        // 시간대별로 그룹핑된 매치
        Map<String, List<MatchListVO>> scheduleByTime =
@@ -199,5 +205,115 @@ public class MainAction implements Action {
    	request.setAttribute("MOM", "알로하");
        
         return "main/main.jsp";
+    }
+    private void applyMainScheduleStatus(MatchListVO vo) {
+        if (vo == null) return;
+
+        // matches.status 기준 우선 처리
+        // 3: 경기 완료, 4: 취소
+        if (vo.getStatus() == 4) {
+            vo.setMainStatusLabel("취소");
+            vo.setMainStatusClass("cancel");
+            return;
+        }
+
+        if (vo.getStatus() == 3) {
+            vo.setMainStatusLabel("종료");
+            vo.setMainStatusClass("done");
+            return;
+        }
+
+        if (vo.getRes_date() == null) {
+            vo.setMainStatusLabel("예정");
+            vo.setMainStatusClass("upcoming");
+            return;
+        }
+
+        LocalDate matchDate = vo.getRes_date().toLocalDate();
+        LocalDate today = LocalDate.now();
+
+        if (matchDate.isBefore(today)) {
+            vo.setMainStatusLabel("종료");
+            vo.setMainStatusClass("done");
+            return;
+        }
+
+        if (matchDate.isAfter(today)) {
+            vo.setMainStatusLabel("예정");
+            vo.setMainStatusClass("upcoming");
+            return;
+        }
+
+        // 오늘 경기인 경우 시간 기준으로 예정/진행중/종료 판단
+        LocalTime now = LocalTime.now();
+
+        LocalTime startTime = getStartTime(vo.getRes_time());
+        LocalTime endTime = getEndTime(vo.getRes_time(), startTime);
+
+        if (!now.isBefore(startTime) && now.isBefore(endTime)) {
+            vo.setMainStatusLabel("진행중");
+            vo.setMainStatusClass("live");
+        } else if (now.isBefore(startTime)) {
+            vo.setMainStatusLabel("예정");
+            vo.setMainStatusClass("upcoming");
+        } else {
+            vo.setMainStatusLabel("종료");
+            vo.setMainStatusClass("done");
+        }
+    }
+
+    private LocalTime getStartTime(String resTime) {
+        String digits = normalizeTimeDigits(resTime);
+
+        if (digits.length() >= 2) {
+            return hourToTime(parseHour(digits.substring(0, 2)), false);
+        }
+
+        return LocalTime.of(0, 0);
+    }
+
+    private LocalTime getEndTime(String resTime, LocalTime startTime) {
+        String digits = normalizeTimeDigits(resTime);
+        int endHour;
+
+        // 현재 프로젝트 예약값은 "1012" 형태
+        // 예: 10시~12시
+        if (digits.length() == 4) {
+            endHour = parseHour(digits.substring(2, 4));
+            return hourToTime(endHour, true);
+        }
+
+        // 혹시 "10:00~12:00" 형태가 들어온 경우
+        if (digits.length() >= 8) {
+            endHour = parseHour(digits.substring(4, 6));
+            return hourToTime(endHour, true);
+        }
+
+        return startTime.plusHours(2);
+    }
+
+    private String normalizeTimeDigits(String resTime) {
+        if (resTime == null) return "";
+        return resTime.replaceAll("[^0-9]", "");
+    }
+
+    private int parseHour(String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private LocalTime hourToTime(int hour, boolean isEndTime) {
+        if (hour >= 24) {
+            return LocalTime.of(23, 59, 59);
+        }
+
+        if (hour < 0) {
+            hour = 0;
+        }
+
+        return LocalTime.of(hour, 0);
     }
 }

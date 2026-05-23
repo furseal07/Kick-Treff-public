@@ -15,7 +15,7 @@
 --%>
 <c:set var="pageTitle" value="홈" />
 <c:set var="activeNav" value="home" />
-<c:set var="pageCss"   value="main.css" />
+<c:set var="pageCss"   value="main.css?v=6" />
 
 <%-- 메인 화면 전용 비율 적용용 클래스 --%>
 <c:set var="bodyClass" value="page-main" />
@@ -463,7 +463,10 @@
                 <div class="mp-sc-matches">
                   <c:forEach var="m" items="${entry.value}">
                     <a class="mp-sc-match" href="${ctx}/match/detail.do?matchNum=${m.match_num}">
-                		<span class="mp-sc-level">LV.<c:out value="${m.tier}"/></span>
+                		<span class="mp-sc-level tier-${m.tierClass}">
+						  <span class="mp-sc-tier-prefix">티어</span>
+						  <c:out value="${m.tierLabel}"/>
+						</span>
                       <div class="mp-sc-team home">
 						  <span class="mp-sc-logo">
 						    <c:choose>
@@ -507,7 +510,7 @@
 						
 						  <span class="mp-sc-tn"><c:out value="${m.home_name}"/></span>
 						</div>
-                      <div class="mp-sc-vs">vs</div>
+                      <div class="mp-sc-vs">VS</div>
                       <div class="mp-sc-team away">
 						  <span class="mp-sc-logo">
 						    <c:choose>
@@ -554,13 +557,9 @@
                      <div class="mp-sc-score">
   						${m.home_score}:${m.away_score}
 					 </div>
-                      <div class="mp-sc-status ${m.status}">
-                        <c:choose>
-                          <c:when test="${m.status == 3}">종료</c:when>
-                          <c:when test="${m.status == 2}">진행중</c:when>
-                          <c:when test="${m.status == 1}">예정</c:when>
-                        </c:choose>
-                      </div>
+                      <div class="mp-sc-status ${m.mainStatusClass}">
+					  <c:out value="${m.mainStatusLabel}"/>
+					</div>
                     </a>
                   </c:forEach>
                 </div>
