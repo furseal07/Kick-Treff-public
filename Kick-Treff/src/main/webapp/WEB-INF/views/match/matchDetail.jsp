@@ -102,22 +102,22 @@
 
             <c:otherwise>
              <div class="md-meta-card md-record-meta full mom">
-				  <div class="md-record-line-left">
-				    <span class="md-meta-label">MOM</span>
-				    <strong>
-				      <c:choose>
-				        <c:when test="${maxPoint > 0}">
-				          <c:out value="${momName}" />
-				        </c:when>
-				        <c:otherwise>
-				          선정 전
-				        </c:otherwise>
-				      </c:choose>
-				    </strong>
-				  </div>
-				
-				  <em>${maxPoint}P</em>
-				</div>
+			  <div class="md-record-line-left">
+			    <span class="md-meta-label">MOM</span>
+			    <strong>
+			      <c:choose>
+			        <c:when test="${momVoteCount > 0}">
+			          <c:out value="${momName}" />
+			        </c:when>
+			        <c:otherwise>
+			          선정 전
+			        </c:otherwise>
+			      </c:choose>
+			    </strong>
+			  </div>
+			
+			  <em>${momVoteCount}표</em>
+			</div>
 				
 				<div class="md-meta-card md-record-meta full goal">
 				  <div class="md-record-line-left">

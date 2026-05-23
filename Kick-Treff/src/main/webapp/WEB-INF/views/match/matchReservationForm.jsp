@@ -111,7 +111,7 @@
 				<div class="mc2-form-group">
 					<label class="mc2-label">매치 제목</label> <input type="text"
 						name="match_title" class="mc2-input"
-						placeholder="ex) FC 망원 vs 상대팀 모집" required>
+						placeholder="ex) FC 망원 vs 상대팀 모집" maxlength="50" required>
 				</div>
 
 				<div class="mc2-form-row">
@@ -350,6 +350,86 @@ function form_submit(){
     document.getElementById('matchForm').submit();
 }
 
+function form_submit() {
+    const form = document.getElementById('matchForm');
+
+    const matchTitle = form.querySelector('input[name="match_title"]').value.trim();
+    const pnum = form.querySelector('select[name="pnum"]').value;
+    const tier = form.querySelector('select[name="tier"]').value;
+
+    const selectedDate = document.getElementById('form_res_date').value;
+    const selectedTime = document.getElementById('form_res_time').value;
+
+    // 1. 날짜 선택 확인
+    if (!selectedDate) {
+        alert('날짜를 선택하세요.');
+        document.getElementById('step1')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+    }
+
+    // 2. 시간 선택 확인
+    if (!selectedTime) {
+        alert('시간을 선택하세요.');
+        document.getElementById('step2').scrollIntoView({ behavior: 'smooth' });
+        return;
+    }
+
+    // 3. 제목 확인
+    if (!matchTitle) {
+        alert('매치 제목을 입력하세요.');
+        form.querySelector('input[name="match_title"]').focus();
+        return;
+    }
+
+    if (matchTitle.length < 2) {
+        alert('매치 제목은 2자 이상 입력하세요.');
+        form.querySelector('input[name="match_title"]').focus();
+        return;
+    }
+
+    if (matchTitle.length > 50) {
+        alert('매치 제목은 50자 이하로 입력하세요.');
+        form.querySelector('input[name="match_title"]').focus();
+        return;
+    }
+
+    // 4. 모집 인원 확인
+    if (!pnum) {
+        alert('모집 인원을 선택하세요.');
+        form.querySelector('select[name="pnum"]').focus();
+        return;
+    }
+
+    // 5. 티어 확인
+    if (!tier) {
+        alert('티어를 선택하세요.');
+        form.querySelector('select[name="tier"]').focus();
+        return;
+    }
+
+    // 6. 오늘 날짜의 지난 시간 방지
+    const now = new Date();
+
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const todayStr = yyyy + '-' + mm + '-' + dd;
+
+    const startHour = Number(selectedTime.substring(0, 2));
+    const nowHour = now.getHours();
+
+    if (selectedDate === todayStr && startHour <= nowHour) {
+        alert('이미 지나간 시간은 예약할 수 없습니다.');
+        return;
+    }
+
+    // 7. 최종 확인
+    if (!confirm('매치를 개설하시겠습니까?')) {
+        return;
+    }
+
+    form.submit();
+}
 // 초기 달력 렌더링
 initCalendar();
 </script>
