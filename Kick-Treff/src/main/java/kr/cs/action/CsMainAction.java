@@ -1,0 +1,13 @@
+package kr.cs.action;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import kr.controller.Action;
+
+public class CsMainAction implements Action {
+
+    @Override
+    public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        return "cs/main.jsp";
+    }
+}

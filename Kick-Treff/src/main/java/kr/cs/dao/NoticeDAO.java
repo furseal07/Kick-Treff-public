@@ -122,6 +122,7 @@ public class NoticeDAO {
 				notice.setContent(rs.getString("content"));
 				notice.setCreated_at(rs.getDate("created_at"));
 				notice.setUpdated_at(rs.getDate("updated_at"));
+				notice.setView_count(rs.getInt("view_count"));
 
 				list.add(notice);
 			}
@@ -205,12 +206,13 @@ public class NoticeDAO {
 	        rs = pstmt.executeQuery();
 	        
 	        if (rs.next()) {
-	            notice = new NoticeVO();
+	            notice = mapNotice(rs);
 	            notice.setNotice_num(rs.getInt("notice_num"));
 	            notice.setTitle(rs.getString("title"));
 	            notice.setContent(rs.getString("content"));
 	            notice.setCreated_at(rs.getDate("created_at"));
 	            notice.setUpdated_at(rs.getDate("updated_at"));
+	            notice.setView_count(rs.getInt("view_count"));
 	        }
 	        
 	    } catch (Exception e) {
@@ -268,10 +270,141 @@ public class NoticeDAO {
 		}
 	}
 	
-	
-	
-	
+	public void updateNoticeViewCount(int notice_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        String sql = "UPDATE notice SET view_count = NVL(view_count, 0) + 1 WHERE notice_num = ?";
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setInt(1, notice_num);
+
+	        pstmt.executeUpdate();
+
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
 	}
+
+	public NoticeVO getPrevNotice(int notice_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    NoticeVO notice = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        String sql = ""
+	                + "SELECT * FROM ( "
+	                + "    SELECT notice_num, title, content, created_at, updated_at, view_count, status "
+	                + "      FROM notice "
+	                + "     WHERE status = 1 "
+	                + "       AND notice_num < ? "
+	                + "     ORDER BY notice_num DESC "
+	                + ") WHERE ROWNUM = 1";
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setInt(1, notice_num);
+
+	        rs = pstmt.executeQuery();
+
+	        if (rs.next()) {
+	            notice = mapNotice(rs);
+	        }
+
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return notice;
+	}
+
+	public NoticeVO getNextNotice(int notice_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    NoticeVO notice = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        String sql = ""
+	                + "SELECT * FROM ( "
+	                + "    SELECT notice_num, title, content, created_at, updated_at, view_count, status "
+	                + "      FROM notice "
+	                + "     WHERE status = 1 "
+	                + "       AND notice_num > ? "
+	                + "     ORDER BY notice_num ASC "
+	                + ") WHERE ROWNUM = 1";
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setInt(1, notice_num);
+
+	        rs = pstmt.executeQuery();
+
+	        if (rs.next()) {
+	            notice = mapNotice(rs);
+	        }
+
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return notice;
+	}
+
+	public List<NoticeVO> getRecentNoticeList(int limit) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    List<NoticeVO> list = new ArrayList<>();
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        String sql = ""
+	                + "SELECT * FROM ( "
+	                + "    SELECT notice_num, title, content, created_at, updated_at, view_count, status "
+	                + "      FROM notice "
+	                + "     WHERE status = 1 "
+	                + "     ORDER BY notice_num DESC "
+	                + ") WHERE ROWNUM <= ?";
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setInt(1, limit);
+
+	        rs = pstmt.executeQuery();
+
+	        while (rs.next()) {
+	            list.add(mapNotice(rs));
+	        }
+
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return list;
+	}
+
+	private NoticeVO mapNotice(ResultSet rs) throws Exception {
+	    NoticeVO notice = new NoticeVO();
+
+	    notice.setNotice_num(rs.getInt("notice_num"));
+	    notice.setTitle(rs.getString("title"));
+	    notice.setContent(rs.getString("content"));
+	    notice.setCreated_at(rs.getDate("created_at"));
+	    notice.setUpdated_at(rs.getDate("updated_at"));
+	    notice.setView_count(rs.getInt("view_count"));
+	    notice.setStatus(rs.getInt("status"));
+
+	    return notice;
+	}
+	
+	
+}
 	
 	
 

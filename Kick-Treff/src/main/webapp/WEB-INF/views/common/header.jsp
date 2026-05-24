@@ -71,13 +71,14 @@
       <span class="bs-nav-wordmark">KICK<span class="lime">-</span>TREFF</span>
     </a>
     <nav class="bs-nav-links">
-      <a class="bs-nav-link ${activeNav eq 'home'      ? 'active' : ''}" href="${ctx}/">홈</a>
-      <a class="bs-nav-link ${activeNav eq 'about'     ? 'active' : ''}" href="${ctx}/com/about.do">서비스 소개</a>
-      <a class="bs-nav-link ${activeNav eq 'match'     ? 'active' : ''}" href="${ctx}/com/match/list.do">매치</a>
-      <a class="bs-nav-link ${activeNav eq 'team'      ? 'active' : ''}" href="${ctx}/com/team/list.do">클럽</a>
-      <a class="bs-nav-link ${activeNav eq 'rank'      ? 'active' : ''}" href="${ctx}/com/rank/list.do">랭킹</a>
-      <a class="bs-nav-link ${activeNav eq 'community' ? 'active' : ''}" href="${ctx}/com/community/list.do">커뮤니티</a>
-    </nav>
+	  <a class="bs-nav-link ${activeNav eq 'home'      ? 'active' : ''}" href="${ctx}/">홈</a>
+	  <a class="bs-nav-link ${activeNav eq 'about'     ? 'active' : ''}" href="${ctx}/com/about.do">서비스 소개</a>
+	  <a class="bs-nav-link ${activeNav eq 'match'     ? 'active' : ''}" href="${ctx}/com/match/list.do">매치</a>
+	  <a class="bs-nav-link ${activeNav eq 'team'      ? 'active' : ''}" href="${ctx}/com/team/list.do">클럽</a>
+	  <a class="bs-nav-link ${activeNav eq 'rank'      ? 'active' : ''}" href="${ctx}/com/rank/list.do">랭킹</a>
+	  <a class="bs-nav-link ${activeNav eq 'community' ? 'active' : ''}" href="${ctx}/com/community/list.do">커뮤니티</a>
+	  <a class="bs-nav-link ${activeNav eq 'cs'        ? 'active' : ''}" href="${ctx}/com/cs/main.do">고객센터</a>
+	</nav>
     <div class="bs-nav-right">
       <c:choose>
         <c:when test="${not empty sessionScope.loginUser}">

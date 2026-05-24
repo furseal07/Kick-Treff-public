@@ -24,10 +24,7 @@
   ════════════════════════════════════════════════════════════════
 --%>
 <c:set var="pageTitle"  value="내 문의 상세" />
-<c:set var="activeNav"  value="community" />
-<c:set var="hasSidebar" value="true" />
-<c:set var="useSidebar" value="user" />
-<c:set var="activeSide" value="cs-my" />
+<c:set var="activeNav"  value="cs" />
 <c:set var="pageCss"    value="my-inquiry-detail.css" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
@@ -70,7 +67,7 @@
         삭제되었거나 존재하지 않는 문의입니다.<br>
         문의 목록에서 다시 확인해주세요.
       </p>
-      <a class="mid-empty-btn" href="${ctx}/cs/myInquiryList.do">← 목록으로 이동</a>
+      <a class="mid-empty-btn" href="${ctx}/com/inquiry/inquiryList.do">← 목록으로 이동</a>
     </div>
   </c:if>
 
@@ -176,7 +173,7 @@
 
     <%-- ── 액션 버튼 ───────────────────────────────────────────── --%>
     <div class="mid-actions">
-      <a class="mid-btn-back" href="${ctx}/cs/myInquiryList.do">목록으로</a>
+      <a class="mid-btn-back" href="${ctx}/com/inquiry/inquiryList.do">목록으로</a>
 
      
         <button class="mid-btn-delete" type="button"

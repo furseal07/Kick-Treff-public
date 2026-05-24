@@ -22,27 +22,35 @@ public class InquiryDAO {
 	}
 
 	//문의 등록
-		public void insertInquiry(InquiryVO inquiry) throws Exception{
-			Connection conn = null;
-			PreparedStatement pstmt = null;
-			String sql = null;
-			
-			try {
-				conn = DBUtil.getConnection();
-				sql = "INSERT INTO inquiry (inquiry_num,user_num,title,content,created_at)"
-						+ " VALUES (inquiry_seq.nextval,?,?,?,SYSDATE)";
-				pstmt = conn.prepareStatement(sql);
-				pstmt.setLong(1, inquiry.getUser_num());
-				pstmt.setString(2,inquiry.getTitle());
-				pstmt.setString(3, inquiry.getContent());
-				
-				pstmt.executeUpdate();
-			}catch(Exception e) {
-				throw new Exception(e);
-			}finally {
-				DBUtil.executeClose(null, pstmt, conn);
-			}
-		}
+	public void insertInquiry(InquiryVO inquiry) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        String sql = ""
+	                + "INSERT INTO inquiry ("
+	                + " inquiry_num, user_num, inquiry_type, title, content, image1, image2, image3, status, created_at"
+	                + ") VALUES ("
+	                + " inquiry_seq.nextval, ?, ?, ?, ?, ?, ?, ?, 1, SYSDATE"
+	                + ")";
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, inquiry.getUser_num());
+	        pstmt.setInt(2, inquiry.getInquiry_type());
+	        pstmt.setString(3, inquiry.getTitle());
+	        pstmt.setString(4, inquiry.getContent());
+	        pstmt.setString(5, inquiry.getImage1());
+	        pstmt.setString(6, inquiry.getImage2());
+	        pstmt.setString(7, inquiry.getImage3());
+
+	        pstmt.executeUpdate();
+
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
+	}
 	
 		
 	//내 문의 목록
@@ -64,10 +72,8 @@ public class InquiryDAO {
 				sql.append(" SELECT a.*, rownum rnum FROM ( " );
 				sql.append(" SELECT * FROM inquiry ");
 				sql.append(" WHERE user_num=? ");
+				sql.append(" AND status <> 3 ");
 				
-				if(status != null && !"".equals(status)) {
-					sql.append("AND status = ? ");
-				}
 				if(keyword != null && !"".equals(keyword)) {
 					if("title".equals(searchType)) {
 						sql.append("AND title LIKE ? ");
@@ -164,6 +170,10 @@ public class InquiryDAO {
 					inquiry.setCreated_at(rs.getDate("created_at"));
 					inquiry.setAnswer_at(rs.getDate("answer_at"));
 					inquiry.setNickname(rs.getString("nickname"));
+					inquiry.setInquiry_type(rs.getInt("inquiry_type"));
+					inquiry.setImage1(rs.getString("image1"));
+					inquiry.setImage2(rs.getString("image2"));
+					inquiry.setImage3(rs.getString("image3"));
 				}
 				
 			}catch(Exception e) {
@@ -252,10 +262,7 @@ public class InquiryDAO {
 
 				sql.append("SELECT COUNT(*) FROM inquiry ");
 				sql.append("WHERE user_num = ? ");
-
-				if(status != null && !"".equals(status)) {
-					sql.append("AND status = ? ");
-				}
+				sql.append("AND status <> 3 ");
 
 				if(keyword != null && !"".equals(keyword)) {
 					if("title".equals(searchType)) {
@@ -329,22 +336,26 @@ public class InquiryDAO {
 		}
 		
 		// 문의 삭제
-		public void deleteInquiry(int inquiry_num) throws Exception {
+		public void softDeleteInquiry(long inquiry_num, long user_num) throws Exception {
 		    Connection conn = null;
 		    PreparedStatement pstmt = null;
-		    String sql = null;
 
 		    try {
 		        conn = DBUtil.getConnection();
 
-		        sql = "DELETE FROM inquiry WHERE inquiry_num = ?";
+		        String sql = ""
+		                + "UPDATE inquiry "
+		                + "   SET status = 3 "
+		                + " WHERE inquiry_num = ? "
+		                + "   AND user_num = ? "
+		                + "   AND status = 1";
+
 		        pstmt = conn.prepareStatement(sql);
-		        pstmt.setInt(1, inquiry_num);
+		        pstmt.setLong(1, inquiry_num);
+		        pstmt.setLong(2, user_num);
 
 		        pstmt.executeUpdate();
 
-		    } catch (Exception e) {
-		        throw new Exception(e);
 		    } finally {
 		        DBUtil.executeClose(null, pstmt, conn);
 		    }

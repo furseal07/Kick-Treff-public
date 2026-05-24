@@ -59,50 +59,10 @@
 <div class="cw-page">
 
   <%-- LEFT: community navigation --%>
-  <aside class="cw-left">
-    <div class="cw-left-section">
-      <div class="cw-left-label">BOARD</div>
-      <a class="cw-left-item on" href="${ctx}/com/community/list.do">
-        <span class="cw-left-icon">📝</span>
-        <span class="cw-left-text">자유게시판</span>
-      </a>
-      <a class="cw-left-item" href="${ctx}/com/community/list.do?category=1">
-        <span class="cw-left-icon">🤝</span>
-        <span class="cw-left-text">팀원 모집</span>
-      </a>
-      <a class="cw-left-item" href="${ctx}/com/community/list.do?category=2">
-        <span class="cw-left-icon">💡</span>
-        <span class="cw-left-text">정보 공유</span>
-      </a>
-      <a class="cw-left-item" href="${ctx}/com/community/list.do?category=3">
-        <span class="cw-left-icon">🏆</span>
-        <span class="cw-left-text">경기 후기</span>
-      </a>
-    </div>
-
-    <div class="cw-left-divider"></div>
-
-    <div class="cw-left-section">
-      <div class="cw-left-label">SUPPORT</div>
-      <a class="cw-left-item" href="${ctx}/com/notice/list.do">
-        <span class="cw-left-icon">📢</span>
-        <span class="cw-left-text">공지사항</span>
-      </a>
-      <a class="cw-left-item" href="${ctx}/cs/faq.do">
-        <span class="cw-left-icon">?</span>
-        <span class="cw-left-text">FAQ</span>
-      </a>
-      <a class="cw-left-item" href="${ctx}/com/inquiry/inquiryList.do">
-        <span class="cw-left-icon">💬</span>
-        <span class="cw-left-text">1:1 문의</span>
-      </a>
-    </div>
-
-    <div class="cw-left-card">
-      <div class="cw-left-card-title">WRITE GUIDE</div>
-      <p>매치 모집, 팀 홍보, 경기 후기, 팁 공유는 자유롭게 작성할 수 있습니다.</p>
-    </div>
-  </aside>
+	<c:set var="commSideClass" value="cw-left" />
+	<c:set var="commSidePrefix" value="cw-left" />
+	<c:set var="commActive" value="free" />
+	<%@ include file="/WEB-INF/views/common/sidebar_community.jsp" %>  
 
   <%-- MAIN --%>
   <main class="cw-main">

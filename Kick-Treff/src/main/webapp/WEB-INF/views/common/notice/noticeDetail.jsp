@@ -23,7 +23,7 @@
   ════════════════════════════════════════════════════════════════
 --%>
 <c:set var="pageTitle" value="공지사항 상세" />
-<c:set var="activeNav" value="community" />
+<c:set var="activeNav" value="cs" />
 <c:set var="pageCss"   value="notice-detail.css" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
@@ -31,73 +31,16 @@
 <div class="nd-page">
 
   <%-- LEFT SIDEBAR --%>
-  <aside class="nd-left">
-    <div class="nd-left-section">
-      <div class="nd-left-label">게시판</div>
-      <a class="nd-left-item" href="${ctx}/community/list.do">
-        <span class="nd-left-icon">📋</span>
-        <span class="nd-left-text">자유게시판</span>
-        <span class="nd-left-count">247</span>
-      </a>
-      <a class="nd-left-item" href="${ctx}/community/list.do?category=recruit">
-        <span class="nd-left-icon">🙋</span>
-        <span class="nd-left-text">팀원 모집</span>
-        <span class="nd-left-count">38</span>
-      </a>
-      <a class="nd-left-item" href="${ctx}/community/list.do?category=info">
-        <span class="nd-left-icon">💡</span>
-        <span class="nd-left-text">정보</span>
-        <span class="nd-left-count">84</span>
-      </a>
-      <a class="nd-left-item" href="${ctx}/community/list.do?category=review">
-        <span class="nd-left-icon">🏆</span>
-        <span class="nd-left-text">경기 후기</span>
-        <span class="nd-left-count">125</span>
-      </a>
-    </div>
-
-    <div class="nd-left-divider"></div>
-
-    <div class="nd-left-section">
-      <div class="nd-left-label">고객센터</div>
-      <a class="nd-left-item on" href="${ctx}/com/notice/list.do">
-        <span class="nd-left-icon">📢</span>
-        <span class="nd-left-text">공지사항</span>
-        <span class="nd-left-count lime">8</span>
-      </a>
-      <a class="nd-left-item" href="${ctx}/com/faq/list.do">
-        <span class="nd-left-icon">❓</span>
-        <span class="nd-left-text">FAQ</span>
-      </a>
-      <a class="nd-left-item" href="${ctx}/user/inquiry/list.do">
-        <span class="nd-left-icon">💬</span>
-        <span class="nd-left-text">1:1 문의</span>
-        <span class="nd-left-count">1</span>
-      </a>
-    </div>
-
-    <div class="nd-left-divider"></div>
-
-    <div class="nd-left-section">
-      <div class="nd-left-label">내 활동</div>
-      <a class="nd-left-item" href="${ctx}/user/mypage/posts.do">
-        <span class="nd-left-icon">✏️</span>
-        <span class="nd-left-text">내가 쓴 글</span>
-        <span class="nd-left-count">7</span>
-      </a>
-      <a class="nd-left-item" href="${ctx}/user/mypage/comments.do">
-        <span class="nd-left-icon">💭</span>
-        <span class="nd-left-text">내가 쓴 댓글</span>
-        <span class="nd-left-count">23</span>
-      </a>
-    </div>
-  </aside>
+	<c:set var="commSideClass" value="nd-left" />
+	<c:set var="commSidePrefix" value="nd-left" />
+	<c:set var="commActive" value="notice" />
+	<%@ include file="/WEB-INF/views/common/sidebar_community.jsp" %>
 
   <%-- MAIN CONTENT --%>
   <main class="nd-main">
 
     <div class="nd-breadcrumb">
-      <a href="${ctx}/community/list.do">COMMUNITY</a>
+      <a href="${ctx}/com/community/list.do">COMMUNITY</a>
       <span>›</span>
       <a href="${ctx}/com/notice/list.do">NOTICE</a>
       <span>›</span>
@@ -236,72 +179,6 @@ KICK-TREFF 운영팀</c:otherwise></c:choose>
     </div>
 
   </main>
-
-  <%-- RIGHT PANEL --%>
-  <aside class="nd-right">
-    <section class="nd-side-section">
-      <div class="nd-side-title">NOTICE GUIDE</div>
-      <div class="nd-guide-card">
-        <div class="nd-guide-icon">📌</div>
-        <div class="nd-guide-title">공지사항 안내</div>
-        <p>
-          서비스 점검, 정책 변경, 이벤트, 관리자 안내 등 플랫폼 이용에 필요한 중요 정보를 제공합니다.
-        </p>
-      </div>
-    </section>
-
-    <section class="nd-side-section">
-      <div class="nd-side-title">QUICK LINK</div>
-      <div class="nd-quick-list">
-        <a class="nd-quick-item" href="${ctx}/com/notice/list.do">
-          공지사항 목록 <span>→</span>
-        </a>
-        <a class="nd-quick-item" href="${ctx}/com/faq/list.do">
-          자주 묻는 질문 <span>→</span>
-        </a>
-        <a class="nd-quick-item" href="${ctx}/user/inquiry/list.do">
-          내 문의 내역 <span>→</span>
-        </a>
-        <a class="nd-quick-item" href="${ctx}/user/inquiry/writeForm.do">
-          1:1 문의 작성 <span>→</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="nd-side-section">
-      <div class="nd-side-title">RECENT NOTICE</div>
-      <div class="nd-mini-list">
-        <c:choose>
-          <c:when test="${not empty recentNotices}">
-            <c:forEach var="r" items="${recentNotices}" end="4">
-              <a class="nd-mini-item" href="${ctx}/com/notice/detail.do?noticeNum=${r.noticeNum}">
-                <span class="dot lime"></span>
-                <span class="title"><c:out value="${r.title}" /></span>
-                <span class="date"><fmt:formatDate value="${r.createdAt}" pattern="MM.dd" /></span>
-              </a>
-            </c:forEach>
-          </c:when>
-          <c:otherwise>
-            <a class="nd-mini-item" href="${ctx}/com/notice/list.do">
-              <span class="dot lime"></span>
-              <span class="title">2026 시즌 정기전 일정 안내</span>
-              <span class="date">05.07</span>
-            </a>
-            <a class="nd-mini-item" href="${ctx}/com/notice/list.do">
-              <span class="dot"></span>
-              <span class="title">매너점수 정책 변경 안내</span>
-              <span class="date">05.04</span>
-            </a>
-            <a class="nd-mini-item" href="${ctx}/com/notice/list.do">
-              <span class="dot"></span>
-              <span class="title">서비스 점검 공지</span>
-              <span class="date">04.30</span>
-            </a>
-          </c:otherwise>
-        </c:choose>
-      </div>
-    </section>
-  </aside>
 
 </div>
 

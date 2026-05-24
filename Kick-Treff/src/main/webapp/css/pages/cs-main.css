@@ -1,0 +1,517 @@
+@charset "UTF-8";
+
+.cs-page {
+  width: 100%;
+  padding: 28px 40px 64px;
+}
+
+.cs-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201,255,0,0.18);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(201, 255, 0, 0.18), transparent 34%),
+    linear-gradient(135deg, var(--bs-black-90), var(--bs-black));
+  padding: 52px 44px;
+  margin-bottom: 28px;
+}
+
+.cs-hero-small {
+  padding: 44px;
+}
+
+.cs-eyebrow {
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: var(--bs-lime);
+  margin-bottom: 12px;
+}
+
+.cs-title {
+  margin: 0;
+  font-family: var(--bs-font-display);
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  color: var(--bs-white);
+}
+.cs-title-ko {
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: clamp(46px, 6vw, 82px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.cs-title span {
+  color: var(--bs-lime);
+}
+
+.cs-desc {
+  max-width: 760px;
+  margin: 18px 0 0;
+  color: var(--bs-gray-80);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.cs-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.cs-primary-btn,
+.cs-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.cs-primary-btn {
+  background: var(--bs-lime);
+  color: var(--bs-black);
+  border: 1px solid var(--bs-lime);
+}
+
+.cs-outline-btn {
+  background: transparent;
+  color: var(--bs-white);
+  border: 1px solid var(--bs-border-hi);
+}
+
+.cs-primary-btn:hover,
+.cs-outline-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cs-outline-btn:hover {
+  border-color: var(--bs-lime);
+  color: var(--bs-lime);
+}
+
+.cs-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.cs-card {
+  display: block;
+  min-height: 260px;
+  padding: 26px 24px;
+  border: 1px solid var(--bs-border);
+  background: var(--bs-surface);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.cs-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bs-lime);
+  background: var(--bs-black-80);
+}
+
+.cs-card-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-black);
+  border: 1px solid var(--bs-border-hi);
+  border-radius: 16px;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.cs-card-kicker {
+  font-family: var(--bs-font-mono);
+  color: var(--bs-lime);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  margin-bottom: 8px;
+}
+
+.cs-card-title {
+  margin: 0 0 12px;
+  font-family: var(--bs-font-heading);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--bs-white);
+}
+
+.cs-card-desc {
+  min-height: 76px;
+  color: var(--bs-gray-60);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cs-card-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--bs-white);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cs-card:hover .cs-card-link {
+  color: var(--bs-lime);
+}
+
+.cs-guide {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black-90);
+}
+
+.cs-guide-kicker {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: var(--bs-lime);
+  margin-bottom: 8px;
+}
+
+.cs-guide-title {
+  margin: 0;
+  font-family: var(--bs-font-display);
+  font-size: 42px;
+  letter-spacing: 1px;
+  color: var(--bs-white);
+}
+
+.cs-guide-list {
+  display: grid;
+  gap: 12px;
+}
+
+.cs-guide-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.cs-guide-item:last-child {
+  border-bottom: 0;
+}
+
+.cs-guide-item strong {
+  color: var(--bs-white);
+  font-size: 14px;
+}
+
+.cs-guide-item span {
+  color: var(--bs-gray-60);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.cs-faq-wrap {
+  border: 1px solid var(--bs-border);
+  background: var(--bs-surface);
+  overflow: hidden;
+}
+
+.cs-faq-item {
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.cs-faq-item:last-child {
+  border-bottom: 0;
+}
+
+.cs-faq-question {
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+
+  padding: 22px 64px 22px 26px;
+  border: 0;
+  background: transparent;
+  color: var(--bs-white);
+  text-align: left;
+  cursor: pointer;
+
+  font-family: var(--bs-font-heading);
+  font-size: 22px;
+  font-weight: 800;
+
+  transition:
+    background 0.22s ease,
+    color 0.22s ease;
+}
+
+.cs-faq-question:hover {
+  background: rgba(201, 255, 0, 0.045);
+  color: var(--bs-lime);
+}
+
+.cs-faq-question:focus-visible {
+  outline: 2px solid var(--bs-lime);
+  outline-offset: -2px;
+}
+
+.cs-faq-q-mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(201, 255, 0, 0.45);
+  background: rgba(201, 255, 0, 0.08);
+  color: var(--bs-lime);
+  border-radius: 50%;
+
+  font-family: var(--bs-font-mono);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.cs-faq-q-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-faq-question::after {
+  content: '+';
+  position: absolute;
+  right: 26px;
+  top: 50%;
+
+  transform: translateY(-50%) rotate(0deg);
+  transform-origin: center;
+
+  color: var(--bs-lime);
+  font-family: var(--bs-font-display);
+  font-size: 34px;
+  line-height: 1;
+
+  transition:
+    transform 0.28s ease,
+    opacity 0.22s ease;
+}
+
+.cs-faq-item.is-open .cs-faq-question {
+  color: var(--bs-lime);
+  background: rgba(201, 255, 0, 0.055);
+}
+
+.cs-faq-item.is-open .cs-faq-question::after {
+  content: '−';
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.cs-faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+
+  transition:
+    max-height 0.34s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.22s ease,
+    transform 0.22s ease;
+
+  will-change: max-height;
+}
+
+.cs-faq-item.is-open .cs-faq-panel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cs-faq-answer {
+  padding: 0 26px 26px 70px;
+  color: var(--bs-gray-20);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* 사용자가 애니메이션 줄이기 설정을 켠 경우 */
+@media (prefers-reduced-motion: reduce) {
+  .cs-faq-question,
+  .cs-faq-question::after,
+  .cs-faq-panel {
+    transition: none;
+  }
+}
+
+.cs-form-panel {
+  max-width: 860px;
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black-90);
+  padding: 26px;
+}
+
+.cs-field {
+  margin-bottom: 20px;
+}
+
+.cs-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--bs-white);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cs-input,
+.cs-select,
+.cs-textarea {
+  width: 100%;
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black);
+  color: var(--bs-white);
+  padding: 13px 14px;
+  font-size: 14px;
+  outline: none;
+}
+
+.cs-textarea {
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.cs-input:focus,
+.cs-select:focus,
+.cs-textarea:focus {
+  border-color: var(--bs-lime);
+}
+
+.cs-target-box {
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black);
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.cs-target-title {
+  color: var(--bs-white);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.cs-target-meta {
+  color: var(--bs-gray-60);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cs-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.cs-btn {
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--bs-border-hi);
+  background: transparent;
+  color: var(--bs-white);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cs-btn.primary {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+}
+
+.cs-btn.danger {
+  border-color: var(--bs-red);
+  color: var(--bs-red);
+}
+
+@media (max-width: 1100px) {
+  .cs-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cs-guide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-page {
+    padding: 16px;
+  }
+
+  .cs-hero,
+  .cs-hero-small {
+    padding: 34px 24px;
+  }
+
+  .cs-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-card {
+    min-height: auto;
+  }
+
+  .cs-guide {
+    padding: 22px;
+  }
+
+  .cs-guide-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .cs-actions {
+    flex-direction: column;
+  }
+
+  .cs-btn {
+    width: 100%;
+  }
+  
+    .cs-faq-question {
+    min-height: 66px;
+    padding: 20px 52px 20px 20px;
+    font-size: 20px;
+  }
+
+  .cs-faq-question::after {
+    right: 20px;
+  }
+
+  .cs-faq-q-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+
+  .cs-faq-answer {
+    padding: 0 20px 22px 62px;
+  }
+}

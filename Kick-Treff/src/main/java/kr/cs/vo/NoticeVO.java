@@ -9,6 +9,10 @@ public class NoticeVO {
 	private String content;
 	private Date created_at;
 	private Date updated_at;
+	private int view_count;
+	private int status;
+	
+	
 	public int getNotice_num() {
 		return notice_num;
 	}
@@ -39,7 +43,34 @@ public class NoticeVO {
 	public void setUpdated_at(Date updated_at) {
 		this.updated_at = updated_at;
 	}
+	public int getView_count() {
+		return view_count;
+	}
+	public void setView_count(int view_count) {
+		this.view_count = view_count;
+	}
+	public int getStatus() {
+		return status;
+	}
+	public void setStatus(int status) {
+		this.status = status;
+	}
 	
-	
+	/* JSP에서 notice.noticeNum, notice.createdAt 형태도 쓸 수 있게 호환 getter 추가 */
+	public int getNoticeNum() {
+	    return notice_num;
+	}
+
+	public java.sql.Date getCreatedAt() {
+	    return created_at;
+	}
+
+	public java.sql.Date getUpdatedAt() {
+	    return updated_at;
+	}
+
+	public int getViewCount() {
+	    return view_count;
+	}
 	
 }

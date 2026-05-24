@@ -55,25 +55,29 @@
 
   <%-- ══════════════════ 상단 네비게이션 ══════════════════ --%>
   <header class="bs-navbar">
-    <a class="bs-nav-logo" href="${ctx}/">
-      <span class="bs-nav-wordmark">KICK<span class="lime">-</span>TREFF</span>
-    </a>
-    <div class="bs-nav-right">
-          <%-- 로그인 시 "내 대시보드" 빠른 진입 (네비 우측에 작은 버튼) --%>
-          <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/user/dashboard.do">대시보드 홈</a>
-          <a class="bs-btn bs-btn-outline-red bs-btn-xs" href="${ctx}/user/logout.do" onclick="alert('정상적으로 로그아웃 되었습니다.');">로그아웃</a>
-
-          <%--<c:if test="${not empty sessionScope.loginUser.tierLabel}">
-             <span class="tier-badge tier-${fn:toLowerCase(sessionScope.loginUser.tierLabel)}">
-              ${sessionScope.loginUser.tierLabel} 
-            </span> 
-          </c:if>
-          <a class="bs-nav-avatar" href="${ctx}/mypage" title="마이페이지">
-            </span>
-          </c:if> --%>
-            <c:out value="${fn:substring(sessionScope.loginUser.nickname, 0, 1)}"/>
-    </div>
-  </header>
+	  <a class="bs-nav-logo" href="${ctx}/">
+	    <span class="bs-nav-wordmark">KICK<span class="lime">-</span>TREFF</span>
+	  </a>
+	
+	  <nav class="bs-nav-links">
+	    <a class="bs-nav-link ${activeNav eq 'home'      ? 'active' : ''}" href="${ctx}/">홈</a>
+	    <a class="bs-nav-link ${activeNav eq 'about'     ? 'active' : ''}" href="${ctx}/com/about.do">서비스 소개</a>
+	    <a class="bs-nav-link ${activeNav eq 'match'     ? 'active' : ''}" href="${ctx}/com/match/list.do">매치</a>
+	    <a class="bs-nav-link ${activeNav eq 'team'      ? 'active' : ''}" href="${ctx}/com/team/list.do">클럽</a>
+	    <a class="bs-nav-link ${activeNav eq 'rank'      ? 'active' : ''}" href="${ctx}/com/rank/list.do">랭킹</a>
+	    <a class="bs-nav-link ${activeNav eq 'community' ? 'active' : ''}" href="${ctx}/com/community/list.do">커뮤니티</a>
+	    <a class="bs-nav-link ${activeNav eq 'cs'        ? 'active' : ''}" href="${ctx}/com/cs/main.do">고객센터</a>
+	  </nav>
+	
+	  <div class="bs-nav-right">
+	    <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/user/dashboard.do">대시보드 홈</a>
+	    <a class="bs-btn bs-btn-outline-red bs-btn-xs"
+	       href="${ctx}/user/logout.do"
+	       onclick="alert('정상적으로 로그아웃 되었습니다.');">로그아웃</a>
+	
+	    <c:out value="${fn:substring(sessionScope.loginUser.nickname, 0, 1)}"/>
+	  </div>
+	</header>
 
   <%-- ══════════════════ 티커 (사이드바 없는 페이지에서만) ══════════════════ --%>
   <c:if test="${not hasSidebar and ticker ne false}">

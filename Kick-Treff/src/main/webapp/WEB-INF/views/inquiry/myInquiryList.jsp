@@ -22,10 +22,7 @@
   ════════════════════════════════════════════════════════════════
 --%>
 <c:set var="pageTitle"  value="내 문의 내역" />
-<c:set var="activeNav"  value="community" />
-<c:set var="hasSidebar" value="true" />
-<c:set var="useSidebar" value="user" />
-<c:set var="activeSide" value="cs-my" />
+<c:set var="activeNav"  value="cs" />
 <c:set var="pageCss"    value="my-inquiry-list.css" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
@@ -153,7 +150,7 @@
                       <div class="mi-empty-icon">💬</div>
                       <div class="mi-empty-title">문의 내역이 없습니다</div>
                       <div class="mi-empty-desc">서비스 이용 중 궁금한 점이 있다면 1:1 문의를 남겨주세요.</div>
-                      <a class="mi-empty-btn" href="${ctx}/cs/inquiryWriteForm.do">문의 작성하기</a>
+                      <a class="mi-empty-btn" href="${ctx}/com/inquiry/inquiryWriteForm.do">문의 작성하기</a>
                     </div>
                   </td>
                 </tr>
@@ -215,7 +212,7 @@
 
       <section class="mi-side-block">
         <div class="mi-side-title">QUICK ACTION</div>
-        <a class="mi-big-action" href="${ctx}/cs/inquiryWriteForm.do">
+        <a class="mi-big-action" href="${ctx}/com/inquiry/inquiryWriteForm.do">
           <span class="mi-big-icon">✍</span>
           <span>
             <strong>새 문의 작성</strong>
@@ -248,8 +245,8 @@
         <div class="mi-side-title">HELP CENTER</div>
         <div class="mi-link-list">
           <a href="${ctx}/com/notice/list.do">공지사항 <span>→</span></a>
-          <a href="${ctx}/cs/faq">FAQ <span>→</span></a>
-          <a href="${ctx}/cs/inquiryWriteForm.do">1:1 문의하기 <span>→</span></a>
+          <a href="${ctx}/com/faq/list.do">FAQ <span>→</span></a>
+          <a href="${ctx}/com/inquiry/inquiryWriteForm.do">1:1 문의하기 <span>→</span></a>
         </div>
       </section>
 

@@ -198,23 +198,6 @@
   </div>
   <div class="sb-divider"></div>
 --%>
-  <%-- 고객센터 --%>
-  <div class="sb-section">
-    <div class="sb-group-title">고객센터</div>
-    <a class="sb-item ${activeSide eq 'cs-faq'     ? 'on' : ''}" href="${ctx}/cs/faq">
-      <span class="sb-dot"></span>FAQ
-    </a>
-    <a class="sb-item ${activeSide eq 'cs-inquiry' ? 'on' : ''}" href="${ctx}/cs/inquiry">
-      <span class="sb-dot"></span>문의하기
-    </a>
-    <a class="sb-item ${activeSide eq 'cs-my'      ? 'on' : ''}" href="${ctx}/cs/my">
-      <span class="sb-dot"></span>내 문의내역
-      <c:if test="${not empty answeredInquiryCount and answeredInquiryCount > 0}">
-        <span class="sb-badge red">${answeredInquiryCount}</span>
-      </c:if>
-    </a>
-  </div>
-  <div class="sb-divider"></div>
 
   <%-- 알림 --%>
   <div class="sb-section">

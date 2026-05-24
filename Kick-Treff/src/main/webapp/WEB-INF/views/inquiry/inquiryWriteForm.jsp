@@ -17,10 +17,7 @@
   ════════════════════════════════════════════════════════════════
 --%>
 <c:set var="pageTitle"  value="1:1 문의 작성" />
-<c:set var="activeNav"  value="community" />
-<c:set var="hasSidebar" value="true" />
-<c:set var="useSidebar" value="user" />
-<c:set var="activeSide" value="cs-my" />
+<c:set var="activeNav"  value="cs" />
 <c:set var="pageCss"    value="my-inquiry-write.css" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
@@ -67,6 +64,19 @@
         <span class="iw-panel-title">문의 내용 입력</span>
       </div>
       <div class="iw-panel-body">
+      
+    <div class="iw-field">
+	  <label class="iw-label" for="inquiry_type">
+	    문의 유형 <span class="iw-req">*</span>
+	  </label>
+	
+	  <select class="iw-input" id="inquiry_type" name="inquiry_type">
+	    <option value="1">계정 관련</option>
+	    <option value="2">경기 관련</option>
+	    <option value="3">버그 신고</option>
+	    <option value="4">기타</option>
+	  </select>
+	</div>
 
         <%-- 제목 --%>
         <div class="iw-field">
@@ -107,8 +117,7 @@
 
       <%-- ── 액션 버튼 ──────────────────────────────────────── --%>
       <div class="iw-actions">
-        <a class="iw-btn iw-btn-cancel"
-           href="${ctx}/cs/myInquiryList.do">취소</a>
+        <a class="iw-btn iw-btn-cancel" href="${ctx}/com/inquiry/inquiryList.do">취소</a>
         <button class="iw-btn iw-btn-submit"
                 type="submit"
                 id="submitBtn">
