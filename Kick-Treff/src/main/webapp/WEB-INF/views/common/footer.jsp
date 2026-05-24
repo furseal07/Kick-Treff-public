@@ -19,23 +19,34 @@
   </c:choose>
 
   <%-- 푸터 --%>
-  <footer class="bs-footer">
-    <div class="bs-footer-inner">
-      <div>
-        <div class="bs-footer-brand">KICK<span class="lime">-</span>TREFF</div>
-        <div class="bs-footer-tagline">Football Matching Platform</div>
-      </div>
-      <div class="bs-footer-links">
-        <a class="bs-footer-link" href="${ctx}/com/about.do">서비스 소개</a>
-        <a class="bs-footer-link kt-policy-open" href="#" data-policy-open="terms" role="button">이용약관</a>
-		<a class="bs-footer-link kt-policy-open" href="#" data-policy-open="privacy" role="button">개인정보처리방침</a>
-        <a class="bs-footer-link" href="${ctx}/com/cs/main.do">고객센터</a>
-      </div>
-      <div class="bs-footer-copy">
-        © 2026 KICK-TREFF · ALL RIGHTS RESERVED · 쌍용 2차 프로젝트 4팀
-      </div>
-    </div>
-  </footer>
+	<c:if test="${not hideFooter}">
+	  <footer class="bs-footer">
+	    <div class="bs-footer-inner">
+	      <div>
+	        <div class="bs-footer-brand">KICK<span class="lime">-</span>TREFF</div>
+	        <div class="bs-footer-tagline">Football Matching Platform</div>
+	      </div>
+	
+	      <div class="bs-footer-links">
+	        <a class="bs-footer-link" href="${ctx}/com/about.do">서비스 소개</a>
+	
+	        <a class="bs-footer-link kt-policy-open" href="#" data-policy-open="terms" role="button">
+	          이용약관
+	        </a>
+	
+	        <a class="bs-footer-link kt-policy-open" href="#" data-policy-open="privacy" role="button">
+	          개인정보처리방침
+	        </a>
+	
+	        <a class="bs-footer-link" href="${ctx}/com/cs/main.do">고객센터</a>
+	      </div>
+	
+	      <div class="bs-footer-copy">
+	        © 2026 KICK-TREFF · ALL RIGHTS RESERVED · 쌍용 2차 프로젝트 4팀
+	      </div>
+	    </div>
+	  </footer>
+	</c:if>
 	<%-- 이용약관 / 개인정보처리방침 모달 --%>
 	<div class="kt-policy-modal" id="ktPolicyModal" aria-hidden="true">
 	  <div class="kt-policy-backdrop" data-policy-close></div>

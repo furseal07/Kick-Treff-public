@@ -1,81 +1,19 @@
-
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%--
-  ════════════════════════════════════════════════════════════════
-   COM-LOGIN · login.jsp
-   로그인 페이지 (URL: /com/loginForm.do, GET)
 
-   레이아웃: 3단 (좌:비주얼 / 중:폼 / 우:특장점)
-   폭: 1920px 시안 그대로
-   사이드바 없음. 티커 없음 (로그인 페이지 특수 레이아웃)
-
-   ※ 이 페이지는 일반 layout(.kt-page)을 안 쓰고 풀-블리드(full-bleed)로 직접 배치.
-     header/footer JSP를 include하지 않음.
-
-   TODO (회원 도메인 담당자):
-     - 폼 action을 /com/login.do 로 (LoginAction 새로 만들고 SH.properties 등록)
-     - 에러 메시지 처리 (request scope의 errorMsg 같은 키 사용)
-     - 세션에 loginUser 저장 후 권한별 리다이렉트
-  ════════════════════════════════════════════════════════════════
---%>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=1920">
-<title>로그인 · KICK-TREFF</title>
+<c:set var="pageTitle" value="로그인" />
+<c:set var="pageCss" value="login.css" />
+<c:set var="pageJs" value="pages/login.js" />
 
-<%-- Web Fonts --%>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
-<link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<c:set var="bodyClass" value="login-body" />
+<c:set var="mainClass" value="login-main" />
 
-<%-- 디자인 토큰 (base.css 재활용) --%>
-<link rel="stylesheet" href="${ctx}/css/base.css">
-<%-- 로그인 전용 (1920 풀-블리드, 자체 nav/ticker/footer 포함) --%>
-<link rel="stylesheet" href="${ctx}/css/pages/login.css">
-</head>
+<c:set var="hideLoginButton" value="true" />
+<c:set var="hideSignupButton" value="false" />
+<c:set var="hideFooter" value="true" />
 
-<body class="login-body">
-
-<%-- ══════════════════ 네비게이션 ══════════════════ --%>
-<header class="login-nav">
-  <a class="login-nav-logo" href="${ctx}/">
-    <span class="login-wordmark">KICK<span class="lime">-</span>TREFF</span>
-  </a>
-  <nav class="login-nav-links">
-    <a class="login-nl"     href="${ctx}/main.do">홈</a>
-    <a class="login-nl"     href="${ctx}/about.do">서비스 소개</a>
-    <a class="login-nl"     href="${ctx}/match/list.do">매치</a>
-    <a class="login-nl"     href="${ctx}/team/list.do">팀</a>
-    <a class="login-nl"     href="${ctx}/rank/list.do">랭킹</a>
-    <a class="login-nl"     href="${ctx}/community/list.do">커뮤니티</a>
-  </nav>
-	<div class="login-nav-right">
-  <a class="login-btn-join" href="${ctx}/users/registerUserForm.do">회원가입</a>
-	</div>
-</header>
-
-<%-- ══════════════════ 티커 ══════════════════ --%>
-<div class="login-ticker-wrap">
-  <div class="login-ticker-inner">
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">서울FC 3:1 강남UTD</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">이번주 MOM</span><span class="t-val">⚽ 축구왕최강자 · 서울FC · 득표 12회</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">이달의 명예회원</span><span class="t-val">★ 매너왕박지성 · 강남UTD · 매너점수 38</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">번개풋살 2:0 독수리FC</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">마포킥킥 1:1 한강FC</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">서울FC 3:1 강남UTD</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">이번주 MOM</span><span class="t-val">⚽ 축구왕최강자 · 서울FC · 득표 12회</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">이달의 명예회원</span><span class="t-val">★ 매너왕박지성 · 강남UTD · 매너점수 38</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">번개풋살 2:0 독수리FC</span></div><div class="t-div"></div>
-    <div class="t-item"><span class="t-label">MATCH</span><span class="t-val">마포킥킥 1:1 한강FC</span></div>
-  </div>
-</div>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <%-- ══════════════════ 페이지 본문 (3단) ══════════════════ --%>
 <div class="login-page">
@@ -95,20 +33,25 @@
         아마추어 축구의 모든 것을 하나에서.
       </p>
     </div>
-    <div class="left-stats">
-      <div class="ls-item">
-        <div class="ls-val lime">${totalClubCount}</div>
-        <div class="ls-label">등록 팀</div>
-      </div>
-      <div class="ls-item">
-        <div class="ls-val">${totalUserCount}</div>
-        <div class="ls-label">플레이어</div> 
-      </div>
-      <div class="ls-item">
-        <div class="ls-val">${totalGameCount}</div>
-        <div class="ls-label">이번달 경기</div>
-      </div>
-    </div>
+	<div class="left-stats">
+	  <div class="ls-item">
+	    <div class="ls-val lime js-count"
+	         data-count-target="${empty totalClubCount ? 0 : totalClubCount}">0</div>
+	    <div class="ls-label">등록 팀</div>
+	  </div>
+	
+	  <div class="ls-item">
+	    <div class="ls-val js-count"
+	         data-count-target="${empty totalUserCount ? 0 : totalUserCount}">0</div>
+	    <div class="ls-label">플레이어</div>
+	  </div>
+	
+	  <div class="ls-item">
+	    <div class="ls-val js-count"
+	         data-count-target="${empty totalGameCount ? 0 : totalGameCount}">0</div>
+	    <div class="ls-label">이번달 경기</div>
+	</div>
+	</div>
   </div>
 
   <%-- ─ CENTER: 폼 ─ --%>
@@ -125,7 +68,7 @@
       TODO: 회원 담당자가 action을 /com/login.do 로 바꾸고
              SH.properties 또는 본인 properties에 매핑 등록
     --%>
-    <form method="post" action="loginUser.do">
+    <form method="post" action="${ctx}/users/loginUser.do">
 
       <%-- 에러 메시지 (request scope) --%>
       <c:if test="${not empty errorMsg}">
@@ -189,15 +132,18 @@
     </div>
 
     <%-- 하단 링크 --%>
-    <div class="form-links">
-      <a class="form-link" href="${ctx}/about.do">서비스 소개</a>
-      <div class="form-link-sep"></div>
-      <a class="form-link" href="${ctx}/terms.do">이용약관</a>
-      <div class="form-link-sep"></div>
-      <a class="form-link" href="${ctx}/privacy.do">개인정보처리방침</a>
-      <div class="form-link-sep"></div>
-      <a class="form-link" href="${ctx}/cs/faq.do">고객센터</a>
-    </div>
+	<div class="form-links">
+	  <a class="form-link" href="${ctx}/com/about.do">서비스 소개</a>
+	  <div class="form-link-sep"></div>
+	
+	  <a class="form-link kt-policy-open" href="#" data-policy-open="terms" role="button">이용약관</a>
+	  <div class="form-link-sep"></div>
+	
+	  <a class="form-link kt-policy-open" href="#" data-policy-open="privacy" role="button">개인정보처리방침</a>
+	  <div class="form-link-sep"></div>
+	
+	  <a class="form-link" href="${ctx}/com/cs/main.do">고객센터</a>
+	</div>
   </div>
 
   <%-- ─ RIGHT: 특장점 ─ --%>
@@ -242,6 +188,4 @@
   </div>
 
 </div>
-
-</body>
-</html>
+<%@ include file="/WEB-INF/views/common/footer.jsp" %>
