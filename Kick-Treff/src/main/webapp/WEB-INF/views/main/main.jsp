@@ -15,7 +15,7 @@
 --%>
 <c:set var="pageTitle" value="홈" />
 <c:set var="activeNav" value="home" />
-<c:set var="pageCss"   value="main.css?v=6" />
+<c:set var="pageCss"   value="main.css?v=7" />
 
 <%-- 메인 화면 전용 비율 적용용 클래스 --%>
 <c:set var="bodyClass" value="page-main" />
@@ -196,16 +196,23 @@
 </div><%-- /mp-last-match --%>
 
       <%-- 통계 카운터 (2분할) --%>
-      <div class="mp-stats">
-        <div class="mp-stat-card">
-          <div class="mp-stat-value">${totalClubCount}</div>
-          <div class="mp-stat-label">등록 팀</div>
-        </div>
-        <div class="mp-stat-card">
-          <div class="mp-stat-value">${totalUserCount}</div> 
-          <div class="mp-stat-label">플레이어</div>
-        </div>
-      </div>
+		<div class="mp-stats">
+		  <div class="mp-stat-card">
+		    <div class="mp-stat-value js-main-count"
+		         data-count-target="${empty totalClubCount ? 0 : totalClubCount}">
+		      0
+		    </div>
+		    <div class="mp-stat-label">등록 팀</div>
+		  </div>
+		
+		  <div class="mp-stat-card">
+		    <div class="mp-stat-value js-main-count"
+		         data-count-target="${empty totalUserCount ? 0 : totalUserCount}">
+		      0
+		    </div>
+		    <div class="mp-stat-label">플레이어</div>
+		  </div>
+		</div>
 
     </div>
   </section>
@@ -934,6 +941,104 @@ window.addEventListener('load', function(){
   });
 
   observer.observe(grid);
+})();
+</script>
+<script>
+/* =========================================================
+   메인 화면 통계 카운트업
+   - 등록 팀 / 플레이어
+   - 0부터 실제 숫자까지 부드럽게 증가
+========================================================= */
+(function () {
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function animateCount(counter) {
+    var rawTarget = counter.getAttribute('data-count-target') || '0';
+    var target = parseInt(String(rawTarget).replace(/,/g, ''), 10);
+
+    if (isNaN(target)) {
+      target = 0;
+    }
+
+    var duration = 1200;
+    var startTime = null;
+
+    counter.textContent = '0';
+
+    function frame(now) {
+      if (!startTime) {
+        startTime = now;
+      }
+
+      var progress = Math.min((now - startTime) / duration, 1);
+      var eased = easeOutCubic(progress);
+      var value = Math.round(target * eased);
+
+      counter.textContent = value.toLocaleString('ko-KR');
+
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        counter.textContent = target.toLocaleString('ko-KR');
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function initMainCounters() {
+    var counters = document.querySelectorAll('.js-main-count[data-count-target]');
+
+    if (!counters.length) {
+      return;
+    }
+
+    /*
+      통계 영역이 화면에 보이는 순간 애니메이션 시작.
+      메인 hero 영역이라 보통 페이지 진입 직후 바로 실행됨.
+    */
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var counter = entry.target;
+
+            if (counter.dataset.animated === 'true') {
+              return;
+            }
+
+            counter.dataset.animated = 'true';
+            animateCount(counter);
+            obs.unobserve(counter);
+          }
+        });
+      }, {
+        threshold: 0.4
+      });
+
+      counters.forEach(function (counter) {
+        observer.observe(counter);
+      });
+
+      return;
+    }
+
+    /*
+      IntersectionObserver 미지원 브라우저 대응
+    */
+    counters.forEach(function (counter) {
+      if (counter.dataset.animated === 'true') {
+        return;
+      }
+
+      counter.dataset.animated = 'true';
+      animateCount(counter);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initMainCounters);
 })();
 </script>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

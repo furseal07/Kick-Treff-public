@@ -1426,3 +1426,37 @@ body.page-main .mp-sc-match.live .mp-sc-vs {
     font-size: 14px;
   }
 }
+/* =========================================================
+   메인 통계 카운트업 가독성/효과
+========================================================= */
+.mp-stat-value.js-main-count {
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mp-stat-card:hover .mp-stat-value.js-main-count {
+  transform: translateY(-2px);
+  text-shadow: 0 0 18px rgba(201, 255, 0, 0.35);
+}
+
+/* 통계 카드 진입감 */
+.mp-stats {
+  animation: mpStatsIn 0.55s ease both;
+}
+
+@keyframes mpStatsIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
