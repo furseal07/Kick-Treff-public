@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="20" x2="140" y2="140">
+      <stop offset="0%" stop-color="#1F1F1F"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="160" height="160" rx="80" fill="url(#bg)"/>
+  <path d="M80 24l52 20v36c0 35-22 65-52 76-30-11-52-41-52-76V44z"
+        fill="#C9FF00" opacity="0.92"/>
+  <path d="M80 38l36 14v28c0 24-14 44-36 54-22-10-36-30-36-54V52z"
+        fill="#111111"/>
+  <text x="80" y="92"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="32"
+        font-weight="900"
+        fill="#C9FF00">KT</text>
+  <circle cx="80" cy="80" r="76" fill="none" stroke="#333333" stroke-width="4"/>
+</svg>
