@@ -47,26 +47,15 @@
       <strong>DETAIL</strong>
     </div>
 
-    <section class="nd-hero">
-      <div>
-        <div class="nd-kicker">COM · CS · NOTICE</div>
-        <h1 class="nd-title">NOTICE <span>Board</span></h1>
-        <p class="nd-desc">
-          KICK-TREFF의 정책 변경, 시스템 점검, 이벤트 안내 등 중요한 공지 내용을 확인하세요.
-        </p>
-      </div>
-      <div class="nd-hero-mark">📢</div>
-    </section>
-
     <article class="nd-article">
       <div class="nd-article-head">
-        <div class="nd-badge-row">
-          <span class="nd-badge nd-badge-lime">OFFICIAL</span>
-          <span class="nd-badge">공지사항</span>
-          <c:if test="${not empty notice.updatedAt}">
-            <span class="nd-badge nd-badge-muted">수정됨</span>
-          </c:if>
-        </div>
+		<div class="nd-badge-row">
+		  <span class="nd-badge nd-badge-lime">OFFICIAL</span>
+		  <span class="nd-badge">공지사항</span>
+		  <c:if test="${not empty notice.updatedAt}">
+		    <span class="nd-badge nd-badge-muted">수정됨</span>
+		  </c:if>
+		</div>
 
         <h2 class="nd-notice-title">
           <c:choose>
@@ -92,12 +81,12 @@
           </div>
 
           <div class="nd-meta-item">
-            <span class="nd-meta-label">WRITER</span>
+            <span class="nd-meta-label">작성자</span>
             <span class="nd-meta-value">KICK-TREFF 운영팀</span>
           </div>
 
           <div class="nd-meta-item">
-            <span class="nd-meta-label">CREATED</span>
+            <span class="nd-meta-label">작성날짜</span>
             <span class="nd-meta-value">
               <c:choose>
                 <c:when test="${not empty notice.createdAt}">
@@ -109,7 +98,7 @@
           </div>
 
           <div class="nd-meta-item">
-            <span class="nd-meta-label">VIEWS</span>
+            <span class="nd-meta-label">조회수</span>
             <span class="nd-meta-value">
               <fmt:formatNumber value="${empty noticeViewCount ? 0 : noticeViewCount}" pattern="#,###" />
             </span>
@@ -134,10 +123,10 @@ KICK-TREFF 운영팀</c:otherwise></c:choose>
       </div>
 
       <c:if test="${not empty notice.updatedAt}">
-        <div class="nd-updated">
-          <span>LAST UPDATED</span>
-          <strong><fmt:formatDate value="${notice.updatedAt}" pattern="yyyy.MM.dd HH:mm" /></strong>
-        </div>
+		<div class="nd-updated">
+		  <span>수정날짜</span>
+		  <strong><fmt:formatDate value="${notice.updatedAt}" pattern="yyyy.MM.dd HH:mm" /></strong>
+		</div>
       </c:if>
     </article>
 
