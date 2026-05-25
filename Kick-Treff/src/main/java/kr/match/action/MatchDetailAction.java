@@ -26,14 +26,17 @@ public class MatchDetailAction implements Action {
         long match_num = Long.parseLong(request.getParameter("match_num"));
 
         MatchDAO dao = MatchDAO.getInstance();
-
+        ClubDAO clubDAO = ClubDAO.getInstance();
+        
         boolean hasApplied = false;
         Integer role = null;
         Long club_num = null;
+        
+        Integer myClubTier = null;
+        boolean canApplyByTier = false;
 
         // 로그인한 사용자의 클럽/역할/신청 여부 조회
         if (user_num != null) {
-            ClubDAO clubDAO = ClubDAO.getInstance();
             ClubMembersVO member = clubDAO.getMyClubNum(user_num);
 
             if (member != null) {
@@ -53,6 +56,13 @@ public class MatchDetailAction implements Action {
             request.setAttribute("notice_msg", "존재하지 않는 경기입니다.");
             request.setAttribute("notice_url", request.getContextPath() + "/com/match/list.do");
             return "common/alert_view.jsp";
+        }
+        
+        if(club_num != null) {
+        	int clubTier = clubDAO.getClubTier(club_num);
+        	myClubTier = clubTier;
+        	
+        	canApplyByTier = clubTier<= detail.getTier();
         }
 
         Long home_num = detail.getHome_num();
@@ -83,39 +93,9 @@ public class MatchDetailAction implements Action {
                 detail.getRes_time()
         );
 
-        // MOM / 득점왕 / 도움왕 계산
-        String momName = null;
-        String goalKingName = null;
-        String assistKingName = null;
+        
 
-        int maxPoint = 0;
-        int maxGoal = 0;
-        int maxAssist = 0;
-
-        if (hasPlayerRecord) {
-            for (MatchPlayerRecordVO record : playerRecordList) {
-
-                int goal = record.getGoal();
-                int assist = record.getAssist();
-                int point = goal + assist;
-
-                // MOM은 일단 골 + 도움 기준
-                if (point > maxPoint) {
-                    maxPoint = point;
-                    momName = record.getName();
-                }
-
-                if (goal > maxGoal) {
-                    maxGoal = goal;
-                    goalKingName = record.getName();
-                }
-
-                if (assist > maxAssist) {
-                    maxAssist = assist;
-                    assistKingName = record.getName();
-                }
-            }
-        }
+        
         
         VoteDAO voteDAO = VoteDAO.getInstance();
 
@@ -148,6 +128,41 @@ public class MatchDetailAction implements Action {
             }
         }
         
+     // MOM / 득점왕 / 도움왕 계산
+     String momName = null;
+     String goalKingName = null;
+     String assistKingName = null;
+
+     int momVoteCount = 0;
+     int maxGoal = 0;
+     int maxAssist = 0;
+        
+     // MOM은 투표 결과 1등 기준
+     if (momVoteResultList != null && !momVoteResultList.isEmpty()) {
+        MatchVoteVO momWinner = momVoteResultList.get(0);
+        momName = momWinner.getName();
+        momVoteCount = momWinner.getVote_count();
+        }
+
+        // 득점왕 / 도움왕은 선수 개인 기록 기준
+        if (hasPlayerRecord) {
+            for (MatchPlayerRecordVO record : playerRecordList) {
+
+                int goal = record.getGoal();
+                int assist = record.getAssist();
+
+                if (goal > maxGoal) {
+                    maxGoal = goal;
+                    goalKingName = record.getName();
+                }
+
+                if (assist > maxAssist) {
+                    maxAssist = assist;
+                    assistKingName = record.getName();
+                }
+            }
+        }
+        
         
         request.setAttribute("isParticipant", isParticipant);
         request.setAttribute("hasMomVoted", hasMomVoted);
@@ -162,6 +177,9 @@ public class MatchDetailAction implements Action {
         request.setAttribute("hasApplied", hasApplied);
         request.setAttribute("club_num", club_num);
         request.setAttribute("role", role);
+        
+        request.setAttribute("myClubTier", myClubTier);
+        request.setAttribute("canApplyByTier", canApplyByTier);
 
         request.setAttribute("detail", detail);
         request.setAttribute("homeList", homeList);
@@ -175,7 +193,7 @@ public class MatchDetailAction implements Action {
         request.setAttribute("goalKingName", goalKingName);
         request.setAttribute("assistKingName", assistKingName);
 
-        request.setAttribute("maxPoint", maxPoint);
+        request.setAttribute("momVoteCount", momVoteCount);
         request.setAttribute("maxGoal", maxGoal);
         request.setAttribute("maxAssist", maxAssist);
 

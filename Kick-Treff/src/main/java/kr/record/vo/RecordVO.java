@@ -8,6 +8,7 @@ public class RecordVO {
 	private int rank;
 	private int mom_score;
 	private int assist_score;
+	private int manner_score;
 	private String region;
 	
 	
@@ -61,4 +62,11 @@ public class RecordVO {
 	public void setTotalGoal(int totalGoal) {
 		this.totalGoal = totalGoal;
 	}
+	public int getManner_score() {
+		return manner_score;
+	}
+	public void setManner_score(int manner_score) {
+		this.manner_score = manner_score;
+	}
+	
 }

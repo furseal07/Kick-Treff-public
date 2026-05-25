@@ -47,11 +47,6 @@
     <span class="arf-stat-sub">로그인 차단</span>
   </a>
 
-  <a class="arf-stat-card danger" href="${ctx}/adm/referee/list.do?status=3">
-    <span class="arf-stat-label">DELETED</span>
-    <strong class="arf-stat-value"><fmt:formatNumber value="${deletedCount}" /></strong>
-    <span class="arf-stat-sub">Soft Delete</span>
-  </a>
 </section>
 
 <section class="arf-mini-strip">
@@ -192,7 +187,6 @@
                       <select class="bs-select" name="status">
                         <option value="1" <c:if test="${r.status == 1}">selected</c:if>>ACTIVE</option>
                         <option value="2" <c:if test="${r.status == 2}">selected</c:if>>SUSPENDED</option>
-                        <option value="3">DELETED</option>
                       </select>
 
                       <textarea class="bs-textarea arf-reason"

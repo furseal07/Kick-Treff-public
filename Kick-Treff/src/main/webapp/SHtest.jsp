@@ -3,5 +3,5 @@
 <%
 	response.sendRedirect(
 			request.getContextPath()
-			                  +"/com/community/detail.do");
+			                  +"/adm/dashboard.do");
 %>

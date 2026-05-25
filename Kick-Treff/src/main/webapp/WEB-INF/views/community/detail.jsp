@@ -57,15 +57,16 @@
 <c:if test="${empty commentDeleteUrl}">
   <c:set var="commentDeleteUrl" value="${ctx}/com/community/comment/delete.do" />
 </c:if>
-<c:if test="${empty reportPostUrl and not empty post}">
-  <c:set var="reportPostUrl" value="${ctx}/cs/report/writeForm.do?targetType=POST&amp;targetId=${post.board_num}" />
+<c:if test="${empty reportPostUrl and not empty community}">
+  <c:set var="reportPostUrl" value="${ctx}/com/report/writeForm.do?targetType=POST&amp;targetId=${community.board_num}" />
 </c:if>
+
 <c:if test="${empty reportCommentUrl}">
-  <c:set var="reportCommentUrl" value="${ctx}/cs/report/writeForm.do" />
+  <c:set var="reportCommentUrl" value="${ctx}/com/report/writeForm.do" />
 </c:if>
 
 <c:set var="currentCategory" value="${empty post ? param.category : post.category}" />
-<c:set var="isWriter" value="${not empty sessionScope.user_num and not empty post and post.user_num eq sessionScope.user_num}" />
+<c:set var="isWriter" value="${not empty sessionScope.user_num and not empty community and community.user_num eq sessionScope.user_num}" />
 <c:set var="isLoggedIn" value="${not empty sessionScope.user_num}" />
 <c:set var="isReferee" value="${not empty sessionScope.loginUser and sessionScope.loginUser.role eq 3}" />
 <c:set var="commentTotal" value="${empty commentCount ? (empty commentList ? 0 : fn:length(commentList)) : commentCount}" />
@@ -73,54 +74,24 @@
 <div class="cd-page">
 
   <%-- LEFT NAV --%>
-  <aside class="cd-left" aria-label="커뮤니티 메뉴">
-    <div class="cd-left-section">
-      <div class="cd-left-label">BOARD</div>
-      <a class="cd-left-item ${empty currentCategory or currentCategory eq 'all' or currentCategory eq 0 ? 'on' : ''}"
-         href="${ctx}/com/community/list.do?category=all">
-        <span class="cd-left-icon">📋</span>
-        <span class="cd-left-text">자유게시판</span>
-      </a>
-      <a class="cd-left-item ${currentCategory eq 1 or currentCategory eq 4 ? 'on' : ''}"
-         href="${ctx}/com/community/list.do?category=1">
-        <span class="cd-left-icon">🙋</span>
-        <span class="cd-left-text">팀원 모집</span>
-      </a>
-      <a class="cd-left-item ${currentCategory eq 2 ? 'on' : ''}"
-         href="${ctx}/com/community/list.do?category=2">
-        <span class="cd-left-icon">💡</span>
-        <span class="cd-left-text">정보</span>
-      </a>
-      <a class="cd-left-item ${currentCategory eq 3 ? 'on' : ''}"
-         href="${ctx}/com/community/list.do?category=3">
-        <span class="cd-left-icon">🏆</span>
-        <span class="cd-left-text">경기 후기</span>
-      </a>
-    </div>
-
-    <div class="cd-left-divider"></div>
-
-    <div class="cd-left-section">
-      <div class="cd-left-label">SUPPORT</div>
-      <a class="cd-left-item" href="${ctx}/com/notice/list.do">
-        <span class="cd-left-icon">📢</span>
-        <span class="cd-left-text">공지사항</span>
-      </a>
-      <a class="cd-left-item" href="${ctx}/cs/faq.do">
-        <span class="cd-left-icon">?</span>
-        <span class="cd-left-text">FAQ</span>
-      </a>
-      <a class="cd-left-item" href="${ctx}/cs/inquiryWriteForm.do">
-        <span class="cd-left-icon">💬</span>
-        <span class="cd-left-text">1:1 문의</span>
-      </a>
-    </div>
-
-    <div class="cd-left-card">
-      <div class="cd-left-card-title">COMMUNITY</div>
-      <p>게시글 상세에서는 본문, 첨부 이미지, 댓글, 신고 진입점을 한 번에 확인합니다.</p>
-    </div>
-  </aside>
+	<c:choose>
+	  <c:when test="${not empty community and community.category eq 1}">
+	    <c:set var="commActive" value="recruit" />
+	  </c:when>
+	  <c:when test="${not empty community and community.category eq 2}">
+	    <c:set var="commActive" value="info" />
+	  </c:when>
+	  <c:when test="${not empty community and community.category eq 3}">
+	    <c:set var="commActive" value="review" />
+	  </c:when>
+	  <c:otherwise>
+	    <c:set var="commActive" value="free" />
+	  </c:otherwise>
+	</c:choose>
+	
+	<c:set var="commSideClass" value="cd-left" />
+	<c:set var="commSidePrefix" value="cd-left" />
+	<%@ include file="/WEB-INF/views/common/sidebar_community.jsp" %>
 
   <%-- MAIN --%>
   <section class="cd-main">
@@ -140,9 +111,9 @@
       </div>
       <div class="cd-top-actions">
         <a class="cd-btn cd-btn-ghost" href="${listUrl}">목록</a>
-        <c:if test="${isLoggedIn and not isWriter and not isReferee and not empty post}">
-          <a class="cd-btn cd-btn-report" href="${reportPostUrl}">신고</a>
-        </c:if>
+        <c:if test="${isLoggedIn and not isWriter and not isReferee and not empty community}">
+		  <a class="cd-btn cd-btn-report" href="${reportPostUrl}">신고</a>
+		</c:if>
       </div>
     </div>
 
@@ -430,7 +401,7 @@
         <a class="cd-quick-item" href="${ctx}/com/community/list.do">자유게시판 목록 <span>→</span></a>
         <a class="cd-quick-item" href="${ctx}/com/match/list.do">매치 찾기 <span>→</span></a>
         <a class="cd-quick-item" href="${ctx}/com/team/list.do">클럽 찾기 <span>→</span></a>
-        <a class="cd-quick-item" href="${ctx}/cs/inquiryWriteForm.do">1:1 문의 <span>→</span></a>
+        <a class="cd-quick-item" href="${ctx}/com/inquiry/inquiryWriteForm.do">1:1 문의 <span>→</span></a>
       </div>
     </section>
 

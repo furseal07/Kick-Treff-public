@@ -102,22 +102,22 @@
 
             <c:otherwise>
              <div class="md-meta-card md-record-meta full mom">
-				  <div class="md-record-line-left">
-				    <span class="md-meta-label">MOM</span>
-				    <strong>
-				      <c:choose>
-				        <c:when test="${maxPoint > 0}">
-				          <c:out value="${momName}" />
-				        </c:when>
-				        <c:otherwise>
-				          선정 전
-				        </c:otherwise>
-				      </c:choose>
-				    </strong>
-				  </div>
-				
-				  <em>${maxPoint}P</em>
-				</div>
+			  <div class="md-record-line-left">
+			    <span class="md-meta-label">MOM</span>
+			    <strong>
+			      <c:choose>
+			        <c:when test="${momVoteCount > 0}">
+			          <c:out value="${momName}" />
+			        </c:when>
+			        <c:otherwise>
+			          선정 전
+			        </c:otherwise>
+			      </c:choose>
+			    </strong>
+			  </div>
+			
+			  <em>${momVoteCount}표</em>
+			</div>
 				
 				<div class="md-meta-card md-record-meta full goal">
 				  <div class="md-record-line-left">
@@ -310,7 +310,8 @@
                          and empty detail.away_name 
                          and role == 2 
                          and detail.home_num != club_num
-                         and not hasApplied}">
+                         and not hasApplied
+                         and canApplyByTier}">
             <form method="post" action="${ctx}/com/match/application/insert.do">
               <input type="hidden" name="match_num" value="${detail.match_num}">
               <button type="submit" class="md-btn primary">
@@ -318,6 +319,17 @@
               </button>
             </form>
           </c:when>
+          
+          <c:when test="${detail.status == 1 
+               and empty detail.away_name 
+               and role == 2 
+               and detail.home_num != club_num
+               and not hasApplied
+               and not canApplyByTier}">
+			  <button type="button" class="md-btn disabled">
+			    티어 제한으로 신청 불가
+			  </button>
+			</c:when>
 
           <%-- 이미 신청한 경우 --%>
           <c:when test="${hasApplied}">

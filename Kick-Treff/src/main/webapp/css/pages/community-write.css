@@ -649,3 +649,21 @@
   display: block;
   margin: 14px 0;
 }
+.cw-left-count {
+  margin-left: auto;
+  min-width: 26px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bs-border, #2a2a2a);
+  background: var(--bs-black-80, #161616);
+  color: var(--bs-gray-60, #999);
+  font-family: var(--bs-font-mono, monospace);
+  font-size: 9px;
+}
+
+.cw-left-count.lime {
+  border-color: rgba(201, 255, 0, 0.45);
+  color: var(--bs-lime, #c9ff00);
+}

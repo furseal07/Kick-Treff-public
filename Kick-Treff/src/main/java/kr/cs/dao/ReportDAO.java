@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import kr.cs.vo.ReportTargetVO;
 import kr.cs.vo.ReportVO;
 import kr.util.DBUtil;
 
@@ -87,13 +88,13 @@ public class ReportDAO {
             sql.append("     WHERE 1=1 ");
             appendCondition(sql, status, reportType, searchType, keyword);
             sql.append(getOrderSql(sort));
-            sql.append("  ) a ");
-            sql.append(") WHERE rnum >= ? AND rnum <= ? ");
+            sql.append("  ) a WHERE ROWNUM <= ? ");   // ← 상한 추가
+            sql.append(") WHERE rnum >= ? ");          // ← 하한만
 
             pstmt = conn.prepareStatement(sql.toString());
             cnt = bindCondition(pstmt, cnt, status, reportType, searchType, keyword);
-            pstmt.setInt(++cnt, start);
-            pstmt.setInt(++cnt, end);
+            pstmt.setInt(++cnt, end);    // ROWNUM <= end (상한)
+            pstmt.setInt(++cnt, start);  // rnum >= start (하한)
 
             rs = pstmt.executeQuery();
             while (rs.next()) {
@@ -253,7 +254,224 @@ public class ReportDAO {
             DBUtil.executeClose(rs, pstmt, conn);
         }
     }
+    
+    public ReportTargetVO getReportTarget(String targetType, long targetId) throws Exception {
+        if (targetType == null) {
+            return null;
+        }
 
+        targetType = targetType.trim().toUpperCase();
+
+        if ("POST".equals(targetType)) {
+            return getPostReportTarget(targetId);
+        }
+
+        if ("COMMENT".equals(targetType)) {
+            return getCommentReportTarget(targetId);
+        }
+
+        if ("USER".equals(targetType)) {
+            return getUserReportTarget(targetId);
+        }
+
+        return null;
+    }
+
+    private ReportTargetVO getPostReportTarget(long boardNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        ReportTargetVO target = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql = ""
+                    + "SELECT p.board_num, p.user_num, p.title, p.content, u.nickname "
+                    + "  FROM post p "
+                    + "  JOIN users u ON p.user_num = u.user_num "
+                    + " WHERE p.board_num = ? "
+                    + "   AND p.club_num IS NULL";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setLong(1, boardNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                target = new ReportTargetVO();
+                target.setTargetType("POST");
+                target.setReportType("1");
+                target.setReportTypeLabel("게시글");
+                target.setTargetId(boardNum);
+                target.setTargetRefId(boardNum);
+                target.setTargetUserNum(rs.getLong("user_num"));
+                target.setTargetNickname(rs.getString("nickname"));
+                target.setTitle(rs.getString("title"));
+                target.setContent(rs.getString("content"));
+                target.setReturnUrl("/com/community/detail.do?board_num=" + boardNum);
+            }
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return target;
+    }
+
+    private ReportTargetVO getCommentReportTarget(long commentNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        ReportTargetVO target = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql = ""
+                    + "SELECT c.comment_num, c.board_num, c.user_num, c.content, "
+                    + "       p.title, u.nickname "
+                    + "  FROM comments c "
+                    + "  JOIN post p ON c.board_num = p.board_num "
+                    + "  JOIN users u ON c.user_num = u.user_num "
+                    + " WHERE c.comment_num = ?";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setLong(1, commentNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                long boardNum = rs.getLong("board_num");
+
+                target = new ReportTargetVO();
+                target.setTargetType("COMMENT");
+                target.setReportType("2");
+                target.setReportTypeLabel("댓글");
+                target.setTargetId(commentNum);
+                target.setTargetRefId(commentNum);
+                target.setTargetUserNum(rs.getLong("user_num"));
+                target.setTargetNickname(rs.getString("nickname"));
+                target.setTitle(rs.getString("title"));
+                target.setContent(rs.getString("content"));
+                target.setReturnUrl("/com/community/detail.do?board_num=" + boardNum);
+            }
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return target;
+    }
+
+    private ReportTargetVO getUserReportTarget(long userNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        ReportTargetVO target = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql = ""
+                    + "SELECT user_num, nickname, login_id "
+                    + "  FROM users "
+                    + " WHERE user_num = ? "
+                    + "   AND status <> 3";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setLong(1, userNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                target = new ReportTargetVO();
+                target.setTargetType("USER");
+                target.setReportType("3");
+                target.setReportTypeLabel("회원");
+                target.setTargetId(userNum);
+                target.setTargetRefId(userNum);
+                target.setTargetUserNum(rs.getLong("user_num"));
+                target.setTargetNickname(rs.getString("nickname"));
+                target.setTitle("회원 신고");
+                target.setContent("@" + rs.getString("login_id"));
+                target.setReturnUrl("/com/cs/main.do");
+            }
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return target;
+    }
+
+    public boolean hasPendingReport(long reporterNum, String reportType,
+                                    long targetUserNum, long targetRefId) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        boolean exists = false;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql = ""
+                    + "SELECT COUNT(*) "
+                    + "  FROM report "
+                    + " WHERE user_num = ? "
+                    + "   AND report_type = ? "
+                    + "   AND target_id = ? "
+                    + "   AND NVL(target_ref_id, 0) = ? "
+                    + "   AND status = 1";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setLong(1, reporterNum);
+            pstmt.setString(2, reportType);
+            pstmt.setLong(3, targetUserNum);
+            pstmt.setLong(4, targetRefId);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                exists = rs.getInt(1) > 0;
+            }
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+
+        return exists;
+    }
+
+    public void insertReport(long reporterNum, long targetUserNum, long targetRefId,
+                             String reportType, String reason) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql = ""
+                    + "INSERT INTO report ("
+                    + " report_num, user_num, target_id, target_ref_id, report_type, reason, status, created_at"
+                    + ") VALUES ("
+                    + " report_seq.nextval, ?, ?, ?, ?, ?, 1, SYSDATE"
+                    + ")";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setLong(1, reporterNum);
+            pstmt.setLong(2, targetUserNum);
+            pstmt.setLong(3, targetRefId);
+            pstmt.setString(4, reportType);
+            pstmt.setString(5, reason);
+
+            pstmt.executeUpdate();
+
+        } finally {
+            DBUtil.executeClose(null, pstmt, conn);
+        }
+    }
+    
     private void appendCondition(StringBuilder sql, String status, String reportType,
                                  String searchType, String keyword) {
         if (status != null && status.length() > 0) {

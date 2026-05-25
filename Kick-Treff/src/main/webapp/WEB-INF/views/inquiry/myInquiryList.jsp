@@ -22,24 +22,22 @@
   ════════════════════════════════════════════════════════════════
 --%>
 <c:set var="pageTitle"  value="내 문의 내역" />
-<c:set var="activeNav"  value="community" />
-<c:set var="hasSidebar" value="true" />
-<c:set var="useSidebar" value="user" />
-<c:set var="activeSide" value="cs-my" />
+<c:set var="activeNav"  value="cs" />
 <c:set var="pageCss"    value="my-inquiry-list.css" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <c:set var="inquiryList" value="${not empty inquiries ? inquiries : list}" />
-<c:set var="displayTotal" value="${not empty totalCount ? totalCount : fn:length(inquiryList)}" />
+<c:set var="currentStatus" value="${empty status ? param.status : status}" />
+<c:set var="displayTotal" value="${not empty totalCount ? totalCount : count}" />
 
 <section class="mi-page">
 
   <%-- 상단 헤더 --%>
   <div class="mi-hero">
     <div class="mi-hero-left">
-      <div class="mi-eyebrow">USR · CS · INQUIRY</div>
-      <h1 class="mi-title">MY <span>INQUIRIES</span></h1>
+      <div class="mi-eyebrow">INQUIRY</div>
+      <h1 class="mi-title">내 문의 내역</h1>
       <p class="mi-desc">
         내가 접수한 1:1 문의 내역과 답변 상태를 확인하세요.
         답변이 완료된 문의는 상세 페이지에서 관리자 답변을 확인할 수 있습니다.
@@ -56,14 +54,14 @@
   <%-- 요약 카드 --%>
   <div class="mi-summary-grid">
     <div class="mi-summary-card">
-      <div class="mi-summary-icon">📨</div>
+      <div class="mi-summary-icon"><span>📨</span></div>
       <div>
         <div class="mi-summary-label">전체 문의</div>
-        <div class="mi-summary-value"><c:out value="${count}" /></div>
+        <div class="mi-summary-value"><c:out value="${displayTotal}" /></div>
       </div>
     </div>
     <div class="mi-summary-card">
-      <div class="mi-summary-icon amber">⏳</div>
+      <div class="mi-summary-icon amber"><span>⏳</span></div>
       <div>
         <div class="mi-summary-label">답변 대기</div>
         <div class="mi-summary-value amber">
@@ -75,7 +73,7 @@
       </div>
     </div>
     <div class="mi-summary-card">
-      <div class="mi-summary-icon lime">✓</div>
+      <div class="mi-summary-icon lime"><span>✓</span></div>
       <div>
         <div class="mi-summary-label">답변 완료</div>
         <div class="mi-summary-value lime">
@@ -96,7 +94,7 @@
 
       <div class="mi-toolbar">
         <div>
-          <div class="mi-panel-title">INQUIRY LIST</div>
+          <div class="mi-panel-title">내 문의 목록</div>
           <div class="mi-panel-sub">최신 문의부터 순서대로 표시됩니다</div>
         </div>
 
@@ -146,18 +144,33 @@
           </thead>
           <tbody>
             <c:choose>
-              <c:when test="${empty inquiryList}">
-                <tr>
-                  <td colspan="5">
-                    <div class="mi-empty">
-                      <div class="mi-empty-icon">💬</div>
-                      <div class="mi-empty-title">문의 내역이 없습니다</div>
-                      <div class="mi-empty-desc">서비스 이용 중 궁금한 점이 있다면 1:1 문의를 남겨주세요.</div>
-                      <a class="mi-empty-btn" href="${ctx}/cs/inquiryWriteForm.do">문의 작성하기</a>
-                    </div>
-                  </td>
-                </tr>
-              </c:when>
+				<c:when test="${empty inquiryList}">
+				  <tr>
+				    <td colspan="5">
+				      <div class="mi-empty">
+				        <div class="mi-empty-icon">💬</div>
+				
+				        <c:choose>
+				          <c:when test="${currentStatus eq '2'}">
+				            <div class="mi-empty-title">답변 내역이 없습니다</div>
+				            <div class="mi-empty-desc">
+				              아직 답변 완료된 문의가 없습니다. 답변 대기 중인 문의는 답변 대기 탭에서 확인할 수 있습니다.
+				            </div>
+				            <a class="mi-empty-btn" href="${ctx}/com/inquiry/inquiryList.do?status=1">답변 대기 문의 보기</a>
+				          </c:when>
+				
+				          <c:otherwise>
+				            <div class="mi-empty-title">문의 내역이 없습니다</div>
+				            <div class="mi-empty-desc">
+				              서비스 이용 중 궁금한 점이 있다면 1:1 문의를 남겨주세요.
+				            </div>
+				            <a class="mi-empty-btn" href="${ctx}/com/inquiry/inquiryWriteForm.do">문의 작성하기</a>
+				          </c:otherwise>
+				        </c:choose>
+				      </div>
+				    </td>
+				  </tr>
+				</c:when>
               <c:otherwise>
                 <c:forEach var="inquiry" items="${inquiryList}" varStatus="st">
                   <tr onclick="location.href='${ctx}/com/inquiry/inquiryDetail.do?inquiry_num=${inquiry.inquiry_num}'">
@@ -181,9 +194,9 @@
                         </a>
                       </div>
                     </td>
-                    <td class="mi-date">
-                      <c:out value="${inquiry.created_at}" />
-                    </td>     
+					<td class="mi-date">
+					  <fmt:formatDate value="${inquiry.created_at}" pattern="yyyy.MM.dd" />
+					</td>     
                     <td class="mi-status-cell">
                       <c:choose>
                         <c:when test="${inquiry.status == 2 or inquiry.status eq '2'}">
@@ -212,20 +225,8 @@
 
     <%-- 우측: 안내 패널 --%>
     <aside class="mi-side-panel">
-
       <section class="mi-side-block">
-        <div class="mi-side-title">QUICK ACTION</div>
-        <a class="mi-big-action" href="${ctx}/cs/inquiryWriteForm.do">
-          <span class="mi-big-icon">✍</span>
-          <span>
-            <strong>새 문의 작성</strong>
-            <em>계정, 경기, 버그, 기타 문의 접수</em>
-          </span>
-        </a>
-      </section>
-
-      <section class="mi-side-block">
-        <div class="mi-side-title">STATUS GUIDE</div>
+        <div class="mi-side-title">답변 상태 안내</div>
         <div class="mi-guide-list">
           <div class="mi-guide-item">
             <span class="mi-guide-dot waiting"></span>
@@ -244,14 +245,13 @@
         </div>
       </section>
 
-      <section class="mi-side-block">
-        <div class="mi-side-title">HELP CENTER</div>
-        <div class="mi-link-list">
-          <a href="${ctx}/com/notice/list.do">공지사항 <span>→</span></a>
-          <a href="${ctx}/cs/faq">FAQ <span>→</span></a>
-          <a href="${ctx}/cs/inquiryWriteForm.do">1:1 문의하기 <span>→</span></a>
-        </div>
-      </section>
+		<section class="mi-side-block">
+		  <div class="mi-side-title">고객 센터</div>
+		  <div class="mi-link-list">
+		    <a href="${ctx}/com/notice/list.do">공지사항 <span>→</span></a>
+		    <a href="${ctx}/com/faq/list.do">FAQ <span>→</span></a>
+		  </div>
+		</section>
 
       <section class="mi-side-block mi-note-box">
         <div class="mi-note-icon">ⓘ</div>

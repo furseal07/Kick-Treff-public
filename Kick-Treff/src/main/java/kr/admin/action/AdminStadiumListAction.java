@@ -41,13 +41,11 @@ public class AdminStadiumListAction implements Action {
                 + appendParam("keyword", keyword)
                 + appendParam("sort", sort);
 
+        String ctxPath = request.getContextPath();
         PagingUtil page = new PagingUtil(
-                currentPage,
-                count,
-                20,
-                10,
-                "/adm/stadium/list.do",
-                addKey
+            currentPage, count, 20, 10,
+            ctxPath + "/adm/stadium/list.do",  // ← 컨텍스트 패스 포함
+            addKey
         );
 
         List<AdminStadiumVO> stadiumList = null;

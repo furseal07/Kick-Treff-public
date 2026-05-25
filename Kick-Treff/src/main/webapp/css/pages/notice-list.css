@@ -337,7 +337,7 @@
 
 .nl-page {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 320px;
+  grid-template-columns: 260px minmax(0, 1fr);
   width: 100%;
   min-height: calc(100vh - 90px);
   background: var(--bs-page);
@@ -435,7 +435,7 @@
 .nl-main {
   padding: 28px 40px 64px;
   min-width: 0;
-  border-right: 1px solid var(--bs-border);
+  border-right: 0;
 }
 
 .nl-topbar {
@@ -886,10 +886,6 @@
   .nl-page {
     grid-template-columns: 220px minmax(0, 1fr);
   }
-
-  .nl-right {
-    display: none;
-  }
 }
 
 @media (max-width: 860px) {
@@ -996,4 +992,124 @@
 }
 .anl-page-btn {
   font-size: 16px;
+}
+/* 공지사항 상단 카운트 가독성 개선 */
+.nl-count {
+  margin-top: 10px;
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #d8d8d8;
+}
+
+.nl-count .n {
+  display: inline-block;
+  margin: 0 3px;
+  font-family: var(--bs-font-mono, monospace);
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--bs-lime, #c9ff00);
+}
+/* NOTICE BOARD 타이틀 제거 후 안내 박스 정리 */
+.nl-hero-simple {
+  min-height: 82px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+
+.nl-hero-simple .nl-hero-desc-main {
+  margin: 0;
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: -0.02em;
+  color: #eeeeee;
+}
+
+.nl-hero-simple .nl-hero-mark {
+  font-size: 42px;
+  opacity: 0.5;
+}
+/* 공지사항 테이블 헤더 가독성 개선 */
+.nl-table th {
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #f3f3f3;
+  background: #151515;
+  padding: 14px 18px;
+}
+
+.nl-th-num,
+.nl-th-date {
+  color: #f3f3f3 !important;
+}
+
+.nl-table thead {
+  border-bottom: 2px solid var(--bs-lime, #c9ff00);
+}
+/* 공지사항 목록 본문 번호/작성일 가독성 개선 */
+.nl-num,
+.nl-date {
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #9f9f9f;
+}
+
+.nl-notice-title {
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.nl-table td {
+  padding: 16px 18px;
+}
+/* 공지사항 조회수 컬럼 */
+.nl-th-views {
+  width: 100px;
+  text-align: center !important;
+  color: #f3f3f3 !important;
+}
+
+.nl-views {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.nl-view-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  min-width: 58px;
+  height: 26px;
+  padding: 0 9px;
+
+  border: 1px solid rgba(201, 255, 0, 0.22);
+  background: rgba(201, 255, 0, 0.055);
+  color: var(--bs-lime, #c9ff00);
+
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.nl-view-icon {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.nl-table tr:hover .nl-view-badge {
+  border-color: rgba(201, 255, 0, 0.5);
+  background: rgba(201, 255, 0, 0.1);
 }

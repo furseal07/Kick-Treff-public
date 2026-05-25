@@ -45,13 +45,11 @@ public class AdminUserListAction implements Action {
                 + appendParam("keyword", keyword)
                 + appendParam("sort", sort);
 
+        String ctxPath = request.getContextPath();
         PagingUtil page = new PagingUtil(
-                currentPage,
-                count,
-                20,
-                10,
-                "/adm/user/list.do",
-                addKey
+            currentPage, count, 20, 10,
+            ctxPath + "/adm/user/list.do",  // ← 컨텍스트 패스 포함
+            addKey
         );
 
         List<AdminUserVO> userList = null;

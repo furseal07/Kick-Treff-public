@@ -303,11 +303,8 @@ public class AdminRefereeAccountDAO {
             rs = null;
             pstmt = null;
 
-            if (currentStatus == 3 && newStatus != 3) {
-                throw new IllegalStateException("CANNOT_RESTORE_DELETED");
-            }
 
-            if ((newStatus == 2 || newStatus == 3) && countActiveFutureMatches(conn, refereeUserNum) > 0) {
+            if (newStatus == 2 && countActiveFutureMatches(conn, refereeUserNum) > 0) {
                 throw new IllegalStateException("ACTIVE_MATCH_EXISTS");
             }
 
@@ -352,40 +349,6 @@ public class AdminRefereeAccountDAO {
                         "심판 계정 정지",
                         "관리자에 의해 심판 계정이 SUSPENDED 상태로 변경되었습니다. 사유: " + reason
                 );
-
-            } else if (newStatus == 3) {
-                String maskedNickname = "삭제심판_" + refereeUserNum;
-                String maskedEmail = "deleted_ref_" + refereeUserNum + "@deleted.local";
-                String randomPasswordHash = BCrypt.hashpw("deleted-" + refereeUserNum + "-" + System.nanoTime(), BCrypt.gensalt());
-
-                String sql =
-                    "UPDATE users " +
-                    "   SET status = 3, " +
-                    "       login_id = login_id, " +
-                    "       passwd = ?, " +
-                    "       name = '삭제심판', " +
-                    "       nickname = ?, " +
-                    "       email = ?, " +
-                    "       phone = '000-0000-0000', " +
-                    "       zipcode = '00000', " +
-                    "       address_basic = '삭제 처리', " +
-                    "       address_detail = '삭제 처리', " +
-                    "       profile_image = NULL, " +
-                    "       suspended_until = NULL, " +
-                    "       updated_at = SYSDATE " +
-                    " WHERE user_num = ? AND role = 3";
-
-                pstmt = conn.prepareStatement(sql);
-                pstmt.setString(1, randomPasswordHash);
-                pstmt.setString(2, maskedNickname);
-                pstmt.setString(3, maskedEmail);
-                pstmt.setLong(4, refereeUserNum);
-                pstmt.executeUpdate();
-
-                close(pstmt);
-                pstmt = null;
-
-                removeRefereeAssignments(conn, refereeUserNum);
 
             } else {
                 throw new IllegalArgumentException("INVALID_STATUS");

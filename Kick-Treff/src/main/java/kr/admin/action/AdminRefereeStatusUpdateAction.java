@@ -45,7 +45,7 @@ public class AdminRefereeStatusUpdateAction implements Action {
             return "common/alert.jsp";
         }
 
-        if (!(status == 1 || status == 2 || status == 3)) {
+        if (!(status == 1 || status == 2)) {
             request.setAttribute("alertMsg", "변경할 상태를 선택해주세요.");
             request.setAttribute("redirectUrl", request.getContextPath() + "/adm/referee/list.do");
             return "common/alert.jsp";

@@ -4,7 +4,7 @@
 <%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
  
 <c:set var="pageTitle" value="공지사항" />
-<c:set var="activeNav" value="community" />
+<c:set var="activeNav" value="cs" />
 <c:set var="pageCss" value="notice-list.css" />
 
 
@@ -15,84 +15,17 @@
  
 <div class="nl-page">
 
-  <aside class="nl-left" aria-label="커뮤니티 및 고객센터 메뉴">
-  <div class="nl-left-section">
-    <div class="nl-left-label">게시판</div>
-
-    <a class="nl-left-item" href="${ctx}/community/list.do?category=all">
-      <span class="nl-left-icon">📋</span>
-      <span class="nl-left-text">자유게시판</span>
-      <span class="nl-left-count">247</span>
-    </a>
-
-    <a class="nl-left-item" href="${ctx}/community/list.do?category=recruit">
-      <span class="nl-left-icon">🙋</span>
-      <span class="nl-left-text">팀원 모집</span>
-      <span class="nl-left-count">38</span>
-    </a>
-
-    <a class="nl-left-item" href="${ctx}/community/list.do?category=info">
-      <span class="nl-left-icon">💡</span>
-      <span class="nl-left-text">정보</span>
-      <span class="nl-left-count">84</span>
-    </a>
-
-    <a class="nl-left-item" href="${ctx}/community/list.do?category=review">
-      <span class="nl-left-icon">🏆</span>
-      <span class="nl-left-text">경기 후기</span>
-      <span class="nl-left-count">125</span>
-    </a>
-  </div>
-
-  <div class="nl-left-divider"></div>
-
-  <div class="nl-left-section">
-    <div class="nl-left-label">고객센터</div>
-
-    <a class="nl-left-item on" href="${ctx}/com/notice/list.do">
-      <span class="nl-left-icon">📢</span>
-      <span class="nl-left-text">공지사항</span>
-      <span class="nl-left-count lime">
-        <c:out value="${displayCount}" />
-      </span>
-    </a>
-
-    <a class="nl-left-item" href="${ctx}/com/faq/list.do">
-      <span class="nl-left-icon">❓</span>
-      <span class="nl-left-text">FAQ</span>
-    </a>
-
-    <a class="nl-left-item" href="${ctx}/com/inquiry/inquiryList.do">
-      <span class="nl-left-icon">💬</span>
-      <span class="nl-left-text">1:1 문의</span>
-      <span class="nl-left-count">1</span>
-    </a>
-  </div>
-
-  <div class="nl-left-divider"></div>
-
-  <div class="nl-left-section">
-    <div class="nl-left-label">내 활동</div>
-
-    <a class="nl-left-item" href="${ctx}/community/myPosts.do">
-      <span class="nl-left-icon">✏️</span>
-      <span class="nl-left-text">내가 쓴 글</span>
-      <span class="nl-left-count">7</span>
-    </a>
-
-    <a class="nl-left-item" href="${ctx}/community/myComments.do">
-      <span class="nl-left-icon">💭</span>
-      <span class="nl-left-text">내가 쓴 댓글</span>
-      <span class="nl-left-count">23</span>
-    </a>
-  </div>
-</aside>
+	<c:set var="commSideClass" value="nl-left" />
+	<c:set var="commSidePrefix" value="nl-left" />
+	<c:set var="commActive" value="notice" />
+	<c:set var="noticeMenuCount" value="${displayCount}" />
+	<%@ include file="/WEB-INF/views/common/sidebar_community.jsp" %>
 
   <section class="nl-main">
 
     <div class="nl-topbar">
       <div class="nl-top-left">
-        <div class="nl-kicker">COM · CS · NOTICE</div>
+        <div class="nl-kicker">NOTICE</div>
         <h1 class="nl-title">공지사항</h1>
         <div class="nl-count">
           총 <span class="n"><c:out value="${displayCount}" /></span>개의 공지사항
@@ -100,16 +33,14 @@
       </div>
     </div>
 
-    <div class="nl-hero">
-      <div>
-        <div class="nl-hero-eyebrow">KICK-TREFF OFFICIAL</div>
-        <div class="nl-hero-title">NOTICE <span>BOARD</span></div>
-        <p class="nl-hero-desc">
-          서비스 이용에 필요한 주요 공지사항을 확인하세요.
-        </p>
-      </div>
-      <div class="nl-hero-mark">📢</div>
-    </div>
+	<div class="nl-hero nl-hero-simple">
+	  <div>
+	    <p class="nl-hero-desc nl-hero-desc-main">
+	      서비스 이용에 필요한 주요 공지사항을 확인하세요.
+	    </p>
+	  </div>
+	  <div class="nl-hero-mark">📢</div>
+	</div>
 
     <form class="nl-search" method="get" action="${ctx}/com/notice/list.do">
       <select class="nl-search-type" name="searchType">
@@ -130,6 +61,7 @@
           <tr>
             <th class="nl-th-num">번호</th>
             <th>제목</th>
+            <th class="nl-th-views">조회수</th>
             <th class="nl-th-date">작성일</th>
           </tr>
         </thead>
@@ -145,15 +77,22 @@
                 </td>
 
                 <td>
-                  <div class="nl-title-cell">
-                    <span class="nl-notice-title">
-                      <c:out value="${n.title}" />
-                    </span>
-                  </div>
-                </td>
-
-               <td class="nl-date">
-    			<c:out value="${n.created_at}" />
+				  <div class="nl-title-cell">
+				    <span class="nl-notice-title">
+				      <c:out value="${n.title}" />
+				    </span>
+				  </div>
+				</td>
+				
+				<td class="nl-views">
+				  <span class="nl-view-badge">
+				    <span class="nl-view-icon">👁</span>
+				    <fmt:formatNumber value="${n.viewCount}" pattern="#,##0" />
+				  </span>
+				</td>
+				
+				<td class="nl-date">
+				  <c:out value="${n.created_at}" />
 				</td>
               </tr>
             </c:forEach>
@@ -161,9 +100,9 @@
 
           <c:if test="${empty notices}">
             <tr>
-              <td colspan="3" class="nl-empty">
-                등록된 공지사항이 없습니다.
-              </td>
+				<td colspan="4" class="nl-empty">
+				  등록된 공지사항이 없습니다.
+				</td>
             </tr>
           </c:if>
         </tbody>
@@ -178,29 +117,23 @@
     </c:if>
 
   </section>
-
-  <aside class="nl-right" aria-label="공지사항 부가 정보">
-    <section class="nl-side-block">
-      <h2 class="nl-side-title">고객센터</h2>
-      <div class="nl-help-card">
-        <div class="nl-help-icon">📢</div>
-        <div class="nl-help-title">공지 확인 안내</div>
-        <p class="nl-help-desc">
-          서비스 점검, 정책 변경, 운영 안내를 확인할 수 있습니다.
-        </p>
-      </div>
-    </section>
-
-    <section class="nl-side-block">
-      <h2 class="nl-side-title">빠른 이동</h2>
-      <div class="nl-quick-list">
-        <a class="nl-quick-item" href="${ctx}/community/list.do">자유게시판 <span>→</span></a>
-        <a class="nl-quick-item" href="${ctx}/com/faq/list.do">FAQ <span>→</span></a>
-        <a class="nl-quick-item" href="${ctx}/cs/myInquiryList.do">1:1 문의 <span>→</span></a>
-      </div>
-    </section>
-  </aside>
-
 </div>
+<script>
+window.addEventListener('pageshow', function (event) {
+  var navEntries = performance.getEntriesByType
+    ? performance.getEntriesByType('navigation')
+    : [];
 
+  var navType = navEntries.length > 0 ? navEntries[0].type : '';
+
+  var isBackForward =
+    event.persisted ||
+    navType === 'back_forward' ||
+    (performance.navigation && performance.navigation.type === 2);
+
+  if (isBackForward) {
+    window.location.reload();
+  }
+});
+</script>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

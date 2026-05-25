@@ -41,6 +41,10 @@ public class NoticeListAction implements Action {
         // String keyword    = request.getParameter("keyword");
         // int currentPage   = ... ;
 
+    	response.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+    	response.setHeader("Pragma", "no-cache");
+    	response.setDateHeader("Expires", 0);
+    	
     	String pageNum = request.getParameter("pageNum");
 		if(pageNum == null) {
 			pageNum = "1";
