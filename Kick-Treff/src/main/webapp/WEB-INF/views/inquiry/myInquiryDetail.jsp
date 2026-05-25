@@ -23,7 +23,7 @@
      "/WEB-INF/views/inquiry/myInquiryDetail.jsp" 으로 통일
   ════════════════════════════════════════════════════════════════
 --%>
-<c:set var="pageTitle"  value="내 문의 상세" />
+<c:set var="pageTitle"  value="문의 내역 상세" />
 <c:set var="activeNav"  value="cs" />
 <c:set var="pageCss"    value="my-inquiry-detail.css" />
 
@@ -38,8 +38,8 @@
   <%-- ── HERO ──────────────────────────────────────────────── --%>
   <div class="mid-hero">
     <div class="mid-hero-left">
-      <div class="mid-eyebrow">USR · CS · INQUIRY DETAIL</div>
-      <h1 class="mid-title">MY <span>INQUIRY</span></h1>
+      <div class="mid-eyebrow">INQUIRY DETAIL</div>
+      <h1 class="mid-title">문의 내역 상세</h1>
       <p class="mid-desc">
         문의 내용과 관리자 답변을 확인할 수 있습니다.<br>
        
@@ -50,8 +50,8 @@
         <div class="mid-hero-num"># <c:out value="${inquiry.inquiry_num}" /></div>
         <span class="mid-status-badge ${isCompleted ? 'completed' : 'pending'}">
           <c:choose>
-            <c:when test="${isCompleted}">답변완료</c:when>
-            <c:otherwise>답변대기</c:otherwise>
+            <c:when test="${isCompleted}">답변 완료</c:when>
+            <c:otherwise>답변 대기</c:otherwise>
           </c:choose>
         </span>
       </c:if>
@@ -75,36 +75,36 @@
 
     <%-- ── 요약 카드 ──────────────────────────────────────────── --%>
     <div class="mid-summary-grid">
-      <div class="mid-summary-card ${isCompleted ? 'green-accent' : 'amber-accent'}">
-        <div class="mid-summary-label">Status</div>
-        <div class="mid-summary-value ${isCompleted ? 'green' : 'amber'}">
-          <c:choose>
-            <c:when test="${isCompleted}">DONE</c:when>
-            <c:otherwise>WAIT</c:otherwise>
-          </c:choose>
-        </div>
-        <div class="mid-summary-sub">
-          <c:choose>
-            <c:when test="${isCompleted}">답변 완료</c:when>
-            <c:otherwise>답변 대기중</c:otherwise>
-          </c:choose>
-        </div>
-      </div>
-
-      <div class="mid-summary-card accent">
-        <div class="mid-summary-label">Inquiry No.</div>
-        <div class="mid-summary-value"># <c:out value="${inquiry.inquiry_num}" /></div>
-        <div class="mid-summary-sub">문의 고유 번호</div>
-      </div>
-
-      <div class="mid-summary-card">
-        <div class="mid-summary-label">Date</div>
-        <div class="mid-summary-value" style="font-size:16px; padding-top:4px;">
-          <fmt:formatDate value="${inquiry.created_at}" pattern="yyyy.MM.dd" />
-        </div>
-        <div class="mid-summary-sub">문의 작성일</div>
-      </div>
-    </div>
+	  <div class="mid-summary-card ${isCompleted ? 'green-accent' : 'amber-accent'}">
+	    <div class="mid-summary-label">답변 상태</div>
+	    <div class="mid-summary-value ${isCompleted ? 'green' : 'amber'}">
+	      <c:choose>
+	        <c:when test="${isCompleted}">답변 완료</c:when>
+	        <c:otherwise>답변 대기</c:otherwise>
+	      </c:choose>
+	    </div>
+	    <div class="mid-summary-sub">
+	      <c:choose>
+	        <c:when test="${isCompleted}">관리자 답변이 등록되었습니다</c:when>
+	        <c:otherwise>관리자가 문의 내용을 확인 중입니다</c:otherwise>
+	      </c:choose>
+	    </div>
+	  </div>
+	
+	  <div class="mid-summary-card accent">
+	    <div class="mid-summary-label">문의 번호</div>
+	    <div class="mid-summary-value">#<c:out value="${inquiry.inquiry_num}" /></div>
+	    <div class="mid-summary-sub">문의 고유 번호</div>
+	  </div>
+	
+	  <div class="mid-summary-card">
+	    <div class="mid-summary-label">작성일</div>
+	    <div class="mid-summary-value date">
+	      <fmt:formatDate value="${inquiry.created_at}" pattern="yyyy.MM.dd" />
+	    </div>
+	    <div class="mid-summary-sub">문의 작성일</div>
+	  </div>
+	</div>
 
     <%-- ── 문의 내용 ───────────────────────────────────────────── --%>
     <div class="mid-section">
@@ -173,16 +173,14 @@
 
     <%-- ── 액션 버튼 ───────────────────────────────────────────── --%>
     <div class="mid-actions">
-      <a class="mid-btn-back" href="${ctx}/com/inquiry/inquiryList.do">목록으로</a>
-
-     
-        <button class="mid-btn-delete" type="button"
-                onclick="confirmDelete(${inquiry.inquiry_num})">
-          삭제
-        </button>  
-     
-
-  </c:if><%-- end c:if inquiry --%>
+	  <a class="mid-btn-back" href="${ctx}/com/inquiry/inquiryList.do">목록으로</a>
+	
+	  <button class="mid-btn-delete" type="button"
+	          onclick="confirmDelete(${inquiry.inquiry_num})">
+	    삭제
+	  </button>
+	</div>
+	</c:if><%-- end c:if inquiry --%>
 
 </section>
 
