@@ -1,7 +1,7 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <%--
   ════════════════════════════════════════════════════════════════
    COM-MAIN · com/main.jsp
@@ -15,573 +15,630 @@
 --%>
 <c:set var="pageTitle" value="홈" />
 <c:set var="activeNav" value="home" />
-<c:set var="pageCss"   value="main.css?v=7" />
+<c:set var="pageCss" value="main.css?v=8" />
 
 <%-- 메인 화면 전용 비율 적용용 클래스 --%>
 <c:set var="bodyClass" value="page-main" />
 <c:set var="mainClass" value="kt-main--home" />
 
-<c:set var="pOption" value="${empty param.option ? 'goal' : param.option}" />
-<c:set var="MainOption" value="${empty param.moption ? 'individual' : param.moption }"/>
+<c:set var="pOption"
+	value="${empty selectedRankingOption ? 'goal' : selectedRankingOption}" />
+<c:set var="MainOption"
+	value="${empty selectedRankingMode ? 'individual' : selectedRankingMode}" />
 
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp"%>
 <div class="mp-page">
 
-  <%-- ══════════════════════════════════════════════════════════════
+	<%-- ══════════════════════════════════════════════════════════════
        1. HERO 영역
        ══════════════════════════════════════════════════════════════ --%>
-  <section class="mp-hero">
-  
-  	<%-- 회전 축구공 배경 (카드 뒤에 배치) --%>
-      <canvas id="ktBall" class="kt-ball" width="520" height="520"
-              role="img" aria-label="회전하는 축구공"></canvas>
-  
-    <%-- 좌측: 빅 타이틀 + CTA --%>
-    <div class="mp-hero-left">
-      <div class="mp-hero-eyebrow">
-        <span class="dash"></span>
-        아마추어 · 축구 · 풋살 플랫폼
-      </div>
-      <h1 class="mp-hero-title">
-        <span class="mp-line"><span class="hl">FOOTBALL</span></span>
-        <span class="mp-line"><span class="hl">MATCHING</span></span>
-        <span class="mp-line">PLATFORM</span>
-      </h1>
-      <p class="mp-hero-desc">
-        팀 생성부터 매칭, 경기 기록, 랭킹까지.<br>
-        아마추어 축구의 모든 것을 하나의 플랫폼에서.
-      </p>
-      <div class="mp-hero-ctas">
+	<section class="mp-hero">
 
-        <c:choose>
-        	<%-- 비로그인 상태 --%>
-        	<c:when test="${empty sessionScope.loginUser}">
-        		<a class="mp-btn-start" href="${ctx}/users/loginUserForm.do" onclick="alert('로그인 후 이용 가능합니다.');">
-        			▶ &nbsp;시작하기
-        		</a>
-        	</c:when>
-        	
-        	<%-- 로그인 상태 --%>
-        	<c:otherwise>
-        		<a class="mp-btn-start" href="${ctx}/com/match/list.do">
-        			▶ &nbsp;시작하기
-        		</a>
-        	</c:otherwise>
-        </c:choose>
-        <a class="mp-btn-about" href="${ctx}/com/about.do">
-          서비스 소개
-        </a>
-      </div>
-    </div>
+		<%-- 회전 축구공 배경 (카드 뒤에 배치) --%>
+		<canvas id="ktBall" class="kt-ball" width="520" height="520"
+			role="img" aria-label="회전하는 축구공"></canvas>
 
-    <%-- 우측: 지난 매치 위젯 + 통계 --%>
-    <div class="mp-hero-right">
-    
-      <%-- 지난 MATCH 결과 --%>
-      <%-- 지난 MATCH 결과 캐러셀 --%>
-<div class="mp-last-match mp-carousel-wrap">
-  <div class="mp-lm-header">
-    <span class="mp-lm-icon">🏆</span>
-    <span class="mp-lm-title">지난 MATCH 결과</span>
-    <div class="mp-carousel-nav">
-      <button class="mp-carousel-btn" id="carouselPrev" aria-label="이전">&#8249;</button>
-      <span class="mp-carousel-indicator" id="carouselIndicator"></span>
-      <button class="mp-carousel-btn" id="carouselNext" aria-label="다음">&#8250;</button>
-    </div>
-  </div>
+		<%-- 좌측: 빅 타이틀 + CTA --%>
+		<div class="mp-hero-left">
+			<div class="mp-hero-eyebrow">
+				<span class="dash"></span> 아마추어 · 축구 · 풋살 플랫폼
+			</div>
+			<h1 class="mp-hero-title">
+				<span class="mp-line"><span class="hl">FOOTBALL</span></span> <span
+					class="mp-line"><span class="hl">MATCHING</span></span> <span
+					class="mp-line">PLATFORM</span>
+			</h1>
+			<p class="mp-hero-desc">
+				팀 생성부터 매칭, 경기 기록, 랭킹까지.<br> 아마추어 축구의 모든 것을 하나의 플랫폼에서.
+			</p>
+			<div class="mp-hero-ctas">
 
-  <div class="mp-carousel-viewport">
-    <div class="mp-carousel-track" id="carouselTrack">
+				<c:choose>
+					<%-- 비로그인 상태 --%>
+					<c:when test="${empty sessionScope.loginUser}">
+						<a class="mp-btn-start" href="${ctx}/users/loginUserForm.do"
+							onclick="alert('로그인 후 이용 가능합니다.');"> ▶ &nbsp;시작하기 </a>
+					</c:when>
 
-      <c:forEach var="lm" items="${lastMatchList}">
-        <div class="mp-carousel-slide">
-          <div class="mp-lm-body">
+					<%-- 로그인 상태 --%>
+					<c:otherwise>
+						<a class="mp-btn-start" href="${ctx}/com/match/list.do"> ▶
+							&nbsp;시작하기 </a>
+					</c:otherwise>
+				</c:choose>
+				<a class="mp-btn-about" href="${ctx}/com/about.do"> 서비스 소개 </a>
+			</div>
+		</div>
 
-            <%-- 홈팀 --%>
-            <div class="mp-lm-team">
-              <div class="mp-lm-tn"><c:out value="${lm.homeClubName}"/></div>
-              <div class="mp-lm-logo">
-                <c:choose>
-                  <c:when test="${not empty lm.homeLogo}">
-                    <c:set var="hLogo" value="${lm.homeLogo}" />
-                    <c:choose>
-                      <c:when test="${fn:startsWith(hLogo, 'http://') or fn:startsWith(hLogo, 'https://')}">
-                        <img src="${hLogo}" alt="홈팀 로고"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-                             onerror="this.parentElement.textContent='⚽';">
-                      </c:when>
-                      <c:when test="${fn:startsWith(hLogo, '/')}">
-                        <img src="${ctx}${hLogo}" alt="홈팀 로고"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-                             onerror="this.parentElement.textContent='⚽';">
-                      </c:when>
-                      <c:when test="${fn:startsWith(hLogo, 'upload/') or fn:startsWith(hLogo, 'uploads/')}">
-                        <img src="${ctx}/${hLogo}" alt="홈팀 로고"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-                             onerror="this.parentElement.textContent='⚽';">
-                      </c:when>
-                      <c:when test="${fn:endsWith(fn:toLowerCase(hLogo), '.jpg')
+		<%-- 우측: 지난 매치 위젯 + 통계 --%>
+		<div class="mp-hero-right">
+
+			<%-- 지난 MATCH 결과 --%>
+			<%-- 지난 MATCH 결과 캐러셀 --%>
+			<div class="mp-last-match mp-carousel-wrap">
+				<div class="mp-lm-header">
+					<span class="mp-lm-icon">🏆</span> <span class="mp-lm-title">지난
+						MATCH 결과</span>
+					<div class="mp-carousel-nav">
+						<button class="mp-carousel-btn" id="carouselPrev" aria-label="이전">&#8249;</button>
+						<span class="mp-carousel-indicator" id="carouselIndicator"></span>
+						<button class="mp-carousel-btn" id="carouselNext" aria-label="다음">&#8250;</button>
+					</div>
+				</div>
+
+				<div class="mp-carousel-viewport">
+					<div class="mp-carousel-track" id="carouselTrack">
+
+						<c:forEach var="lm" items="${lastMatchList}">
+							<div class="mp-carousel-slide">
+								<div class="mp-lm-body">
+
+									<%-- 홈팀 --%>
+									<div class="mp-lm-team">
+										<div class="mp-lm-tn">
+											<c:out value="${lm.homeClubName}" />
+										</div>
+										<div class="mp-lm-logo">
+											<c:choose>
+												<c:when test="${not empty lm.homeLogo}">
+													<c:set var="hLogo" value="${lm.homeLogo}" />
+													<c:choose>
+														<c:when
+															test="${fn:startsWith(hLogo, 'http://') or fn:startsWith(hLogo, 'https://')}">
+															<img src="${hLogo}" alt="홈팀 로고"
+																style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																onerror="this.parentElement.textContent='⚽';">
+														</c:when>
+														<c:when test="${fn:startsWith(hLogo, '/')}">
+															<img src="${ctx}${hLogo}" alt="홈팀 로고"
+																style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																onerror="this.parentElement.textContent='⚽';">
+														</c:when>
+														<c:when
+															test="${fn:startsWith(hLogo, 'upload/') or fn:startsWith(hLogo, 'uploads/')}">
+															<img src="${ctx}/${hLogo}" alt="홈팀 로고"
+																style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																onerror="this.parentElement.textContent='⚽';">
+														</c:when>
+														<c:when
+															test="${fn:endsWith(fn:toLowerCase(hLogo), '.jpg')
                                   or fn:endsWith(fn:toLowerCase(hLogo), '.jpeg')
                                   or fn:endsWith(fn:toLowerCase(hLogo), '.png')
                                   or fn:endsWith(fn:toLowerCase(hLogo), '.gif')
                                   or fn:endsWith(fn:toLowerCase(hLogo), '.webp')}">
-                        <img src="${ctx}/upload/${hLogo}" alt="홈팀 로고"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-                             onerror="this.parentElement.textContent='⚽';">
-                      </c:when>
-                      <c:otherwise><c:out value="${hLogo}" /></c:otherwise>
-                    </c:choose>
-                  </c:when>
-                  <c:otherwise>⚽</c:otherwise>
-                </c:choose>
-              </div>
-            </div>
+															<img src="${ctx}/upload/${hLogo}" alt="홈팀 로고"
+																style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																onerror="this.parentElement.textContent='⚽';">
+														</c:when>
+														<c:otherwise>
+															<c:out value="${hLogo}" />
+														</c:otherwise>
+													</c:choose>
+												</c:when>
+												<c:otherwise>⚽</c:otherwise>
+											</c:choose>
+										</div>
+									</div>
 
-            <%-- 스코어 --%>
-            <div class="mp-lm-score">
-              <span class="mp-lm-num">${lm.homeScore}</span>
-              <span class="mp-lm-sep">:</span>
-              <span class="mp-lm-num">${lm.awayScore}</span>
-            </div>
+									<%-- 스코어 --%>
+									<div class="mp-lm-score">
+										<span class="mp-lm-num">${lm.homeScore}</span> <span
+											class="mp-lm-sep">:</span> <span class="mp-lm-num">${lm.awayScore}</span>
+									</div>
 
-            <%-- 어웨이팀 --%>
-            <div class="mp-lm-team">
-              <div class="mp-lm-tn"><c:out value="${lm.awayClubName}"/></div>
-              <div class="mp-lm-logo">
-                <c:choose>
-                  <c:when test="${not empty lm.awayLogo}">
-                    <c:set var="aLogo" value="${lm.awayLogo}" />
-                    <c:choose>
-                      <c:when test="${fn:startsWith(aLogo, 'http://') or fn:startsWith(aLogo, 'https://')}">
-                        <img src="${aLogo}" alt="어웨이팀 로고"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-                             onerror="this.parentElement.textContent='⚽';">
-                      </c:when>
-                      <c:when test="${fn:startsWith(aLogo, '/')}">
-                        <img src="${ctx}${aLogo}" alt="어웨이팀 로고"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-                             onerror="this.parentElement.textContent='⚽';">
-                      </c:when>
-                      <c:when test="${fn:startsWith(aLogo, 'upload/') or fn:startsWith(aLogo, 'uploads/')}">
-                        <img src="${ctx}/${aLogo}" alt="어웨이팀 로고"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-                             onerror="this.parentElement.textContent='⚽';">
-                      </c:when>
-                      <c:when test="${fn:endsWith(fn:toLowerCase(aLogo), '.jpg')
+									<%-- 어웨이팀 --%>
+									<div class="mp-lm-team">
+										<div class="mp-lm-tn">
+											<c:out value="${lm.awayClubName}" />
+										</div>
+										<div class="mp-lm-logo">
+											<c:choose>
+												<c:when test="${not empty lm.awayLogo}">
+													<c:set var="aLogo" value="${lm.awayLogo}" />
+													<c:choose>
+														<c:when
+															test="${fn:startsWith(aLogo, 'http://') or fn:startsWith(aLogo, 'https://')}">
+															<img src="${aLogo}" alt="어웨이팀 로고"
+																style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																onerror="this.parentElement.textContent='⚽';">
+														</c:when>
+														<c:when test="${fn:startsWith(aLogo, '/')}">
+															<img src="${ctx}${aLogo}" alt="어웨이팀 로고"
+																style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																onerror="this.parentElement.textContent='⚽';">
+														</c:when>
+														<c:when
+															test="${fn:startsWith(aLogo, 'upload/') or fn:startsWith(aLogo, 'uploads/')}">
+															<img src="${ctx}/${aLogo}" alt="어웨이팀 로고"
+																style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																onerror="this.parentElement.textContent='⚽';">
+														</c:when>
+														<c:when
+															test="${fn:endsWith(fn:toLowerCase(aLogo), '.jpg')
                                   or fn:endsWith(fn:toLowerCase(aLogo), '.jpeg')
                                   or fn:endsWith(fn:toLowerCase(aLogo), '.png')
                                   or fn:endsWith(fn:toLowerCase(aLogo), '.gif')
                                   or fn:endsWith(fn:toLowerCase(aLogo), '.webp')}">
-                        <img src="${ctx}/upload/${aLogo}" alt="어웨이팀 로고"
-                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-                             onerror="this.parentElement.textContent='⚽';">
-                      </c:when>
-                      <c:otherwise><c:out value="${aLogo}" /></c:otherwise>
-                    </c:choose>
-                  </c:when>
-                  <c:otherwise>⚽</c:otherwise>
-                </c:choose>
-              </div>
-            </div>
+															<img src="${ctx}/upload/${aLogo}" alt="어웨이팀 로고"
+																style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																onerror="this.parentElement.textContent='⚽';">
+														</c:when>
+														<c:otherwise>
+															<c:out value="${aLogo}" />
+														</c:otherwise>
+													</c:choose>
+												</c:when>
+												<c:otherwise>⚽</c:otherwise>
+											</c:choose>
+										</div>
+									</div>
 
-          </div><%-- /mp-lm-body --%>
-          <div class="mp-lm-footer">
-            <c:out value="${lm.dateLabel}"/> · <c:out value="${lm.venueLabel}"/>
-          </div>
-        </div><%-- /mp-carousel-slide --%>
-      </c:forEach>
+								</div>
+								<%-- /mp-lm-body --%>
+								<div class="mp-lm-footer">
+									<c:out value="${lm.dateLabel}" />
+									·
+									<c:out value="${lm.venueLabel}" />
+								</div>
+							</div>
+							<%-- /mp-carousel-slide --%>
+						</c:forEach>
 
-    </div><%-- /mp-carousel-track --%>
-  </div><%-- /mp-carousel-viewport --%>
-</div><%-- /mp-last-match --%>
+					</div>
+					<%-- /mp-carousel-track --%>
+				</div>
+				<%-- /mp-carousel-viewport --%>
+			</div>
+			<%-- /mp-last-match --%>
 
-      <%-- 통계 카운터 (2분할) --%>
-		<div class="mp-stats">
-		  <div class="mp-stat-card">
-		    <div class="mp-stat-value js-main-count"
-		         data-count-target="${empty totalClubCount ? 0 : totalClubCount}">
-		      0
-		    </div>
-		    <div class="mp-stat-label">등록 팀</div>
-		  </div>
-		
-		  <div class="mp-stat-card">
-		    <div class="mp-stat-value js-main-count"
-		         data-count-target="${empty totalUserCount ? 0 : totalUserCount}">
-		      0
-		    </div>
-		    <div class="mp-stat-label">플레이어</div>
-		  </div>
+			<%-- 통계 카운터 (2분할) --%>
+			<div class="mp-stats">
+				<div class="mp-stat-card">
+					<div class="mp-stat-value js-main-count"
+						data-count-target="${empty totalClubCount ? 0 : totalClubCount}">
+						0</div>
+					<div class="mp-stat-label">등록 팀</div>
+				</div>
+
+				<div class="mp-stat-card">
+					<div class="mp-stat-value js-main-count"
+						data-count-target="${empty totalUserCount ? 0 : totalUserCount}">
+						0</div>
+					<div class="mp-stat-label">플레이어</div>
+				</div>
+			</div>
+
 		</div>
-
-    </div>
-  </section>
+	</section>
 
 
-  <%-- ══════════════════════════════════════════════════════════════
+	<%-- ══════════════════════════════════════════════════════════════
        2. RANKING + SCHEDULE 영역 (좌 30 / 우 70)
        ══════════════════════════════════════════════════════════════ --%>
-  <section class="mp-grid">
+	<section class="mp-grid">
 
-    <%-- ─ 좌측: TOP 10 RANKING ─ --%>
-    <div class="mp-panel mp-ranking" id="mainRankingPanel">
-      <div class="mp-panel-head">
-        <div class="mp-panel-title">
-          <span class="mp-rk-icon">🔥</span>
-          TOP 10 <span class="mp-panel-sub">RANKING</span>
-        </div>
-      </div>
+		<%-- ─ 좌측: TOP 10 RANKING ─ --%>
+		<div class="mp-panel mp-ranking" id="mainRankingPanel">
+			<div class="mp-panel-head">
+				<div class="mp-panel-title">
+					<span class="mp-rk-icon">🔥</span> TOP 10 <span
+						class="mp-panel-sub">RANKING</span>
+				</div>
+			</div>
 
-      <%-- 개인/팀 탭 --%>
-      <div class="mp-rk-tabs">
-        <button type="button" class="mp-rk-tab ${MainOption eq 'individual' ? 'on' : ''}" onclick="setOption2('individual')">개인</button>
-		<button type="button" class="mp-rk-tab ${MainOption eq 'team' ? 'on' : ''}" onclick="setOption2('team')">팀</button>
-      </div>
+			<%-- 개인/팀 탭 --%>
+			<div class="mp-rk-tabs">
+				<button type="button"
+					class="mp-rk-tab ${MainOption eq 'individual' ? 'on' : ''}"
+					onclick="setOption2('individual')">개인</button>
+				<button type="button"
+					class="mp-rk-tab ${MainOption eq 'team' ? 'on' : ''}"
+					onclick="setOption2('team')">팀</button>
+			</div>
 
-      <%-- 골/어시/MOM 탭 --%>
-      <div class="mp-rk-stat-tabs">
+			<%-- 지표 탭
+		개인: 골 / 어시 / MOM / 매너
+		팀: 골 / MOM
+		--%>
+			<div class="mp-rk-stat-tabs">
 
-  <button type="button"
-          class="mp-rk-stab ${pOption eq 'goal' ? 'on' : ''}"
-          onclick="setOption('goal')">
-    골
-  </button>
+				<button type="button"
+					class="mp-rk-stab ${pOption eq 'goal' ? 'on' : ''}"
+					onclick="setOption('goal')">골</button>
 
-  <button type="button"
-          class="mp-rk-stab ${pOption eq 'assist' ? 'on' : ''}"
-          onclick="setOption('assist')">
-    어시
-  </button>
-
-  <button type="button"
-          class="mp-rk-stab ${pOption eq 'mom' ? 'on' : ''}"
-          onclick="setOption('mom')">
-    MOM
-  </button>
-
-</div>
-
-      <%-- 랭킹 리스트 --%>
-   <div class="mp-rk-list">
-
-   			 <%-- 개인 랭킹 리스트 --%>
-			<c:if test="${MainOption eq 'individual'}">
-  				<%-- 골 랭킹 --%>
-					  <c:if test="${pOption eq 'goal'}">
-					    <c:forEach var="p" items="${rankingGoal}">
-					      <a class="mp-rk-item"
-					         href="${ctx}/user/profile.do?nickname=${p.nickName}">
-					
-					        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
-					          <c:choose>
-					           <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
-					           <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
-					           <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
-					            <c:otherwise>${p.rank}</c:otherwise>
-					          </c:choose>
-					        </div>
-					
-					        <div class="mp-rk-info">
-					          <div class="mp-rk-name">${p.nickName}</div>
-					          <div class="mp-rk-club">${p.clubName}</div>
-					        </div>
-					
-					        <div class="mp-rk-score">${p.totalGoal}</div>
-					      </a>
-					    </c:forEach>
-					  </c:if>
-					
-					
-					  <%-- 어시 랭킹 --%>
-					  <c:if test="${pOption eq 'assist'}">
-					    <c:forEach var="p" items="${rankingAssist}">
-					      <a class="mp-rk-item"
-					         href="${ctx}/user/profile.do?nickname=${p.nickName}">
-					
-					        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
-					          <c:choose>
-					            <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
-					            <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
-					            <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
-					            <c:otherwise>${p.rank}</c:otherwise>
-					          </c:choose>
-					        </div>
-					
-					        <div class="mp-rk-info">
-					          <div class="mp-rk-name">${p.nickName}</div>
-					          <div class="mp-rk-club">${p.clubName}</div>
-					        </div>
-					
-					        <div class="mp-rk-score">${p.assist_score}</div>
-					      </a>
-					    </c:forEach>
-					  </c:if>
-					  
-					  <%-- MOM 랭킹 --%>
-  <c:if test="${pOption eq 'mom'}">
-    <c:forEach var="p" items="${rankingMom}">
-      <a class="mp-rk-item"
-         href="${ctx}/user/profile.do?nickname=${p.nickName}">
-
-        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
-          <c:choose>
-            <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
-            <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
-            <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
-           <c:otherwise>${p.rank}</c:otherwise>
-          </c:choose>
-        </div>
-
-         <div class="mp-rk-info">
-					          <div class="mp-rk-name">${p.nickName}</div>
-					          <div class="mp-rk-club">${p.clubName}</div>
-					        </div>
-					
-					        <div class="mp-rk-score">${p.mom_score}</div>
-					      </a>
-    </c:forEach>
-  </c:if>
-					  
-</c:if>
-				 <%-- 팀 랭킹 리스트 --%>
-				<c:if test="${MainOption eq 'team'}">
-  				<%-- 골 랭킹 --%>
-					  <c:if test="${pOption eq 'goal'}">
-					    <c:forEach var="p" items="${rankingGoal}">
-					      <a class="mp-rk-item"
-					         href="${ctx}/user/profile.do?nickname=${p.nickName}">
-					
-					        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
-					          <c:choose>
-					           <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
-					           <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
-					           <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
-					            <c:otherwise>${p.rank}</c:otherwise>
-					          </c:choose>
-					        </div>
-					
-					        <div class="mp-rk-info">
-					          <div class="mp-rk-name">${p.clubName}</div>
-					          <div class="mp-rk-club">${p.region}</div>
-					        </div>
-					
-					        <div class="mp-rk-score">${p.totalGoal}</div>
-					      </a>
-					    </c:forEach>
-					  </c:if>
-					
-					
-					  <%-- 어시 랭킹 --%>
-					  <c:if test="${pOption eq 'assist'}">
-					    <c:forEach var="p" items="${rankingAssist}">
-					      <a class="mp-rk-item"
-					         href="${ctx}/user/profile.do?nickname=${p.nickName}">
-					
-					        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
-					          <c:choose>
-					            <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
-					            <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
-					            <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
-					            <c:otherwise>${p.rank}</c:otherwise>
-					          </c:choose>
-					        </div>
-					
-					       <div class="mp-rk-info">
-					          <div class="mp-rk-name">${p.clubName}</div>
-					          <div class="mp-rk-club">${p.region}</div>
-					        </div>
-					
-					        <div class="mp-rk-score">${p.assist_score}</div>
-					      </a>
-					    </c:forEach>
-					  </c:if>
-					  				<%-- MOM 랭킹 --%>
-  <c:if test="${pOption eq 'mom'}">
-    <c:forEach var="p" items="${rankingMom}">
-      <a class="mp-rk-item"
-         href="${ctx}/user/profile.do?nickname=${p.nickName}">
-
-        <div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
-          <c:choose>
-            <c:when test="${p.rank == 1}"><span class="medal">🥇</span></c:when>
-            <c:when test="${p.rank == 2}"><span class="medal">🥈</span></c:when>
-            <c:when test="${p.rank == 3}"><span class="medal">🥉</span></c:when>
-           <c:otherwise>${p.rank}</c:otherwise>
-          </c:choose>
-        </div>
-
-        <div class="mp-rk-info">
-					          <div class="mp-rk-name">${p.clubName}</div>
-					          <div class="mp-rk-club">${p.region}</div>
-					        </div>
-					
-					        <div class="mp-rk-score">${p.mom_score}</div>
-					      </a>
-    </c:forEach>
-  </c:if>
+				<c:if test="${MainOption eq 'individual'}">
+					<button type="button"
+						class="mp-rk-stab ${pOption eq 'assist' ? 'on' : ''}"
+						onclick="setOption('assist')">어시</button>
 				</c:if>
-				
 
-				
+				<button type="button"
+					class="mp-rk-stab ${pOption eq 'mom' ? 'on' : ''}"
+					onclick="setOption('mom')">MOM</button>
 
-  
+				<c:if test="${MainOption eq 'individual'}">
+					<button type="button"
+						class="mp-rk-stab ${pOption eq 'manner' ? 'on' : ''}"
+						onclick="setOption('manner')">매너</button>
+				</c:if>
 
-</div>
+			</div>
 
-      <a class="mp-rk-more" href="${ctx}/com/rank/list.do">
-        전체 랭킹 보기 →
-      </a>
-    </div>
+			<%-- 랭킹 리스트 --%>
+			<div class="mp-rk-list">
+
+				<%-- 개인 랭킹 리스트 --%>
+				<c:if test="${MainOption eq 'individual'}">
+					<%-- 골 랭킹 --%>
+					<c:if test="${pOption eq 'goal'}">
+						<c:forEach var="p" items="${rankingGoal}">
+							<a class="mp-rk-item"
+								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+
+								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+									<c:choose>
+										<c:when test="${p.rank == 1}">
+											<span class="medal">🥇</span>
+										</c:when>
+										<c:when test="${p.rank == 2}">
+											<span class="medal">🥈</span>
+										</c:when>
+										<c:when test="${p.rank == 3}">
+											<span class="medal">🥉</span>
+										</c:when>
+										<c:otherwise>${p.rank}</c:otherwise>
+									</c:choose>
+								</div>
+
+								<div class="mp-rk-info">
+									<div class="mp-rk-name">${p.nickName}</div>
+									<div class="mp-rk-club">${p.clubName}</div>
+								</div>
+
+								<div class="mp-rk-score">${p.totalGoal}</div>
+							</a>
+						</c:forEach>
+					</c:if>
 
 
-    <%-- ─ 우측: 경기 일정 ─ --%>
-    <div class="mp-panel mp-schedule" id="mainSchedulePanel">
-      <div class="mp-panel-head">
-        <div class="mp-panel-title">경기 일정</div>
-      </div>
+					<%-- 어시 랭킹 --%>
+					<c:if test="${pOption eq 'assist'}">
+						<c:forEach var="p" items="${rankingAssist}">
+							<a class="mp-rk-item"
+								href="${ctx}/user/profile.do?nickname=${p.nickName}">
 
-      <%-- 날짜 탭 --%>
-      <div class="mp-sc-date-tabs">
-  <c:forEach var="d" items="${dateTabs}">
-    <button
-      type="button"
-      class="mp-sc-dtab ${d eq activeDate ? 'on' : ''}"
-      onclick="setDate('${d}')">
+								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+									<c:choose>
+										<c:when test="${p.rank == 1}">
+											<span class="medal">🥇</span>
+										</c:when>
+										<c:when test="${p.rank == 2}">
+											<span class="medal">🥈</span>
+										</c:when>
+										<c:when test="${p.rank == 3}">
+											<span class="medal">🥉</span>
+										</c:when>
+										<c:otherwise>${p.rank}</c:otherwise>
+									</c:choose>
+								</div>
 
-      <c:out value="${d}"/>
-    </button>
-  </c:forEach>
-</div>
+								<div class="mp-rk-info">
+									<div class="mp-rk-name">${p.nickName}</div>
+									<div class="mp-rk-club">${p.clubName}</div>
+								</div>
 
-      <%-- 시간대별 매치 --%>
-      <c:choose>
-        <c:when test="${empty scheduleByTime}">
-          <div class="mp-empty">
-            <div class="mp-empty-icon">⚽</div>
-            <div class="mp-empty-msg">예정된 경기가 없습니다</div>
-          </div>
-        </c:when>
-        <c:otherwise>
-          <div class="mp-sc-list">
-            <c:forEach var="entry" items="${scheduleByTime}">
-              <div class="mp-sc-time-group">
-                <div class="mp-sc-time"><c:out value="${fn:substring(entry,0,2)}"/>:00~
-										<c:out value="${fn:substring(entry,2,4)}" />:00</div>
-                <div class="mp-sc-matches">
-                  <c:forEach var="m" items="${entry.value}">
-                    <a class="mp-sc-match" href="${ctx}/match/detail.do?matchNum=${m.match_num}">
-                		<span class="mp-sc-level tier-${m.tierClass}">
-						  <span class="mp-sc-tier-prefix">티어</span>
-						  <c:out value="${m.tierLabel}"/>
-						</span>
-                      <div class="mp-sc-team home">
-						  <span class="mp-sc-logo">
-						    <c:choose>
-						      <c:when test="${not empty m.home_photo}">
-						        <c:set var="mainHomePhoto" value="${m.home_photo}" />
-						
-						        <c:choose>
-						          <%-- 외부 URL --%>
-						          <c:when test="${fn:startsWith(mainHomePhoto, 'http://') or fn:startsWith(mainHomePhoto, 'https://')}">
-						            <img src="${mainHomePhoto}" alt="홈팀 로고"
-						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-						                 onerror="this.remove();this.parentElement.textContent='H';">
-						          </c:when>
-						
-						          <%-- /upload/a.png, /uploads/club/a.png --%>
-						          <c:when test="${fn:startsWith(mainHomePhoto, '/')}">
-						            <img src="${ctx}${mainHomePhoto}" alt="홈팀 로고"
-						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-						                 onerror="this.remove();this.parentElement.textContent='H';">
-						          </c:when>
-						
-						          <%-- upload/a.png, uploads/club/a.png --%>
-						          <c:when test="${fn:startsWith(mainHomePhoto, 'upload/') or fn:startsWith(mainHomePhoto, 'uploads/')}">
-						            <img src="${ctx}/${mainHomePhoto}" alt="홈팀 로고"
-						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-						                 onerror="this.remove();this.parentElement.textContent='H';">
-						          </c:when>
-						
-						          <%-- 파일명만 있는 경우 --%>
-						          <c:otherwise>
-						            <img src="${ctx}/upload/${mainHomePhoto}" alt="홈팀 로고"
-						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-						                 onerror="this.remove();this.parentElement.textContent='H';">
-						          </c:otherwise>
-						        </c:choose>
-						      </c:when>
-						
-						      <c:otherwise>H</c:otherwise>
-						    </c:choose>
-						  </span>
-						
-						  <span class="mp-sc-tn"><c:out value="${m.home_name}"/></span>
-						</div>
-                      <div class="mp-sc-vs">VS</div>
-                      <div class="mp-sc-team away">
-						  <span class="mp-sc-logo">
-						    <c:choose>
-						      <c:when test="${not empty m.away_photo}">
-						        <c:set var="mainAwayPhoto" value="${m.away_photo}" />
-						
-						        <c:choose>
-						          <%-- 외부 URL --%>
-						          <c:when test="${fn:startsWith(mainAwayPhoto, 'http://') or fn:startsWith(mainAwayPhoto, 'https://')}">
-						            <img src="${mainAwayPhoto}" alt="어웨이팀 로고"
-						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-						                 onerror="this.remove();this.parentElement.textContent='A';">
-						          </c:when>
-						
-						          <%-- /upload/a.png, /uploads/club/a.png --%>
-						          <c:when test="${fn:startsWith(mainAwayPhoto, '/')}">
-						            <img src="${ctx}${mainAwayPhoto}" alt="어웨이팀 로고"
-						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-						                 onerror="this.remove();this.parentElement.textContent='A';">
-						          </c:when>
-						
-						          <%-- upload/a.png, uploads/club/a.png --%>
-						          <c:when test="${fn:startsWith(mainAwayPhoto, 'upload/') or fn:startsWith(mainAwayPhoto, 'uploads/')}">
-						            <img src="${ctx}/${mainAwayPhoto}" alt="어웨이팀 로고"
-						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-						                 onerror="this.remove();this.parentElement.textContent='A';">
-						          </c:when>
-						
-						          <%-- 파일명만 있는 경우 --%>
-						          <c:otherwise>
-						            <img src="${ctx}/upload/${mainAwayPhoto}" alt="어웨이팀 로고"
-						                 style="width:100%;height:100%;border-radius:50%;object-fit:cover;"
-						                 onerror="this.remove();this.parentElement.textContent='A';">
-						          </c:otherwise>
-						        </c:choose>
-						      </c:when>
-						
-						      <c:otherwise>A</c:otherwise>
-						    </c:choose>
-						  </span>
-						
-						  <span class="mp-sc-tn"><c:out value="${m.away_name}"/></span>
-						</div>
-                     <div class="mp-sc-score">
-  						${m.home_score}:${m.away_score}
-					 </div>
-                      <div class="mp-sc-status ${m.mainStatusClass}">
-					  <c:out value="${m.mainStatusLabel}"/>
+								<div class="mp-rk-score">${p.assist_score}</div>
+							</a>
+						</c:forEach>
+					</c:if>
+
+					<%-- MOM 랭킹 --%>
+					<c:if test="${pOption eq 'mom'}">
+						<c:forEach var="p" items="${rankingMom}">
+							<a class="mp-rk-item"
+								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+
+								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+									<c:choose>
+										<c:when test="${p.rank == 1}">
+											<span class="medal">🥇</span>
+										</c:when>
+										<c:when test="${p.rank == 2}">
+											<span class="medal">🥈</span>
+										</c:when>
+										<c:when test="${p.rank == 3}">
+											<span class="medal">🥉</span>
+										</c:when>
+										<c:otherwise>${p.rank}</c:otherwise>
+									</c:choose>
+								</div>
+
+								<div class="mp-rk-info">
+									<div class="mp-rk-name">${p.nickName}</div>
+									<div class="mp-rk-club">${p.clubName}</div>
+								</div>
+
+								<div class="mp-rk-score">${p.mom_score}</div>
+							</a>
+						</c:forEach>
+					</c:if>
+					<%-- 매너 랭킹 --%>
+					<c:if test="${pOption eq 'manner'}">
+						<c:forEach var="p" items="${rankingManner}">
+							<a class="mp-rk-item"
+								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+
+								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+									<c:choose>
+										<c:when test="${p.rank == 1}">
+											<span class="medal">🥇</span>
+										</c:when>
+										<c:when test="${p.rank == 2}">
+											<span class="medal">🥈</span>
+										</c:when>
+										<c:when test="${p.rank == 3}">
+											<span class="medal">🥉</span>
+										</c:when>
+										<c:otherwise>${p.rank}</c:otherwise>
+									</c:choose>
+								</div>
+
+								<div class="mp-rk-info">
+									<div class="mp-rk-name">${p.nickName}</div>
+									<div class="mp-rk-club">${p.clubName}</div>
+								</div>
+
+								<div class="mp-rk-score">${p.manner_score}</div>
+							</a>
+						</c:forEach>
+					</c:if>
+
+				</c:if>
+				<%-- 팀 랭킹 리스트 --%>
+				<c:if test="${MainOption eq 'team'}">
+					<%-- 골 랭킹 --%>
+					<c:if test="${pOption eq 'goal'}">
+						<c:forEach var="p" items="${rankingGoal}">
+							<a class="mp-rk-item"
+								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+
+								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+									<c:choose>
+										<c:when test="${p.rank == 1}">
+											<span class="medal">🥇</span>
+										</c:when>
+										<c:when test="${p.rank == 2}">
+											<span class="medal">🥈</span>
+										</c:when>
+										<c:when test="${p.rank == 3}">
+											<span class="medal">🥉</span>
+										</c:when>
+										<c:otherwise>${p.rank}</c:otherwise>
+									</c:choose>
+								</div>
+
+								<div class="mp-rk-info">
+									<div class="mp-rk-name">${p.clubName}</div>
+									<div class="mp-rk-club">${p.region}</div>
+								</div>
+
+								<div class="mp-rk-score">${p.totalGoal}</div>
+							</a>
+						</c:forEach>
+					</c:if>
+					
+					<%-- MOM 랭킹 --%>
+					<c:if test="${pOption eq 'mom'}">
+						<c:forEach var="p" items="${rankingMom}">
+							<a class="mp-rk-item"
+								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+
+								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
+									<c:choose>
+										<c:when test="${p.rank == 1}">
+											<span class="medal">🥇</span>
+										</c:when>
+										<c:when test="${p.rank == 2}">
+											<span class="medal">🥈</span>
+										</c:when>
+										<c:when test="${p.rank == 3}">
+											<span class="medal">🥉</span>
+										</c:when>
+										<c:otherwise>${p.rank}</c:otherwise>
+									</c:choose>
+								</div>
+
+								<div class="mp-rk-info">
+									<div class="mp-rk-name">${p.clubName}</div>
+									<div class="mp-rk-club">${p.region}</div>
+								</div>
+
+								<div class="mp-rk-score">${p.mom_score}</div>
+							</a>
+						</c:forEach>
+					</c:if>
+				</c:if>
+
+
+
+
+
+
+			</div>
+
+			<a class="mp-rk-more" href="${ctx}/com/rank/list.do"> 전체 랭킹 보기 →
+			</a>
+		</div>
+
+
+		<%-- ─ 우측: 경기 일정 ─ --%>
+		<div class="mp-panel mp-schedule" id="mainSchedulePanel">
+			<div class="mp-panel-head">
+				<div class="mp-panel-title">경기 일정</div>
+			</div>
+
+			<%-- 날짜 탭 --%>
+			<div class="mp-sc-date-tabs">
+				<c:forEach var="d" items="${dateTabs}">
+					<button type="button"
+						class="mp-sc-dtab ${d eq activeDate ? 'on' : ''}"
+						onclick="setDate('${d}')">
+
+						<c:out value="${d}" />
+					</button>
+				</c:forEach>
+			</div>
+
+			<%-- 시간대별 매치 --%>
+			<c:choose>
+				<c:when test="${empty scheduleByTime}">
+					<div class="mp-empty">
+						<div class="mp-empty-icon">⚽</div>
+						<div class="mp-empty-msg">예정된 경기가 없습니다</div>
 					</div>
-                    </a>
-                  </c:forEach>
-                </div>
-              </div>
-            </c:forEach>
-          </div>
-        </c:otherwise>
-      </c:choose>
+				</c:when>
+				<c:otherwise>
+					<div class="mp-sc-list">
+						<c:forEach var="entry" items="${scheduleByTime}">
+							<div class="mp-sc-time-group">
+								<div class="mp-sc-time">
+									<c:out value="${fn:substring(entry,0,2)}" />
+									:00~
+									<c:out value="${fn:substring(entry,2,4)}" />
+									:00
+								</div>
+								<div class="mp-sc-matches">
+									<c:forEach var="m" items="${entry.value}">
+										<a class="mp-sc-match"
+											href="${ctx}/match/detail.do?matchNum=${m.match_num}"> <span
+											class="mp-sc-level tier-${m.tierClass}"> <span
+												class="mp-sc-tier-prefix">티어</span> <c:out
+													value="${m.tierLabel}" />
+										</span>
+											<div class="mp-sc-team home">
+												<span class="mp-sc-logo"> <c:choose>
+														<c:when test="${not empty m.home_photo}">
+															<c:set var="mainHomePhoto" value="${m.home_photo}" />
 
-      <a class="mp-sc-more" href="${ctx}/com/match/list.do">
-        전체 경기 보기 →
-      </a>
-    </div>
+															<c:choose>
+																<%-- 외부 URL --%>
+																<c:when
+																	test="${fn:startsWith(mainHomePhoto, 'http://') or fn:startsWith(mainHomePhoto, 'https://')}">
+																	<img src="${mainHomePhoto}" alt="홈팀 로고"
+																		style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																		onerror="this.remove();this.parentElement.textContent='H';">
+																</c:when>
 
-  </section>
+																<%-- /upload/a.png, /uploads/club/a.png --%>
+																<c:when test="${fn:startsWith(mainHomePhoto, '/')}">
+																	<img src="${ctx}${mainHomePhoto}" alt="홈팀 로고"
+																		style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																		onerror="this.remove();this.parentElement.textContent='H';">
+																</c:when>
+
+																<%-- upload/a.png, uploads/club/a.png --%>
+																<c:when
+																	test="${fn:startsWith(mainHomePhoto, 'upload/') or fn:startsWith(mainHomePhoto, 'uploads/')}">
+																	<img src="${ctx}/${mainHomePhoto}" alt="홈팀 로고"
+																		style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																		onerror="this.remove();this.parentElement.textContent='H';">
+																</c:when>
+
+																<%-- 파일명만 있는 경우 --%>
+																<c:otherwise>
+																	<img src="${ctx}/upload/${mainHomePhoto}" alt="홈팀 로고"
+																		style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																		onerror="this.remove();this.parentElement.textContent='H';">
+																</c:otherwise>
+															</c:choose>
+														</c:when>
+
+														<c:otherwise>H</c:otherwise>
+													</c:choose>
+												</span> <span class="mp-sc-tn"><c:out value="${m.home_name}" /></span>
+											</div>
+											<div class="mp-sc-vs">VS</div>
+											<div class="mp-sc-team away">
+												<span class="mp-sc-logo"> <c:choose>
+														<c:when test="${not empty m.away_photo}">
+															<c:set var="mainAwayPhoto" value="${m.away_photo}" />
+
+															<c:choose>
+																<%-- 외부 URL --%>
+																<c:when
+																	test="${fn:startsWith(mainAwayPhoto, 'http://') or fn:startsWith(mainAwayPhoto, 'https://')}">
+																	<img src="${mainAwayPhoto}" alt="어웨이팀 로고"
+																		style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																		onerror="this.remove();this.parentElement.textContent='A';">
+																</c:when>
+
+																<%-- /upload/a.png, /uploads/club/a.png --%>
+																<c:when test="${fn:startsWith(mainAwayPhoto, '/')}">
+																	<img src="${ctx}${mainAwayPhoto}" alt="어웨이팀 로고"
+																		style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																		onerror="this.remove();this.parentElement.textContent='A';">
+																</c:when>
+
+																<%-- upload/a.png, uploads/club/a.png --%>
+																<c:when
+																	test="${fn:startsWith(mainAwayPhoto, 'upload/') or fn:startsWith(mainAwayPhoto, 'uploads/')}">
+																	<img src="${ctx}/${mainAwayPhoto}" alt="어웨이팀 로고"
+																		style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																		onerror="this.remove();this.parentElement.textContent='A';">
+																</c:when>
+
+																<%-- 파일명만 있는 경우 --%>
+																<c:otherwise>
+																	<img src="${ctx}/upload/${mainAwayPhoto}" alt="어웨이팀 로고"
+																		style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;"
+																		onerror="this.remove();this.parentElement.textContent='A';">
+																</c:otherwise>
+															</c:choose>
+														</c:when>
+
+														<c:otherwise>A</c:otherwise>
+													</c:choose>
+												</span> <span class="mp-sc-tn"><c:out value="${m.away_name}" /></span>
+											</div>
+											<div class="mp-sc-score">
+												${m.home_score}:${m.away_score}</div>
+											<div class="mp-sc-status ${m.mainStatusClass}">
+												<c:out value="${m.mainStatusLabel}" />
+											</div>
+										</a>
+									</c:forEach>
+								</div>
+							</div>
+						</c:forEach>
+					</div>
+				</c:otherwise>
+			</c:choose>
+
+			<a class="mp-sc-more" href="${ctx}/com/match/list.do"> 전체 경기 보기 →
+			</a>
+		</div>
+
+	</section>
 
 </div>
 <script>
@@ -599,6 +656,20 @@ function setOption(option){
 }
 
 function setOption2(moption){
+    /*
+      팀 랭킹은 골/MOM만 사용한다.
+      현재 개인 어시 또는 개인 매너 상태에서 팀을 누르면 팀 골로 이동한다.
+    */
+    if (moption === 'team') {
+        var params = new URLSearchParams(window.location.search);
+        var currentOption = params.get('option') || '${pOption}';
+
+        if (currentOption === 'assist' || currentOption === 'manner') {
+            changeMainRankingPair('team', 'goal');
+            return;
+        }
+    }
+
     changeMainRanking('moption', moption);
 }
 
@@ -640,6 +711,7 @@ function changeMainRanking(paramName, paramValue){
     var currentSeq = ++mainRankingRequestSeq;
 
     rankingPanel.classList.add('is-loading');
+    rankingPanel.classList.add('is-switching');
 
     fetch(requestUrl, {
         method: 'GET',
@@ -700,8 +772,93 @@ function changeMainRanking(paramName, paramValue){
     .finally(function(){
         if(currentSeq === mainRankingRequestSeq){
             rankingPanel.classList.remove('is-loading');
+
+            setTimeout(function(){
+                rankingPanel.classList.remove('is-switching');
+            }, 260);
         }
     });
+}
+
+function changeMainRankingPair(moption, option){
+    var rankingPanel = document.getElementById('mainRankingPanel');
+
+    if(!rankingPanel || !window.fetch || !window.DOMParser){
+        moveMainPairWithScroll(moption, option);
+        return;
+    }
+
+    var keepScrollY = window.scrollY || window.pageYOffset || 0;
+
+    var params = new URLSearchParams(window.location.search);
+    params.set('moption', moption);
+    params.set('option', option);
+
+    if(!params.get('date')){
+        params.set('date', '${activeDate}');
+    }
+
+    var requestUrl = '${ctx}/main/main.do?' + params.toString();
+    var currentSeq = ++mainRankingRequestSeq;
+
+    rankingPanel.classList.add('is-loading');
+    rankingPanel.classList.add('is-switching');
+
+    fetch(requestUrl, {
+        method: 'GET',
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(function(response){
+        if(!response.ok){
+            throw new Error('ranking request failed: ' + response.status);
+        }
+
+        return response.text();
+    })
+    .then(function(html){
+        if(currentSeq !== mainRankingRequestSeq){
+            return;
+        }
+
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var nextRankingPanel = doc.getElementById('mainRankingPanel');
+
+        if(!nextRankingPanel){
+            throw new Error('mainRankingPanel not found');
+        }
+
+        rankingPanel.innerHTML = nextRankingPanel.innerHTML;
+        window.history.replaceState(null, '', requestUrl);
+        window.scrollTo(0, keepScrollY);
+    })
+    .catch(function(){
+        sessionStorage.setItem('mainScrollY', String(keepScrollY));
+        window.location.href = requestUrl;
+    })
+    .finally(function(){
+        if(currentSeq === mainRankingRequestSeq){
+            rankingPanel.classList.remove('is-loading');
+
+            setTimeout(function(){
+                rankingPanel.classList.remove('is-switching');
+            }, 260);
+        }
+    });
+}
+
+function moveMainPairWithScroll(moption, option){
+    sessionStorage.setItem(
+        'mainScrollY',
+        String(window.scrollY || window.pageYOffset || 0)
+    );
+
+    var params = new URLSearchParams(window.location.search);
+    params.set('moption', moption);
+    params.set('option', option);
+
+    window.location.href = '${ctx}/main/main.do?' + params.toString();
 }
 
 function moveMainWithScroll(paramName, paramValue){
@@ -855,7 +1012,84 @@ window.addEventListener('load', function(){
     }
 });
 </script>
+<script>
+/* =========================================================
+   TOP 10 RANKING 자동 순환 효과
+   순서:
+   개인 골 → 개인 어시 → 개인 MOM → 개인 매너 → 팀 골 → 팀 MOM
+========================================================= */
+(function () {
+    var rankingAutoTimer = null;
+    var rankingAutoIndex = 0;
+    var intervalMs = 4200;
 
+    var sequence = [
+        { moption: 'individual', option: 'goal' },
+        { moption: 'individual', option: 'assist' },
+        { moption: 'individual', option: 'mom' },
+        { moption: 'individual', option: 'manner' },
+        { moption: 'team',       option: 'goal' },
+        { moption: 'team',       option: 'mom' }
+    ];
+
+    function getCurrentKey() {
+        var params = new URLSearchParams(window.location.search);
+        var moption = params.get('moption') || '${MainOption}';
+        var option = params.get('option') || '${pOption}';
+
+        return moption + ':' + option;
+    }
+
+    function syncIndexToCurrent() {
+        var currentKey = getCurrentKey();
+
+        for (var i = 0; i < sequence.length; i++) {
+            if ((sequence[i].moption + ':' + sequence[i].option) === currentKey) {
+                rankingAutoIndex = i;
+                return;
+            }
+        }
+
+        rankingAutoIndex = 0;
+    }
+
+    function rotateRanking() {
+        var panel = document.getElementById('mainRankingPanel');
+
+        if (!panel) {
+            return;
+        }
+
+        /*
+          사용자가 랭킹 영역에 마우스를 올려 보고 있을 때는 자동 전환을 잠깐 멈춘다.
+          읽는 도중 갑자기 바뀌는 느낌을 줄이기 위함.
+        */
+        if (panel.matches(':hover')) {
+            return;
+        }
+
+        rankingAutoIndex = (rankingAutoIndex + 1) % sequence.length;
+
+        var next = sequence[rankingAutoIndex];
+
+        if (typeof changeMainRankingPair === 'function') {
+            changeMainRankingPair(next.moption, next.option);
+        }
+    }
+
+    function startRankingAutoRotate() {
+        syncIndexToCurrent();
+
+        if (rankingAutoTimer) {
+            clearInterval(rankingAutoTimer);
+        }
+
+        rankingAutoTimer = setInterval(rotateRanking, intervalMs);
+    }
+
+    document.addEventListener('DOMContentLoaded', startRankingAutoRotate);
+})();
+</script>
 
 <script>
 /* ── 지난 매치 캐러셀 ── */
@@ -1041,4 +1275,4 @@ window.addEventListener('load', function(){
   document.addEventListener('DOMContentLoaded', initMainCounters);
 })();
 </script>
-<%@ include file="/WEB-INF/views/common/footer.jsp" %>
+<%@ include file="/WEB-INF/views/common/footer.jsp"%>

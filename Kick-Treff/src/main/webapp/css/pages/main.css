@@ -1460,3 +1460,102 @@ body.page-main .mp-sc-match.live .mp-sc-vs {
     filter: blur(0);
   }
 }
+/* ══════════════════════════════════════════════════════════════
+   메인 TOP 10 RANKING 자동 전환 / 등장 효과
+   - 개인 골 → 개인 어시 → 개인 MOM → 개인 매너 → 팀 골 → 팀 MOM
+   ══════════════════════════════════════════════════════════════ */
+
+body.page-main .mp-ranking {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 탭 전환 중 패널에 살짝 빛나는 효과 */
+body.page-main .mp-ranking.is-switching::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 34%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 255, 0, 0.13),
+    transparent
+  );
+  animation: mainRankSweep 0.75s ease-out;
+}
+
+@keyframes mainRankSweep {
+  from {
+    left: -35%;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+/* 랭킹 리스트 자체 등장 */
+body.page-main .mp-rk-list {
+  animation: mainRankListFade 0.28s ease-out both;
+}
+
+@keyframes mainRankListFade {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 각 랭킹 아이템 순차 등장 */
+body.page-main .mp-rk-item {
+  animation: mainRankItemIn 0.42s ease both;
+}
+
+body.page-main .mp-rk-item:nth-child(1) { animation-delay: 0.02s; }
+body.page-main .mp-rk-item:nth-child(2) { animation-delay: 0.05s; }
+body.page-main .mp-rk-item:nth-child(3) { animation-delay: 0.08s; }
+body.page-main .mp-rk-item:nth-child(4) { animation-delay: 0.11s; }
+body.page-main .mp-rk-item:nth-child(5) { animation-delay: 0.14s; }
+body.page-main .mp-rk-item:nth-child(6) { animation-delay: 0.17s; }
+body.page-main .mp-rk-item:nth-child(7) { animation-delay: 0.20s; }
+body.page-main .mp-rk-item:nth-child(8) { animation-delay: 0.23s; }
+body.page-main .mp-rk-item:nth-child(9) { animation-delay: 0.26s; }
+body.page-main .mp-rk-item:nth-child(10) { animation-delay: 0.29s; }
+
+@keyframes mainRankItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* 활성 탭이 더 잘 보이도록 보정 */
+body.page-main .mp-rk-tab.on,
+body.page-main .mp-rk-stab.on {
+  box-shadow: inset 0 -2px 0 var(--bs-lime, #C9FF00),
+              0 0 18px rgba(201, 255, 0, 0.16);
+}
+
+/* 자동 전환 중 로딩 표시를 너무 튀지 않게 보정 */
+body.page-main .mp-ranking.is-loading {
+  opacity: 0.9;
+}

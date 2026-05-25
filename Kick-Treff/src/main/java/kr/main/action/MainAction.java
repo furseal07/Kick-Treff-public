@@ -79,68 +79,78 @@ public class MainAction implements Action {
         request.setAttribute("totalClubCount", dao2.getClubStatusCount(1));
         
         request.setAttribute("totalUserCount", dao.getTotalPlayer() );
-        //골, 어시
-        String option = request.getParameter("option");
         
-        String option2 = request.getParameter("moption");
+     // ═══════════════════════════════════════════════
+     // 2. RANKING — TOP 10
+     // 개인: 골 / 어시 / MOM / 매너
+     // 팀: 골 / MOM
+     // ═══════════════════════════════════════════════
 
-        // ═══════════════════════════════════════════════
-        // 2. RANKING — TOP 10 (개인 - 골 기준)
-        // ═══════════════════════════════════════════════
-      
-        if (option == null) {
-            option = "goal";
-        }
-        
-        if (option2 == null) {
-            option2 = "individual";
-        }
-        
-        if (option.equals("goal"))
-        {
-        	if(option2.equals("team"))
-        	{
-        		List<RecordVO> GoalTOPteam = new ArrayList<>();
-        		GoalTOPteam = RecordDAO.getInstance().getGoalsTopByTeam();
-        		request.setAttribute("rankingGoal", GoalTOPteam);
-        	}
-        	else
-        	{
-        	List<RecordVO> GoalTOP = new ArrayList<>();
-        	GoalTOP = RecordDAO.getInstance().getGoalsTop();
-        	request.setAttribute("rankingGoal", GoalTOP);
-        	}
-        }
-        else if(option.equals("assist"))
-        {
-        	if(option2.equals("team"))
-        	{
-        		List<RecordVO> AssistTOPteam = new ArrayList<>();
-        		AssistTOPteam = RecordDAO.getInstance().getAssitsTopByTeam();
-        		request.setAttribute("rankingAssist", AssistTOPteam);
-        	}
-        	else
-        	{
-        	List<RecordVO> AssistTOP = new ArrayList<>();
-        	AssistTOP = RecordDAO.getInstance().getAssistTop();
-        	request.setAttribute("rankingAssist", AssistTOP);
-        	}
-        }
-        else
-        {
-        	if(option2.equals("team"))
-        	{
-        		List<RecordVO> MomTOPteam = new ArrayList<>();
-            	MomTOPteam = RecordDAO.getInstance().getMOMTopteam();
-            	request.setAttribute("rankingMom", MomTOPteam);
-        	}
-        	else
-        	{
-        	List<RecordVO> MomTOP = new ArrayList<>();
-        	MomTOP = RecordDAO.getInstance().getMOMTop();
-        	request.setAttribute("rankingMom", MomTOP);
-        	}
-        }
+     String option = request.getParameter("option");
+     String option2 = request.getParameter("moption");
+
+     if (option == null || option.trim().isEmpty()) {
+         option = "goal";
+     }
+
+     if (option2 == null || option2.trim().isEmpty()) {
+         option2 = "individual";
+     }
+
+     // 개인/팀 값 방어
+     if (!"individual".equals(option2) && !"team".equals(option2)) {
+         option2 = "individual";
+     }
+
+     // 팀 랭킹에서는 어시/매너 탭을 사용하지 않음
+     if ("team".equals(option2)) {
+         if (!"goal".equals(option) && !"mom".equals(option)) {
+             option = "goal";
+         }
+     }
+
+     // 개인 랭킹에서는 골/어시/MOM/매너만 허용
+     if ("individual".equals(option2)) {
+         if (!"goal".equals(option)
+                 && !"assist".equals(option)
+                 && !"mom".equals(option)
+                 && !"manner".equals(option)) {
+             option = "goal";
+         }
+     }
+
+     // JSP에서 param이 아니라 정리된 값을 쓰도록 내려줌
+     request.setAttribute("selectedRankingOption", option);
+     request.setAttribute("selectedRankingMode", option2);
+
+     RecordDAO recordDAO = RecordDAO.getInstance();
+
+     if ("team".equals(option2)) {
+
+         if ("goal".equals(option)) {
+             List<RecordVO> GoalTOPteam = recordDAO.getGoalsTopByTeam();
+             request.setAttribute("rankingGoal", GoalTOPteam);
+         } else if ("mom".equals(option)) {
+             List<RecordVO> MomTOPteam = recordDAO.getMOMTopteam();
+             request.setAttribute("rankingMom", MomTOPteam);
+         }
+
+     } else {
+
+         if ("goal".equals(option)) {
+             List<RecordVO> GoalTOP = recordDAO.getGoalsTop();
+             request.setAttribute("rankingGoal", GoalTOP);
+         } else if ("assist".equals(option)) {
+             List<RecordVO> AssistTOP = recordDAO.getAssistTop();
+             request.setAttribute("rankingAssist", AssistTOP);
+         } else if ("mom".equals(option)) {
+             List<RecordVO> MomTOP = recordDAO.getMOMTop();
+             request.setAttribute("rankingMom", MomTOP);
+         } else if ("manner".equals(option)) {
+             List<RecordVO> MannerTOP = recordDAO.getMannerTop();
+             request.setAttribute("rankingManner", MannerTOP);
+         }
+     }
         
         // ═══════════════════════════════════════════════
         // 3. SCHEDULE — 날짜별 경기 일정

@@ -171,28 +171,28 @@ ORDER BY
 					{
 						conn = DBUtil.getConnection();
 						sql = """
-								SELECT u.user_num,
-								u.nickname,
-								CASE 
-								WHEN c.status = 3 OR c.name IS NULL 
-								THEN '무소속'
-								ELSE c.name
-								END AS club_name,
-								NVL(count(m.target_user_num),0) AS t_mom
-								FROM users u
-								LEFT JOIN mom_votes m
-								ON u.user_num = m.user_num
-								JOIN clubs_member cm
-								ON u.user_num = cm.user_num
-								JOIN clubs c
-								ON cm.clubs_num = c.club_num
-								GROUP BY u.user_num, u.nickname, CASE 
-								WHEN c.status = 3 OR c.name IS NULL 
-								THEN '무소속'
-								ELSE c.name
-								END
-								ORDER BY t_mom DESC, u.nickname DESC
-								""";
+						        SELECT u.user_num,
+						        u.nickname,
+						        CASE 
+						        WHEN c.status = 3 OR c.name IS NULL 
+						        THEN '무소속'
+						        ELSE c.name
+						        END AS club_name,
+						        NVL(count(m.target_user_num),0) AS t_mom
+						        FROM users u
+						        LEFT JOIN mom_votes m
+						        ON u.user_num = m.target_user_num
+						        JOIN clubs_member cm
+						        ON u.user_num = cm.user_num
+						        JOIN clubs c
+						        ON cm.clubs_num = c.club_num
+						        GROUP BY u.user_num, u.nickname, CASE 
+						        WHEN c.status = 3 OR c.name IS NULL 
+						        THEN '무소속'
+						        ELSE c.name
+						        END
+						        ORDER BY t_mom DESC, u.nickname DESC
+						        """;
 						pstmt = conn.prepareStatement(sql);
 						rs = pstmt.executeQuery();
 						list = new ArrayList<RecordVO>();
@@ -218,6 +218,74 @@ ORDER BY
 					}
 
 					return list;
+				}
+				
+				// 개인 매너 점수 TOP 10
+				public List<RecordVO> getMannerTop() throws Exception {
+				    Connection conn = null;
+				    PreparedStatement pstmt = null;
+				    String sql = null;
+				    ResultSet rs = null;
+				    List<RecordVO> list = null;
+				    int cnt = 1;
+
+				    try {
+				        conn = DBUtil.getConnection();
+
+				        sql = """
+				            SELECT
+				                u.user_num,
+				                u.nickname,
+				                CASE
+				                    WHEN c.status = 3 OR c.name IS NULL
+				                    THEN '무소속'
+				                    ELSE c.name
+				                END AS club_name,
+				                NVL(COUNT(mv.target_user_id), 0) AS t_manner
+				            FROM users u
+				            LEFT JOIN manner_votes mv
+				                ON u.user_num = mv.target_user_id
+				            LEFT JOIN clubs_member cm
+				                ON u.user_num = cm.user_num
+				               AND cm.status = 1
+				            LEFT JOIN clubs c
+				                ON cm.clubs_num = c.club_num
+				            GROUP BY
+				                u.user_num,
+				                u.nickname,
+				                CASE
+				                    WHEN c.status = 3 OR c.name IS NULL
+				                    THEN '무소속'
+				                    ELSE c.name
+				                END
+				            ORDER BY
+				                t_manner DESC,
+				                u.nickname DESC
+				        """;
+
+				        pstmt = conn.prepareStatement(sql);
+				        rs = pstmt.executeQuery();
+				        list = new ArrayList<RecordVO>();
+
+				        while (rs.next()) {
+				            if (cnt == 11) break;
+
+				            RecordVO t = new RecordVO();
+				            t.setNickName(rs.getString("nickname"));
+				            t.setClubName(rs.getString("club_name"));
+				            t.setManner_score(rs.getInt("t_manner"));
+				            t.setRank(cnt++);
+
+				            list.add(t);
+				        }
+
+				    } catch (Exception e) {
+				        throw new Exception(e);
+				    } finally {
+				        DBUtil.executeClose(rs, pstmt, conn);
+				    }
+
+				    return list;
 				}
 				
 				//팀당 골수 top 10
