@@ -225,18 +225,6 @@
 
     <%-- 우측: 안내 패널 --%>
     <aside class="mi-side-panel">
-
-      <section class="mi-side-block">
-        <div class="mi-side-title">빠른 메뉴</div>
-        <a class="mi-big-action" href="${ctx}/com/inquiry/inquiryWriteForm.do">
-          <span class="mi-big-icon">✍</span>
-          <span>
-            <strong>새 문의 작성</strong>
-            <em>계정, 경기, 버그, 기타 문의 접수</em>
-          </span>
-        </a>
-      </section>
-
       <section class="mi-side-block">
         <div class="mi-side-title">답변 상태 안내</div>
         <div class="mi-guide-list">
