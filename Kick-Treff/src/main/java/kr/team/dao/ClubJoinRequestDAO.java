@@ -78,16 +78,7 @@ public class ClubJoinRequestDAO {
         }
     }
 
-    public boolean hasPendingRequest(int userNum, int clubNum) throws Exception {
-        Connection conn = null;
-
-        try {
-            conn = DBUtil.getConnection();
-            return hasPendingRequest(conn, userNum, clubNum);
-        } finally {
-            DBUtil.executeClose(null, null, conn);
-        }
-    }
+    
 
     /**
      * 가입 신청 처리.
@@ -977,6 +968,12 @@ public class ClubJoinRequestDAO {
             );
 
             conn.commit();
+            
+            try {
+                ClubDAO.getInstance().closeIfFull(info.clubNum);
+            } catch (Exception ignored) {
+                // 상태 변경 실패해도 승인 자체는 완료된 상태
+            }
 
         } catch (Exception e) {
             if (conn != null) {
@@ -997,6 +994,39 @@ public class ClubJoinRequestDAO {
             DBUtil.executeClose(null, pstmt, conn);
         }
     }
+    
+    
+    /**
+     * 해당 사용자가 특정 클럽에서 밴 당했는지 확인.
+     * club_join_requests.status = 5 → 밴
+     */
+    public boolean isBanned(int userNum, int clubNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM club_join_requests " +
+                " WHERE user_num  = ? " +
+                "   AND club_num = ? " +
+                "   AND status    = 5";   // 5 = 밴 (실제 상태값으로 변경하세요)
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+            pstmt.setInt(2, clubNum);
+            rs = pstmt.executeQuery();
+
+            return rs.next() && rs.getInt(1) > 0;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+    
     
     /**
      * 클럽장 가입 신청 거절 처리.
@@ -1381,6 +1411,8 @@ public class ClubJoinRequestDAO {
             close(pstmt);
         }
     }
+    
+    
     
     private String normalizeRejectReason(String rejectReason) {
         if (rejectReason == null) {

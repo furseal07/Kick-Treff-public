@@ -64,6 +64,7 @@ public class UserTeamDetailAction implements Action {
         
         ClubJoinRequestDAO joinDao = ClubJoinRequestDAO.getInstance();
         joinRequestStatus = joinDao.getJoinRequestStatus(userNum, clubNum);
+        boolean isBanned = joinDao.isBanned(userNum, clubNum);
 
         boolean myClubFlag = false;
         boolean captainFlag = false;
@@ -80,7 +81,11 @@ public class UserTeamDetailAction implements Action {
         if (myClub == null && club.getStatus() == 1) {
             canApply = true;
         }
-
+        
+        if (myClub == null && club.getStatus() == 1 && !isBanned) {
+            canApply = true;
+        }
+        
         if (myClub != null) {
             request.getSession().setAttribute("myClubNum", myClub.getClubNum());
         } else {
@@ -98,6 +103,7 @@ public class UserTeamDetailAction implements Action {
         request.setAttribute("isCaptain", Boolean.valueOf(captainFlag));
         request.setAttribute("canApply", Boolean.valueOf(canApply));
         request.setAttribute("joinRequestStatus", joinRequestStatus);
+        request.setAttribute("isBanned", Boolean.valueOf(isBanned));
 
         return "user/team/detail.jsp";
     }

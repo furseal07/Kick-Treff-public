@@ -1590,4 +1590,71 @@ public class ClubDAO {
 
         return sido;
     }
+    
+    
+    /**
+     * 클럽 가입 승인 후 인원 확인 — 정원이 다 찼으면 status = 2 (모집마감) 로 변경.
+     *
+     * 호출 시점:
+     *   ClubJoinRequestDAO.approveJoinRequest() 트랜잭션 commit 직후
+     *
+     * 처리 조건:
+     *   - clubs.status = 1 (모집중) 인 경우에만 업데이트
+     *   - 현재 활성 인원(clubs_member.status=1) >= max_number 이면 status = 2
+     *
+     * @param clubNum 승인된 신청자가 소속된 클럽 번호
+     */
+    public void closeIfFull(int clubNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            // 현재 인원과 정원을 한 번에 조회
+            String checkSql =
+                "SELECT c.max_number, " +
+                "       (SELECT COUNT(*) FROM clubs_member " +
+                "         WHERE clubs_num = c.club_num AND status = 1) AS current_count " +
+                "  FROM clubs c " +
+                " WHERE c.club_num = ? " +
+                "   AND c.status   = 1";   // 모집중일 때만 체크
+
+            pstmt = conn.prepareStatement(checkSql);
+            pstmt.setInt(1, clubNum);
+            rs = pstmt.executeQuery();
+
+            if (!rs.next()) {
+                // 이미 모집마감/해체 상태이면 아무것도 안 함
+                return;
+            }
+
+            int maxNumber    = rs.getInt("max_number");
+            int currentCount = rs.getInt("current_count");
+
+            close(rs);   rs   = null;
+            close(pstmt); pstmt = null;
+
+            if (currentCount < maxNumber) {
+                return;   // 아직 자리 있음
+            }
+
+            // 정원 도달 → 모집마감
+            String updateSql =
+                "UPDATE clubs " +
+                "   SET status     = 2, " +
+                "       updated_at = SYSDATE " +
+                " WHERE club_num  = ? " +
+                "   AND status    = 1";   // 동시 요청 방어: 이미 바뀌었으면 skip
+
+            pstmt = conn.prepareStatement(updateSql);
+            pstmt.setInt(1, clubNum);
+            pstmt.executeUpdate();
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+    
 }
