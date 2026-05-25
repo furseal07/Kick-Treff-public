@@ -27,8 +27,8 @@
   <%-- ── HERO ──────────────────────────────────────────────── --%>
   <div class="iw-hero">
     <div class="iw-hero-left">
-      <div class="iw-eyebrow">USR · CS · INQUIRY WRITE</div>
-      <h1 class="iw-title">NEW <span>INQUIRY</span></h1>
+      <div class="iw-eyebrow">INQUIRY WRITE</div>
+      <h1 class="iw-title">내 문의 작성</h1>
       <p class="iw-desc">
         궁금하신 점이나 불편 사항을 남겨주세요.<br>
         확인 후 빠른 시일 내에 답변 드리겠습니다.
