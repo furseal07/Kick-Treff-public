@@ -53,90 +53,95 @@ public class InquiryDAO {
 	}
 	
 		
-	//내 문의 목록
-		public List<InquiryVO> getMyInquiryList(long user_num,
-				int start,
-				int end,String status, String searchType,String keyword) throws Exception{
+	// 내 문의 목록
+	public List<InquiryVO> getMyInquiryList(long user_num,
+	        int start,
+	        int end,
+	        String status,
+	        String searchType,
+	        String keyword) throws Exception {
 
-			Connection conn = null;
-			PreparedStatement pstmt = null;
-			ResultSet rs = null;
-			StringBuilder sql = new StringBuilder();
-			List<InquiryVO> list = new ArrayList<InquiryVO>();
-			int cnt = 0;
-			
-			try {
-				conn = DBUtil.getConnection();
-				
-				sql.append("SELECT * FROM ( ");
-				sql.append(" SELECT a.*, rownum rnum FROM ( " );
-				sql.append(" SELECT * FROM inquiry ");
-				sql.append(" WHERE user_num=? ");
-				sql.append(" AND status <> 3 ");
-				
-				if(keyword != null && !"".equals(keyword)) {
-					if("title".equals(searchType)) {
-						sql.append("AND title LIKE ? ");
-					}else if ("content".equals(searchType)) {
-						sql.append("AND content LIKE ? ");
-					}else {
-						sql.append("AND (title LIKE ? OR content LIKE ?) ");
-					}
-				}
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    StringBuilder sql = new StringBuilder();
+	    List<InquiryVO> list = new ArrayList<InquiryVO>();
+	    int cnt = 0;
 
-				sql.append(" ORDER BY inquiry_num DESC ");
-				sql.append(" ) a ");
-				sql.append(") WHERE rnum >= ? AND rnum <= ? ");
+	    try {
+	        conn = DBUtil.getConnection();
 
-				pstmt = conn.prepareStatement(sql.toString());
-				
-				pstmt = conn.prepareStatement(sql.toString());
-				
-				pstmt.setLong(++cnt, user_num);
-				
-				if(status != null && !"".equals(status)) {
-					pstmt.setInt(++cnt,Integer.parseInt(status));
-				}
-				
-				if(keyword != null && !"".equals(keyword)) {
-					if("title".equals(searchType) || "content".equals(searchType)) {
-						pstmt.setString(++cnt, "%" + keyword + "%");
-					}else {
-						pstmt.setString(++cnt,"%" + keyword + "%");
-						pstmt.setString(++cnt,"%" + keyword + "%");
-					}
-				}
-				
-				pstmt.setInt(++cnt, start);
-				pstmt.setInt(++cnt, end);
-				
-				rs = pstmt.executeQuery();
-				
-			
-				
-				while(rs.next()) {
-				InquiryVO inquiry = new InquiryVO();
-				
-				inquiry.setInquiry_num(rs.getLong("inquiry_num"));
-				inquiry.setUser_num(rs.getLong("user_num"));
-				inquiry.setTitle(rs.getString("title"));
-				inquiry.setContent(rs.getString("content"));
-				inquiry.setAnswer(rs.getString("answer"));
-				inquiry.setStatus(rs.getInt("status"));
-				inquiry.setCreated_at(rs.getDate("created_at"));
-				inquiry.setAnswer_at(rs.getDate("answer_at"));
-				
-				list.add(inquiry);
-				}
-				
-			}catch(Exception e) {
-			throw new Exception(e);
-			}finally {
-			DBUtil.executeClose(rs, pstmt, conn);
-			}
-			
-			return list;
-			}
+	        sql.append("SELECT * FROM ( ");
+	        sql.append(" SELECT a.*, rownum rnum FROM ( ");
+	        sql.append("  SELECT * FROM inquiry ");
+	        sql.append("  WHERE user_num = ? ");
+	        sql.append("  AND status <> 3 ");
+
+	        // 답변 대기 / 답변 완료 탭 필터
+	        if (status != null && !"".equals(status)) {
+	            sql.append("  AND status = ? ");
+	        }
+
+	        // 검색 조건
+	        if (keyword != null && !"".equals(keyword)) {
+	            if ("title".equals(searchType)) {
+	                sql.append("  AND title LIKE ? ");
+	            } else if ("content".equals(searchType)) {
+	                sql.append("  AND content LIKE ? ");
+	            } else {
+	                sql.append("  AND (title LIKE ? OR content LIKE ?) ");
+	            }
+	        }
+
+	        sql.append("  ORDER BY inquiry_num DESC ");
+	        sql.append(" ) a ");
+	        sql.append(") WHERE rnum >= ? AND rnum <= ? ");
+
+	        pstmt = conn.prepareStatement(sql.toString());
+
+	        pstmt.setLong(++cnt, user_num);
+
+	        if (status != null && !"".equals(status)) {
+	            pstmt.setInt(++cnt, Integer.parseInt(status));
+	        }
+
+	        if (keyword != null && !"".equals(keyword)) {
+	            if ("title".equals(searchType) || "content".equals(searchType)) {
+	                pstmt.setString(++cnt, "%" + keyword + "%");
+	            } else {
+	                pstmt.setString(++cnt, "%" + keyword + "%");
+	                pstmt.setString(++cnt, "%" + keyword + "%");
+	            }
+	        }
+
+	        pstmt.setInt(++cnt, start);
+	        pstmt.setInt(++cnt, end);
+
+	        rs = pstmt.executeQuery();
+
+	        while (rs.next()) {
+	            InquiryVO inquiry = new InquiryVO();
+
+	            inquiry.setInquiry_num(rs.getLong("inquiry_num"));
+	            inquiry.setUser_num(rs.getLong("user_num"));
+	            inquiry.setTitle(rs.getString("title"));
+	            inquiry.setContent(rs.getString("content"));
+	            inquiry.setAnswer(rs.getString("answer"));
+	            inquiry.setStatus(rs.getInt("status"));
+	            inquiry.setCreated_at(rs.getDate("created_at"));
+	            inquiry.setAnswer_at(rs.getDate("answer_at"));
+
+	            list.add(inquiry);
+	        }
+
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return list;
+	}
 		// 문의 상세 조회
 		public InquiryVO getInquiry(long inquiry_num) throws Exception{
 			InquiryVO inquiry = null;
@@ -248,62 +253,68 @@ public class InquiryDAO {
 			return count;
 		}
 		
-		//사용자) 문의 갯수
+		// 사용자) 내 문의 개수
 		public int getMyInquiryCount(long user_num, String status, String searchType, String keyword) throws Exception {
-			Connection conn = null;
-			PreparedStatement pstmt = null;
-			ResultSet rs = null;
-			StringBuilder sql = new StringBuilder();
-			int count = 0;
-			int cnt = 0;
+		    Connection conn = null;
+		    PreparedStatement pstmt = null;
+		    ResultSet rs = null;
+		    StringBuilder sql = new StringBuilder();
+		    int count = 0;
+		    int cnt = 0;
 
-			try {
-				conn = DBUtil.getConnection();
+		    try {
+		        conn = DBUtil.getConnection();
 
-				sql.append("SELECT COUNT(*) FROM inquiry ");
-				sql.append("WHERE user_num = ? ");
-				sql.append("AND status <> 3 ");
+		        sql.append("SELECT COUNT(*) FROM inquiry ");
+		        sql.append("WHERE user_num = ? ");
+		        sql.append("AND status <> 3 ");
 
-				if(keyword != null && !"".equals(keyword)) {
-					if("title".equals(searchType)) {
-						sql.append("AND title LIKE ? ");
-					}else if("content".equals(searchType)) {
-						sql.append("AND content LIKE ? ");
-					}else {
-						sql.append("AND (title LIKE ? OR content LIKE ?) ");
-					}
-				}
+		        // 답변 대기 / 답변 완료 탭 필터
+		        if (status != null && !"".equals(status)) {
+		            sql.append("AND status = ? ");
+		        }
 
-				pstmt = conn.prepareStatement(sql.toString());
+		        // 검색 조건
+		        if (keyword != null && !"".equals(keyword)) {
+		            if ("title".equals(searchType)) {
+		                sql.append("AND title LIKE ? ");
+		            } else if ("content".equals(searchType)) {
+		                sql.append("AND content LIKE ? ");
+		            } else {
+		                sql.append("AND (title LIKE ? OR content LIKE ?) ");
+		            }
+		        }
 
-				pstmt.setLong(++cnt, user_num);
+		        pstmt = conn.prepareStatement(sql.toString());
 
-				if(status != null && !"".equals(status)) {
-					pstmt.setInt(++cnt, Integer.parseInt(status));
-				}
+		        pstmt.setLong(++cnt, user_num);
 
-				if(keyword != null && !"".equals(keyword)) {
-					if("title".equals(searchType) || "content".equals(searchType)) {
-						pstmt.setString(++cnt, "%" + keyword + "%");
-					}else {
-						pstmt.setString(++cnt, "%" + keyword + "%");
-						pstmt.setString(++cnt, "%" + keyword + "%");
-					}
-				}
+		        if (status != null && !"".equals(status)) {
+		            pstmt.setInt(++cnt, Integer.parseInt(status));
+		        }
 
-				rs = pstmt.executeQuery();
+		        if (keyword != null && !"".equals(keyword)) {
+		            if ("title".equals(searchType) || "content".equals(searchType)) {
+		                pstmt.setString(++cnt, "%" + keyword + "%");
+		            } else {
+		                pstmt.setString(++cnt, "%" + keyword + "%");
+		                pstmt.setString(++cnt, "%" + keyword + "%");
+		            }
+		        }
 
-				if(rs.next()) {
-					count = rs.getInt(1);
-				}
+		        rs = pstmt.executeQuery();
 
-			}catch(Exception e) {
-				throw new Exception(e);
-			}finally {
-				DBUtil.executeClose(rs, pstmt, conn);
-			}
+		        if (rs.next()) {
+		            count = rs.getInt(1);
+		        }
 
-			return count;
+		    } catch (Exception e) {
+		        throw new Exception(e);
+		    } finally {
+		        DBUtil.executeClose(rs, pstmt, conn);
+		    }
+
+		    return count;
 		}
 
 		//문의 상태 갯수 구하기

@@ -845,3 +845,564 @@
 .anl-page-btn {
   font-size: 16px;
 }
+/* ══════════════════════════════════════════════════════════════
+   내 문의 내역 페이지 가독성 개선
+   - MY INQUIRIES → 내 문의 내역
+   - INQUIRY LIST → 내 문의 목록
+   - 고객 센터 / 상태 안내 / 문의 목록 전체 가독성 개선
+   ══════════════════════════════════════════════════════════════ */
+
+/* 페이지 기본 글꼴 */
+.mi-page {
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+}
+
+/* 상단 제목 */
+.mi-title {
+  font-family: var(--bs-font-heading, 'Noto Sans KR', sans-serif);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+  text-transform: none;
+  color: #FFFFFF;
+}
+
+.mi-title span {
+  display: inline-block;
+  padding: 2px 12px 4px;
+  border-radius: 8px;
+  background: var(--bs-lime, #C9FF00);
+  color: #101010;
+  font-family: var(--bs-font-heading, 'Noto Sans KR', sans-serif);
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+}
+
+/* 상단 설명 */
+.mi-desc {
+  max-width: 760px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: -0.1px;
+  color: #D8D8D8;
+}
+
+/* 요약 카드 */
+.mi-summary-card {
+  background: #151515;
+  border: 1px solid #343434;
+  border-radius: 12px;
+}
+
+.mi-summary-label {
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  text-transform: none;
+  color: #D0D0D0;
+}
+
+.mi-summary-value {
+  font-family: var(--bs-font-heading, 'Noto Sans KR', sans-serif);
+  font-size: 32px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+/* 본문 패널 */
+.mi-main-panel {
+  background: #141414;
+  border: 1px solid #343434;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+}
+
+.mi-toolbar {
+  background: #101010;
+  border-bottom: 1px solid #343434;
+}
+
+.mi-panel-title {
+  font-family: var(--bs-font-heading, 'Noto Sans KR', sans-serif);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+  text-transform: none;
+  color: #FFFFFF;
+}
+
+.mi-panel-title::before {
+  width: 4px;
+  height: 21px;
+  border-radius: 999px;
+  background: var(--bs-lime, #C9FF00);
+}
+
+.mi-panel-sub {
+  margin-top: 6px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #BDBDBD;
+}
+
+/* 문의하기 버튼 */
+.mi-write-btn {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* 검색/필터 */
+.mi-filter {
+  background: #171717;
+  border-bottom: 1px solid #343434;
+}
+
+.mi-filter-select,
+.mi-filter-input,
+.mi-filter-btn {
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+}
+
+.mi-filter-select {
+  width: 132px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  color: #E8E8E8;
+  background-color: #171717;
+}
+
+.mi-filter-select option {
+  background: #171717;
+  color: #FFFFFF;
+}
+
+.mi-filter-input {
+  font-size: 15px;
+  font-weight: 500;
+  color: #F2F2F2;
+}
+
+.mi-filter-input::placeholder {
+  color: #8F8F8F;
+}
+
+.mi-filter-btn {
+  width: 96px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* 상태 탭 */
+.mi-tabs {
+  background: #343434;
+}
+
+.mi-tab {
+  padding: 14px 8px 13px;
+  background: #1A1A1A;
+  color: #D0D0D0;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+.mi-tab:hover {
+  color: #FFFFFF;
+  background: #222222;
+}
+
+.mi-tab.on {
+  color: var(--bs-lime, #C9FF00);
+  background: #101010;
+  border-bottom-color: var(--bs-lime, #C9FF00);
+}
+
+/* 테이블 */
+.mi-table {
+  min-width: 760px;
+}
+
+.mi-table thead {
+  border-bottom: 2px solid var(--bs-lime, #C9FF00);
+}
+
+.mi-table th {
+  padding: 14px 14px;
+  background: #101010;
+  color: #D8D8D8;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+.mi-table td {
+  padding: 17px 14px;
+  color: #E8E8E8;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 15px;
+  border-bottom: 1px solid #303030;
+}
+
+.mi-table tbody tr:hover td {
+  background: #1D1D1D;
+}
+
+/* 번호 / 작성일 */
+.mi-num,
+.mi-date {
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: #CFCFCF;
+}
+
+/* 유형 뱃지 */
+.mi-type-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  color: #8EC5FF;
+  background: rgba(59, 158, 255, 0.12);
+  border: 1px solid rgba(59, 158, 255, 0.32);
+}
+
+/* 문의 제목 */
+.mi-inquiry-title {
+  color: #FFFFFF;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+.mi-table tbody tr:hover .mi-inquiry-title {
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* 상태 뱃지 */
+.mi-status {
+  min-width: 92px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+}
+
+.mi-status.waiting {
+  color: #FFD36A;
+  border: 1px solid rgba(255, 211, 106, 0.35);
+  background: rgba(255, 184, 0, 0.1);
+}
+
+.mi-status.completed {
+  color: var(--bs-lime, #C9FF00);
+  border: 1px solid rgba(201, 255, 0, 0.35);
+  background: rgba(201, 255, 0, 0.1);
+}
+
+/* 문의 없음 */
+.mi-empty-title {
+  font-family: var(--bs-font-heading, 'Noto Sans KR', sans-serif);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  text-transform: none;
+  color: #FFFFFF;
+}
+
+.mi-empty-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #CFCFCF;
+}
+
+.mi-empty-btn {
+  border-radius: 10px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* 오른쪽 사이드 패널 */
+.mi-side-block {
+  background: #151515;
+  border: 1px solid #343434;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.mi-side-title {
+  font-family: var(--bs-font-heading, 'Noto Sans KR', sans-serif);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  text-transform: none;
+  color: #FFFFFF;
+}
+
+/* 빠른 메뉴 카드 */
+.mi-big-action {
+  border-radius: 12px;
+  background: #101010;
+}
+
+.mi-big-action strong {
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+  color: #FFFFFF;
+}
+
+.mi-big-action em {
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #CFCFCF;
+}
+
+/* 답변 상태 안내 */
+.mi-guide-item strong {
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 15px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.mi-guide-item p {
+  margin-top: 4px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #D0D0D0;
+}
+
+/* 고객 센터 링크 */
+.mi-link-list {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #101010;
+  border: 1px solid #343434;
+}
+
+.mi-link-list a {
+  padding: 14px 16px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #E5E5E5;
+}
+
+.mi-link-list a:hover {
+  background: #1F1F1F;
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* 문의 작성 전 확인 */
+.mi-note-box {
+  background: rgba(201, 255, 0, 0.045);
+  border-color: rgba(201, 255, 0, 0.25);
+}
+
+.mi-note-title {
+  font-family: var(--bs-font-heading, 'Noto Sans KR', sans-serif);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  color: #FFFFFF;
+}
+
+.mi-note-box p {
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 14px;
+  line-height: 1.75;
+  color: #D8D8D8;
+}
+
+/* 페이징 */
+.anl-page-btn,
+.anl-page-num,
+.mi-page-btn {
+  border-radius: 8px;
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* 반응형 */
+@media (max-width: 860px) {
+  .mi-title,
+  .mi-title span {
+    font-size: 34px;
+  }
+
+  .mi-desc {
+    font-size: 14px;
+  }
+
+  .mi-panel-title {
+    font-size: 19px;
+  }
+
+  .mi-filter-select {
+    width: 50%;
+    font-size: 14px;
+  }
+
+  .mi-filter-input {
+    font-size: 14px;
+  }
+
+  .mi-tab {
+    font-size: 14px;
+  }
+
+  .mi-side-title {
+    font-size: 17px;
+  }
+}
+/* ══════════════════════════════════════════════════════════════
+   내 문의 내역 상단 요약 카드 최종 정렬
+   목표: [아이콘]  전체 문의                         1
+   ══════════════════════════════════════════════════════════════ */
+
+/* 카드 자체: 아이콘 영역 + 텍스트/숫자 영역 */
+.mi-summary-card {
+  display: grid !important;
+  grid-template-columns: 46px minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 16px !important;
+  min-height: 82px !important;
+  padding: 18px 22px !important;
+  text-align: left !important;
+}
+
+/* 아이콘 박스 */
+.mi-summary-card .mi-summary-icon {
+  grid-column: 1 !important;
+  width: 46px !important;
+  height: 46px !important;
+  flex: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  line-height: 1 !important;
+  font-size: 20px !important;
+}
+
+/* 아이콘 내부 이모지 */
+.mi-summary-card .mi-summary-icon span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 1em !important;
+  height: 1em !important;
+  line-height: 1 !important;
+  transform: translateY(1px) !important;
+}
+
+/* 체크 아이콘 보정 */
+.mi-summary-card .mi-summary-icon.lime span {
+  transform: translateY(0) !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+}
+
+/* 라벨 + 숫자를 감싸는 영역 */
+.mi-summary-card > div:not(.mi-summary-icon) {
+  grid-column: 2 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  column-gap: 14px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+/* 전체 문의 / 답변 대기 / 답변 완료 */
+.mi-summary-card .mi-summary-label {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  align-self: center !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+
+  font-family: var(--bs-font-body, 'Noto Sans KR', sans-serif) !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.1px !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  color: #E8E8E8 !important;
+}
+
+/* 숫자 */
+.mi-summary-card .mi-summary-value {
+  grid-column: 2 !important;
+  justify-self: end !important;
+  align-self: center !important;
+
+  min-width: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: right !important;
+
+  display: block !important;
+  font-family: var(--bs-font-heading, 'Noto Sans KR', sans-serif) !important;
+  font-size: 34px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.2px !important;
+  color: #FFFFFF !important;
+
+  transform: translateY(1px) !important;
+}
+
+/* 숫자 색상 */
+.mi-summary-card .mi-summary-value.amber {
+  color: var(--bs-amber, #FFC107) !important;
+}
+
+.mi-summary-card .mi-summary-value.lime {
+  color: var(--bs-lime, #C9FF00) !important;
+}

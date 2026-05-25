@@ -62,7 +62,7 @@ public class MainAction implements Action {
     	    m.put("awayLogo",     match.getAway_photo());
     	    m.put("homeScore",    match.getHome_score());
     	    m.put("awayScore",    match.getAway_score());
-    	    m.put("dateLabel",    match.getRes_date() + " " + match.getRes_time());
+    	    m.put("dateLabel",    formatMainMatchDateTime(match));
     	    m.put("venueLabel",   match.getStadiumName());
     	    lastMatchList.add(m);
     	}
@@ -206,6 +206,48 @@ public class MainAction implements Action {
        
         return "main/main.jsp";
     }
+    
+    private String formatMainMatchDateTime(MatchListVO match) {
+        if (match == null) {
+            return "";
+        }
+
+        String date = match.getRes_date() == null ? "" : match.getRes_date().toString();
+        String time = formatMainMatchTime(match.getRes_time());
+
+        if (date.isEmpty()) {
+            return time;
+        }
+
+        if (time.isEmpty()) {
+            return date;
+        }
+
+        return date + " " + time;
+    }
+
+    private String formatMainMatchTime(String resTime) {
+        if (resTime == null) {
+            return "";
+        }
+
+        String time = resTime.trim();
+
+        /*
+         * DB에 1921처럼 4자리 숫자로 저장된 경우
+         * 화면에는 19:21 형식으로 출력
+         */
+        if (time.matches("\\d{4}")) {
+            return time.substring(0, 2) + ":" + time.substring(2, 4);
+        }
+
+        /*
+         * 이미 19:21처럼 저장되어 있거나
+         * 19:00-21:00 같은 다른 형식이면 그대로 출력
+         */
+        return time;
+    }
+    
     private void applyMainScheduleStatus(MatchListVO vo) {
         if (vo == null) return;
 

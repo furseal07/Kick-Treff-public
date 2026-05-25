@@ -30,9 +30,22 @@ public class MyInquiryListAction implements Action{
 		String status = request.getParameter("status");
 		String searchType = request.getParameter("searchType");
 		String keyword = request.getParameter("keyword");
+		
+		// status는 1=답변 대기, 2=답변 완료만 허용
+		if (!"1".equals(status) && !"2".equals(status)) {
+		    status = "";
+		}
 
 		InquiryDAO dao = InquiryDAO.getInstance();
+		
+		// 현재 탭/검색 조건에 맞는 목록 개수
 		int count = dao.getMyInquiryCount(user_num,status,searchType,keyword);
+		
+		// 상단 요약 카드용 전체 개수
+		int totalCount = dao.getMyInquiryCount(user_num, "", null, null);
+		int pendingCount = dao.getMyInquiryStatusCount(user_num, 1);
+		int completedCount = dao.getMyInquiryStatusCount(user_num, 2);
+		
 		PagingUtil page = new PagingUtil(
 				currentPage, //현재 페이지
 				count,       //전체 게시글 수
@@ -53,19 +66,9 @@ public class MyInquiryListAction implements Action{
 				keyword
 			);
 		}
-		int pendingCount = dao.getMyInquiryStatusCount(user_num, 1);
-		int completedCount = dao.getMyInquiryStatusCount(user_num, 2);
-		if ("1".equals(status)) {          // 답변 대기 탭
-		    pendingCount = count;
-		    completedCount = 0;
-		} else if ("2".equals(status)) {   // 답변 완료 탭
-		    pendingCount = 0;
-		    completedCount = count;
-		} else {                           // 전체 탭
-		    pendingCount = dao.getMyInquiryStatusCount(user_num, 1);
-		    completedCount = dao.getMyInquiryStatusCount(user_num, 2);
-		}
+		
 		request.setAttribute("count", count);
+		request.setAttribute("totalCount", totalCount);
 		request.setAttribute("list", list);
 
 		if(count > 0) {
