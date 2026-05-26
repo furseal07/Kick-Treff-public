@@ -560,14 +560,17 @@
 
 /* 기존 빠른 액션 4개에서 5개로 변경 */
 .myp-actions {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 /* button 태그도 기존 a.myp-action과 동일하게 보이게 처리 */
 button.myp-action {
+  width: 100%;
   border-radius: 0;
   cursor: pointer;
   font-family: var(--bs-font-heading);
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 /* 탈퇴 버튼 */

@@ -183,7 +183,7 @@
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title">나의 기록</div>
-        <a class="panel-more" href="${ctx}/usr/mypage/stats.do">상세 스탯 →</a>
+        <a class="panel-more" href="${ctx}/user/mypage/stats.do">상세 스탯 →</a>
       </div>
 
       <div class="panel-body">
