@@ -135,12 +135,12 @@
   <%-- MAIN CONTENT --%>
   <main class="rk-main">
 
-    <section class="rk-hero">
-      <div>
-        <div class="rk-kicker">COM · RANK</div>
-        <h1>RANKING <span>BOARD</span></h1>
-        <p>KICK-TREFF의 경기 기록, MOM, 매너 투표 데이터를 기반으로 산정한 랭킹입니다.</p>
-      </div>
+	<section class="rk-hero">
+	  <div>
+	    <div class="rk-kicker">KICK-TREFF · HONOR ARENA</div>
+	    <h1>HALL OF <span>FAME</span></h1>
+	    <p>완료된 경기 기록으로 선정되는 KICK-TREFF 명예 랭킹입니다. 골, 어시스트, MOM, 매너, 팀 전적을 기준으로 최고의 선수와 팀을 기록합니다.</p>
+	  </div>
 
       <div class="rk-summary">
         <div class="rk-summary-card">
@@ -180,9 +180,22 @@
       </a>
     </div>
 
-    <%-- TOP 3 --%>
-    <c:if test="${not empty topRanks}">
-      <section class="rk-podium">
+	<%-- TOP 3 --%>
+	<c:if test="${not empty topRanks}">
+	  <div class="rk-honor-title">
+	    <div>
+	      <span>HONOR PODIUM</span>
+	      <strong>
+	        <c:choose>
+	          <c:when test="${rankType eq 'team'}">최고의 팀</c:when>
+	          <c:otherwise>최고의 선수</c:otherwise>
+	        </c:choose>
+	      </strong>
+	    </div>
+	    <em>TOP 3</em>
+	  </div>
+	
+	  <section class="rk-podium">
         <c:forEach var="top" items="${topRanks}">
           <article class="rk-podium-card rank-${top.rank}">
 
