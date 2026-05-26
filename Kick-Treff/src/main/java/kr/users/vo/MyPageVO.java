@@ -34,6 +34,7 @@ public class MyPageVO {
     private Integer clubNum;
     private String clubName;
     private String clubRegion;
+    private String clubPhoto;
     private String clubRoleLabel;
 
     private int playedCount;
@@ -333,4 +334,14 @@ public class MyPageVO {
     public void setMannerScore(int mannerScore) {
         this.mannerScore = mannerScore;
     }
+
+	public String getClubPhoto() {
+		return clubPhoto;
+	}
+
+	public void setClubPhoto(String clubPhoto) {
+		this.clubPhoto = clubPhoto;
+	}
+    
+    
 }

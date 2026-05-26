@@ -12,7 +12,7 @@
 <c:set var="pageTitle"  value="마이페이지" />
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="mypage" />
-<c:set var="pageCss"    value="mypage.css" />
+<c:set var="pageCss"    value="mypage.css?v=5" />
 
 <%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
 
@@ -21,12 +21,27 @@
   <c:set var="profileInitial" value="${fn:substring(mypage.nickname, 0, 1)}" />
 </c:if>
 
+<c:set var="mypTierLabel" value="${mypage.tierLabel}" />
+<c:if test="${empty mypTierLabel}">
+  <c:set var="mypTierLabel" value="UNRANKED" />
+</c:if>
+
+<c:set var="mypPrimaryPosition" value="${mypage.primaryPosition}" />
+<c:if test="${empty mypPrimaryPosition}">
+  <c:set var="mypPrimaryPosition" value="미설정" />
+</c:if>
+
+<c:set var="mypClubName" value="${mypage.clubName}" />
+<c:if test="${empty mypClubName}">
+  <c:set var="mypClubName" value="소속 클럽 없음" />
+</c:if>
+
 <div class="myp-page">
 
   <%-- 헤더 --%>
   <section class="myp-hero">
     <div class="myp-hero-main">
-      <div class="myp-eyebrow">USR · MY PAGE</div>
+      <div class="myp-eyebrow">MY PAGE</div>
       <h1 class="myp-title">
         <span class="hl"><c:out value="${mypage.nickname}"/></span> 님의 프로필
       </h1>
@@ -34,13 +49,25 @@
         가입 정보, 포지션, 소속 클럽, 개인 누적 스탯을 확인합니다.
       </p>
 
-      <div class="myp-tags">
-        <span class="myp-tag tier-${fn:toLowerCase(mypage.tierLabel)}">
-          🏅 <c:out value="${mypage.tierLabel}"/>
-        </span>
-        <span class="myp-tag">🦺 주 포지션 <c:out value="${mypage.primaryPosition}"/></span>
-        <span class="myp-tag">🔐 <c:out value="${mypage.statusLabel}"/></span>
-      </div>
+		<div class="myp-tags myp-hero-tags">
+		  <span class="myp-tag myp-tier-tag tier-${fn:toLowerCase(mypTierLabel)}">
+		    <c:out value="${mypTierLabel}" />
+		  </span>
+		
+		  <span class="myp-hero-sep">/</span>
+		
+		  <span class="myp-tag myp-profile-chip">
+		    <span class="myp-tag-key">주포지션 :</span>
+		    <strong class="myp-tag-value"><c:out value="${mypPrimaryPosition}" /></strong>
+		  </span>
+		
+		  <span class="myp-hero-sep">/</span>
+		
+		  <span class="myp-tag myp-club-chip">
+		    <strong class="myp-tag-value"><c:out value="${mypClubName}" /></strong>
+		  </span>
+		</div>		
+				
     </div>
 
     <div class="myp-profile-card">
@@ -169,7 +196,34 @@
         <c:choose>
           <c:when test="${not empty mypage.clubNum and mypage.clubNum > 0}">
             <a class="club-card" href="${ctx}/user/team/detail.do?club_num=${mypage.clubNum}">
-              <div class="club-logo">⚽</div>
+				<c:set var="clubPhotoSrc" value="${ctx}/images/default-club.svg" />
+				
+				<c:if test="${not empty mypage.clubPhoto}">
+				  <c:choose>
+				    <c:when test="${fn:startsWith(mypage.clubPhoto, 'http://') or fn:startsWith(mypage.clubPhoto, 'https://')}">
+				      <c:set var="clubPhotoSrc" value="${mypage.clubPhoto}" />
+				    </c:when>
+				
+				    <c:when test="${fn:startsWith(mypage.clubPhoto, '/')}">
+				      <c:set var="clubPhotoSrc" value="${ctx}${mypage.clubPhoto}" />
+				    </c:when>
+				
+				    <c:when test="${fn:startsWith(mypage.clubPhoto, 'upload/') or fn:startsWith(mypage.clubPhoto, 'uploads/')}">
+				      <c:set var="clubPhotoSrc" value="${ctx}/${mypage.clubPhoto}" />
+				    </c:when>
+				
+				    <c:otherwise>
+				      <c:set var="clubPhotoSrc" value="${ctx}/upload/${mypage.clubPhoto}" />
+				    </c:otherwise>
+				  </c:choose>
+				</c:if>
+				
+				<div class="club-logo">
+				  <img class="club-logo-img"
+				       src="${clubPhotoSrc}"
+				       alt="${fn:escapeXml(mypage.clubName)} 로고"
+				       onerror="this.onerror=null; this.src='${ctx}/images/default-club.svg';">
+				</div>
               <div class="club-body">
                 <div class="club-name"><c:out value="${mypage.clubName}"/></div>
                 <div class="club-meta">

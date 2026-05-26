@@ -83,6 +83,7 @@ public class MyPageDAO {
                 "       c.club_num, " +
                 "       c.name AS club_name, " +
                 "       c.region AS club_region, " +
+                "       c.photo AS club_photo, " +
                 "       cm.role AS club_role " +
                 "  FROM USERS u " +
                 "  LEFT JOIN User_Position up " +
@@ -130,12 +131,13 @@ public class MyPageDAO {
 
                 int clubNum = rs.getInt("club_num");
                 if (!rs.wasNull()) {
-                    vo.setClubNum(clubNum);
-                    vo.setClubName(rs.getString("club_name"));
-                    vo.setClubRegion(rs.getString("club_region"));
+                	vo.setClubNum(clubNum);
+                	vo.setClubName(rs.getString("club_name"));
+                	vo.setClubRegion(rs.getString("club_region"));
+                	vo.setClubPhoto(rs.getString("club_photo"));
 
-                    int clubRole = rs.getInt("club_role");
-                    vo.setClubRoleLabel(clubRole == 2 ? "팀장" : "팀원");
+                	int clubRole = rs.getInt("club_role");
+                	vo.setClubRoleLabel(clubRole == 2 ? "팀장" : "팀원");
                 }
             }
         }catch(Exception e) {

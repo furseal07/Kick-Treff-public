@@ -152,7 +152,7 @@
 /* ── ACTIONS ── */
 .myp-actions {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 16px;
 }
@@ -966,4 +966,699 @@ button.myp-action {
   .withdraw-link-btn {
     width: 100%;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   USR-MYP-01 · 내 정보 페이지 가독성 개선
+   - 글꼴/글자크기/색상 개선
+   - 대시보드와 동일한 티어 뱃지 톤 적용
+   - 프로필 이미지/클럽 이미지 확대
+   ══════════════════════════════════════════════════════════════ */
+
+/* 전체 글자 가독성 */
+.myp-page {
+  max-width: 1240px;
+  color: #F3F4F6;
+  font-family: var(--bs-font-body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* 헤더 영역 */
+.myp-hero {
+  grid-template-columns: minmax(0, 1fr) 330px;
+  min-height: 0;
+}
+
+.myp-hero-main {
+  padding: 36px 40px;
+}
+
+.myp-eyebrow {
+  font-family: var(--bs-font-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--bs-lime);
+}
+
+.myp-title {
+  font-family: var(--bs-font-heading);
+  font-size: 52px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.05;
+}
+
+.myp-desc {
+  color: #BFC5CF;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+/* 상단 태그 공통 */
+.myp-tags {
+  gap: 10px;
+}
+
+.myp-tag {
+  min-height: 36px;
+  padding: 0 14px;
+  gap: 8px;
+  border-color: rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.045);
+  color: #E5E7EB;
+  font-family: var(--bs-font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+}
+
+.myp-tag-label {
+  color: #AEB7C3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.myp-tag strong {
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* 사용자 대시보드와 같은 티어 뱃지 스타일 */
+.myp-tag.myp-tier-tag {
+  min-width: 78px;
+  justify-content: center;
+  padding: 0 15px;
+  border-width: 1px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.myp-tag.myp-tier-tag.tier-unranked {
+  color: #D1D5DB;
+  border-color: rgba(209, 213, 219, 0.45);
+  background: rgba(107, 114, 128, 0.16);
+}
+
+.myp-tag.myp-tier-tag.tier-bronze {
+  color: #FFB86B;
+  border-color: rgba(205, 127, 50, 0.75);
+  background: rgba(180, 83, 9, 0.18);
+}
+
+.myp-tag.myp-tier-tag.tier-silver {
+  color: #F3F4F6;
+  border-color: rgba(209, 213, 219, 0.85);
+  background: rgba(156, 163, 175, 0.18);
+}
+
+.myp-tag.myp-tier-tag.tier-gold {
+  color: #FFE66D;
+  border-color: rgba(255, 215, 0, 0.85);
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.myp-tag.myp-tier-tag.tier-platinum {
+  color: #67E8F9;
+  border-color: rgba(6, 182, 212, 0.85);
+  background: rgba(14, 116, 144, 0.22);
+}
+
+.myp-tag.myp-tier-tag.tier-diamond {
+  color: #C9FF00;
+  border-color: rgba(201, 255, 0, 0.9);
+  background: rgba(201, 255, 0, 0.16);
+  box-shadow: 0 0 14px rgba(201, 255, 0, 0.16);
+}
+
+/* 주 포지션 / 계정 상태 태그 확대 */
+.myp-position-tag {
+  border-color: rgba(201, 255, 0, 0.34);
+  background: rgba(201, 255, 0, 0.07);
+}
+
+.myp-position-tag strong {
+  color: var(--bs-lime);
+}
+
+.myp-status-tag.status-1 {
+  border-color: rgba(201, 255, 0, 0.36);
+  background: rgba(201, 255, 0, 0.07);
+}
+
+.myp-status-tag.status-1 strong {
+  color: var(--bs-lime);
+}
+
+.myp-status-tag:not(.status-1) {
+  border-color: rgba(255, 184, 0, 0.4);
+  background: rgba(255, 184, 0, 0.09);
+}
+
+.myp-status-tag:not(.status-1) strong {
+  color: var(--bs-amber);
+}
+
+/* 개인 프로필 카드 / 사진 확대 */
+.myp-profile-card {
+  padding: 30px 28px;
+}
+
+.myp-avatar {
+  width: 128px;
+  height: 128px;
+  margin-bottom: 18px;
+  border: 2px solid rgba(201, 255, 0, 0.35);
+  font-size: 46px;
+  font-weight: 900;
+  box-shadow:
+    0 0 0 6px rgba(201, 255, 0, 0.055),
+    0 0 28px rgba(201, 255, 0, 0.14);
+}
+
+.myp-profile-name {
+  color: #FFFFFF;
+  font-family: var(--bs-font-body);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+.myp-profile-id {
+  color: #AEB7C3;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.myp-profile-role {
+  margin-top: 12px;
+  padding: 5px 10px;
+  font-family: var(--bs-font-body);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+/* 버튼 글자 개선 */
+.myp-action {
+  min-height: 54px;
+  color: #E5E7EB;
+  font-family: var(--bs-font-body);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+}
+
+.myp-action .ic {
+  font-size: 17px;
+}
+
+/* 패널 제목 */
+.myp-panel-head {
+  min-height: 52px;
+  padding: 13px 20px;
+}
+
+.myp-panel-title {
+  color: #FFFFFF;
+  font-family: var(--bs-font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: none;
+}
+
+.myp-more {
+  font-family: var(--bs-font-body);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* 기본 정보 / 연락처 가독성 개선 */
+.myp-info-row {
+  grid-template-columns: 150px minmax(0, 1fr);
+  min-height: 58px;
+}
+
+.myp-info-row .label {
+  padding: 17px 18px;
+  color: #AEB7C3;
+  font-family: var(--bs-font-body);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+  background: rgba(255,255,255,0.025);
+}
+
+.myp-info-row .value {
+  padding: 17px 18px;
+  color: #F8FAFC;
+  font-family: var(--bs-font-body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.myp-info-row .value.mono {
+  color: var(--bs-lime);
+  font-family: var(--bs-font-body);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.myp-info-row .sub {
+  color: #C7CED8;
+}
+
+/* 포지션 영역 */
+.position-box {
+  padding: 22px;
+}
+
+.pos-main {
+  padding: 22px;
+  min-height: 86px;
+}
+
+.pos-label {
+  color: #BFC5CF;
+  font-family: var(--bs-font-body);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+.pos-code {
+  font-size: 44px;
+}
+
+.pos-sub {
+  padding: 18px 20px;
+  min-height: 70px;
+}
+
+.pos-sub-text {
+  color: #F8FAFC;
+  font-family: var(--bs-font-body);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* 오른쪽 소속 클럽 패널이 아래 공백을 먹도록 확장 */
+.myp-right .myp-panel:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.myp-right .myp-panel:last-child .club-card,
+.myp-right .myp-panel:last-child .myp-empty.mini {
+  flex: 1;
+}
+
+/* 소속 클럽 카드 / 로고 확대 */
+.club-card {
+  min-height: 170px;
+  padding: 24px 26px;
+  gap: 20px;
+  align-items: center;
+}
+
+.club-logo {
+  width: 92px;
+  height: 92px;
+  border: 2px solid rgba(201, 255, 0, 0.35);
+  background: #101010;
+  font-size: 36px;
+  box-shadow:
+    0 0 0 5px rgba(201, 255, 0, 0.05),
+    0 0 22px rgba(201, 255, 0, 0.11);
+}
+
+.club-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.club-name {
+  color: #FFFFFF;
+  font-family: var(--bs-font-body);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+.club-meta {
+  margin-top: 7px;
+  color: #BFC5CF;
+  font-family: var(--bs-font-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.club-arrow {
+  font-size: 34px;
+}
+
+/* 스탯 영역 글자 개선 */
+.stat-label {
+  color: #BFC5CF;
+  font-family: var(--bs-font-body);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+.stat-value {
+  color: #F8FAFC;
+  font-size: 38px;
+}
+
+.stat-sub {
+  color: #BFC5CF;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 안내문 가독성 */
+.guide-title {
+  font-family: var(--bs-font-body);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+}
+
+.guide-text {
+  color: #C7CED8;
+  font-family: var(--bs-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+/* 반응형 보정 */
+@media (max-width: 1100px) {
+  .myp-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .myp-profile-card {
+    border-left: none;
+    border-top: 1px solid var(--bs-border);
+  }
+
+  .myp-avatar {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+@media (max-width: 700px) {
+  .myp-title {
+    font-size: 38px;
+  }
+
+  .myp-info-row {
+    grid-template-columns: 1fr;
+  }
+
+  .club-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .club-logo {
+    width: 104px;
+    height: 104px;
+  }
+}
+/* ══════════════════════════════════════════════════════════════
+   MyPage Hero Compact Patch
+   - 프로필 사진 크기는 유지
+   - 오른쪽 닉네임/아이디/역할 텍스트 축소
+   - 히어로 하단 빈 여백 축소
+   ══════════════════════════════════════════════════════════════ */
+
+.myp-hero {
+  min-height: 0 !important;
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.myp-hero-main {
+  padding: 28px 38px 22px !important;
+}
+
+.myp-eyebrow {
+  margin-bottom: 9px !important;
+}
+
+.myp-title {
+  margin-bottom: 10px !important;
+}
+
+.myp-desc {
+  margin-bottom: 13px !important;
+}
+
+.myp-tags {
+  margin-bottom: 0 !important;
+}
+
+/* 오른쪽 프로필 카드: 사진은 유지하고 텍스트 영역만 압축 */
+.myp-profile-card {
+  padding: 18px 24px !important;
+  justify-content: center;
+}
+
+.myp-avatar {
+  width: 128px !important;
+  height: 128px !important;
+  margin-bottom: 9px !important;
+}
+
+/* 질주리더 */
+.myp-profile-name {
+  font-size: 18px !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.2px !important;
+  margin: 0 !important;
+}
+
+/* @player017 */
+.myp-profile-id {
+  margin-top: 3px !important;
+  font-size: 11px !important;
+  line-height: 1.15 !important;
+}
+
+/* 일반 사용자 */
+.myp-profile-role {
+  margin-top: 7px !important;
+  padding: 4px 8px !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.6px !important;
+}
+/* ══════════════════════════════════════════════════════════════
+   MyPage Club Card Logo Scale Up
+   - 소속 클럽 카드 여백 축소
+   - 클럽 프로필 사진 확대
+   ══════════════════════════════════════════════════════════════ */
+
+/* 오른쪽 소속 클럽 패널 전체 공간 활용 */
+.myp-right .myp-panel:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.myp-right .myp-panel:last-child .club-card {
+  flex: 1;
+  min-height: 240px;
+  padding: 26px 30px;
+  align-items: center;
+}
+
+/* 소속 클럽 프로필 사진 크게 확대 */
+.club-logo {
+  width: 268px !important;
+  height: 268px !important;
+  min-width: 268px !important;
+  flex: 0 0 268px;
+  font-size: 54px !important;
+  border-width: 3px;
+  border-color: rgba(201, 255, 0, 0.55);
+  box-shadow:
+    0 0 0 7px rgba(201, 255, 0, 0.06),
+    0 0 34px rgba(201, 255, 0, 0.18);
+}
+
+/* 실제 이미지가 있을 때 원형으로 꽉 채우기 */
+.club-logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* 로고가 커진 만큼 텍스트도 살짝 정리 */
+.club-name {
+  font-size: 24px !important;
+  line-height: 1.1;
+}
+
+.club-meta {
+  margin-top: 8px;
+  font-size: 14px !important;
+  line-height: 1.4;
+}
+
+/* 오른쪽 화살표도 로고 크기에 맞게 살짝 키움 */
+.club-arrow {
+  margin-left: auto;
+  font-size: 38px !important;
+}
+/* ══════════════════════════════════════════════════════════════
+   MyPage Hero Tags - Dashboard Sync
+   - 대시보드와 동일한 정보 구조
+   - 티어 / 주포지션 / 소속 클럽명
+   ══════════════════════════════════════════════════════════════ */
+
+.myp-hero-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0;
+  margin-bottom: 0 !important;
+}
+
+/* 기존 myp-tag 스타일보다 우선 적용 */
+.myp-hero-tags .myp-tag {
+  min-height: 30px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 12px !important;
+  border: 1px solid #3A3A3A;
+  background: #171717;
+  color: #EDEDED;
+  font-family: var(--bs-font-body);
+  font-size: 12px !important;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+.myp-hero-sep {
+  color: #555555;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.myp-hero-tags .myp-tag-key {
+  color: #B8B8B8;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.myp-hero-tags .myp-tag-value {
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* 티어 뱃지 - 사용자 대시보드와 동일 톤 */
+.myp-hero-tags .myp-tier-tag {
+  min-width: 70px;
+  padding-left: 13px !important;
+  padding-right: 13px !important;
+  font-size: 12px !important;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* 미배치 */
+.myp-hero-tags .myp-tier-tag.tier-unranked,
+.myp-hero-tags .myp-tier-tag.tier-미배치 {
+  color: #D1D5DB;
+  border-color: rgba(209, 213, 219, 0.45);
+  background: rgba(107, 114, 128, 0.16);
+}
+
+/* 브론즈 */
+.myp-hero-tags .myp-tier-tag.tier-bronze,
+.myp-hero-tags .myp-tier-tag.tier-브론즈 {
+  color: #FFB86B;
+  border-color: rgba(205, 127, 50, 0.75);
+  background: rgba(180, 83, 9, 0.18);
+}
+
+/* 실버 */
+.myp-hero-tags .myp-tier-tag.tier-silver,
+.myp-hero-tags .myp-tier-tag.tier-실버 {
+  color: #F3F4F6;
+  border-color: rgba(209, 213, 219, 0.85);
+  background: rgba(156, 163, 175, 0.18);
+}
+
+/* 골드 */
+.myp-hero-tags .myp-tier-tag.tier-gold,
+.myp-hero-tags .myp-tier-tag.tier-골드 {
+  color: #FFE66D;
+  border-color: rgba(255, 215, 0, 0.85);
+  background: rgba(245, 158, 11, 0.18);
+}
+
+/* 플래티넘 */
+.myp-hero-tags .myp-tier-tag.tier-platinum,
+.myp-hero-tags .myp-tier-tag.tier-플래티넘 {
+  color: #67E8F9;
+  border-color: rgba(6, 182, 212, 0.85);
+  background: rgba(14, 116, 144, 0.22);
+}
+
+/* 다이아 */
+.myp-hero-tags .myp-tier-tag.tier-diamond,
+.myp-hero-tags .myp-tier-tag.tier-다이아 {
+  color: #C9FF00;
+  border-color: rgba(201, 255, 0, 0.9);
+  background: rgba(201, 255, 0, 0.16);
+  box-shadow: 0 0 14px rgba(201, 255, 0, 0.16);
+}
+
+/* 주포지션 */
+.myp-hero-tags .myp-profile-chip {
+  border-color: rgba(201, 255, 0, 0.28);
+  background: rgba(201, 255, 0, 0.055);
+}
+
+.myp-hero-tags .myp-profile-chip .myp-tag-value {
+  color: var(--bs-lime);
+}
+
+/* 소속 클럽 */
+.myp-hero-tags .myp-club-chip {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.myp-hero-tags .myp-club-chip .myp-tag-value {
+  color: #FFFFFF;
 }
