@@ -168,7 +168,7 @@ public class ClubJoinRequestDAO {
             	    1,
             	    "/user/team/applications/manage.do"   // ← 수정
             	);
-
+ 
             conn.commit();
 
         } catch (Exception e) {
