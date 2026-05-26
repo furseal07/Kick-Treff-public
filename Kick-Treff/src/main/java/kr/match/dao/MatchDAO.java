@@ -1140,7 +1140,7 @@ public class MatchDAO {
 						match.setHome_photo(rs.getString("home_team_photo"));
 						match.setAway_photo(rs.getString("away_team_photo"));
 						match.setHome_score(rs.getInt("home_score"));
-						match.setAway_score(getMonthlyMatch());
+						match.setAway_score(rs.getInt("away_score"));
 						list.add(match);
 					}
 					
@@ -2143,6 +2143,7 @@ public class MatchDAO {
 	
 	
 	// 개인 tier_score 반영
+	// 새 개인 tier_score 반영
 	private void applyUserTierScoreByMatch(Connection conn, long match_num) throws Exception {
 	    PreparedStatement pstmt = null;
 	    String sql = null;
@@ -2151,7 +2152,7 @@ public class MatchDAO {
 	        sql = """
 	            UPDATE users u
 	            SET tier_score = GREATEST(
-	                NVL(u.tier_score, 0) + (
+	                NVL(u.tier_score, 0) + NVL((
 	                    SELECT
 	                        CASE
 	                            WHEN mr.home_score = mr.away_score THEN 3
@@ -2169,7 +2170,7 @@ public class MatchDAO {
 	                    WHERE ma.match_num = ?
 	                      AND ma.user_num = u.user_num
 	                      AND ma.status = 2
-	                ),
+	                ), 0),
 	                0
 	            )
 	            WHERE u.user_num IN (
@@ -2183,7 +2184,6 @@ public class MatchDAO {
 	        pstmt = conn.prepareStatement(sql);
 	        pstmt.setLong(1, match_num);
 	        pstmt.setLong(2, match_num);
-
 	        pstmt.executeUpdate();
 
 	    } finally {
@@ -2334,7 +2334,7 @@ public class MatchDAO {
 	        sql = """
 	            UPDATE users u
 	            SET tier_score = GREATEST(
-	                NVL(u.tier_score, 0) - (
+	                NVL(u.tier_score, 0) - NVL((
 	                    SELECT
 	                        CASE
 	                            WHEN mr.home_score = mr.away_score THEN 3
@@ -2352,7 +2352,7 @@ public class MatchDAO {
 	                    WHERE ma.match_num = ?
 	                      AND ma.user_num = u.user_num
 	                      AND ma.status = 2
-	                ),
+	                ), 0),
 	                0
 	            )
 	            WHERE u.user_num IN (
