@@ -995,6 +995,43 @@ public class ChatDAO {
             DBUtil.executeClose(rs, pstmt, null);
         }
     }
+    
+    
+    //채팅한 상대방에게 알림보내기
+    public void insertChatNotification(int partnerNum, String senderNickname, String message, long chatroomNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String content = message.length() > 50
+                    ? message.substring(0, 50) + "..."
+                    : message;
+
+            String sql = ""
+            	    + "INSERT INTO notification ("
+            	    + "    notification_num, user_num, title, content,"
+            	    + "    notification_type, is_read, created_at, link_url"
+            	    + ") VALUES ("
+            	    + "    notification_seq.NEXTVAL, ?, ?, ?, 6, 0, SYSDATE, ?"
+            	    + ")";
+
+            	pstmt = conn.prepareStatement(sql); 
+            	pstmt.setInt(1, partnerNum);
+            	String title = senderNickname + "님의 새 메시지";
+            	if (title.length() > 50) {
+            	    title = senderNickname.substring(0, 50 - 8) + "님의 새 메시지";
+            	}
+            	pstmt.setString(2, title);
+            	pstmt.setString(3, content);
+            	pstmt.setString(4, "/user/chat/room.do?chatroomNum=" + chatroomNum);
+            pstmt.executeUpdate();
+
+        } finally {
+            DBUtil.executeClose(null, pstmt, conn);
+        }
+    }
 
 
     /**

@@ -45,6 +45,7 @@ public class NotificationRecentAction implements Action {
 			item.put("message", n.getContent());
 			item.put("isRead", n.getIs_read() == 1);
 			item.put("createdAt",n.getCreated_at());
+			item.put("link", n.getLink_url());
 			notifications.add(item);
 		}
 		mapAjax.put("result", "success");
@@ -66,6 +67,8 @@ public class NotificationRecentAction implements Action {
 			return "COMMUNITY";
 		case 4:
 			return "Rank";
+		case 5: return "CLUBNOTICE";  // 기존 클럽공지
+		case 6: return "CHAT";        // 채팅
 		default:
 			return "MATCH";
 			

@@ -89,21 +89,25 @@ public class NotiDAO {
 			
 			if(command2 != 0)
 			{
-				if (command2 == 1)
+				if (command2 == 1) //클럽알림
 				{
 					sub_sql2 += " and notification_type = 1";
-				}
-				else if (command2 == 2)
+				} 
+				else if (command2 == 2) //매치알림
 				{
 					sub_sql2 += " and notification_type = 2";
 				}
-				else if (command2 == 3)
+				else if (command2 == 3) //공지알림
 				{
 					sub_sql2 += " and notification_type = 3";
 				}
-				else if (command2 == 4)
+				else if (command2 == 4) // 포인트알림
 				{
 					sub_sql2 += " and notification_type = 4";
+				}
+				else if (command2 == 5) //채팅알림
+				{
+					sub_sql2 += " and notification_type = 5";
 				}
 			}
 			
@@ -196,10 +200,12 @@ public class NotiDAO {
 				}
 				NotiVO vo = new NotiVO();
 				vo.setNotification_num(rs.getLong("notification_num"));
+				vo.setTitle(rs.getString("title"));
 				vo.setContent(rs.getString("content"));
 				vo.setNotification_type(rs.getInt("notification_type"));
 				vo.setIs_read(rs.getInt("is_read"));
 				vo.setCreated_at(rs.getTimestamp("created_at"));
+				vo.setLink_url(rs.getString("link_url"));   // ← 추가
 				list.add(vo);
 				counter++;
 			}

@@ -113,6 +113,9 @@ public class ChatSendAction implements Action {
 
         // 9. 메시지 저장
         dao.insertMessage(chatroomNum, userNum, message);
+        
+     // 추가: 상대방에게 채팅 알림 전송
+        dao.insertChatNotification(room.getPartnerNum(), room.getPartnerNickname(), message, chatroomNum);
 
         // 10. 사이드바 채팅 뱃지 갱신
         HttpSession session = request.getSession(false);

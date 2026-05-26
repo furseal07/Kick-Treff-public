@@ -28,7 +28,9 @@
     TEAM:      { emoji: '🏅', cls: 'type-team' },
     RANK:      { emoji: '📈', cls: 'type-rank' },
     COMMUNITY: { emoji: '💬', cls: 'type-community' },
-    EVAL:      { emoji: '⚠️', cls: 'type-eval' }
+    EVAL:      { emoji: '⚠️', cls: 'type-eval' },
+	CLUBNOTICE: { emoji: '📢', cls: 'type-clubnotice' },
+	CHAT:       { emoji: '📩', cls: 'type-chat' }
   };
 
   /* ── 열기 / 닫기 ── */
@@ -79,6 +81,9 @@
       });
   }
 
+ 
+ 
+  
   /* ── 목록 렌더링 ── */
   function renderList(items) {
     if (!items.length) {
@@ -86,32 +91,36 @@
       return;
     }
 
-    list.innerHTML = items.map(function (n) {
-      var icon = ICON_MAP[n.type] || { emoji: '🔔', cls: 'type-match' };
-      return '<li class="bs-notif-item' + (n.isRead ? '' : ' unread') + '"'
-        + ' data-id="' + esc(String(n.id)) + '"'
-        + ' tabindex="0" role="button"'
-        + ' aria-label="' + esc(n.message) + '">'
-        + '<span class="bs-notif-icon ' + icon.cls + '" aria-hidden="true">' + icon.emoji + '</span>'
-        + '<span class="bs-notif-body">'
-        + '<span class="bs-notif-msg">' + esc(n.message) + '</span>'
-        + '<span class="bs-notif-time">' + relativeTime(n.createdAt) + '</span>'
-        + '</span>'
-        + (n.isRead ? '' : '<span class="bs-notif-dot" aria-hidden="true"></span>')
-        + '</li>';
-    }).join('');
+	list.innerHTML = items.map(function (n) {
+	    var icon = ICON_MAP[n.type] || { emoji: '🔔', cls: 'type-default' };
+	    return '<li class="bs-notif-item' + (n.isRead ? '' : ' unread') + '"'
+	        + ' data-id="' + esc(String(n.id)) + '"'
+	        + ' data-link="' + esc(n.link || '') + '"'   // ← 여기
+	        + ' tabindex="0" role="button"'
+	        + ' aria-label="' + esc(n.message) + '">'
+	        + '<span class="bs-notif-icon ' + icon.cls + '" aria-hidden="true">' + icon.emoji + '</span>'
+	        + '<span class="bs-notif-body">'
+	        + '<span class="bs-notif-msg">' + esc(n.message) + '</span>'
+	        + '<span class="bs-notif-time">' + relativeTime(n.createdAt) + '</span>'
+	        + '</span>'
+	        + (n.isRead ? '' : '<span class="bs-notif-dot" aria-hidden="true"></span>')
+	        + '</li>';
+	}).join('');
 
     /* 클릭 / 키보드 이벤트 */
-    list.querySelectorAll('.bs-notif-item').forEach(function (el) {
-      function activate() {
-        var id = el.dataset.id;
-        markRead(id, el);
-      }
-      el.addEventListener('click', activate);
-      el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
-      });
-    });
+	// 2. forEach 안의 activate 수정
+	list.querySelectorAll('.bs-notif-item').forEach(function (el) {
+	    function activate() {
+	        var id = el.dataset.id;
+	        var link = el.dataset.link;    // ← 추가
+	        markRead(id, el);
+	        if (link) window.location.href = CTX + link;  // ← 추가
+	    }
+	    el.addEventListener('click', activate);
+	    el.addEventListener('keydown', function (e) {
+	        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+	    });
+	});
   }
 
   /* ── 단건 읽음 처리 ── */

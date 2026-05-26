@@ -273,6 +273,7 @@ $(function(){
         <c:when test="${n.notification_type eq 2}">⚽</c:when>
         <c:when test="${n.notification_type eq 3}">📢</c:when>
         <c:when test="${n.notification_type eq 4}">🪙</c:when>
+        <c:when test="${n.notification_type eq 5}">📩</c:when>
         <c:otherwise>🔔</c:otherwise>
       </c:choose>
     </div>
@@ -314,6 +315,7 @@ $(function(){
             <c:when test="${n.notification_type eq 2}">MATCH</c:when>
             <c:when test="${n.notification_type eq 3}">NOTICE</c:when>
             <c:when test="${n.notification_type eq 4}">POINT</c:when>
+            <c:when test="${n.notification_type eq 5}">CHAT</c:when>
             <c:otherwise>SYSTEM</c:otherwise>
           </c:choose>
         </span>
