@@ -4,10 +4,10 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <c:set var="pageTitle" value="내 가입 신청" />
-<c:set var="activeNav" value="team" />
+<%-- <c:set var="activeNav" value="team" /> --%>
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="club-my-apps" />
-<c:set var="pageCss" value="team-join-applications.css" />
+<c:set var="pageCss" value="team-join-applications.css?v=2" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
 <%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
@@ -20,7 +20,7 @@
       <h1>내 가입 신청</h1>
       <p>
         내가 보낸 클럽 가입 신청의 처리 상태를 확인하고,
-        아직 처리되지 않은 신청은 직접 취소할 수 있습니다.
+  		신청중인 요청은 직접 취소할 수 있습니다.
       </p>
     </div>
 
