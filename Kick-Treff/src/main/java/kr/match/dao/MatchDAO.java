@@ -120,6 +120,8 @@ public class MatchDAO {
 	        pstmt6.setLong(1, match_num);
 	        pstmt6.setLong(2,match.getHome_num());
 	        pstmt6.executeUpdate();
+	        
+	        insertNotificationToClubMembers(match.getHome_num(), "매치 참여 여부를 선택해주세요.", "새 매치가 개설되었습니다. 내 경기 목록에서 참여 여부를 선택해주세요.");
 	        		
 	        conn.commit();
 
@@ -535,17 +537,6 @@ public class MatchDAO {
 				res_num = rs.getLong(1);
 			}
 			
-			
-			/* 나중에 수정
-			sql = """
-					update match_applications set status = 2 where match_num = ?
-					""";
-			pstmt2 = conn.prepareStatement(sql);
-			pstmt2.setLong(1, match_num);
-			pstmt2.executeUpdate();
-			*/
-			
-			
 			sql = """
 					update matches set status = 4 where match_num =? 
 					""";
@@ -562,6 +553,9 @@ public class MatchDAO {
 			pstmt4 = conn.prepareStatement(sql);
 			pstmt4.setLong(1, res_num);
 			pstmt4.executeUpdate();
+			
+			insertNotificationToMatchParticipants(match_num, "매치가 취소되었습니다..", "참가 예정이던 매치가 취소되었습니다.");
+			
 			conn.commit();
 		}catch(Exception e) {
 			conn.rollback();
@@ -893,7 +887,8 @@ public class MatchDAO {
 			pstmt6.setLong(1, match_num);
 			pstmt6.setLong(2, club_num);
 			pstmt6.executeUpdate();
-			
+			insertNotificationToMatchParticipants(match_num,"매치가 확정되었습니다","상대팀이 확정되어 매치가 확정되었습니다. 경기 일정을 확인해주세요.");
+			insertNotificationToClubMembers(club_num,"매치가 확정되었습니다","경기 일정 확인 후 참가 여부를 선택해주세요.");
 			
 			conn.commit();
 		}catch(Exception e) {
@@ -1533,6 +1528,12 @@ public class MatchDAO {
 			 
 			 applyTierScoreByResult(conn, match_num, win_club, lose_club);
 			 
+			 insertNotificationToMatchParticipants(
+					    match_num,
+					    "경기 결과가 등록되었습니다",
+					    "경기 결과가 등록되었습니다. 스코어 " + home_score + " : " + away_score + " 를 확인해주세요."
+					);
+			 
 			 conn.commit();
 		 }catch(Exception e) {
 			 conn.rollback();
@@ -1874,7 +1875,11 @@ public class MatchDAO {
 	        // 7. 새 결과 기준 점수 다시 반영
 	        applyClubTierScoreByMatch(conn, match_num);
 	        applyUserTierScoreByMatch(conn, match_num);
-
+	        insertNotificationToMatchParticipants(
+				    match_num,
+				    "경기 결과가 수정되었습니다",
+				    "경기 결과가 수정되었습니다. 스코어 " + home_score + " : " + away_score + " 를 확인해주세요."
+				);
 	        conn.commit();
 
 	    } catch (Exception e) {
@@ -1997,6 +2002,8 @@ public class MatchDAO {
 				pstmt2.addBatch();
 			}
 			pstmt2.executeBatch();
+			
+			
 			conn.commit();
 		}catch(Exception e) {
 			conn.rollback();
@@ -2381,6 +2388,94 @@ public class MatchDAO {
 	    // 패배팀 -20
 	    updateClubTierScore(conn, loseClub, -20);
 	}
+	
+	
+	
+	//클럽 멤버 전체에게 알림 보내기
+	private void insertNotificationToClubMembers(long club_num, String title, String content) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					insert into notification
+						(notification_num,user_num,title,content,notification_type,is_read,created_at)
+					select
+						notification_seq.nextval,cm.user_num,?,?,2,0,sysdate
+					from clubs_member cm
+					where cm.clubs_num = ?
+					and cm.status = 1
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, title);
+			pstmt.setString(2, content);
+			pstmt.setLong(3, club_num);
+			
+			pstmt.executeUpdate();
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	
+	//해당 매치 참가자들에게 알림 보내기
+	private void insertNotificationToMatchParticipants(long match_num, String title, String content) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					insert into notification
+						(notification_num, user_num, title, content, notification_type,is_read,created_at)
+					select 
+						notification_seq.nextval, x.user_num,?,?,2,0,sysdate
+					from(
+						select distinct a.user_num from match_attendance a where a.match_num = ?
+						and a.status in (1,2)) x
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setString(1, title);
+			pstmt.setString(2, content);
+			pstmt.setLong(3, match_num);
+			
+			pstmt.executeUpdate();
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
+	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	

@@ -18,8 +18,10 @@ public class RefMatchListAction implements Action {
 	    Long user_num = (Long) session.getAttribute("user_num");
 	     
 	    if(user_num == null) {
-	    	 return "redirect:/users/loginForm.do";
-	    }
+			request.setAttribute("notice_msg", "로그인 후 이용 가능합니다.");
+        	request.setAttribute("notice_url", request.getContextPath()+"/users/loginUserForm.do");
+        	return "common/alert_view.jsp";
+		}
 	     
 	    UsersDAO userDAO = UsersDAO.getInstance();
 	    int myRole = userDAO.getMyRole(user_num);

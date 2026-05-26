@@ -530,7 +530,7 @@
 								<div class="mp-sc-matches">
 									<c:forEach var="m" items="${entry.value}">
 										<a class="mp-sc-match"
-											href="${ctx}/match/detail.do?matchNum=${m.match_num}"> <span
+											href="${ctx}/com/match/detail.do?match_num=${m.match_num}"> <span
 											class="mp-sc-level tier-${m.tierClass}"> <span
 												class="mp-sc-tier-prefix">티어</span> <c:out
 													value="${m.tierLabel}" />

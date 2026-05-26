@@ -94,10 +94,12 @@
         <c:if test="${detail.status == 3}">
           <c:choose>
             <c:when test="${not hasPlayerRecord}">
-              <div class="md-meta-card md-record-meta processing">
-                <span class="md-meta-label">기록 상태</span>
-                <strong>기입 중입니다</strong>
-              </div>
+              <div class="md-meta-card md-record-meta full processing">
+				  <div class="md-record-line-left">
+				    <span class="md-meta-label">기록 상태</span>
+				    <strong>기입 중입니다</strong>
+				  </div>
+				</div>
             </c:when>
 
             <c:otherwise>
