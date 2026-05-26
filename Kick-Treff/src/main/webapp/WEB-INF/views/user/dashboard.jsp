@@ -479,7 +479,7 @@
   <%-- 포인트 잔액 --%>
   <div class="mini-panel">
     <div class="mp-title">포인트 잔액</div>
-
+	<br>
     <div class="point-bal">
       <span class="pb-label">현재 보유 포인트</span>
 
