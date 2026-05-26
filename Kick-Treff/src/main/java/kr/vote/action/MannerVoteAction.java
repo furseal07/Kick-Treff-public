@@ -25,7 +25,7 @@ public class MannerVoteAction implements Action {
 
         request.setAttribute("notice_msg", "매너 투표가 완료되었습니다.");
         request.setAttribute("notice_url",
-                request.getContextPath() + "/com/match/detail.do?match_num=" + match_num);
+        request.getContextPath() + "/com/match/detail.do?match_num=" + match_num);
 
         return "common/alert_view.jsp";
 	}

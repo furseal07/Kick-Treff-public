@@ -1145,7 +1145,7 @@ public class MatchDAO {
 						match.setHome_photo(rs.getString("home_team_photo"));
 						match.setAway_photo(rs.getString("away_team_photo"));
 						match.setHome_score(rs.getInt("home_score"));
-						match.setAway_Score(rs.getInt("away_score"));
+						match.setAway_score(getMonthlyMatch());
 						list.add(match);
 					}
 					
@@ -1210,94 +1210,188 @@ public class MatchDAO {
 	 
 
 	//내 경기 조회
-	public List<MatchListVO> getMyMatchList (long user_num,String matchStatus) throws Exception{
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		ResultSet rs = null;
-		List<MatchListVO> list = null;
-		String sql = null;
-		String sub_sql = "";
-		int cnt = 0;
-		
-		try {
-			conn = DBUtil.getConnection();
-			
-			if(matchStatus != null && !"".equals(matchStatus)) {
-				sub_sql += "and m.status = ?";
-			}
-			
-			sql = """
-					select
-						m.match_num,m.match_title,m.status,m.tier,m.pnum,
-						r.res_date,r.res_time,
-						s.name as stadium_name, s.s_type, s.address,
-						ch.club_num as home_num, ch.name as home_name, ch.photo as home_photo,
-						ca.club_num as away_num, ca.name as away_name, ca.photo as away_photo,
-						a.status as my_attendance_status
-					from match_attendance a
-					join matches m on a.match_num = m.match_num
-					join stadium_reservations r on m.res_num = r.res_num
-					join stadiums s on r.stadium_num = s.stadium_num
-					join clubs ch on m.home_num = ch.club_num
-					left join clubs ca on m.away_num = ca.club_num
-					where a.user_num = ?
-						and a.status = 2
-						and m.status != 4
-					""" + sub_sql + 
-					"""
-					order by r.res_date asc, r.res_time asc	
-					""";
-			
-			
-			pstmt = conn.prepareStatement(sql);
-			pstmt.setLong(++cnt, user_num);
-			
-			if (matchStatus != null && !"".equals(matchStatus.trim())) {
-		            pstmt.setInt(++cnt, Integer.parseInt(matchStatus));
-		    	}
-			
-			rs = pstmt.executeQuery();
-			list = new ArrayList<MatchListVO>();
-			
-			while(rs.next()) {
-				MatchListVO vo = new MatchListVO();
-				
-				 vo.setMatch_num(rs.getLong("match_num"));
-		         vo.setMatch_title(rs.getString("match_title"));
-		         vo.setStatus(rs.getInt("status"));
-		         vo.setTier(rs.getInt("tier"));
-		         vo.setPnum(rs.getInt("pnum"));
+	public List<MatchListVO> getMyMatchList(long user_num, String matchStatus) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    List<MatchListVO> list = null;
+	    String sql = null;
+	    String sub_sql = "";
+	    int cnt = 0;
 
-		         vo.setRes_date(rs.getDate("res_date"));
-		         vo.setRes_time(rs.getString("res_time"));
+	    try {
+	        conn = DBUtil.getConnection();
 
-		         vo.setStadiumName(rs.getString("stadium_name"));
-		         vo.setS_type(rs.getInt("s_type"));
-		         vo.setAddress(rs.getString("address"));
+	        if (matchStatus != null && !"".equals(matchStatus.trim())) {
+	            sub_sql += " AND m.status = ? ";
+	        }
 
-		         vo.setHome_num(rs.getLong("home_num"));
-		         vo.setHome_name(rs.getString("home_name"));
-		         vo.setHome_photo(rs.getString("home_photo"));
+	        sql = """
+	            SELECT
+	                m.match_num,
+	                m.match_title,
+	                m.status,
+	                m.tier,
+	                m.pnum,
 
-		         vo.setAway_num(rs.getLong("away_num"));
-		         vo.setAway_name(rs.getString("away_name"));
-		         vo.setAway_photo(rs.getString("away_photo"));
+	                r.res_date,
+	                r.res_time,
 
-		         vo.setMy_attendance_status(rs.getInt("my_attendance_status"));
+	                s.name AS stadium_name,
+	                s.s_type,
+	                s.address,
 
-		         list.add(vo);
-				
-			}
-			
-		}catch(Exception e) {
-			throw new Exception(e);
-		}finally {
-			DBUtil.executeClose(rs, pstmt, conn);
-		}
-		return list;
+	                ch.club_num AS home_num,
+	                ch.name AS home_name,
+	                ch.photo AS home_photo,
+
+	                ca.club_num AS away_num,
+	                ca.name AS away_name,
+	                ca.photo AS away_photo,
+
+	                a.status AS my_attendance_status,
+
+	                NVL(mr.home_score, 0) AS home_score,
+	                NVL(mr.away_score, 0) AS away_score,
+	                mr.win_club,
+
+	                CASE
+	                    WHEN mr.match_num IS NULL THEN 0
+	                    ELSE 1
+	                END AS has_result,
+
+	                CASE
+	                    WHEN m.status = 3 AND mr.match_num IS NOT NULL THEN
+	                        CASE
+	                            WHEN mr.home_score = mr.away_score THEN 0
+	                            WHEN mr.win_club = a.club_num THEN 20
+	                            ELSE -20
+	                        END
+	                    ELSE NULL
+	                END AS my_club_score,
+
+	                CASE
+	                    WHEN m.status = 3 AND mr.match_num IS NOT NULL THEN
+	                        CASE
+	                            WHEN mr.home_score = mr.away_score THEN 3
+	                            WHEN mr.win_club = a.club_num THEN 10
+	                            ELSE 0
+	                        END
+	                        + NVL(pr.goal, 0) * 3
+	                        + NVL(pr.assist, 0) * 2
+	                    ELSE NULL
+	                END AS my_user_score,
+
+	                CASE
+	                    WHEN m.status = 3 AND mr.match_num IS NOT NULL THEN
+	                        CASE
+	                            WHEN mr.home_score = mr.away_score THEN '무승부'
+	                            WHEN mr.win_club = a.club_num THEN '승리'
+	                            ELSE '패배'
+	                        END
+	                    ELSE NULL
+	                END AS result_text
+
+	            FROM match_attendance a
+	            JOIN matches m
+	              ON a.match_num = m.match_num
+	            JOIN stadium_reservations r
+	              ON m.res_num = r.res_num
+	            JOIN stadiums s
+	              ON r.stadium_num = s.stadium_num
+	            JOIN clubs ch
+	              ON m.home_num = ch.club_num
+	            LEFT JOIN clubs ca
+	              ON m.away_num = ca.club_num
+	            LEFT JOIN match_results mr
+	              ON mr.match_num = m.match_num
+	            LEFT JOIN match_player_records pr
+	              ON pr.match_num = m.match_num
+	             AND pr.user_num = a.user_num
+
+	            WHERE a.user_num = ?
+	              AND a.status = 2
+	              AND m.status != 4
+	            """ + sub_sql +
+	            """
+	            ORDER BY r.res_date ASC, r.res_time ASC
+	            """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(++cnt, user_num);
+
+	        if (matchStatus != null && !"".equals(matchStatus.trim())) {
+	            pstmt.setInt(++cnt, Integer.parseInt(matchStatus));
+	        }
+
+	        rs = pstmt.executeQuery();
+	        list = new ArrayList<MatchListVO>();
+
+	        while (rs.next()) {
+	            MatchListVO vo = new MatchListVO();
+
+	            vo.setMatch_num(rs.getLong("match_num"));
+	            vo.setMatch_title(rs.getString("match_title"));
+	            vo.setStatus(rs.getInt("status"));
+	            vo.setTier(rs.getInt("tier"));
+	            vo.setPnum(rs.getInt("pnum"));
+
+	            vo.setRes_date(rs.getDate("res_date"));
+	            vo.setRes_time(rs.getString("res_time"));
+
+	            vo.setStadiumName(rs.getString("stadium_name"));
+	            vo.setS_type(rs.getInt("s_type"));
+	            vo.setAddress(rs.getString("address"));
+
+	            vo.setHome_num(rs.getLong("home_num"));
+	            vo.setHome_name(rs.getString("home_name"));
+	            vo.setHome_photo(rs.getString("home_photo"));
+
+	            vo.setAway_num(rs.getLong("away_num"));
+	            vo.setAway_name(rs.getString("away_name"));
+	            vo.setAway_photo(rs.getString("away_photo"));
+
+	            vo.setMy_attendance_status(rs.getInt("my_attendance_status"));
+
+	            // 경기 결과
+	            vo.setHome_score(rs.getInt("home_score"));
+	            vo.setAway_score(rs.getInt("away_score"));
+
+	            long winClub = rs.getLong("win_club");
+	            if (!rs.wasNull()) {
+	                vo.setWin_club(winClub);
+	            }
+
+	            vo.setHas_result(rs.getInt("has_result"));
+
+	            int myClubScore = rs.getInt("my_club_score");
+	            if (rs.wasNull()) {
+	                vo.setMy_club_score(null);
+	            } else {
+	                vo.setMy_club_score(myClubScore);
+	            }
+
+	            int myUserScore = rs.getInt("my_user_score");
+	            if (rs.wasNull()) {
+	                vo.setMy_user_score(null);
+	            } else {
+	                vo.setMy_user_score(myUserScore);
+	            }
+	            vo.setResult_text(rs.getString("result_text"));
+
+	            list.add(vo);
+	        }
+
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return list;
 	}
 	
-	//경기 종료후 투표 기능
+	
 	
 	
 	

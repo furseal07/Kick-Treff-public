@@ -47,11 +47,47 @@ public class MatchListVO {
 	private String mainStatusClass; // upcoming / live / done / cancel
 	
 	
+	//경기 결과 조회용
+	private Long win_club;
+
+	private Integer my_club_score;
+	private Integer my_user_score;
+	private String result_text;
 	
+	private int has_result;
 	
+	public int getHas_result() {
+		return has_result;
+	}
 	
+	public void setHas_result(int has_result) {
+		this.has_result = has_result;
+	}
 	
-	
+	public Long getWin_club() {
+		return win_club;
+	}
+	public void setWin_club(Long win_club) {
+		this.win_club = win_club;
+	}
+	public Integer getMy_club_score() {
+		return my_club_score;
+	}
+	public void setMy_club_score(Integer my_club_score) {
+		this.my_club_score = my_club_score;
+	}
+	public Integer getMy_user_score() {
+		return my_user_score;
+	}
+	public void setMy_user_score(Integer my_user_score) {
+		this.my_user_score = my_user_score;
+	}
+	public String getResult_text() {
+		return result_text;
+	}
+	public void setResult_text(String result_text) {
+		this.result_text = result_text;
+	}
 	public int getCan_record() {
 		return can_record;
 	}
@@ -76,9 +112,7 @@ public class MatchListVO {
 	public int getAway_score() {
 		return away_score;
 	}
-	public void setAway_Score(int away_score) {
-		this.away_score = away_score;
-	}
+	
 	public int getAttendance_count() {
 		return attendance_count;
 	}

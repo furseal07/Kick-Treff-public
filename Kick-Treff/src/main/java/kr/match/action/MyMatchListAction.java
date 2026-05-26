@@ -14,16 +14,24 @@ public class MyMatchListAction implements Action {
 	@Override
 	public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
 		HttpSession session = request.getSession();
-		long user_num = (Long)session.getAttribute("user_num");
+		Long user_num = (Long)session.getAttribute("user_num");
+		
+		if(user_num == null) {
+			request.setAttribute("notice_msg", "로그인 후 이용 가능합니다.");
+        	request.setAttribute("notice_url", request.getContextPath()+"/users/loginUserForm.do");
+        	return "common/alert_view.jsp";
+		}
 		
 		String matchStatus = request.getParameter("matchStatus");
 		
 		MatchDAO matchDAO = MatchDAO.getInstance();
+		matchDAO.updateExpiredMatchStatus();
+		
 		List<MatchListVO> list = matchDAO.getMyMatchList(user_num, matchStatus);
 		
 		request.setAttribute("list", list);
 		request.setAttribute("matchStatus", matchStatus);
-		request.setAttribute("activeSide", "my-match-list");
+		request.setAttribute("activeSide", "my-matches");
 		
 		return "match/myMatchList.jsp";
 	}

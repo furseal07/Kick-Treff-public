@@ -566,7 +566,7 @@ ORDER BY
 								match.setHome_photo(rs.getString("home_team_photo"));
 								match.setAway_photo(rs.getString("away_team_photo"));
 								match.setHome_score(rs.getInt("home_score"));
-								match.setAway_Score(rs.getInt("away_score"));
+								match.setAway_score(rs.getInt("away_score"));
 								list.add(match);
 								counter++;
 							}

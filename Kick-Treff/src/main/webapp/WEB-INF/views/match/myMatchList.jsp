@@ -5,7 +5,7 @@
 
 <c:set var="pageTitle" value="내 경기 목록" />
 <c:set var="useSidebar" value="user" />
-<c:set var="activeSide" value="my-match-list" />
+<c:set var="activeSide" value="my-matches" />
 <c:set var="pageCss" value="club-match-list.css" />
 
 <%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
@@ -114,10 +114,64 @@
 			</div>
 			
 			<div class="cm-actions">
-			  <div class="cm-join-badge">
-			    <span class="cm-join-icon">✓</span>
-			    <span class="cm-join-text">참가확정</span>
-			  </div>
+			  <c:choose>
+			
+			    <%-- 종료 + 경기 결과 있음 --%>
+			    <c:when test="${m.status == 3 and m.has_result == 1}">
+				  <div class="cm-result-line">
+				
+				    <c:choose>
+				      <c:when test="${m.result_text == '승리'}">
+				        <span class="cm-result-badge win">승리</span>
+				      </c:when>
+				      <c:when test="${m.result_text == '패배'}">
+				        <span class="cm-result-badge lose">패배</span>
+				      </c:when>
+				      <c:otherwise>
+				        <span class="cm-result-badge draw">무승부</span>
+				      </c:otherwise>
+				    </c:choose>
+				
+				    <span class="cm-result-score-inline">
+				      ${m.home_score}<em>:</em>${m.away_score}
+				    </span>
+				
+				    <span class="cm-point-chip">
+				      클럽
+				      <strong>
+				        <c:if test="${m.my_club_score > 0}">+</c:if>${m.my_club_score}
+				      </strong>
+				    </span>
+				
+				    <span class="cm-point-chip">
+				      내 점수
+				      <strong>
+				        <c:if test="${m.my_user_score > 0}">+</c:if>${m.my_user_score}
+				      </strong>
+				    </span>
+				
+				  </div>
+				</c:when>
+			
+			    <%-- 종료됐지만 결과 입력 전 --%>
+			    <c:when test="${m.status == 3}">
+			      <div class="cm-result-summary pending">
+			        <div class="cm-result-badge draw">기록 대기</div>
+			        <div class="cm-result-wait-text">
+			          경기 결과 입력 대기중
+			        </div>
+			      </div>
+			    </c:when>
+			
+			    <%-- 확정 경기: 기존 참가확정 유지 --%>
+			    <c:otherwise>
+			      <div class="cm-join-badge">
+			        <span class="cm-join-icon">✓</span>
+			        <span class="cm-join-text">참가확정</span>
+			      </div>
+			    </c:otherwise>
+			
+			  </c:choose>
 			</div>
 
           </div>

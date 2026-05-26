@@ -115,14 +115,16 @@
             <div class="ma-actions">
 			  <c:choose>
 			    <c:when test="${a.status == 1}">
-			      <span class="ma-mini-text">승인 대기중</span>
-			
-			      <button type="button"
-			              class="ma-btn cancel app-cancel-btn"
-			              data-apply-num="${a.apply_num}">
-			        신청 취소
-			      </button>
-			    </c:when>
+				  <span class="ma-mini-text">승인 대기중</span>
+				
+				  <c:if test="${role == 2}">
+				    <button type="button"
+				            class="ma-btn cancel app-cancel-btn"
+				            data-apply-num="${a.apply_num}">
+				      신청 취소
+				    </button>
+				  </c:if>
+				</c:when>
 			
 			    <c:when test="${a.status == 2}">
 			      <span class="ma-mini-text accept">매치 확정</span>
