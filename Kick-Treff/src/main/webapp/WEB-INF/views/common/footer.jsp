@@ -563,7 +563,7 @@
 })();
 </script>
 <%-- ★ 알림 드롭다운 JS --%>
-<script src="${ctx}/js/notification-dropdown.js?v=2"></script>
+<script src="${ctx}/js/notification-dropdown.js?v=3"></script>
 
 
 </body>

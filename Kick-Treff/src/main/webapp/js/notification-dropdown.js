@@ -197,3 +197,57 @@
     .catch(function () { /* 실패해도 무시 */ });
 
 })();
+
+/**
+ * KICK-TREFF · 프로필 드롭다운
+ * 알림 드롭다운과 동일한 방식으로 열고 닫기
+ */
+(function () {
+  'use strict';
+
+  var wrap = document.getElementById('profileWrap');
+  var btn = document.getElementById('profileBtn');
+  var dropdown = document.getElementById('profileDropdown');
+
+  if (!wrap || !btn || !dropdown) return;
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+
+    var opening = !dropdown.classList.contains('is-open');
+
+    /* 프로필 열 때 알림창은 닫기 */
+    var notifDropdown = document.getElementById('notifDropdown');
+    var notifBtn = document.getElementById('notifBtn');
+
+    if (notifDropdown) {
+      notifDropdown.classList.remove('is-open');
+    }
+
+    if (notifBtn) {
+      notifBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    dropdown.classList.toggle('is-open', opening);
+    btn.setAttribute('aria-expanded', String(opening));
+  });
+
+  dropdown.addEventListener('click', function (e) {
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!wrap.contains(e.target)) {
+      dropdown.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      dropdown.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+  });
+})();
