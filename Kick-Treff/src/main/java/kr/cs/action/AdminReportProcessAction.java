@@ -53,6 +53,7 @@ public class AdminReportProcessAction implements Action {
             sanctionDays = 0;
         }
 
+        try {
         ReportDAO dao = ReportDAO.getInstance();
         dao.processReport(reportNum, processStatus, responseText, sanctionDays);
 
@@ -60,6 +61,19 @@ public class AdminReportProcessAction implements Action {
         request.setAttribute("redirectUrl", request.getContextPath() + "/adm/report/detail.do?report_num=" + reportNum);
 
         return "common/alert.jsp";
+        }
+        catch(IllegalStateException e)
+        {
+        	if ("ALREADY_PROCESSED".equals(e.getMessage())) {
+                request.setAttribute("alertMsg", "이미 처리된 신고입니다.");
+            } else if ("NOT_FOUND".equals(e.getMessage())) {
+                request.setAttribute("alertMsg", "신고 정보를 찾을 수 없습니다.");
+            } else {
+                request.setAttribute("alertMsg", "신고 처리 중 오류가 발생했습니다.");
+            }
+            request.setAttribute("redirectUrl", request.getContextPath() + "/adm/report/detail.do?report_num=" + reportNum);
+            return "common/alert.jsp";
+        }
     }
 
     private String checkAdmin(HttpServletRequest request) {

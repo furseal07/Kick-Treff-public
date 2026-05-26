@@ -192,6 +192,15 @@ public class ReportDAO {
 
             if (rs.next()) {
                 targetUserNum = rs.getLong("target_id");
+                int currentStatus = rs.getInt("status");
+                if(currentStatus != 1)
+                {
+                	throw new IllegalStateException("ALREADY_PROCESSED");
+                }
+            }
+            else
+            {
+            	throw new IllegalStateException("NOT_FOUND");
             }
 
             DBUtil.executeClose(rs, pstmt, null);
@@ -526,14 +535,14 @@ public class ReportDAO {
 
     private String getOrderSql(String sort) {
         if ("oldest".equals(sort)) {
-            return " ORDER BY r.report_num ASC ";
+            return " ORDER BY r.created_at ASC ";
         }
 
         if ("processed".equals(sort)) {
-            return " ORDER BY r.processed_at DESC NULLS LAST, r.report_num DESC ";
+            return " ORDER BY r.processed_at DESC NULLS LAST, r.created_at DESC ";
         }
 
-        return " ORDER BY r.report_num DESC ";
+        return " ORDER BY r.created_at DESC ";
     }
 
     private ReportVO mapReport(ResultSet rs) throws Exception {

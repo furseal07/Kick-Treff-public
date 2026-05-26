@@ -236,9 +236,9 @@ public class AdminStadiumCreateAction implements Action {
         File uploadDir = new File(uploadDirPath);
         if (!uploadDir.exists()) uploadDir.mkdirs();
 
-        String fileName = "stadium_" + stadiumNum + "_"
+        String fileName = "stadium_"
                 + System.currentTimeMillis() + "_"
-                + UUID.randomUUID().toString().replace("-", "").substring(0, 8)
+                + UUID.randomUUID().toString().replace("-", "")
                 + ext;
 
         part.write(new File(uploadDir, fileName).getAbsolutePath());
