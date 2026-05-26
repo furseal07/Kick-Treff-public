@@ -935,29 +935,71 @@ public class MatchDAO {
 	}
 	
 	//매치 신청하기
-	public void insertMatchApplication(long match_num,long club_num) throws Exception{
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		String sql = null;
-		
-		try {
-			conn = DBUtil.getConnection();
-			
-			sql = """
-					insert into match_applications(apply_num,match_num,club_num)
-					values(match_applications_seq.nextval,?,?)
-					""";
-			
-			pstmt = conn.prepareStatement(sql);
-			pstmt.setLong(1, match_num);
-			pstmt.setLong(2, club_num);
-			pstmt.executeUpdate();
-			
-		}catch(Exception e) {
-			throw new Exception(e);
-		}finally {
-			DBUtil.executeClose(null, pstmt, conn);
-		}
+	public void insertMatchApplication(long match_num, long club_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+	        conn.setAutoCommit(false);
+
+	        // 1. 매치 신청 INSERT
+	        String sql = """
+	                insert into match_applications(apply_num,match_num,club_num)
+	                values(match_applications_seq.nextval,?,?)
+	                """;
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, match_num);
+	        pstmt.setLong(2, club_num);
+	        pstmt.executeUpdate();
+	        DBUtil.executeClose(null, pstmt, null);
+	        pstmt = null;
+
+	        // 2. 홈팀 생성자 정보 조회
+	     // 수정
+	        String selectSql = "SELECT user_num, match_title FROM matches WHERE match_num = ?";
+	        pstmt = conn.prepareStatement(selectSql);
+	        pstmt.setLong(1, match_num);
+	        rs = pstmt.executeQuery();
+
+	        if (rs.next()) {
+	            long homeUserNum = rs.getLong("user_num");
+	            String matchTitle = rs.getString("match_title");
+
+	            DBUtil.executeClose(rs, pstmt, null);
+	            rs = null;
+	            pstmt = null;
+
+	            // 3. 홈팀에게 알림 INSERT
+	            String notiSql = ""
+	                + "INSERT INTO notification ("
+	                + "    notification_num, user_num, title, content,"
+	                + "    notification_type, is_read, created_at, link_url"
+	                + ") VALUES ("
+	                + "    notification_seq.NEXTVAL, ?, ?, ?, 2, 0, SYSDATE, ?"
+	                + ")";
+	            pstmt = conn.prepareStatement(notiSql);
+	            pstmt.setLong(1, homeUserNum);
+	            pstmt.setString(2, "새 매치 신청");
+	            pstmt.setString(3, "\"" + matchTitle + "\" 매치에 새로운 신청이 도착했습니다.");
+	            pstmt.setString(4, "/match/received.do");
+	            pstmt.executeUpdate();
+	        }
+
+	        conn.commit();
+
+	    } catch (Exception e) {
+	        if (conn != null) {
+	            try { conn.rollback(); } catch (Exception ignored) {}
+	        }
+	        throw e;
+	    } finally {
+	        if (conn != null) {
+	            try { conn.setAutoCommit(true); } catch (Exception ignored) {}
+	        }
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
 	}
 	
 
