@@ -70,7 +70,7 @@
             <div class="anl-col anl-col-title">
            
               <a class="anl-title-link"
-                 href="${ctx}/adm/noticeDetail.do?noticeNum=${n.notice_num}">
+                 href="${ctx}/adm/notice/detail.do?notice_num=${n.notice_num}">
                 <c:out value="${n.title}"/>
               </a>
             </div>
