@@ -537,3 +537,173 @@
 .cm-recruit-cat { display: block; font-family: var(--bs-font-mono); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bs-green); margin-bottom: 6px; }
 .cm-recruit-title { display: block; font-size: 13px; font-weight: 500; color: var(--bs-white); line-height: 1.4; margin-bottom: 6px; }
 .cm-recruit-meta { display: block; font-family: var(--bs-font-mono); font-size: 9px; color: var(--bs-black-40); }
+
+/* ══════════════════════════════════════════════════════════════
+   Community - My Posts
+   ══════════════════════════════════════════════════════════════ */
+
+.cm-page.cm-page-my-posts {
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.cm-page-my-posts .cm-main {
+  border-right: none;
+}
+
+.cm-my-summary {
+  margin-bottom: 16px;
+  padding: 15px 18px;
+  border: 1px solid rgba(201,255,0,0.18);
+  background:
+    linear-gradient(90deg, rgba(201,255,0,0.08), rgba(201,255,0,0.015)),
+    var(--bs-black-90);
+}
+
+.cm-my-summary strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--bs-white);
+  font-size: 14px;
+}
+
+.cm-my-summary span {
+  color: var(--bs-gray-80);
+  font-size: 12px;
+}
+
+.cm-my-table {
+  min-width: 980px;
+}
+
+.cm-th-type {
+  width: 112px;
+}
+
+.cm-cat-community {
+  color: var(--bs-blue);
+  border-color: rgba(59,158,255,0.35);
+  background: rgba(0,24,48,0.4);
+}
+
+.cm-cat-team {
+  color: var(--bs-lime);
+  border-color: rgba(201,255,0,0.35);
+  background: rgba(201,255,0,0.08);
+}
+
+.cm-title-cell-col {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.cm-post-preview {
+  max-width: 720px;
+  color: var(--bs-gray-80);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cm-post-club {
+  color: var(--bs-lime);
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.cm-empty-row:hover td {
+  background: transparent !important;
+  cursor: default !important;
+}
+
+.cm-my-empty {
+  padding: 56px 20px;
+  text-align: center;
+}
+
+.cm-my-empty-icon {
+  margin-bottom: 12px;
+  font-size: 42px;
+  opacity: .45;
+  filter: grayscale(1);
+}
+
+.cm-my-empty-title {
+  margin-bottom: 6px;
+  color: var(--bs-white);
+  font-family: var(--bs-font-heading);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.cm-my-empty-desc {
+  margin-bottom: 18px;
+  color: var(--bs-gray-80);
+  font-size: 13px;
+}
+
+.cm-my-empty-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 16px;
+  color: var(--bs-black);
+  background: var(--bs-lime);
+  font-family: var(--bs-font-heading);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.cm-my-empty-link:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 1280px) {
+  .cm-page.cm-page-my-posts {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .cm-page.cm-page-my-posts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Community Sidebar - Personal Activity Section
+   로그인 사용자 전용 메뉴를 게시판 카테고리와 분리
+   ══════════════════════════════════════════════════════════════ */
+
+.comm-personal-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bs-border);
+}
+
+.comm-personal-section .comm-side-label,
+.comm-personal-section .cm-left-label {
+  color: var(--bs-lime);
+}
+
+.comm-personal-item {
+  background: rgba(201, 255, 0, 0.025);
+}
+
+.comm-personal-item:hover {
+  background: rgba(201, 255, 0, 0.07);
+}
+
+.comm-personal-item.on {
+  background: rgba(201, 255, 0, 0.08);
+  border-left-color: var(--bs-lime);
+}
+
+.comm-personal-item.on .comm-side-text,
+.comm-personal-item.on .cm-left-text {
+  color: var(--bs-lime);
+}

@@ -3,7 +3,7 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 
-<c:set var="pageTitle" value="내 경기 목록" />
+<c:set var="pageTitle" value="내 경기 일정 및 결과" />
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="my-matches" />
 <c:set var="pageCss" value="club-match-list.css" />
@@ -15,7 +15,7 @@
   <div class="cm-head">
     <div>
       <div class="cm-eyebrow">MY MATCHES</div>
-      <h1>내 경기 목록</h1>
+      <h1>내 경기 일정 및 결과</h1>
       <p>내가 참가하기로 한 경기 일정을 확인하세요.</p>
     </div>
   </div>

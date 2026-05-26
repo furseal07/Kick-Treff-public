@@ -8,7 +8,7 @@
   사용 전 설정 가능한 변수:
   - commSideClass  : aside class명
   - commSidePrefix : 내부 item class prefix
-  - commActive     : notice / free / recruit / info / review
+  - commActive     : notice / free / recruit / info / review / myPosts
   - noticeMenuCount, freeMenuCount, recruitMenuCount, infoMenuCount, reviewMenuCount
 --%>
 
@@ -111,4 +111,18 @@
 	  </span>
 	</a>
   </div>
+  <br>
+  <c:if test="${not empty sessionScope.user_num or not empty sessionScope.loginUser}">
+    <div class="${commSidePrefix}-section comm-personal-section">
+      <div class="${commSidePrefix}-label comm-side-label">내 활동</div>
+
+      <a class="${commSidePrefix}-item comm-side-item comm-personal-item ${commActive eq 'myPosts' ? 'on' : ''}"
+         href="${ctx}/com/community/myPosts.do">
+        <span class="${commSidePrefix}-icon comm-side-icon">✍</span>
+        <span class="${commSidePrefix}-text comm-side-text">내가 쓴 게시글</span>
+        <span class="${commSidePrefix}-count comm-side-count lime">ME</span>
+      </a>
+    </div>
+  </c:if>  
+  
 </aside>

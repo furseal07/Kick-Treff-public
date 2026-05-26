@@ -459,12 +459,14 @@ public class DashBoardDAO {
                 } else {
                     p.setCategory("FREE");
 
-                    if (cat == 2) {
+                    if (cat == 1) {
+                        p.setCategoryLabel("팀원 모집");
+                    } else if (cat == 2) {
                         p.setCategoryLabel("정보");
                     } else if (cat == 3) {
                         p.setCategoryLabel("경기 후기");
                     } else {
-                        p.setCategoryLabel("자유게시판");
+                        p.setCategoryLabel("자유");
                     }
                 }
 

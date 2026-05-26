@@ -74,29 +74,31 @@ body.page-user-dashboard .user-dashboard-page {
   gap: var(--dash-page-gap);
 }
 
-/* Sidebar compact mode */
+/* Sidebar common ratio sync
+   내 정보 / 내 가입 신청 목록 페이지와 동일한 공통 사이드바 비율 사용 */
 body.page-user-dashboard .kt-sidebar {
   height: calc(100vh - 56px);
-  overflow: hidden;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 0 40px;
 }
 
 body.page-user-dashboard .sb-section {
+  padding: 16px 0 4px;
+}
+
+body.page-user-dashboard .sb-section:first-child {
   padding-top: 8px;
-  padding-bottom: 2px;
 }
 
 body.page-user-dashboard .sb-group-title {
-  padding-top: 3px;
-  padding-bottom: 6px;
-  font-size: 13px;
+  padding: 4px 24px 8px;
+  font-size: 14px;
 }
 
 body.page-user-dashboard .sb-item {
-  padding-top: 5px;
-  padding-bottom: 5px;
-  font-size: 12px;
+  padding: 8px 24px 8px 32px;
+  font-size: 13px;
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -246,11 +248,71 @@ body.page-user-dashboard .sb-item {
   font-size: 12px;
 }
 
-.wb-tag.tier-bronze   { border-color: rgba(205,127,50,.4);  color: var(--tier-bronze, #CD7F32);   background: rgba(205,127,50,.06); }
-.wb-tag.tier-silver   { border-color: rgba(192,192,192,.4); color: var(--tier-silver, #C0C0C0);   background: rgba(192,192,192,.06); }
-.wb-tag.tier-gold     { border-color: rgba(255,215,0,.4);   color: var(--tier-gold, #FFD700);     background: rgba(255,215,0,.06); }
-.wb-tag.tier-platinum { border-color: rgba(0,206,209,.4);   color: var(--tier-platinum, #00CED1); background: rgba(0,206,209,.06); }
-.wb-tag.tier-diamond  { border-color: rgba(201,255,0,.4);   color: var(--tier-diamond, #C9FF00);  background: rgba(201,255,0,.06); }
+/* ─────────────────────────────────────────
+   Dashboard tier badge
+   이모티콘 제거 후 티어별 색상 강조
+   ───────────────────────────────────────── */
+
+.wb-tag.wb-tier {
+  min-width: 68px;
+  justify-content: center;
+  padding: 5px 12px;
+  border-width: 1px;
+  font-family: var(--dash-font-body);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* 미배치 */
+.wb-tag.wb-tier.tier-unranked,
+.wb-tag.wb-tier.tier-미배치 {
+  color: #D1D5DB;
+  border-color: rgba(209, 213, 219, 0.45);
+  background: rgba(107, 114, 128, 0.16);
+}
+
+/* 브론즈 */
+.wb-tag.wb-tier.tier-bronze,
+.wb-tag.wb-tier.tier-브론즈 {
+  color: #FFB86B;
+  border-color: rgba(205, 127, 50, 0.75);
+  background: rgba(180, 83, 9, 0.18);
+}
+
+/* 실버 */
+.wb-tag.wb-tier.tier-silver,
+.wb-tag.wb-tier.tier-실버 {
+  color: #F3F4F6;
+  border-color: rgba(209, 213, 219, 0.85);
+  background: rgba(156, 163, 175, 0.18);
+}
+
+/* 골드 */
+.wb-tag.wb-tier.tier-gold,
+.wb-tag.wb-tier.tier-골드 {
+  color: #FFE66D;
+  border-color: rgba(255, 215, 0, 0.85);
+  background: rgba(245, 158, 11, 0.18);
+}
+
+/* 플래티넘 */
+.wb-tag.wb-tier.tier-platinum,
+.wb-tag.wb-tier.tier-플래티넘 {
+  color: #67E8F9;
+  border-color: rgba(6, 182, 212, 0.85);
+  background: rgba(14, 116, 144, 0.22);
+}
+
+/* 다이아 */
+.wb-tag.wb-tier.tier-diamond,
+.wb-tag.wb-tier.tier-다이아 {
+  color: #C9FF00;
+  border-color: rgba(201, 255, 0, 0.9);
+  background: rgba(201, 255, 0, 0.16);
+  box-shadow: 0 0 14px rgba(201, 255, 0, 0.16);
+}
 
 .wb-sep {
   color: #444444;
@@ -1197,4 +1259,76 @@ body.page-user-dashboard .sb-item {
   .mini-panel {
     min-height: 180px;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   사용자 대시보드 - 나의 기록 가독성 개선
+   적용 대상: 대시보드 첫 번째 패널(나의 기록)만
+   ══════════════════════════════════════════════════════════════ */
+
+body.page-user-dashboard .dash-grid > .panel:first-child .panel-title {
+  font-size: 18px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .panel-more {
+  min-height: 30px;
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .panel-body {
+  grid-template-rows: 1fr 66px;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .stat-card {
+  gap: 13px;
+  padding: 16px 17px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .stat-icon {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  font-size: 19px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .stat-label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #E2E2E2;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .stat-val {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .stat-val .sep {
+  margin: 0 6px;
+  font-size: 22px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .stat-arrow {
+  font-size: 18px;
+  color: #888888;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .mini-stats {
+  height: 66px;
+  min-height: 66px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .mstat-val {
+  font-size: 24px;
+}
+
+body.page-user-dashboard .dash-grid > .panel:first-child .mstat-lbl {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #D6D6D6;
 }

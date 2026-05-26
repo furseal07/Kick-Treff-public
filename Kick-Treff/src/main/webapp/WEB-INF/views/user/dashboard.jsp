@@ -9,11 +9,11 @@
    사용자 대시보드
   ════════════════════════════════════════════════════════════════
 --%>
-
+ 
 <c:set var="pageTitle"  value="내 대시보드" />
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="dashboard" />
-<c:set var="pageCss"    value="dashboard.css?v=2" />
+<c:set var="pageCss"    value="dashboard.css?v=5" />
 <c:set var="hideFooter" value="true" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
@@ -80,13 +80,12 @@
           </div>
 
           <div class="wb-tags">
-            <c:if test="${not empty dashboard.tierLabel}">
-              <div class="wb-tag tier-${fn:toLowerCase(dashboard.tierLabel)}">
-                <span class="icon">🏅</span>
-                <c:out value="${dashboard.tierLabel}" />
-              </div>
-              <div class="wb-sep">/</div>
-            </c:if>
+			<c:if test="${not empty dashboard.tierLabel}">
+			  <div class="wb-tag wb-tier tier-${fn:toLowerCase(dashboard.tierLabel)}">
+			    <c:out value="${dashboard.tierLabel}" />
+			  </div>
+			  <div class="wb-sep">/</div>
+			</c:if>
 
             <c:if test="${not empty dashboard.primaryPosition}">
               <div class="wb-tag">
@@ -244,7 +243,7 @@
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title">경기 일정 및 결과</div>
-        <a class="panel-more" href="${ctx}/usr/match/my.do">전체 보기 →</a>
+        <a class="panel-more" href="${ctx}/match/myMatchList.do">전체 보기 →</a>
       </div>
 
       <div class="panel-body">
@@ -326,7 +325,7 @@
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title">내가 쓴 게시글</div>
-        <a class="panel-more" href="${ctx}/usr/mypage/posts.do">더보기 →</a>
+        <a class="panel-more" href="${ctx}/com/community/myPosts.do">더보기 →</a>
       </div>
 
       <div class="panel-body">
@@ -341,7 +340,13 @@
           <c:otherwise>
             <div class="post-list">
               <c:forEach var="p" items="${dashboard.myPosts}">
-                <a class="post-item" href="${ctx}/com/board/detail.do?boardNum=${p.boardNum}">
+				<c:set var="postHref" value="${ctx}/com/community/detail.do?board_num=${p.boardNum}" />
+				
+				<c:if test="${p.category eq 'TEAM'}">
+				  <c:set var="postHref" value="${ctx}/user/team/board/detail.do?board_num=${p.boardNum}" />
+				</c:if>
+				
+				<a class="post-item" href="${postHref}">
                   <span class="pi-badge pib-${fn:toLowerCase(p.category)}">
                     <c:out value="${p.categoryLabel}" />
                   </span>

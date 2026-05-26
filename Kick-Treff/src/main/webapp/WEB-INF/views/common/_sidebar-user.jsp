@@ -153,7 +153,7 @@
       <span class="sb-dot"></span>클럽 매치신청 현황
     </a>
     <a class="sb-item ${activeSide eq 'my-matches'   ? 'on' : ''}" href="${ctx}/match/myMatchList.do">
-      <span class="sb-dot"></span>내 경기 목록
+      <span class="sb-dot"></span>내 경기 일정 및 결과
     </a>
   </div>
   <div class="sb-divider"></div>
