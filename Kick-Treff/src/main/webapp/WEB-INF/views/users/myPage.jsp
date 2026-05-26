@@ -72,10 +72,6 @@
       <span class="ic">📊</span>
       <span>개인 스탯</span>
     </a>
-    <a class="myp-action" href="${ctx}/user/mypage/matches.do">
-      <span class="ic">⚽</span>
-      <span>경기 이력</span>
-    </a>
     <button type="button" class="myp-action danger" id="openWithdrawModal">
 	    <span class="ic">⛔</span>
 	    <span>회원 탈퇴</span>
