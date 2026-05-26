@@ -2,43 +2,44 @@
 <%@ taglib prefix="c"   uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
-<%--
-  ════════════════════════════════════════════════════════════════
-   COM-RANK-LIST · rank/list.jsp
-   랭킹 페이지 (개인/팀 통합)
-   URL: /com/rank/list.do
 
-   특징:
-     - 로그인 여부와 무관하게 접근 가능
-     - 개인 랭킹 / 팀 랭킹 탭
-     - 종목, 지표, 기간 필터
-     - TOP 3 포디움 + 랭킹 테이블 + 우측 티어/랭킹 안내 패널
-
-   Controller에서 넘길 수 있는 값:
-     - playerRanks : 개인 랭킹 리스트
-     - teamRanks   : 팀 랭킹 리스트
-     - myRank      : 로그인 사용자 본인 랭킹 요약
-     - totalCount  : 전체 랭킹 수
-     - pagingHtml  : 페이징 HTML
-  ════════════════════════════════════════════════════════════════
---%>
+<%-- COM-RANK-LIST · DB 연동 랭킹 페이지 --%>
 <c:set var="pageTitle" value="랭킹" />
 <c:set var="activeNav" value="rank" />
-<c:set var="pageCss"   value="rank-list.css" />
+<c:set var="pageCss" value="rank-list.css" />
+<c:set var="pagingCss" value="paging-util.css" />
 
-<c:set var="rankType" value="${empty param.type ? 'player' : param.type}" />
-<c:set var="sport"    value="${empty param.sport ? 'all' : param.sport}" />
-<c:set var="metric"   value="${empty param.metric ? (rankType eq 'team' ? 'teamScore' : 'goal') : param.metric}" />
-<c:set var="period"   value="${empty param.period ? 'all' : param.period}" />
+<%-- Action에서 값이 안 넘어온 경우 방어 --%>
+<c:if test="${empty rankType}">
+  <c:set var="rankType" value="player" />
+</c:if>
 
+<c:if test="${empty sport}">
+  <c:set var="sport" value="all" />
+</c:if>
+
+<c:if test="${empty period}">
+  <c:set var="period" value="all" />
+</c:if>
+
+<c:if test="${empty metric}">
+  <c:choose>
+    <c:when test="${rankType eq 'team'}">
+      <c:set var="metric" value="teamScore" />
+    </c:when>
+    <c:otherwise>
+      <c:set var="metric" value="goal" />
+    </c:otherwise>
+  </c:choose>
+</c:if>
+
+<%-- 현재 탭에 따라 출력 리스트 결정 --%>
 <c:choose>
   <c:when test="${rankType eq 'team'}">
     <c:set var="ranks" value="${teamRanks}" />
-    <c:set var="tableTitle" value="TEAM RANKING" />
   </c:when>
   <c:otherwise>
     <c:set var="ranks" value="${playerRanks}" />
-    <c:set var="tableTitle" value="PLAYER RANKING" />
   </c:otherwise>
 </c:choose>
 
@@ -47,173 +48,277 @@
 <div class="rk-page">
 
   <%-- LEFT FILTER --%>
-  <aside class="rk-left">
-    <div class="rk-left-head">
-      <div class="rk-left-kicker">RANK FILTER</div>
-      <div class="rk-left-title">랭킹 조건</div>
-      <p class="rk-left-desc">종목, 지표, 기간을 선택해 개인과 팀 랭킹을 확인하세요.</p>
+  <aside class="rk-sidebar">
+    <div class="rk-side-head">
+      <div class="rk-kicker">RANK FILTER</div>
+      <h2>랭킹 조건</h2>
+      <p>완료된 경기 기록을 기준으로 종목, 지표, 기간별 랭킹을 조회합니다.</p>
     </div>
 
     <form class="rk-filter" method="get" action="${ctx}/com/rank/list.do">
-      <input type="hidden" name="type" value="${rankType}" />
+      <input type="hidden" name="type" value="${rankType}">
 
       <div class="rk-fg">
-        <div class="rk-fg-label"><span class="dot"></span>종목</div>
-        <div class="rk-chip-grid">
-          <label class="rk-chip ${sport eq 'all' ? 'on' : ''}">
-            <input type="radio" name="sport" value="all" ${sport eq 'all' ? 'checked' : ''}>전체
+        <div class="rk-fg-label">
+          <span class="rk-dot">●</span>
+          종목
+        </div>
+
+        <div class="rk-sport-toggle">
+          <label class="rk-sp-btn ${sport eq 'all' ? 'on' : ''}">
+            <input type="radio" name="sport" value="all" ${sport eq 'all' ? 'checked' : ''}>
+            전체
           </label>
-          <label class="rk-chip ${sport eq 'soccer' ? 'on' : ''}">
-            <input type="radio" name="sport" value="soccer" ${sport eq 'soccer' ? 'checked' : ''}>축구
+
+          <label class="rk-sp-btn ${sport eq 'soccer' ? 'on' : ''}">
+            <input type="radio" name="sport" value="soccer" ${sport eq 'soccer' ? 'checked' : ''}>
+            축구
           </label>
-          <label class="rk-chip ${sport eq 'futsal' ? 'on' : ''}">
-            <input type="radio" name="sport" value="futsal" ${sport eq 'futsal' ? 'checked' : ''}>풋살
+
+          <label class="rk-sp-btn ${sport eq 'futsal' ? 'on' : ''}">
+            <input type="radio" name="sport" value="futsal" ${sport eq 'futsal' ? 'checked' : ''}>
+            풋살
           </label>
         </div>
       </div>
 
       <div class="rk-fg">
-        <div class="rk-fg-label"><span class="dot"></span>지표</div>
+        <label class="rk-fg-label" for="metric">
+          <span class="rk-dot">●</span>
+          지표
+        </label>
 
-        <c:choose>
-          <c:when test="${rankType eq 'team'}">
-            <select class="rk-select" name="metric">
+        <select class="rk-select" id="metric" name="metric">
+          <c:choose>
+            <c:when test="${rankType eq 'team'}">
+              <option value="teamScore" ${metric eq 'teamScore' ? 'selected' : ''}>팀점수</option>
               <option value="winRate"   ${metric eq 'winRate' ? 'selected' : ''}>승률</option>
               <option value="goal"      ${metric eq 'goal' ? 'selected' : ''}>총득점</option>
               <option value="avgGoal"   ${metric eq 'avgGoal' ? 'selected' : ''}>평균득점</option>
-              <option value="teamScore" ${metric eq 'teamScore' ? 'selected' : ''}>팀점수</option>
               <option value="played"    ${metric eq 'played' ? 'selected' : ''}>경기수</option>
-            </select>
-          </c:when>
-          <c:otherwise>
-            <select class="rk-select" name="metric">
-              <option value="goal"      ${metric eq 'goal' ? 'selected' : ''}>골</option>
-              <option value="assist"    ${metric eq 'assist' ? 'selected' : ''}>어시스트</option>
-              <option value="point"     ${metric eq 'point' ? 'selected' : ''}>득점포인트</option>
-              <option value="manner"    ${metric eq 'manner' ? 'selected' : ''}>매너</option>
-              <option value="mom"       ${metric eq 'mom' ? 'selected' : ''}>MOM 횟수</option>
-            </select>
-          </c:otherwise>
-        </c:choose>
+            </c:when>
+
+            <c:otherwise>
+              <option value="goal"   ${metric eq 'goal' ? 'selected' : ''}>골</option>
+              <option value="assist" ${metric eq 'assist' ? 'selected' : ''}>어시스트</option>
+              <option value="point"  ${metric eq 'point' ? 'selected' : ''}>득점포인트</option>
+              <option value="manner" ${metric eq 'manner' ? 'selected' : ''}>매너</option>
+              <option value="mom"    ${metric eq 'mom' ? 'selected' : ''}>MOM 횟수</option>
+            </c:otherwise>
+          </c:choose>
+        </select>
       </div>
 
       <div class="rk-fg">
-        <div class="rk-fg-label"><span class="dot"></span>기간</div>
-        <select class="rk-select" name="period">
+        <label class="rk-fg-label" for="period">
+          <span class="rk-dot">●</span>
+          기간
+        </label>
+
+        <select class="rk-select" id="period" name="period">
           <option value="all"     ${period eq 'all' ? 'selected' : ''}>전체</option>
           <option value="quarter" ${period eq 'quarter' ? 'selected' : ''}>이번 분기</option>
           <option value="year"    ${period eq 'year' ? 'selected' : ''}>올해</option>
         </select>
       </div>
 
-      <button class="rk-filter-btn" type="submit">필터 적용</button>
+      <button type="submit" class="rk-submit">필터 적용</button>
     </form>
 
-    <div class="rk-left-note">
-      <div class="note-title">집계 기준</div>
-      <ul>
-        <li>팀간 매치 완료 데이터 기준</li>
-        <li>동률인 경우 경기 수, 최근 기록순 보정</li>
-        <li>해체 팀은 팀 랭킹에서 제외</li>
-      </ul>
+    <div class="rk-side-note">
+      <strong>집계 기준</strong>
+      <span>경기완료 상태의 팀간 매치만 집계합니다.</span>
+      <span>개인은 골/어시스트/MOM/매너, 팀은 승률/득점/팀점수를 기준으로 정렬합니다.</span>
     </div>
   </aside>
 
-  <%-- MAIN --%>
+  <%-- MAIN CONTENT --%>
   <main class="rk-main">
 
-    <div class="rk-topbar">
-      <div>
-        <div class="rk-kicker">COM · RANK</div>
-        <h1 class="rk-title">RANKING <span class="invert">BOARD</span></h1>
-        <p class="rk-desc">골, 어시스트, 팀 점수, 매너 점수까지 KICK-TREFF의 모든 기록을 한눈에 확인하세요.</p>
+	<section class="rk-hero">
+	  <div>
+	    <div class="rk-kicker">KICK-TREFF · HONOR ARENA</div>
+	    <h1>HALL OF <span>FAME</span></h1>
+	    <p>완료된 경기 기록으로 선정되는 KICK-TREFF 명예 랭킹입니다. 골, 어시스트, MOM, 매너, 팀 전적을 기준으로 최고의 선수와 팀을 기록합니다.</p>
+	  </div>
+
+      <div class="rk-summary">
+        <div class="rk-summary-card">
+          <span>현재 탭</span>
+          <strong>
+            <c:choose>
+              <c:when test="${rankType eq 'team'}">팀 랭킹</c:when>
+              <c:otherwise>개인 랭킹</c:otherwise>
+            </c:choose>
+          </strong>
+        </div>
+
+        <div class="rk-summary-card">
+          <span>조회 지표</span>
+          <strong><c:out value="${metricLabel}" /></strong>
+        </div>
+
+        <div class="rk-summary-card lime">
+          <span>전체 데이터</span>
+          <strong>
+            <fmt:formatNumber value="${empty totalCount ? 0 : totalCount}" />
+          </strong>
+        </div>
       </div>
-      <div class="rk-count">
-        총 <span class="n"><c:out value="${empty totalCount ? 128 : totalCount}" /></span>명/팀
-      </div>
-    </div>
+    </section>
 
     <%-- TYPE TABS --%>
-    <div class="rk-type-tabs">
-      <a class="rk-type-tab ${rankType eq 'player' ? 'on' : ''}"
+    <div class="rk-tabs">
+      <a class="rk-tab ${rankType eq 'player' ? 'on' : ''}"
          href="${ctx}/com/rank/list.do?type=player&sport=${sport}&metric=goal&period=${period}">
         개인 랭킹
       </a>
-      <a class="rk-type-tab ${rankType eq 'team' ? 'on' : ''}"
+
+      <a class="rk-tab ${rankType eq 'team' ? 'on' : ''}"
          href="${ctx}/com/rank/list.do?type=team&sport=${sport}&metric=teamScore&period=${period}">
         팀 랭킹
       </a>
     </div>
 
-    <%-- PODIUM --%>
-    <section class="rk-podium">
-      <div class="rk-podium-card second">
-        <div class="rk-podium-rank">02</div>
-        <div class="rk-avatar silver">박</div>
-        <div class="rk-podium-name">
-          <c:choose>
-            <c:when test="${rankType eq 'team'}">강남 유나이티드</c:when>
-            <c:otherwise>골든슈박지성</c:otherwise>
-          </c:choose>
-        </div>
-        <div class="rk-podium-sub">
-          <c:choose>
-            <c:when test="${rankType eq 'team'}">서울 강남구 · 71%</c:when>
-            <c:otherwise>강남 유나이티드 · 19골</c:otherwise>
-          </c:choose>
-        </div>
-      </div>
+	<%-- TOP 3 --%>
+	<c:if test="${not empty topRanks}">
+	  <div class="rk-honor-title">
+	    <div>
+	      <span>HONOR PODIUM</span>
+	      <strong>
+	        <c:choose>
+	          <c:when test="${rankType eq 'team'}">최고의 팀</c:when>
+	          <c:otherwise>최고의 선수</c:otherwise>
+	        </c:choose>
+	      </strong>
+	    </div>
+	    <em>TOP 3</em>
+	  </div>
+	
+	  <section class="rk-podium">
+        <c:forEach var="top" items="${topRanks}">
+          <article class="rk-podium-card rank-${top.rank}">
 
-      <div class="rk-podium-card first">
-        <div class="rk-crown">♛</div>
-        <div class="rk-podium-rank">01</div>
-        <div class="rk-avatar gold">최</div>
-        <div class="rk-podium-name">
-          <c:choose>
-            <c:when test="${rankType eq 'team'}">서울 FC</c:when>
-            <c:otherwise>축구왕최강자</c:otherwise>
-          </c:choose>
-        </div>
-        <div class="rk-podium-sub">
-          <c:choose>
-            <c:when test="${rankType eq 'team'}">서울 중구 · 82%</c:when>
-            <c:otherwise>서울 FC · 23골</c:otherwise>
-          </c:choose>
-        </div>
-      </div>
+            <div class="rk-podium-rank">
+              <c:choose>
+                <c:when test="${top.rank eq 1}">01</c:when>
+                <c:when test="${top.rank eq 2}">02</c:when>
+                <c:otherwise>03</c:otherwise>
+              </c:choose>
+            </div>
 
-      <div class="rk-podium-card third">
-        <div class="rk-podium-rank">03</div>
-        <div class="rk-avatar bronze">이</div>
-        <div class="rk-podium-name">
-          <c:choose>
-            <c:when test="${rankType eq 'team'}">번개 풋살</c:when>
-            <c:otherwise>스트라이커이동국</c:otherwise>
-          </c:choose>
-        </div>
-        <div class="rk-podium-sub">
-          <c:choose>
-            <c:when test="${rankType eq 'team'}">경기 성남시 · 64%</c:when>
-            <c:otherwise>번개 풋살 · 15골</c:otherwise>
-          </c:choose>
-        </div>
-      </div>
-    </section>
+            <c:choose>
+              <%-- 팀 TOP3 --%>
+              <c:when test="${rankType eq 'team'}">
+
+                <c:set var="topClubImg" value="${ctx}/images/default-club.svg" />
+
+                <c:if test="${not empty top.clubPhoto}">
+                  <c:choose>
+                    <c:when test="${fn:startsWith(top.clubPhoto, '/')}">
+                      <c:set var="topClubImg" value="${ctx}${top.clubPhoto}" />
+                    </c:when>
+                    <c:otherwise>
+                      <c:set var="topClubImg" value="${ctx}/${top.clubPhoto}" />
+                    </c:otherwise>
+                  </c:choose>
+                </c:if>
+
+                <a class="rk-podium-profile" href="${ctx}/com/team/detail.do?club_num=${top.clubNum}">
+                  <img src="${topClubImg}"
+                       alt="팀 로고"
+                       onerror="this.onerror=null;this.src='${ctx}/images/default-club.svg';">
+                </a>
+
+                <a class="rk-podium-name" href="${ctx}/com/team/detail.do?club_num=${top.clubNum}">
+                  <c:out value="${top.clubName}" />
+                </a>
+
+                <div class="rk-podium-sub">
+                  <c:out value="${empty top.region ? '지역 미설정' : top.region}" />
+                  ·
+                  <c:out value="${top.tierLabel}" />
+                </div>
+              </c:when>
+
+              <%-- 개인 TOP3 --%>
+              <c:otherwise>
+
+                <c:set var="topProfileImg" value="${ctx}/images/default-profile.svg" />
+
+                <c:if test="${not empty top.profileImage}">
+                  <c:choose>
+                    <c:when test="${fn:startsWith(top.profileImage, '/')}">
+                      <c:set var="topProfileImg" value="${ctx}${top.profileImage}" />
+                    </c:when>
+                    <c:otherwise>
+                      <c:set var="topProfileImg" value="${ctx}/${top.profileImage}" />
+                    </c:otherwise>
+                  </c:choose>
+                </c:if>
+
+                <a class="rk-podium-profile" href="${ctx}/user/player/detail.do?userNum=${top.userNum}">
+                  <img src="${topProfileImg}"
+                       alt="프로필"
+                       onerror="this.onerror=null;this.src='${ctx}/images/default-profile.svg';">
+                </a>
+
+                <a class="rk-podium-name" href="${ctx}/user/player/detail.do?userNum=${top.userNum}">
+                  <c:out value="${top.nickname}" />
+                </a>
+
+                <div class="rk-podium-sub">
+                  <c:out value="${empty top.clubName ? '무소속' : top.clubName}" />
+                  ·
+                  <c:out value="${top.tierLabel}" />
+                </div>
+              </c:otherwise>
+            </c:choose>
+
+            <div class="rk-podium-score">
+              <fmt:formatNumber value="${top.metricValue}" maxFractionDigits="2" />
+              <c:if test="${rankType eq 'team' and metric eq 'winRate'}">%</c:if>
+            </div>
+
+          </article>
+        </c:forEach>
+      </section>
+    </c:if>
 
     <%-- MY RANK --%>
-    <c:if test="${not empty sessionScope.loginUser}">
+    <c:if test="${rankType eq 'player' and not empty sessionScope.loginUser}">
       <section class="rk-my-card">
-        <div class="rk-my-left">
+        <div>
           <div class="rk-my-label">MY RANK</div>
-          <div class="rk-my-title">
-            <c:out value="${empty myRank.nickname ? sessionScope.loginUser.nickname : myRank.nickname}" />님의 현재 순위
-          </div>
+
+          <strong>
+            <c:out value="${sessionScope.loginUser.nickname}" />님의 현재 순위
+          </strong>
+
+          <p>
+            <c:choose>
+              <c:when test="${not empty myRank}">
+                현재 <c:out value="${metricLabel}" /> 기준
+                <c:out value="${myRank.rank}" />위입니다.
+              </c:when>
+              <c:otherwise>
+                아직 해당 지표에 집계된 기록이 없습니다.
+              </c:otherwise>
+            </c:choose>
+          </p>
         </div>
-        <div class="rk-my-stat">
-          <span class="rk-my-rank"><c:out value="${empty myRank.rank ? '-' : myRank.rank}" /></span>
-          <span class="rk-my-unit">위</span>
+
+        <div class="rk-my-rank">
+          <c:choose>
+            <c:when test="${not empty myRank}">
+              <c:out value="${myRank.rank}" />
+            </c:when>
+            <c:otherwise>-</c:otherwise>
+          </c:choose>
+          <span>위</span>
         </div>
-        <a class="rk-my-link" href="${ctx}/user/mypage/stats.do">내 스탯 보기 →</a>
+
+        <a href="${ctx}/user/mypage/stats.do">내 스탯 보기 →</a>
       </section>
     </c:if>
 
@@ -221,23 +326,39 @@
     <section class="rk-table-panel">
       <div class="rk-table-head">
         <div>
-          <div class="rk-table-kicker"><c:out value="${tableTitle}" /></div>
-          <h2 class="rk-table-title">
+          <div class="rk-table-kicker">
+            <c:out value="${sportLabel}" />
+            ·
+            <c:out value="${periodLabel}" />
+          </div>
+
+          <h2>
             <c:choose>
               <c:when test="${rankType eq 'team'}">팀 랭킹</c:when>
               <c:otherwise>개인 랭킹</c:otherwise>
             </c:choose>
           </h2>
         </div>
-        <div class="rk-table-meta">
-          <span>${sport eq 'all' ? '전체 종목' : sport eq 'soccer' ? '축구' : '풋살'}</span>
-          <span>·</span>
-          <span>${period eq 'all' ? '전체 기간' : period eq 'quarter' ? '이번 분기' : '올해'}</span>
-        </div>
+
+        <span class="rk-table-chip">
+          <c:out value="${metricLabel}" />
+        </span>
       </div>
 
       <div class="rk-table-wrap">
         <c:choose>
+
+          <%-- 데이터 없음 --%>
+          <c:when test="${empty ranks}">
+            <div class="rk-empty">
+              <div class="rk-empty-ball">⚽</div>
+              <strong>랭킹 데이터가 없습니다</strong>
+              <p>경기 결과와 선수 기록이 등록되면 이곳에 자동으로 표시됩니다.</p>
+              <a href="${ctx}/com/match/list.do">매치 보러가기</a>
+            </div>
+          </c:when>
+
+          <%-- 팀 랭킹 테이블 --%>
           <c:when test="${rankType eq 'team'}">
             <table class="rk-table">
               <thead>
@@ -246,88 +367,79 @@
                   <th>팀</th>
                   <th class="c-region">지역</th>
                   <th class="c-small">팀원</th>
-                  <th class="c-small">경기</th>
+                  <th class="c-small">전적</th>
                   <th class="c-score">지표</th>
                   <th class="c-avg">승률</th>
                 </tr>
               </thead>
+
               <tbody>
-                <c:choose>
-                  <c:when test="${empty ranks}">
-                    <tr class="top-row">
-                      <td class="c-rank"><span class="rank-num top">1</span></td>
-                      <td>
-                        <a class="rk-team" href="${ctx}/com/team/detail.do?clubNum=1">
-                          <span class="team-logo">⚽</span>
-                          <span><strong>서울 FC</strong><em>DIAMOND</em></span>
-                        </a>
-                      </td>
-                      <td class="c-region">서울 중구</td>
-                      <td class="c-small">18</td>
-                      <td class="c-small">48</td>
-                      <td class="c-score">246</td>
-                      <td class="c-avg hi">82%</td>
-                    </tr>
-                    <tr class="top-row">
-                      <td class="c-rank"><span class="rank-num top">2</span></td>
-                      <td><a class="rk-team" href="${ctx}/com/team/detail.do?clubNum=2"><span class="team-logo">🛡</span><span><strong>강남 유나이티드</strong><em>PLATINUM</em></span></a></td>
-                      <td class="c-region">서울 강남구</td>
-                      <td class="c-small">21</td>
-                      <td class="c-small">41</td>
-                      <td class="c-score">201</td>
-                      <td class="c-avg hi">71%</td>
-                    </tr>
-                    <tr>
-                      <td class="c-rank"><span class="rank-num">3</span></td>
-                      <td><a class="rk-team" href="${ctx}/com/team/detail.do?clubNum=3"><span class="team-logo">⚡</span><span><strong>번개 풋살</strong><em>GOLD</em></span></a></td>
-                      <td class="c-region">경기 성남시</td>
-                      <td class="c-small">12</td>
-                      <td class="c-small">36</td>
-                      <td class="c-score">168</td>
-                      <td class="c-avg">64%</td>
-                    </tr>
-                    <tr>
-                      <td class="c-rank"><span class="rank-num">4</span></td>
-                      <td><a class="rk-team" href="${ctx}/com/team/detail.do?clubNum=4"><span class="team-logo">🦅</span><span><strong>독수리 FC</strong><em>SILVER</em></span></a></td>
-                      <td class="c-region">서울 마포구</td>
-                      <td class="c-small">16</td>
-                      <td class="c-small">29</td>
-                      <td class="c-score">132</td>
-                      <td class="c-avg">58%</td>
-                    </tr>
-                    <tr>
-                      <td class="c-rank"><span class="rank-num">5</span></td>
-                      <td><a class="rk-team" href="${ctx}/com/team/detail.do?clubNum=5"><span class="team-logo">🔥</span><span><strong>한강 FC</strong><em>SILVER</em></span></a></td>
-                      <td class="c-region">서울 용산구</td>
-                      <td class="c-small">15</td>
-                      <td class="c-small">26</td>
-                      <td class="c-score">118</td>
-                      <td class="c-avg">54%</td>
-                    </tr>
-                  </c:when>
-                  <c:otherwise>
-                    <c:forEach var="t" items="${ranks}" varStatus="st">
-                      <tr class="${st.index lt 2 ? 'top-row' : ''}">
-                        <td class="c-rank"><span class="rank-num ${t.rank le 3 ? 'top' : ''}"><c:out value="${t.rank}" /></span></td>
-                        <td>
-                          <a class="rk-team" href="${ctx}/com/team/detail.do?clubNum=${t.clubNum}">
-                            <span class="team-logo"><c:out value="${empty t.logoText ? '⚽' : t.logoText}" /></span>
-                            <span><strong><c:out value="${t.clubName}" /></strong><em><c:out value="${t.tierLabel}" /></em></span>
-                          </a>
-                        </td>
-                        <td class="c-region"><c:out value="${t.region}" /></td>
-                        <td class="c-small"><fmt:formatNumber value="${t.memberCount}" /></td>
-                        <td class="c-small"><fmt:formatNumber value="${t.playedCount}" /></td>
-                        <td class="c-score"><fmt:formatNumber value="${t.metricValue}" /></td>
-                        <td class="c-avg ${t.winRate ge 70 ? 'hi' : ''}"><c:out value="${t.winRate}" />%</td>
-                      </tr>
-                    </c:forEach>
-                  </c:otherwise>
-                </c:choose>
+                <c:forEach var="t" items="${ranks}">
+                  <tr class="${t.rank le 3 ? 'top-row' : ''}">
+
+                    <td class="c-rank">
+                      <span class="rank-num ${t.rank le 3 ? 'top' : ''}">
+                        <c:out value="${t.rank}" />
+                      </span>
+                    </td>
+
+                    <td>
+                      <c:set var="teamImg" value="${ctx}/images/default-club.svg" />
+
+                      <c:if test="${not empty t.clubPhoto}">
+                        <c:choose>
+                          <c:when test="${fn:startsWith(t.clubPhoto, '/')}">
+                            <c:set var="teamImg" value="${ctx}${t.clubPhoto}" />
+                          </c:when>
+                          <c:otherwise>
+                            <c:set var="teamImg" value="${ctx}/${t.clubPhoto}" />
+                          </c:otherwise>
+                        </c:choose>
+                      </c:if>
+
+                      <a class="rk-team" href="${ctx}/com/team/detail.do?club_num=${t.clubNum}">
+                        <img class="team-logo-img"
+                             src="${teamImg}"
+                             alt="팀 로고"
+                             onerror="this.onerror=null;this.src='${ctx}/images/default-club.svg';">
+
+                        <span>
+                          <strong><c:out value="${t.clubName}" /></strong>
+                          <em><c:out value="${t.tierLabel}" /></em>
+                        </span>
+                      </a>
+                    </td>
+
+                    <td class="c-region">
+                      <c:out value="${empty t.region ? '-' : t.region}" />
+                    </td>
+
+                    <td class="c-small">
+                      <fmt:formatNumber value="${t.memberCount}" />
+                    </td>
+
+                    <td class="c-small">
+                      <c:out value="${t.winCount}" />승
+                      <c:out value="${t.drawCount}" />무
+                      <c:out value="${t.loseCount}" />패
+                    </td>
+
+                    <td class="c-score">
+                      <fmt:formatNumber value="${t.metricValue}" maxFractionDigits="2" />
+                      <c:if test="${metric eq 'winRate'}">%</c:if>
+                    </td>
+
+                    <td class="c-avg ${t.winRate ge 70 ? 'hi' : ''}">
+                      <fmt:formatNumber value="${t.winRate}" maxFractionDigits="1" />%
+                    </td>
+
+                  </tr>
+                </c:forEach>
               </tbody>
             </table>
           </c:when>
 
+          <%-- 개인 랭킹 테이블 --%>
           <c:otherwise>
             <table class="rk-table">
               <thead>
@@ -341,146 +453,96 @@
                   <th class="c-avg">평균</th>
                 </tr>
               </thead>
+
               <tbody>
-                <c:choose>
-                  <c:when test="${empty ranks}">
-                    <tr class="top-row">
-                      <td class="c-rank"><span class="rank-num top">1</span></td>
-                      <td><a class="rk-player" href="${ctx}/com/user/profile.do?nickname=축구왕최강자"><span class="player-av lime">최</span><strong>축구왕최강자</strong></a></td>
-                      <td class="c-club">서울 FC</td>
-                      <td class="c-tier"><span class="tier-badge diamond">DIAMOND</span></td>
-                      <td class="c-small">48</td>
-                      <td class="c-score">23</td>
-                      <td class="c-avg hi">0.48</td>
-                    </tr>
-                    <tr class="top-row">
-                      <td class="c-rank"><span class="rank-num top">2</span></td>
-                      <td><a class="rk-player" href="${ctx}/com/user/profile.do?nickname=골든슈박지성"><span class="player-av">박</span><strong>골든슈박지성</strong></a></td>
-                      <td class="c-club">강남 유나이티드</td>
-                      <td class="c-tier"><span class="tier-badge platinum">PLATINUM</span></td>
-                      <td class="c-small">41</td>
-                      <td class="c-score">19</td>
-                      <td class="c-avg hi">0.46</td>
-                    </tr>
-                    <tr>
-                      <td class="c-rank"><span class="rank-num top">3</span></td>
-                      <td><a class="rk-player" href="${ctx}/com/user/profile.do?nickname=스트라이커이동국"><span class="player-av">이</span><strong>스트라이커이동국</strong></a></td>
-                      <td class="c-club">번개 풋살</td>
-                      <td class="c-tier"><span class="tier-badge gold">GOLD</span></td>
-                      <td class="c-small">36</td>
-                      <td class="c-score">15</td>
-                      <td class="c-avg">0.42</td>
-                    </tr>
-                    <tr>
-                      <td class="c-rank"><span class="rank-num">4</span></td>
-                      <td><a class="rk-player" href="${ctx}/com/user/profile.do?nickname=정중앙정가운데"><span class="player-av">정</span><strong>정중앙정가운데</strong></a></td>
-                      <td class="c-club">한강 FC</td>
-                      <td class="c-tier"><span class="tier-badge silver">SILVER</span></td>
-                      <td class="c-small">32</td>
-                      <td class="c-score">11</td>
-                      <td class="c-avg">0.34</td>
-                    </tr>
-                    <tr>
-                      <td class="c-rank"><span class="rank-num">5</span></td>
-                      <td><a class="rk-player" href="${ctx}/com/user/profile.do?nickname=윙어윤석민"><span class="player-av">윤</span><strong>윙어윤석민</strong></a></td>
-                      <td class="c-club">마포킥</td>
-                      <td class="c-tier"><span class="tier-badge bronze">BRONZE</span></td>
-                      <td class="c-small">25</td>
-                      <td class="c-score">9</td>
-                      <td class="c-avg">0.36</td>
-                    </tr>
-                  </c:when>
-                  <c:otherwise>
-                    <c:forEach var="p" items="${ranks}" varStatus="st">
-                      <tr class="${st.index lt 2 ? 'top-row' : ''} ${not empty myRank and myRank.userNum eq p.userNum ? 'me' : ''}">
-                        <td class="c-rank"><span class="rank-num ${p.rank le 3 ? 'top' : ''}"><c:out value="${p.rank}" /></span></td>
-                        <td>
-                          <a class="rk-player" href="${ctx}/com/user/profile.do?userNum=${p.userNum}">
-                            <span class="player-av ${p.rank eq 1 ? 'lime' : ''}"><c:out value="${fn:substring(p.nickname,0,1)}" /></span>
-                            <strong><c:out value="${p.nickname}" /></strong>
-                          </a>
-                        </td>
-                        <td class="c-club"><c:out value="${empty p.clubName ? '무소속' : p.clubName}" /></td>
-                        <td class="c-tier"><span class="tier-badge ${fn:toLowerCase(empty p.tierLabel ? 'unranked' : p.tierLabel)}"><c:out value="${empty p.tierLabel ? 'UNRANKED' : p.tierLabel}" /></span></td>
-                        <td class="c-small"><fmt:formatNumber value="${p.playedCount}" /></td>
-                        <td class="c-score"><fmt:formatNumber value="${p.metricValue}" /></td>
-                        <td class="c-avg ${p.average ge 0.45 ? 'hi' : ''}"><c:out value="${p.average}" /></td>
-                      </tr>
-                    </c:forEach>
-                  </c:otherwise>
-                </c:choose>
+                <c:forEach var="p" items="${ranks}">
+                  <tr class="${p.rank le 3 ? 'top-row' : ''} ${not empty myRank and myRank.userNum eq p.userNum ? 'me' : ''}">
+
+                    <td class="c-rank">
+                      <span class="rank-num ${p.rank le 3 ? 'top' : ''}">
+                        <c:out value="${p.rank}" />
+                      </span>
+                    </td>
+
+                    <td>
+                      <a class="rk-player" href="${ctx}/user/player/detail.do?userNum=${p.userNum}">
+
+                        <c:choose>
+                          <c:when test="${not empty p.profileImage}">
+                            <c:set var="playerImg" value="${ctx}/images/default-profile.svg" />
+
+                            <c:choose>
+                              <c:when test="${fn:startsWith(p.profileImage, '/')}">
+                                <c:set var="playerImg" value="${ctx}${p.profileImage}" />
+                              </c:when>
+                              <c:otherwise>
+                                <c:set var="playerImg" value="${ctx}/${p.profileImage}" />
+                              </c:otherwise>
+                            </c:choose>
+
+                            <img class="player-av-img"
+                                 src="${playerImg}"
+                                 alt="프로필"
+                                 onerror="this.onerror=null;this.src='${ctx}/images/default-profile.svg';">
+                          </c:when>
+
+                          <c:otherwise>
+                            <span class="player-av ${p.rank eq 1 ? 'lime' : ''}">
+                              <c:choose>
+                                <c:when test="${not empty p.initial}">
+                                  <c:out value="${p.initial}" />
+                                </c:when>
+                                <c:when test="${not empty p.nickname}">
+                                  <c:out value="${fn:substring(p.nickname, 0, 1)}" />
+                                </c:when>
+                                <c:otherwise>?</c:otherwise>
+                              </c:choose>
+                            </span>
+                          </c:otherwise>
+                        </c:choose>
+
+                        <strong><c:out value="${p.nickname}" /></strong>
+                      </a>
+                    </td>
+
+                    <td class="c-club">
+                      <c:out value="${empty p.clubName ? '무소속' : p.clubName}" />
+                    </td>
+
+                    <td class="c-tier">
+                      <span class="tier-badge ${p.tierClassName}">
+                        <c:out value="${empty p.tierLabel ? 'UNRANKED' : p.tierLabel}" />
+                      </span>
+                    </td>
+
+                    <td class="c-small">
+                      <fmt:formatNumber value="${p.playedCount}" />
+                    </td>
+
+                    <td class="c-score">
+                      <fmt:formatNumber value="${p.metricValue}" maxFractionDigits="2" />
+                    </td>
+
+                    <td class="c-avg ${p.average ge 0.45 ? 'hi' : ''}">
+                      <fmt:formatNumber value="${p.average}" maxFractionDigits="2" />
+                    </td>
+
+                  </tr>
+                </c:forEach>
               </tbody>
             </table>
           </c:otherwise>
+
         </c:choose>
       </div>
 
-      <c:choose>
-        <c:when test="${not empty pagingHtml}">
-          <div class="rk-pager-wrap">${pagingHtml}</div>
-        </c:when>
-        <c:otherwise>
-          <div class="rk-pager">
-            <a class="rk-page-btn disabled" href="#">‹</a>
-            <a class="rk-page-btn on" href="#">1</a>
-            <a class="rk-page-btn" href="#">2</a>
-            <a class="rk-page-btn" href="#">3</a>
-            <a class="rk-page-btn" href="#">4</a>
-            <a class="rk-page-btn" href="#">5</a>
-            <a class="rk-page-btn" href="#">›</a>
-          </div>
-        </c:otherwise>
-      </c:choose>
+      <c:if test="${not empty pagingHtml}">
+        <div class="rk-pager-wrap">
+          ${pagingHtml}
+        </div>
+      </c:if>
     </section>
   </main>
-
-  <%-- RIGHT --%>
-  <aside class="rk-right">
-    <section class="rk-side-section">
-      <h2 class="rk-side-title">랭킹 가이드</h2>
-      <div class="rk-guide-card">
-        <div class="rk-guide-icon">🏆</div>
-        <div class="rk-guide-title">기록 기반 랭킹</div>
-        <p>완료된 팀간 매치의 골, 어시스트, MOM, 매너 투표 데이터를 기준으로 산정됩니다.</p>
-      </div>
-    </section>
-
-    <section class="rk-side-section">
-      <h2 class="rk-side-title">티어 구간</h2>
-      <div class="rk-tier-list">
-        <div class="rk-tier-row"><span class="dot bronze"></span><span>BRONZE</span><em>1 ~ 49</em></div>
-        <div class="rk-tier-row"><span class="dot silver"></span><span>SILVER</span><em>50 ~ 99</em></div>
-        <div class="rk-tier-row"><span class="dot gold"></span><span>GOLD</span><em>100 ~ 149</em></div>
-        <div class="rk-tier-row"><span class="dot platinum"></span><span>PLATINUM</span><em>150 ~ 199</em></div>
-        <div class="rk-tier-row"><span class="dot diamond"></span><span>DIAMOND</span><em>200+</em></div>
-      </div>
-    </section>
-
-    <section class="rk-side-section">
-      <h2 class="rk-side-title">이번 주 HOT</h2>
-      <div class="rk-hot-list">
-        <a class="rk-hot-item" href="#">
-          <span class="hot-rank">1</span>
-          <span class="hot-body"><strong>축구왕최강자</strong><em>이번 주 MOM 3회</em></span>
-        </a>
-        <a class="rk-hot-item" href="#">
-          <span class="hot-rank">2</span>
-          <span class="hot-body"><strong>서울 FC</strong><em>최근 5경기 무패</em></span>
-        </a>
-        <a class="rk-hot-item" href="#">
-          <span class="hot-rank">3</span>
-          <span class="hot-body"><strong>매너왕박지성</strong><em>매너 점수 +12</em></span>
-        </a>
-      </div>
-    </section>
-
-    <section class="rk-side-section">
-      <a class="rk-cta" href="${ctx}/com/match/list.do">
-        <span>기록을 올리고 싶다면?</span>
-        <strong>매치 찾기 →</strong>
-      </a>
-    </section>
-  </aside>
 </div>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

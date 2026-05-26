@@ -529,3 +529,293 @@
 .comm-side-item:hover .comm-side-icon {
   filter: saturate(1.2) brightness(1.15);
 }
+
+/* ═══════════════════════════════════════════════
+   KICK-TREFF · 프로필 드롭다운
+   알림창과 같은 Frosted Glass 스타일
+   ═══════════════════════════════════════════════ */
+
+.bs-profile-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 헤더 우측 프로필 버튼 */
+.bs-nav-profile {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--bs-border);
+  border-radius: 50%;
+  background: #111;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.bs-nav-profile:hover {
+  border-color: var(--bs-lime);
+  box-shadow: 0 0 0 2px rgba(200, 255, 0, 0.12);
+}
+
+.bs-nav-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 프로필 드롭다운 패널 */
+.bs-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 260px;
+  z-index: 9999;
+
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity .18s ease, transform .18s ease;
+  pointer-events: none;
+}
+
+.bs-profile-dropdown.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* 팝업 상단 */
+.bs-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bs-profile-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: .01em;
+}
+
+/* 사용자 정보 영역 */
+.bs-profile-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bs-profile-user-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(200, 255, 0, 0.35);
+  background: #111;
+  flex-shrink: 0;
+}
+
+.bs-profile-user-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bs-profile-user-name {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bs-profile-user-id {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: 'DM Mono', monospace;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 메뉴 목록 */
+.bs-profile-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.bs-profile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background .15s ease, color .15s ease;
+}
+
+.bs-profile-menu-item:last-child {
+  border-bottom: none;
+}
+
+.bs-profile-menu-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.bs-profile-menu-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(200, 255, 0, 0.13);
+  border: 1px solid rgba(200, 255, 0, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c8ff00;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.bs-profile-menu-logout:hover {
+  background: rgba(255, 80, 80, 0.10);
+  color: #ff6b6b;
+}
+
+.bs-profile-menu-logout:hover .bs-profile-menu-icon {
+  background: rgba(255, 80, 80, 0.13);
+  border-color: rgba(255, 80, 80, 0.28);
+  color: #ff6b6b;
+}
+
+/* ═══════════════════════════════════════════════
+   프로필 팝업 · 로그아웃 메뉴 강조
+   ═══════════════════════════════════════════════ */
+
+.bs-profile-menu-logout {
+  color: #ff4d4d;
+}
+
+.bs-profile-menu-logout .bs-profile-menu-icon {
+  background: rgba(255, 77, 77, 0.13);
+  border-color: rgba(255, 77, 77, 0.35);
+  color: #ff4d4d;
+}
+
+.bs-profile-menu-logout:hover {
+  background: rgba(255, 77, 77, 0.12);
+  color: #ff6b6b;
+}
+
+.bs-profile-menu-logout:hover .bs-profile-menu-icon {
+  background: rgba(255, 77, 77, 0.18);
+  border-color: rgba(255, 77, 77, 0.5);
+  color: #ff6b6b;
+}
+
+/* ═══════════════════════════════════════════════
+   프로필 팝업 · 사용자 프로필 이미지 확대
+   ═══════════════════════════════════════════════ */
+
+.bs-profile-user {
+  padding: 18px 18px;
+  gap: 14px;
+}
+
+.bs-profile-user-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid rgba(200, 255, 0, 0.45);
+}
+
+.bs-profile-user-name {
+  font-size: 15px;
+}
+
+.bs-profile-user-id {
+  font-size: 12px;
+}
+/* 프로필 팝업 너비 보정 */
+.bs-profile-dropdown {
+  width: 280px;
+}
+/* ═══════════════════════════════════════════════
+   프로필 팝업 · 프로필 사진 + 아이디 중앙정렬
+   ═══════════════════════════════════════════════ */
+
+.bs-profile-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 22px 18px 20px;
+  gap: 10px;
+  text-align: center;
+}
+
+.bs-profile-user-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 2px solid rgba(200, 255, 0, 0.55);
+  background: #111;
+  flex-shrink: 0;
+}
+
+.bs-profile-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* 닉네임은 숨기고 @아이디만 보이게 */
+.bs-profile-user-name {
+  display: none;
+}
+
+.bs-profile-user-id {
+  display: block;
+  max-width: 220px;
+
+  font-size: 13px;
+  font-family: 'DM Mono', monospace;
+  color: rgba(255, 255, 255, 0.72);
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}

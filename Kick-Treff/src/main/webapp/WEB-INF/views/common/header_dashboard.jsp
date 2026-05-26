@@ -69,14 +69,9 @@
 	    <a class="bs-nav-link ${activeNav eq 'cs'        ? 'active' : ''}" href="${ctx}/com/cs/main.do">고객센터</a>
 	  </nav>
 	
-	  <div class="bs-nav-right">
-	    <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/user/dashboard.do">대시보드 홈</a>
-	    <a class="bs-btn bs-btn-outline-red bs-btn-xs"
-	       href="${ctx}/user/logout.do"
-	       onclick="alert('정상적으로 로그아웃 되었습니다.');">로그아웃</a>
-	
-	    <c:out value="${fn:substring(sessionScope.loginUser.nickname, 0, 1)}"/>
-	  </div>
+		<div class="bs-nav-right">
+		  <jsp:include page="/WEB-INF/views/common/profile-menu.jsp" />
+		</div>
 	</header>
 
   <%-- ══════════════════ 티커 (사이드바 없는 페이지에서만) ══════════════════ --%>

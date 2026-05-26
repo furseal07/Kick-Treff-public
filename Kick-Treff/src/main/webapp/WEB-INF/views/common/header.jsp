@@ -127,7 +127,7 @@
                 <button class="bs-notif-read-all" id="notifReadAll" type="button">
                   모두 읽음
                 </button>
-                <a class="bs-notif-all-link" href="${ctx}/user/notification/list.do"">
+                <a class="bs-notif-all-link" href="${ctx}/user/notification/list.do">
                   전체보기 →
                 </a>
               </div>
@@ -135,14 +135,7 @@
           </div>
           <%-- ★★★ 알림 드롭다운 끝 ★★★ --%>
 
-          <a class="bs-btn bs-btn-outline-lime bs-btn-xs" href="${ctx}/user/dashboard.do">내 대시보드</a>
-          <a class="bs-btn bs-btn-outline-red  bs-btn-xs"
-             href="${ctx}/user/logout.do"
-             onclick="alert('정상적으로 로그아웃 되었습니다.');">로그아웃</a>
-
-          <a class="bs-nav-avatar" href="${ctx}/users/logoutUser.do" title="로그아웃">
-            ⏻
-          </a>
+          <jsp:include page="/WEB-INF/views/common/profile-menu.jsp" />
 
         </c:when>
         <c:otherwise>
