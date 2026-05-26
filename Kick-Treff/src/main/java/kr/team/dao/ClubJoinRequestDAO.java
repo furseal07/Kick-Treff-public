@@ -162,13 +162,12 @@ public class ClubJoinRequestDAO {
             pstmt = null;
 
             // 7. 팀장 알림 INSERT
-            insertNotification(
-                conn,
-                clubInfo.leaderUserNum,
-                "팀 가입 신청",
-                clubInfo.clubName + "에 새로운 가입 신청이 도착했습니다.",
-                1
-            );
+            insertNotification(conn, clubInfo.leaderUserNum,
+            	    "팀 가입 신청",
+            	    clubInfo.clubName + "에 새로운 가입 신청이 도착했습니다.",
+            	    1,
+            	    "/user/team/applications/manage.do"   // ← 수정
+            	);
 
             conn.commit();
 
@@ -959,13 +958,12 @@ public class ClubJoinRequestDAO {
             /*
              * 4. 신청자 알림
              */
-            insertNotification(
-                conn,
-                info.userNum,
-                "클럽 가입 승인",
-                info.clubName + " 가입 신청이 승인되었습니다.",
-                1
-            );
+            insertNotification(conn, info.userNum,
+            	    "클럽 가입 승인",
+            	    info.clubName + " 가입 신청이 승인되었습니다.",
+            	    1,
+            	    "/user/club/detail.do?clubNum=" + info.clubNum
+            	);
 
             conn.commit();
             
@@ -1089,13 +1087,12 @@ public class ClubJoinRequestDAO {
                 content = info.clubName + " 가입 신청이 거절되었습니다.";
             }
 
-            insertNotification(
-                conn,
-                info.userNum,
-                "클럽 가입 거절",
-                content,
-                1
-            );
+            insertNotification(conn, info.userNum,
+            	    "클럽 가입 거절",
+            	    content,
+            	    1,
+            	    "/user/club/list.do"
+            	);
 
             conn.commit();
 
@@ -1240,23 +1237,23 @@ public class ClubJoinRequestDAO {
         }
     }
 
-    private void insertNotification(Connection conn, int userNum, String title, String content, int type) throws Exception {
+    private void insertNotification(Connection conn, int userNum, String title, String content, int type,  String linkUrl) throws Exception {
         PreparedStatement pstmt = null;
 
         try {
-            String sql =
-                "INSERT INTO notification ( " +
-                "    notification_num, user_num, title, content, notification_type, is_read, created_at " +
-                ") VALUES ( " +
-                "    notification_seq.NEXTVAL, ?, ?, ?, ?, 0, SYSDATE " +
-                ")";
+        	String sql =
+        	        "INSERT INTO notification ( " +
+        	        "    notification_num, user_num, title, content, notification_type, is_read, created_at, link_url " +
+        	        ") VALUES ( " +
+        	        "    notification_seq.NEXTVAL, ?, ?, ?, ?, 0, SYSDATE, ? " +
+        	        ")";
 
-            pstmt = conn.prepareStatement(sql);
+        	pstmt = conn.prepareStatement(sql);
             pstmt.setInt(1, userNum);
             pstmt.setString(2, title);
             pstmt.setString(3, content);
             pstmt.setInt(4, type);
-
+            pstmt.setString(5, linkUrl);
             pstmt.executeUpdate();
 
         } finally {
