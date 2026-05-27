@@ -1574,3 +1574,283 @@
 .rank-num.top {
   color: #101010;
 }
+/* ═══════════════════════════════════════════════
+   RANK FILTER · Korean readability patch
+   - 종목 / 지표 / 기간
+   - 전체 / 축구 / 풋살
+   - 전체 종목 / 전체 기간
+   가독성 개선
+   ═══════════════════════════════════════════════ */
+
+/* 필터 영역 전체 한글 기본 폰트 */
+.rk-sidebar,
+.rk-filter,
+.rk-table-kicker,
+.rk-summary-card {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+
+/* 종목 / 지표 / 기간 라벨 */
+.rk-fg-label {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+
+  color: rgba(255, 255, 255, 0.92) !important;
+
+  margin-bottom: 10px;
+}
+
+/* 라벨 앞 라임 점 */
+.rk-fg-label .rk-dot,
+.rk-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--bs-lime, #c9ff00);
+  box-shadow: 0 0 10px rgba(201, 255, 0, 0.55);
+  flex-shrink: 0;
+}
+
+/* 전체 / 축구 / 풋살 버튼 */
+.rk-sp-btn {
+  height: 38px;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.rk-sp-btn:hover {
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+.rk-sp-btn.on {
+  color: #090909 !important;
+  font-weight: 900 !important;
+}
+
+/* select 닫힌 상태: 골 / 전체 / 올해 등 */
+.rk-select {
+  height: 40px;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 40px !important;
+  letter-spacing: -0.02em !important;
+
+  color: rgba(255, 255, 255, 0.92) !important;
+
+  padding-left: 12px;
+  padding-right: 36px;
+
+  background-position:
+    calc(100% - 17px) 17px,
+    calc(100% - 11px) 17px;
+}
+
+/* select 펼쳤을 때 option */
+.rk-select option {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  background: #111;
+  color: #fff;
+}
+
+/* 필터 적용 버튼도 한글 가독성 개선 */
+.rk-submit {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* 집계 기준 박스 */
+.rk-side-note strong {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.rk-side-note span {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 11.5px !important;
+  line-height: 1.65 !important;
+  letter-spacing: -0.02em !important;
+
+  color: rgba(255, 255, 255, 0.66) !important;
+}
+
+/* 테이블 위 '전체 종목 · 전체 기간' */
+.rk-table-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  width: fit-content;
+  height: 28px;
+  padding: 0 10px;
+
+  background: rgba(201, 255, 0, 0.08);
+  border: 1px solid rgba(201, 255, 0, 0.22);
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12.5px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+
+  color: rgba(225, 255, 135, 0.96) !important;
+
+  margin-bottom: 9px;
+}
+
+.rk-table-kicker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--bs-lime, #c9ff00);
+  box-shadow: 0 0 10px rgba(201, 255, 0, 0.65);
+  flex-shrink: 0;
+}
+
+/* HERO 안 현재 탭 / 조회 지표 / 전체 데이터 */
+.rk-summary-card span {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.rk-summary-card strong {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* 전체 데이터 숫자는 게임 숫자 느낌 유지 */
+.rk-summary-card.lime strong {
+  font-family: var(--bs-font-display) !important;
+  font-size: 31px !important;
+  letter-spacing: 2px !important;
+  color: var(--bs-lime, #c9ff00) !important;
+}
+
+/* 사이드바 제목과 설명도 살짝 더 선명하게 */
+.rk-side-head h2 {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 30px !important;
+  font-weight: 950 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.06em !important;
+}
+
+.rk-side-head p {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  letter-spacing: -0.02em !important;
+
+  color: rgba(255, 255, 255, 0.66) !important;
+}
+/* ═══════════════════════════════════════════════
+   TABLE HEAD · metric chip 제거 후 정렬 보정
+   ═══════════════════════════════════════════════ */
+
+.rk-table-head {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.rk-table-kicker {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.rk-table-chip {
+  display: none !important;
+}
