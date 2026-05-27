@@ -30,7 +30,7 @@
   <%-- 상단 이동 --%>
   <div class="td-topnav">
     <a class="td-back" href="${ctx}/com/team/list.do">← 클럽 찾기로 돌아가기</a>
-    <div class="td-route">COM · TEAM · DETAIL</div>
+    <div class="td-route">TEAM · DETAIL</div>
   </div>
 
   <%-- 히어로 --%>
