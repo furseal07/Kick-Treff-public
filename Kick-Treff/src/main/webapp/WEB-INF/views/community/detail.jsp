@@ -40,6 +40,9 @@
 <c:if test="${empty post and not empty board}">
   <c:set var="post" value="${board}" />
 </c:if>
+<c:if test="${empty post and not empty community}">
+  <c:set var="post" value="${community}" />
+</c:if>
 
 <%-- URL fallback --%>
 <c:if test="${empty listUrl}">
@@ -103,20 +106,6 @@
       <strong>DETAIL</strong>
     </nav>
 
-    <div class="cd-topbar">
-      <div>
-        <div class="cd-kicker">USR · COMU · DETAIL</div>
-        <h1 class="cd-page-title">FREE BOARD <span>DETAIL</span></h1>
-        <p class="cd-desc">자유게시판 게시글 상세 내용과 댓글을 확인합니다.</p>
-      </div>
-      <div class="cd-top-actions">
-        <a class="cd-btn cd-btn-ghost" href="${listUrl}">목록</a>
-        <c:if test="${isLoggedIn and not isWriter and not isReferee and not empty community}">
-		  <a class="cd-btn cd-btn-report" href="${reportPostUrl}">신고</a>
-		</c:if>
-      </div>
-    </div>
-
     <c:choose>
       <c:when test="${empty community}">
         <section class="cd-empty-card">
@@ -132,7 +121,7 @@
           <header class="cd-article-head">
             <div class="cd-badge-row">
               <c:choose>
-                <c:when test="${community.category eq 1 or communityt.category eq 4}">
+                <c:when test="${community.category eq 1}">
                   <span class="cd-cat cd-cat-recruit">팀원 모집</span>
                 </c:when>
                 <c:when test="${community.category eq 2}">
@@ -154,19 +143,6 @@
 
             <div class="cd-title-row">
               <h2 class="cd-title"><c:out value="${community.title}" /></h2>
-              <c:if test="${isWriter}">
-                <div class="cd-post-actions">
-                  <a class="cd-btn cd-btn-outline cd-btn-sm" href="${updateUrl}?boardNum=${community.board_num}">수정</a>
-                  <form class="cd-inline-form"
-                        action="${deleteUrl}"
-                        method="post"
-                        onsubmit="return confirm('정말 이 게시글을 삭제하시겠습니까? 삭제 후 복구할 수 없습니다.');">
-                    <input type="hidden" name="boardNum" value="${community.board_num}">
-                    <input type="hidden" name="board_num" value="${community.board_num}">
-                    <button class="cd-btn cd-btn-danger cd-btn-sm" type="submit">삭제</button>
-                  </form>
-                </div>
-              </c:if>
             </div>
 
             <div class="cd-author-row">
@@ -231,7 +207,7 @@
                 <a class="cd-btn cd-btn-report" href="${reportPostUrl}">부적절한 글 신고</a>
               </c:if>
               <c:if test="${isWriter}">
-                <a class="cd-btn cd-btn-outline" href="${updateUrl}?boardNum=${community.board_num}">수정하기</a>
+                <a class="cd-btn cd-btn-outline" href="${updateUrl}?boardNum=${community.board_num}&board_num=${community.board_num}">수정하기</a>
                 <form class="cd-inline-form"
                       action="${deleteUrl}"
                       method="post"
@@ -324,14 +300,22 @@
               <div class="cd-comment-list">
                 <c:forEach var="comment" items="${commentList}">
                   <article class="cd-comment">
-                    <div class="cd-avatar cd-avatar-sm">
-                      <c:choose>
-                        <c:when test="${not empty comment.nickname}">
-                          <c:out value="${fn:substring(comment.nickname, 0, 1)}" />
-                        </c:when>
-                        <c:otherwise>U</c:otherwise>
-                      </c:choose>
-                    </div>
+					<div class="cd-avatar cd-avatar-sm">
+					  <c:choose>
+					    <c:when test="${not empty comment.profile_image}">
+					      <img src="${ctx}${comment.profile_image}"
+					           alt="프로필"
+					           class="cd-comment-profile-img"
+					           onerror="this.style.display='none'; this.parentNode.classList.add('fallback-avatar');">
+					    </c:when>
+					
+					    <c:when test="${not empty comment.nickname}">
+					      <c:out value="${fn:substring(comment.nickname, 0, 1)}" />
+					    </c:when>
+					
+					    <c:otherwise>U</c:otherwise>
+					  </c:choose>
+					</div>
 
                     <div class="cd-comment-main">
                       <div class="cd-comment-head">
