@@ -27,6 +27,7 @@ public class CommunityVO {
 		
 		private String nickname;
 		private String club_name;
+		private int comment_count;
 		
 		
 		
@@ -117,5 +118,20 @@ public class CommunityVO {
 			this.club_name = club_name;
 		}
 	
-	
+		public int getComment_count() {
+		    return comment_count;
+		}
+
+		public void setComment_count(int comment_count) {
+		    this.comment_count = comment_count;
+		}
+
+		/* camelCase도 같이 제공해서 JSP에서 둘 다 사용 가능하게 */
+		public int getCommentCount() {
+		    return comment_count;
+		}
+
+		public void setCommentCount(int commentCount) {
+		    this.comment_count = commentCount;
+		}
 }

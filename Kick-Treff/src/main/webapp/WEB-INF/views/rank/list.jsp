@@ -325,25 +325,19 @@
     <%-- TABLE --%>
     <section class="rk-table-panel">
       <div class="rk-table-head">
-        <div>
-          <div class="rk-table-kicker">
-            <c:out value="${sportLabel}" />
-            ·
-            <c:out value="${periodLabel}" />
-          </div>
-
-          <h2>
-            <c:choose>
-              <c:when test="${rankType eq 'team'}">팀 랭킹</c:when>
-              <c:otherwise>개인 랭킹</c:otherwise>
-            </c:choose>
-          </h2>
-        </div>
-
-        <span class="rk-table-chip">
-          <c:out value="${metricLabel}" />
-        </span>
-      </div>
+		  <div>
+		    <div class="rk-table-kicker">
+		      <c:out value="${sportLabel}" />·<c:out value="${fn:replace(periodLabel, ' ', '')}" />·<c:out value="${metricLabel}" />
+		    </div>
+		
+		    <h2>
+		      <c:choose>
+		        <c:when test="${rankType eq 'team'}">팀 랭킹</c:when>
+		        <c:otherwise>개인 랭킹</c:otherwise>
+		      </c:choose>
+		    </h2>
+		  </div>
+		</div>
 
       <div class="rk-table-wrap">
         <c:choose>

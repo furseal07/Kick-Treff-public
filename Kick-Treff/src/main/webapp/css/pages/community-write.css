@@ -667,3 +667,43 @@
   border-color: rgba(201, 255, 0, 0.45);
   color: var(--bs-lime, #c9ff00);
 }
+/* ═══════════════════════════════════════════════
+   COMMUNITY WRITE SIDEBAR · user dashboard sidebar sync
+   ═══════════════════════════════════════════════ */
+
+.cw-page > .comm-sidebar {
+  width: 100%;
+  min-width: 0;
+}
+
+.cw-page > .kt-sidebar {
+  background: var(--bs-black-90);
+  border-right: 1px solid var(--bs-border);
+  padding: 20px 0 40px;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  align-self: start;
+}
+
+.cw-page .comm-sidebar .sb-item {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif;
+}
+
+.cw-page .comm-sidebar .sb-badge {
+  margin-left: auto;
+}
+
+@media (max-width: 960px) {
+  .cw-page > .kt-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--bs-border);
+  }
+}

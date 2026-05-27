@@ -873,3 +873,765 @@
   .cd-comment { grid-template-columns: 36px minmax(0, 1fr); }
   .cd-avatar-sm { width: 36px; height: 36px; }
 }
+/* ═══════════════════════════════════════════════
+   COMMUNITY DETAIL SIDEBAR · user dashboard sidebar sync
+   ═══════════════════════════════════════════════ */
+
+.cd-page > .comm-sidebar {
+  width: 100%;
+  min-width: 0;
+}
+
+.cd-page > .kt-sidebar {
+  background: var(--bs-black-90);
+  border-right: 1px solid var(--bs-border);
+  padding: 20px 0 40px;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  align-self: start;
+}
+
+.cd-page .comm-sidebar .sb-item {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif;
+}
+
+.cd-page .comm-sidebar .sb-badge {
+  margin-left: auto;
+}
+
+@media (max-width: 960px) {
+  .cd-page > .kt-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--bs-border);
+  }
+}
+
+/* 댓글 프로필 이미지 */
+.cd-comment-profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════
+   COMMUNITY DETAIL · readability patch
+   상세 페이지 글꼴 / 크기 / 색상 보정
+   ═══════════════════════════════════════════════ */
+
+.cd-page {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* breadcrumb */
+.cd-breadcrumb,
+.cd-breadcrumb a,
+.cd-breadcrumb span,
+.cd-breadcrumb strong {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.cd-breadcrumb a {
+  color: rgba(255, 255, 255, 0.48) !important;
+}
+
+.cd-breadcrumb a:hover {
+  color: var(--bs-lime) !important;
+}
+
+.cd-breadcrumb strong {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* 카테고리 / 배지 */
+.cd-cat,
+.cd-badge {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.cd-badge {
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.cd-badge-lime {
+  color: var(--bs-lime) !important;
+}
+
+/* 제목 */
+.cd-title {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 34px !important;
+  font-weight: 950 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.06em !important;
+
+  color: rgba(255, 255, 255, 0.96) !important;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 작성자 */
+.cd-author-name {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 15px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.035em !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.cd-author-sub {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: rgba(255, 255, 255, 0.42) !important;
+}
+
+/* 메타 정보 */
+.cd-meta-item {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.cd-meta-item strong {
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+/* CONTENT 라벨 */
+.cd-content-label {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+
+  color: var(--bs-lime) !important;
+}
+
+/* 본문 */
+.cd-content {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.9 !important;
+  letter-spacing: -0.035em !important;
+
+  color: rgba(255, 255, 255, 0.88) !important;
+
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 버튼 */
+.cd-btn {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.cd-btn-sm {
+  font-size: 12px !important;
+}
+
+/* 이전글 / 다음글 */
+.cd-move-label {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--bs-lime) !important;
+}
+
+.cd-move-item strong {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.04em !important;
+
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+.cd-move-item:hover strong {
+  color: var(--bs-lime) !important;
+}
+
+.cd-move-item.disabled strong {
+  color: rgba(255, 255, 255, 0.36) !important;
+}
+
+/* 댓글 제목 */
+.cd-section-title {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 23px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.055em !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.cd-comment-count {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  color: rgba(255, 255, 255, 0.52) !important;
+}
+
+/* 댓글 입력 */
+.cd-textarea {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+  letter-spacing: -0.03em !important;
+
+  color: rgba(255, 255, 255, 0.90) !important;
+}
+
+.cd-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.36) !important;
+}
+
+.cd-hint,
+.cd-counter {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.48) !important;
+}
+
+/* 댓글 목록 */
+.cd-comment-name {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.035em !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.cd-comment-date {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.cd-comment-content {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.75 !important;
+  letter-spacing: -0.035em !important;
+
+  color: rgba(255, 255, 255, 0.82) !important;
+
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 오른쪽 패널 */
+.cd-side-title,
+.cd-guide-title,
+.cd-quick-item,
+.cd-accent-label,
+.cd-side-block p {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+}
+
+.cd-side-title {
+  font-size: 17px !important;
+  font-weight: 950 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.cd-guide-title {
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.cd-side-block p {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.65 !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.cd-quick-item {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: rgba(255, 255, 255, 0.74) !important;
+}
+
+.cd-quick-item:hover {
+  color: var(--bs-lime) !important;
+}
+
+/* ═══════════════════════════════════════════════
+   COMMUNITY UPDATE FORM
+   ═══════════════════════════════════════════════ */
+
+.cd-update-article {
+  overflow: visible;
+}
+
+.cd-update-form {
+  padding: 26px 28px 30px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cd-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cd-form-label {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.cd-form-input,
+.cd-form-select,
+.cd-form-textarea {
+  width: 100%;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.28);
+
+  color: rgba(255, 255, 255, 0.92);
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+
+  outline: none;
+
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.cd-form-input,
+.cd-form-select {
+  height: 44px;
+  padding: 0 13px;
+}
+
+.cd-form-textarea {
+  min-height: 260px;
+  padding: 14px 15px;
+  resize: vertical;
+  line-height: 1.75;
+}
+
+.cd-form-input:focus,
+.cd-form-select:focus,
+.cd-form-textarea:focus {
+  border-color: rgba(201, 255, 0, 0.55);
+  box-shadow: 0 0 0 3px rgba(201, 255, 0, 0.08);
+  background: rgba(0, 0, 0, 0.36);
+}
+
+.cd-form-input::placeholder,
+.cd-form-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.cd-form-select option {
+  background: #111;
+  color: #fff;
+}
+
+.cd-form-help {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  color: rgba(255, 255, 255, 0.48);
+
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.cd-form-help .over,
+.cd-counter.over {
+  color: #ff6b6b !important;
+}
+
+.cd-form-desc {
+  margin: 0;
+
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.cd-update-image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cd-update-image-list span {
+  display: inline-flex;
+  align-items: center;
+
+  height: 30px;
+  padding: 0 10px;
+
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cd-update-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+
+  padding-top: 4px;
+}
+/* ═══════════════════════════════════════════════
+   COMMUNITY UPDATE FORM · image edit
+   ═══════════════════════════════════════════════ */
+
+.cd-image-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cd-image-edit-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.035);
+  padding: 13px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cd-image-edit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cd-image-edit-head strong {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif;
+
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.cd-image-edit-head span {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cd-image-edit-preview,
+.cd-image-empty-preview {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(0, 0, 0, 0.28);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.cd-image-edit-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.cd-image-edit-preview:hover img {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+
+.cd-image-empty-preview span {
+  color: rgba(255, 255, 255, 0.28);
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.cd-image-edit-current {
+  min-height: 28px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cd-image-edit-current > span {
+  min-width: 0;
+
+  color: rgba(255, 255, 255, 0.62);
+
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cd-image-delete-check {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #ff6b6b;
+
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.cd-image-delete-check input {
+  width: 14px;
+  height: 14px;
+  accent-color: #ff5a5a;
+  cursor: pointer;
+}
+
+.cd-file-label {
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(201, 255, 0, 0.10);
+  border: 1px solid rgba(201, 255, 0, 0.28);
+
+  color: var(--bs-lime);
+
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.cd-file-label:hover {
+  background: rgba(201, 255, 0, 0.15);
+  border-color: rgba(201, 255, 0, 0.45);
+}
+
+.cd-file-label input {
+  display: none;
+}
+
+.cd-selected-file {
+  min-height: 18px;
+
+  color: rgba(255, 255, 255, 0.38);
+
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cd-selected-file.selected {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 1100px) {
+  .cd-image-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cd-image-edit-preview,
+  .cd-image-empty-preview {
+    aspect-ratio: 16 / 9;
+  }
+}
