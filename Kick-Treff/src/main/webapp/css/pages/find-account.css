@@ -1527,3 +1527,253 @@ body.find-body {
 .fa-policy-box {
   margin-bottom: 10px !important;
 }
+/* ═══════════════════════════════════════════════
+   FIND ACCOUNT · ID search error placement fix
+   아이디 찾기 실패 메시지가 하단 링크 영역으로 밀리는 문제 수정
+   ═══════════════════════════════════════════════ */
+
+.fa-ajax-error {
+  margin: 0 0 14px !important;
+  padding: 12px 14px !important;
+
+  display: block;
+
+  background: rgba(255, 80, 80, 0.08) !important;
+  border: 1px solid rgba(255, 80, 80, 0.28) !important;
+  border-left: 3px solid #ff5a5a !important;
+
+  color: #ff7474 !important;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* 실패 결과는 큰 FOUND LOGIN ID 카드로 보여주지 않음 */
+.fa-result-card.notfound {
+  display: none !important;
+}
+
+/* 성공 결과 카드만 여백 정리 */
+.fa-result-card.found {
+  margin-top: 12px !important;
+}
+/* ═══════════════════════════════════════════════
+   FIND ACCOUNT · footer links overlap fix
+   로그인 / 회원가입 / 고객센터 겹침 방지
+   ═══════════════════════════════════════════════ */
+
+/* 현재 공통 헤더 + 스코어바 높이에 맞게 본문 높이 재계산 */
+body.find-body {
+  --fa-header-height: 112px;
+}
+
+/* 기존 56px 기준 높이 계산 덮어쓰기 */
+.find-body .kt-main.find-main {
+  height: calc(100vh - var(--fa-header-height)) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* 전체 페이지도 실제 남은 높이에 맞춤 */
+.fa-page {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* 중앙 패널을 세로 flex로 재정렬 */
+.fa-center-panel {
+  display: flex !important;
+  flex-direction: column !important;
+
+  min-height: 0 !important;
+  overflow: hidden !important;
+
+  padding-top: 26px !important;
+  padding-bottom: 16px !important;
+}
+
+/* 상단 영역 간격 압축 */
+.fa-form-header {
+  flex-shrink: 0;
+  margin-bottom: 14px !important;
+}
+
+.fa-tabs {
+  flex-shrink: 0;
+  margin-bottom: 12px !important;
+}
+
+/* 폼 패널이 하단 링크를 밀어내되 겹치지 않게 */
+.fa-panel {
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+.fa-panel.on {
+  display: block !important;
+}
+
+/* 폼 자체 여백 압축 */
+.fa-form {
+  margin-bottom: 0 !important;
+  padding: 16px 18px !important;
+}
+
+.fa-panel-head {
+  margin-bottom: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+.fa-field {
+  margin-bottom: 11px !important;
+}
+
+.fa-input {
+  height: 41px !important;
+}
+
+.fa-submit-btn {
+  height: 45px !important;
+  margin-top: 4px !important;
+}
+
+/* 핵심: 하단 링크 absolute/fixed 계열 스타일 완전 해제 */
+.fa-footer-links {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  transform: none !important;
+
+  flex-shrink: 0 !important;
+
+  width: 100% !important;
+  margin: 10px auto 0 !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+
+  background: transparent !important;
+  z-index: 5 !important;
+}
+
+/* 링크 글자도 살짝 더 읽기 쉽게 */
+.fa-footer-links a {
+  position: relative !important;
+
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+
+  color: rgba(255, 255, 255, 0.58) !important;
+  text-decoration: none !important;
+}
+
+.fa-footer-links a:hover {
+  color: var(--bs-lime, #c9ff00) !important;
+}
+
+.fa-footer-links span {
+  width: 1px !important;
+  height: 10px !important;
+  background: rgba(255, 255, 255, 0.18) !important;
+  display: inline-block !important;
+}
+
+/* 오류 박스 때문에 높이가 늘어났을 때도 겹치지 않도록 */
+.fa-ajax-error {
+  margin-bottom: 10px !important;
+  padding: 10px 13px !important;
+}
+
+/* 결과 카드가 나올 때도 하단 링크와 간격 확보 */
+.fa-result-card {
+  margin-bottom: 0 !important;
+}
+/* 화면 높이가 낮을 때 추가 압축 */
+@media (max-height: 850px) {
+  .fa-center-panel {
+    padding-top: 22px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .fa-form-title {
+    font-size: 40px !important;
+  }
+
+  .fa-form-desc {
+    margin-top: 6px !important;
+    font-size: 13px !important;
+  }
+
+  .fa-form-header {
+    margin-bottom: 12px !important;
+  }
+
+  .fa-tabs {
+    margin-bottom: 10px !important;
+  }
+
+  .fa-tab {
+    height: 40px !important;
+  }
+
+  .fa-form {
+    padding: 14px 17px !important;
+  }
+
+  .fa-panel-head {
+    margin-bottom: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .fa-panel-title {
+    font-size: 19px !important;
+  }
+
+  .fa-panel-sub {
+    font-size: 12px !important;
+  }
+
+  .fa-field {
+    margin-bottom: 9px !important;
+  }
+
+  .fa-label {
+    margin-bottom: 5px !important;
+    font-size: 12.5px !important;
+  }
+
+  .fa-input {
+    height: 39px !important;
+    font-size: 13.5px !important;
+  }
+
+  .fa-help {
+    margin-top: 4px !important;
+    font-size: 11px !important;
+  }
+
+  .fa-submit-btn {
+    height: 43px !important;
+  }
+
+  .fa-footer-links {
+    margin-top: 8px !important;
+  }
+}

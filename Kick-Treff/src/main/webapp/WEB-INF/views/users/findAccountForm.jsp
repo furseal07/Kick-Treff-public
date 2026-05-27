@@ -129,6 +129,9 @@
         <c:if test="${not empty findIdErrorMsg}">
           <div class="fa-inline-error">✕ <c:out value="${findIdErrorMsg}" /></div>
         </c:if>
+		<div id="idErrorBox"
+		     class="fa-inline-error fa-ajax-error"
+		     style="display:none;"></div>        
 
         <div class="fa-field">
           <label class="fa-label" for="findIdName">이름 <span>*</span></label>
@@ -577,57 +580,90 @@
   });
 
   $('.findId').on('submit', function (event) {
-    event.preventDefault();
+	  event.preventDefault();
 
-    const form = this;
+	  const form = this;
 
-    if (!validateRequired(form)) {
-      const first = form.querySelector('.error');
+	  const resultBox = document.getElementById('idResultBox');
+	  const resultValue = document.getElementById('idResultValue');
+	  const errorBox = document.getElementById('idErrorBox');
 
-      if (first) {
-        first.focus();
-      }
+	  function hideMessages() {
+	    if (resultBox) {
+	      resultBox.style.display = 'none';
+	      resultBox.classList.remove('found', 'notfound');
+	    }
 
-      return;
-    }
+	    if (errorBox) {
+	      errorBox.style.display = 'none';
+	      errorBox.textContent = '';
+	    }
+	  }
 
-    const resultBox = document.getElementById('idResultBox');
-    const resultValue = document.getElementById('idResultValue');
+	  function showError(message) {
+	    if (resultBox) {
+	      resultBox.style.display = 'none';
+	      resultBox.classList.remove('found', 'notfound');
+	    }
 
-    $.ajax({
-      url: ctx + '/users/findId.do',
-      type: 'post',
-      data: {
-        name: $('#findIdName').val(),
-        email: $('#findIdEmail').val(),
-        phone: $('#findIdPhone').val()
-      },
-      dataType: 'json',
-      success: function (param) {
-        if (param.result === 'found') {
-          resultValue.textContent = param.maskedId || param.id || '';
-          resultBox.style.display = 'block';
-          resultBox.classList.remove('notfound');
-          resultBox.classList.add('found');
+	    if (errorBox) {
+	      errorBox.textContent = '✕ ' + message;
+	      errorBox.style.display = 'block';
+	    }
+	  }
 
-          document.getElementById('findPwName').value = $('#findIdName').val();
-          document.getElementById('findPwEmail').value = $('#findIdEmail').val();
-          document.getElementById('findPwPhone').value = $('#findIdPhone').val();
-        } else {
-          resultValue.textContent = param.message || '조회 결과가 없습니다.';
-          resultBox.style.display = 'block';
-          resultBox.classList.remove('found');
-          resultBox.classList.add('notfound');
-        }
-      },
-      error: function () {
-        resultValue.textContent = '네트워크 오류가 발생했습니다. 잠시 후 다시 시도하세요.';
-        resultBox.style.display = 'block';
-        resultBox.classList.remove('found');
-        resultBox.classList.add('notfound');
-      }
-    });
-  });
+	  hideMessages();
+
+	  if (!validateRequired(form)) {
+	    showError('이름, 이메일, 전화번호를 모두 입력하세요.');
+
+	    const first = form.querySelector('.error');
+
+	    if (first) {
+	      first.focus();
+	    }
+
+	    return;
+	  }
+
+	  $.ajax({
+	    url: ctx + '/users/findId.do',
+	    type: 'post',
+	    data: {
+	      name: $('#findIdName').val(),
+	      email: $('#findIdEmail').val(),
+	      phone: $('#findIdPhone').val()
+	    },
+	    dataType: 'json',
+	    success: function (param) {
+	      if (param.result === 'found') {
+	        if (resultValue) {
+	          resultValue.textContent = param.maskedId || param.id || '';
+	        }
+
+	        if (resultBox) {
+	          resultBox.style.display = 'block';
+	          resultBox.classList.remove('notfound');
+	          resultBox.classList.add('found');
+	        }
+
+	        if (errorBox) {
+	          errorBox.style.display = 'none';
+	          errorBox.textContent = '';
+	        }
+
+	        document.getElementById('findPwName').value = $('#findIdName').val();
+	        document.getElementById('findPwEmail').value = $('#findIdEmail').val();
+	        document.getElementById('findPwPhone').value = $('#findIdPhone').val();
+	      } else {
+	        showError(param.message || '입력하신 정보와 일치하는 계정을 찾지 못했습니다.');
+	      }
+	    },
+	    error: function () {
+	      showError('네트워크 오류가 발생했습니다. 잠시 후 다시 시도하세요.');
+	    }
+	  });
+	});
 
   if (guideCards.length > 0) {
     let guideIndex = 0;
