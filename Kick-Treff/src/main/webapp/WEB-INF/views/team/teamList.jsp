@@ -159,7 +159,7 @@
         <c:choose>
           <c:when test="${empty myClub}">
             <%-- 소속팀 없는 경우: 팀 만들기 --%>
-            <a class="btn-team-create" href="${ctx}/user/team/createForm.do">+ 팀 만들기</a>
+            <a class="btn-team-create" href="${ctx}/user/team/createForm.do">+ 클럽 만들기</a>
           </c:when>
           <c:otherwise>
             <%-- 소속팀 있는 경우: 팀 만들기 비활성 or 숨김 --%>
@@ -167,7 +167,7 @@
         </c:choose>
       </c:if>
       <c:if test="${empty sessionScope.loginUser}">
-        <a class="btn-team-create" href="${ctx}/users/loginUserForm.do">+ 팀 만들기</a>
+        <a class="btn-team-create" href="${ctx}/users/loginUserForm.do">+ 클럽 만들기</a>
       </c:if>
     </div>
 
@@ -183,7 +183,7 @@
       <div class="team-search-bar">
         <input class="team-search-input" type="text" name="keyword"
                value="${pKeyword}"
-               placeholder="팀명으로 검색하세요">
+               placeholder="클럽명으로 검색하세요">
         <div class="team-search-divider"></div>
         <button type="submit" class="team-search-btn">🔍 &nbsp;검색</button>
       </div>
@@ -477,12 +477,29 @@
 				    </button>
 				  </c:when>
 				
-				  <%-- 무소속 + 모집중 --%>
-				  <c:when test="${club.status eq 1 and empty myClub}">
-				    <button type="button" class="tc-cta pri" onclick="event.preventDefault();location.href='${ctx}/com/team/detail.do?club_num=${club.club_num}'">
-					  가입 신청
-					</button>
-				  </c:when>
+					<%-- 무소속 + 모집중 --%>
+					<c:when test="${club.status eq 1 and empty myClub}">
+					  <c:choose>
+					    <%-- 로그인 상태: 가입 신청 모달 오픈 --%>
+					    <c:when test="${not empty sessionScope.loginUser}">
+					      <button type="button"
+					              class="tc-cta pri js-open-join-modal"
+					              data-club-num="${club.club_num}"
+					              onclick="event.preventDefault(); event.stopPropagation(); return false;">
+					        가입 신청
+					      </button>
+					    </c:when>
+					
+					    <%-- 비로그인 상태: 로그인 페이지로 이동 --%>
+					    <c:otherwise>
+					      <button type="button"
+					              class="tc-cta pri"
+					              onclick="event.preventDefault(); event.stopPropagation(); location.href='${ctx}/users/loginUserForm.do';">
+					        로그인 후 신청
+					      </button>
+					    </c:otherwise>
+					  </c:choose>
+					</c:when>
 				
 				  <c:otherwise>
 				    <button type="button" class="tc-cta out"
@@ -534,6 +551,79 @@
 
 </div><%-- /team-page --%>
 
+<%-- 가입 신청 모달 --%>
+<div class="team-join-modal" id="teamJoinModal" aria-hidden="true">
+  <div class="team-join-backdrop" data-join-close></div>
+
+  <section class="team-join-dialog"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="teamJoinTitle">
+
+    <button type="button"
+            class="team-join-close"
+            aria-label="가입 신청창 닫기"
+            data-join-close>
+      ×
+    </button>
+
+    <div class="team-join-head">
+      <div class="team-join-kicker">CLUB JOIN REQUEST</div>
+
+      <h2 class="team-join-title" id="teamJoinTitle">
+        클럽 가입 신청
+      </h2>
+
+      <p class="team-join-desc">
+        간단한 자기소개나 가입 사유를 작성하면 팀장이 신청 내용을 확인할 수 있습니다.
+      </p>
+    </div>
+
+    <form id="teamJoinApplyForm"
+          class="team-join-form"
+          action="${ctx}/user/team/apply.do"
+          method="post">
+
+      <input type="hidden" name="club_num" id="joinClubNum">
+      <input type="hidden" name="returnUrl" id="joinReturnUrl">
+
+      <div class="team-join-club-box">
+        <span class="team-join-club-label">신청 클럽</span>
+        <strong id="joinClubName">-</strong>
+      </div>
+
+      <label class="team-join-label" for="joinRequestMessage">
+        자기소개 / 가입 사유
+        <span>선택 · 최대 200자</span>
+      </label>
+
+      <textarea id="joinRequestMessage"
+                name="requestMessage"
+                class="team-join-textarea"
+                maxlength="200"
+                placeholder="예) 주말마다 꾸준히 참여 가능합니다. 포지션은 MF/FW이고 팀 활동을 성실히 하겠습니다."></textarea>
+
+      <div class="team-join-meta">
+        <span>신청 후 팀장의 승인/거절 처리를 기다려주세요.</span>
+        <strong id="joinMessageCounter">0 / 200</strong>
+      </div>
+
+      <div class="team-join-actions">
+        <button type="button"
+                class="team-join-btn ghost"
+                data-join-close>
+          취소
+        </button>
+
+        <button type="submit"
+                class="team-join-btn primary">
+          가입 신청하기
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
+
 <%-- 필터 이동 + 가입 신청 스크립트 --%>
 <script>
 (function() {
@@ -541,53 +631,186 @@
   /* 현재 URL 파라미터를 Map으로 읽어 오는 헬퍼 */
   function getParams() {
     var p = {};
-    var parts = location.search.replace(/^\?/, '').split('&');
+    var query = location.search.replace(/^\?/, '');
+
+    if (!query) {
+      return p;
+    }
+
+    var parts = query.split('&');
+
     parts.forEach(function(kv) {
       if (!kv) return;
+
       var idx = kv.indexOf('=');
+
+      if (idx < 0) {
+        p[decodeURIComponent(kv)] = '';
+        return;
+      }
+
       var k = decodeURIComponent(kv.slice(0, idx));
       var v = decodeURIComponent(kv.slice(idx + 1));
+
       p[k] = v;
     });
+
     return p;
   }
 
   /* 특정 파라미터 1개를 바꿔서 페이지 1로 이동 */
   window.setFilter = function(key, value) {
-	  var p = getParams();
-	
-	  if (value === '' || value === null || value === undefined) {
-	    delete p[key];
-	  } else {
-	    p[key] = value;
-	  }
-	
-	  /*
-	   * 시/도를 바꾸면 기존 시/군/구는 제거해야 한다.
-	   * 안 그러면 서울특별시 + 경기 성남시 같은 조합이 생긴다.
-	   */
-	  if (key === 'sido') {
-	    delete p['sigungu'];
-	  }
-	
-	  p['page'] = '1';
-	
-	  var qs = Object.keys(p).map(function(k) {
-	    return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]);
-	  }).join('&');
-	
-	  location.href = '${ctx}/com/team/list.do' + (qs ? '?' + qs : '');
-	};
+    var p = getParams();
+
+    if (value === '' || value === null || value === undefined) {
+      delete p[key];
+    } else {
+      p[key] = value;
+    }
+
+    if (key === 'sido') {
+      delete p['sigungu'];
+    }
+
+    p['page'] = '1';
+
+    var qs = Object.keys(p).map(function(k) {
+      return encodeURIComponent(k) + '=' + encodeURIComponent(p[k]);
+    }).join('&');
+
+    location.href = '${ctx}/com/team/list.do' + (qs ? '?' + qs : '');
+  };
 
   /* 필터 전체 초기화 */
   window.resetFilters = function() {
     location.href = '${ctx}/com/team/list.do';
   };
 
-  /* 가입 신청 */
-  window.applyClub = function(clubNum) {
-	  location.href = '${ctx}/com/team/detail.do?club_num=' + clubNum;
-	};
+  /* 가입 신청 모달 요소 */
+  var joinModal = document.getElementById('teamJoinModal');
+  var joinForm = document.getElementById('teamJoinApplyForm');
+  var joinClubNum = document.getElementById('joinClubNum');
+  var joinClubName = document.getElementById('joinClubName');
+  var joinReturnUrl = document.getElementById('joinReturnUrl');
+  var joinMessage = document.getElementById('joinRequestMessage');
+  var joinCounter = document.getElementById('joinMessageCounter');
+
+  function openJoinModal(button) {
+    if (!joinModal || !button) {
+      return;
+    }
+
+    var clubNum = button.getAttribute('data-club-num');
+
+    if (!clubNum) {
+      alert('클럽 정보를 찾을 수 없습니다.');
+      return;
+    }
+
+    var card = button.closest('.team-card');
+    var nameEl = card ? card.querySelector('.tc-name') : null;
+    var clubName = nameEl ? nameEl.textContent.trim() : '선택한 클럽';
+
+    if (joinClubNum) {
+      joinClubNum.value = clubNum;
+    }
+
+    if (joinClubName) {
+      joinClubName.textContent = clubName;
+    }
+
+    if (joinReturnUrl) {
+      joinReturnUrl.value = location.pathname + location.search;
+    }
+
+    if (joinMessage) {
+      joinMessage.value = '';
+    }
+
+    updateJoinCounter();
+
+    joinModal.classList.add('is-open');
+    joinModal.setAttribute('aria-hidden', 'false');
+
+    setTimeout(function () {
+      if (joinMessage) {
+        joinMessage.focus();
+      }
+    }, 60);
+  }
+
+  function closeJoinModal() {
+    if (!joinModal) {
+      return;
+    }
+
+    joinModal.classList.remove('is-open');
+    joinModal.setAttribute('aria-hidden', 'true');
+  }
+
+  function updateJoinCounter() {
+    if (!joinMessage || !joinCounter) {
+      return;
+    }
+
+    var len = joinMessage.value.length;
+    joinCounter.textContent = len + ' / 200';
+    joinCounter.classList.toggle('over', len > 200);
+  }
+
+  /*
+   * 핵심:
+   * 버튼이 a.team-card 안에 있어도 클릭을 문서 단위에서 잡아서 처리
+   */
+  document.addEventListener('click', function(event) {
+    var joinBtn = event.target.closest('.js-open-join-modal');
+
+    if (joinBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      openJoinModal(joinBtn);
+      return;
+    }
+
+    var closeBtn = event.target.closest('[data-join-close]');
+
+    if (closeBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeJoinModal();
+    }
+  }, true);
+
+  if (joinMessage) {
+    joinMessage.addEventListener('input', updateJoinCounter);
+  }
+
+  if (joinForm) {
+    joinForm.addEventListener('submit', function(event) {
+      var msg = joinMessage ? joinMessage.value.trim() : '';
+
+      if (msg.length > 200) {
+        alert('가입 신청 메시지는 최대 200자까지 입력할 수 있습니다.');
+
+        if (joinMessage) {
+          joinMessage.focus();
+        }
+
+        event.preventDefault();
+        return;
+      }
+
+      if (joinMessage) {
+        joinMessage.value = msg;
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && joinModal && joinModal.classList.contains('is-open')) {
+      closeJoinModal();
+    }
+  });
 
 })();
 </script>
