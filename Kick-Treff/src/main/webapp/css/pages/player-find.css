@@ -1094,3 +1094,1044 @@
         flex-wrap: wrap;
     }
 }
+/* ══════════════════════════════════════════════════════════════
+   Player Find v2 · Club Finder Style
+   - 클럽 찾기 페이지와 동일한 좌측 필터 + 우측 목록 구조
+   - 다크/라임 톤 통일
+   - 한글 가독성 개선
+══════════════════════════════════════════════════════════════ */
+
+.kt-main:has(.player-find-team-style) {
+  max-width: 1600px;
+}
+
+.player-find-page.player-find-team-style {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+
+  color: var(--bs-white);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+}
+
+/* ═════════════════════════════════
+   LEFT FILTER
+═════════════════════════════════ */
+
+.pf-sidebar {
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  padding: 24px 22px;
+
+  align-self: start;
+  position: sticky;
+  top: 80px;
+
+  max-height: none;
+  height: auto;
+  overflow: visible;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.pf-sidebar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.pf-fg {
+  display: block;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.pf-fg:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pf-fg-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 12px;
+
+  color: var(--bs-white);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.pf-fg-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bs-lime);
+  box-shadow: 0 0 10px rgba(201, 255, 0, 0.55);
+  flex-shrink: 0;
+}
+
+/* 포지션 */
+.pf-side-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.pf-side-chip {
+  min-height: 36px;
+  padding: 0 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  border-radius: 0;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.pf-side-chip:first-child {
+  grid-column: 1 / -1;
+}
+
+.pf-side-chip span {
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pf-side-chip:hover {
+  color: var(--bs-white);
+  border-color: var(--bs-border-hi);
+}
+
+.pf-side-chip.on {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+  font-weight: 950;
+}
+
+.pf-side-chip.on span {
+  color: rgba(0, 0, 0, 0.72);
+}
+
+/* 티어/정렬 칩 */
+.pf-tier-chips,
+.pf-sort-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf-tier-chip,
+.pf-sort-chip {
+  min-height: 32px;
+  padding: 7px 12px;
+
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  border-radius: 0;
+
+  color: rgba(255, 255, 255, 0.66);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.pf-tier-chip:hover,
+.pf-sort-chip:hover {
+  color: var(--bs-white);
+  border-color: var(--bs-border-hi);
+}
+
+.pf-tier-chip.on,
+.pf-sort-chip.on {
+  background: rgba(201, 255, 0, 0.06);
+  border-color: var(--bs-lime);
+  color: var(--bs-lime);
+  font-weight: 900;
+}
+
+.pf-tier-chip.t-b.on {
+  border-color: var(--tier-bronze);
+  color: var(--tier-bronze);
+  background: rgba(205, 127, 50, 0.08);
+}
+
+.pf-tier-chip.t-s.on {
+  border-color: var(--tier-silver);
+  color: var(--tier-silver);
+  background: rgba(192, 192, 192, 0.08);
+}
+
+.pf-tier-chip.t-g.on {
+  border-color: var(--tier-gold);
+  color: var(--tier-gold);
+  background: rgba(255, 215, 0, 0.08);
+}
+
+.pf-tier-chip.t-p.on {
+  border-color: var(--tier-platinum);
+  color: var(--tier-platinum);
+  background: rgba(0, 206, 209, 0.08);
+}
+
+.pf-tier-chip.t-d.on {
+  border-color: var(--bs-lime);
+  color: var(--bs-lime);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+/* 소속 상태 */
+.pf-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-status-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+  border-radius: 0;
+
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s;
+}
+
+.pf-status-btn:hover {
+  border-color: var(--bs-border-hi);
+}
+
+.pf-status-btn.on {
+  background: rgba(201, 255, 0, 0.05);
+  border-color: var(--bs-lime);
+}
+
+.pf-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pf-status-name {
+  flex: 1;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.pf-status-count {
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pf-status-btn.on .pf-status-name {
+  color: var(--bs-white);
+}
+
+/* 초기화 */
+.pf-sidebar .pf-reset {
+  width: 100%;
+  height: 42px;
+  margin-top: 8px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  background: transparent;
+  border: 1px solid var(--bs-border-hi);
+  border-radius: 0;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+
+  transition: all 0.12s;
+}
+
+.pf-sidebar .pf-reset:hover {
+  border-color: var(--bs-lime);
+  color: var(--bs-lime);
+}
+
+/* ═════════════════════════════════
+   RIGHT MAIN
+═════════════════════════════════ */
+
+.pf-main {
+  min-width: 0;
+}
+
+.pf-top-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.pf-page-title {
+  margin: 0 0 6px;
+
+  color: var(--bs-white);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 36px;
+  font-weight: 950;
+  line-height: 1.15;
+  letter-spacing: -0.06em;
+}
+
+.pf-result-cnt {
+  display: inline-block;
+
+  color: rgba(255, 255, 255, 0.68);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.pf-result-cnt .n {
+  color: var(--bs-lime);
+  font-size: 15px;
+  font-weight: 950;
+}
+
+/* 검색바 */
+.pf-main .pf-search {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.pf-search-bar {
+  display: flex;
+  height: 48px;
+
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+}
+
+.pf-search-input {
+  flex: 1;
+  height: 100%;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  color: var(--bs-white);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 18px;
+  outline: none;
+}
+
+.pf-search-input::placeholder {
+  color: var(--bs-black-40);
+}
+
+.pf-search-input:focus {
+  box-shadow: none;
+  border: none;
+}
+
+.pf-search-divider {
+  width: 1px;
+  background: var(--bs-border);
+  margin: 10px 0;
+}
+
+.pf-search-btn {
+  width: 112px;
+  height: 100%;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  color: var(--bs-lime);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.pf-search-btn:hover {
+  background: rgba(201, 255, 0, 0.06);
+}
+
+/* 적용된 필터 */
+.pf-af-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.pf-af-lbl {
+  margin-right: 4px;
+
+  color: var(--bs-black-40);
+
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.pf-af-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 5px 10px;
+
+  background: rgba(201, 255, 0, 0.08);
+  border: 1px solid rgba(201, 255, 0, 0.3);
+  border-radius: 0;
+
+  color: var(--bs-lime);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+
+  cursor: pointer;
+}
+
+.pf-af-tag:hover {
+  opacity: 0.72;
+}
+
+/* 목록 패널 */
+.pf-list-panel {
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  background: transparent;
+}
+
+/* ═════════════════════════════════
+   PLAYER CARD
+═════════════════════════════════ */
+
+.pf-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 18px;
+
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+  border-radius: 0;
+  box-shadow: none;
+
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.pf-card:hover {
+  transform: translateY(-2px);
+  background: var(--bs-black-80);
+  border-color: var(--bs-border-hi);
+  box-shadow: none;
+}
+
+.pf-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,255,0,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,255,0,.025) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.pf-card:hover::before {
+  opacity: 1;
+}
+
+.pf-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pf-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.pf-avatar-wrap {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+.pf-avatar {
+  width: 58px;
+  height: 58px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  background:
+    radial-gradient(circle at 30% 24%, rgba(201,255,0,0.16), transparent 42%),
+    var(--bs-black-80);
+
+  border: 1px solid var(--bs-border-hi);
+}
+
+.pf-avatar-default {
+  color: var(--bs-lime);
+  font-family: var(--bs-font-display);
+  font-size: 24px;
+}
+
+.pf-avatar-dot {
+  background: var(--bs-lime);
+  border-color: var(--bs-black-90);
+}
+
+.pf-name {
+  color: var(--bs-white);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 16px;
+  font-weight: 950;
+  letter-spacing: -0.035em;
+}
+
+.pf-name a:hover {
+  color: var(--bs-lime);
+}
+
+.pf-id {
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 11px;
+}
+
+/* 역할 배지 */
+.pf-role-badge {
+  height: 21px;
+  padding: 0 7px;
+
+  border-radius: 0;
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.pf-role-badge.user {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--bs-border);
+  color: var(--bs-gray-80);
+}
+
+.pf-role-badge.leader {
+  background: rgba(201,255,0,0.08);
+  border: 1px solid rgba(201,255,0,0.28);
+  color: var(--bs-lime);
+}
+
+/* 태그 */
+.pf-tier,
+.pf-tag {
+  min-height: 23px;
+  padding: 0 8px;
+  border-radius: 0;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.pf-tag.position {
+  background: rgba(255,255,255,0.055);
+  color: rgba(255,255,255,0.78);
+  border: 1px solid var(--bs-border);
+}
+
+.pf-tag.club {
+  background: rgba(201,255,0,0.075);
+  color: var(--bs-lime);
+  border: 1px solid rgba(201,255,0,0.24);
+}
+
+.pf-tag.club.free {
+  background: rgba(255,255,255,0.045);
+  color: var(--bs-gray-80);
+  border-color: var(--bs-border);
+}
+
+/* 티어 */
+.pf-tier.tier-unranked {
+  background: rgba(255,255,255,0.045);
+  color: var(--bs-gray-80);
+  border: 1px solid var(--bs-border);
+}
+
+.pf-tier.tier-bronze {
+  background: rgba(205,127,50,0.08);
+  color: var(--tier-bronze);
+  border: 1px solid rgba(205,127,50,0.35);
+}
+
+.pf-tier.tier-silver {
+  background: rgba(192,192,192,0.08);
+  color: var(--tier-silver);
+  border: 1px solid rgba(192,192,192,0.35);
+}
+
+.pf-tier.tier-gold {
+  background: rgba(255,215,0,0.08);
+  color: var(--tier-gold);
+  border: 1px solid rgba(255,215,0,0.35);
+}
+
+.pf-tier.tier-platinum {
+  background: rgba(0,206,209,0.08);
+  color: var(--tier-platinum);
+  border: 1px solid rgba(0,206,209,0.35);
+}
+
+.pf-tier.tier-diamond {
+  background: rgba(201,255,0,0.08);
+  color: var(--bs-lime);
+  border: 1px solid rgba(201,255,0,0.35);
+}
+
+/* 클럽 박스 */
+.pf-club-box {
+  margin-bottom: 13px;
+  padding: 12px;
+
+  border-radius: 0;
+  border: 1px solid var(--bs-border);
+  background: rgba(255,255,255,0.035);
+}
+
+.pf-club-label {
+  margin-bottom: 8px;
+
+  color: var(--bs-gray-80);
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.pf-club-logo {
+  border-radius: 0;
+  background: var(--bs-black-80);
+  border: 1px solid var(--bs-border);
+}
+
+.pf-club-logo-default {
+  color: var(--bs-lime);
+  font-family: var(--bs-font-display);
+}
+
+.pf-club-logo-default.free {
+  background: var(--bs-black-80);
+  color: var(--bs-gray-80);
+}
+
+.pf-club-name {
+  color: var(--bs-white);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+.pf-club-sub {
+  color: var(--bs-gray-80);
+  font-size: 11px;
+}
+
+/* 스탯 */
+.pf-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  overflow: hidden;
+  margin-bottom: 12px;
+
+  border: 1px solid var(--bs-border);
+  border-radius: 0;
+  background: var(--bs-black-80);
+}
+
+.pf-stat {
+  padding: 10px 7px;
+  text-align: center;
+  border-right: 1px solid var(--bs-border);
+}
+
+.pf-stat:last-child {
+  border-right: 0;
+}
+
+.pf-stat-num {
+  color: var(--bs-white);
+  font-family: var(--bs-font-display);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.pf-stat-num.goal,
+.pf-stat-num.assist,
+.pf-stat-num.mom {
+  color: var(--bs-lime);
+}
+
+.pf-stat-text {
+  margin-top: 3px;
+  color: var(--bs-gray-80);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* 메타 */
+.pf-card-meta {
+  color: var(--bs-gray-80);
+  font-size: 12px;
+}
+
+.pf-card-meta strong {
+  color: var(--bs-white);
+  font-weight: 900;
+}
+
+/* 버튼 */
+.pf-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pf-btn {
+  height: 39px;
+  border-radius: 0;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.pf-btn.ghost {
+  background: transparent;
+  border: 1px solid var(--bs-border-hi);
+  color: rgba(255,255,255,0.76);
+}
+
+.pf-btn.ghost:hover {
+  border-color: var(--bs-lime);
+  background: rgba(201,255,0,0.055);
+  color: var(--bs-lime);
+}
+
+.pf-btn.primary {
+  background: var(--bs-lime);
+  border: 1px solid var(--bs-lime);
+  color: var(--bs-black);
+}
+
+.pf-btn.primary:hover {
+  background: #d8ff3c;
+}
+
+/* 페이징 */
+.pf-paging {
+  margin-top: 18px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  border-top: none;
+  background: transparent;
+}
+
+.pf-page-btn {
+  min-width: 34px;
+  height: 34px;
+
+  border-radius: 0;
+  border: 1px solid var(--bs-border);
+
+  background: var(--bs-black-90);
+  color: var(--bs-gray-80);
+
+  font-family: var(--bs-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pf-page-btn:hover {
+  border-color: var(--bs-lime);
+  color: var(--bs-lime);
+  background: rgba(201,255,0,0.055);
+}
+
+.pf-page-btn.on {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+}
+
+/* 빈 결과 */
+.pf-empty {
+  padding: 70px 20px;
+
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+
+  color: var(--bs-white);
+}
+
+.pf-empty-icon {
+  background: rgba(201,255,0,0.08);
+}
+
+.pf-empty-title {
+  color: var(--bs-white);
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 22px;
+  font-weight: 950;
+  letter-spacing: -0.045em;
+}
+
+.pf-empty-desc {
+  color: var(--bs-gray-80);
+  font-size: 14px;
+}
+
+.pf-empty-btn {
+  border-radius: 0;
+  background: var(--bs-lime);
+  color: var(--bs-black);
+}
+
+/* 반응형 */
+@media (max-width: 1100px) {
+  .player-find-page.player-find-team-style {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 860px) {
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pf-side-chips {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .pf-side-chip:first-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .pf-side-chips {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pf-search-bar {
+    height: auto;
+    flex-direction: column;
+  }
+
+  .pf-search-input {
+    height: 46px;
+  }
+
+  .pf-search-divider {
+    display: none;
+  }
+
+  .pf-search-btn {
+    width: 100%;
+    height: 44px;
+    border-top: 1px solid var(--bs-border);
+  }
+
+  .pf-actions {
+    grid-template-columns: 1fr;
+  }
+}

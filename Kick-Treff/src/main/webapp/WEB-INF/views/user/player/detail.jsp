@@ -18,19 +18,21 @@
 <c:set var="pageTitle" value="선수 프로필" />
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="player-find" />
-<c:set var="pageCss" value="player-detail.css" />
+<c:set var="pageCss" value="player-detail.css?v=5" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
-<div class="player-detail-page">
+<div class="player-detail-page player-detail-club-style">
 
     <!-- 상단 뒤로가기 -->
-    <div class="pd-top-nav">
-        <a class="pd-back-link" href="${ctx}/user/player/find.do">
-            ‹ 선수 찾기로 돌아가기
-        </a>
-    </div>
+	<div class="pd-top-nav">
+	    <div class="pd-route">PLAYER · DETAIL</div>
+	
+	    <a class="pd-back-link" href="${ctx}/user/player/find.do">
+	        목록으로
+	    </a>
+	</div>
 
 
     <!-- HERO -->
@@ -176,10 +178,6 @@
                 신고
             </button>
 
-            <a class="pd-btn outline"
-               href="${ctx}/user/player/find.do">
-                목록
-            </a>
         </div>
     </section>
 
