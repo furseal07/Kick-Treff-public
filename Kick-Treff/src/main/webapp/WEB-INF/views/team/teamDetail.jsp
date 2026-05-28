@@ -29,7 +29,6 @@
 
   <%-- 상단 이동 --%>
   <div class="td-topnav">
-    <a class="td-back" href="${ctx}/com/team/list.do">← 클럽 찾기로 돌아가기</a>
     <div class="td-route">TEAM · DETAIL</div>
   </div>
 
@@ -226,19 +225,19 @@
         <div class="td-summary-grid">
           <div class="td-summary-card">
             <div class="td-sval"><c:out value="${club.memberCount}" /></div>
-            <div class="td-slabel">MEMBERS</div>
+            <div class="td-slabel">멤버수</div>
           </div>
           <div class="td-summary-card">
             <div class="td-sval"><c:out value="${club.maxNumber}" /></div>
-            <div class="td-slabel">MAX</div>
+            <div class="td-slabel">최대 인원</div>
           </div>
           <div class="td-summary-card">
             <div class="td-sval"><c:out value="${club.tierScore}" /></div>
-            <div class="td-slabel">TIER SCORE</div>
+            <div class="td-slabel">티어 점수</div>
           </div>
           <div class="td-summary-card">
             <div class="td-sval"><c:out value="${club.win + club.draw + club.loss}" /></div>
-            <div class="td-slabel">MATCHES</div>
+            <div class="td-slabel">경기수</div>
           </div>
         </div>
       </section>
@@ -253,15 +252,15 @@
         <div class="td-record-row">
           <div class="td-record-item win">
             <div class="num"><c:out value="${club.win}" /></div>
-            <div class="lbl">WIN</div>
+            <div class="lbl">승</div>
           </div>
           <div class="td-record-item draw">
             <div class="num"><c:out value="${club.draw}" /></div>
-            <div class="lbl">DRAW</div>
+            <div class="lbl">무승부</div>
           </div>
           <div class="td-record-item loss">
             <div class="num"><c:out value="${club.loss}" /></div>
-            <div class="lbl">LOSE</div>
+            <div class="lbl">패</div>
           </div>
         </div>
       </section>
