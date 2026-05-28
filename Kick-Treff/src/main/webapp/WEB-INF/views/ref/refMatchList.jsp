@@ -152,7 +152,7 @@
                   <%-- 확정 + 경기시간 지남 + 결과 없음 --%>
                   <c:when test="${m.can_record == 1}">
                     <a class="rd-action-badge urgent"
-                       href="${ctx}/ref/match/recordForm.do?match_num=${m.match_num}">
+                       href="${ctx}/ref/recordForm.do?match_num=${m.match_num}">
                       경기결과 작성 →
                     </a>
                   </c:when>

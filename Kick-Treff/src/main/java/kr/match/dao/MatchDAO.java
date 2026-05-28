@@ -663,7 +663,7 @@ public class MatchDAO {
 			conn = DBUtil.getConnection();
 			
 			sql = """
-					select m.match_num, m.match_title, m.status, m.tier, r.res_date, r.res_time,
+					select m.match_num, m.match_title, m.status, m.tier,m.pnum, r.res_date, r.res_time,
 					s.name as stadium_name, s.address,
 					ch.club_num as home_num, ch.name as home_name, ch.photo as home_photo,
 					ca.club_num AS away_num, ca.name AS away_name, ca.photo AS away_photo,
@@ -692,7 +692,7 @@ public class MatchDAO {
 			
 			while (rs.next()) {
 	            MatchListVO vo = new MatchListVO();
-
+	            vo.setPnum(rs.getInt("pnum"));
 	            vo.setMatch_num(rs.getLong("match_num"));
 	            vo.setMatch_title(rs.getString("match_title"));
 	            vo.setStatus(rs.getInt("status"));
@@ -2519,6 +2519,53 @@ public class MatchDAO {
 		}
 	}
 	
+	//나중에 들어온 클럽원들에게도 매치 attendance 추가
+	public void insertMissingAttendanceForNewMember(long club_num, long user_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    String sql = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        sql = """
+	            INSERT INTO match_attendance
+	                (roster_num, match_num, club_num, user_num, status)
+	            SELECT
+	                match_attendance_seq.NEXTVAL,
+	                m.match_num,
+	                ?,
+	                ?,
+	                1
+	            FROM matches m
+	            WHERE m.status IN (1, 2)
+	              AND (
+	                    m.home_num = ?
+	                    OR m.away_num = ?
+	                  )
+	              AND NOT EXISTS (
+	                    SELECT 1
+	                    FROM match_attendance a
+	                    WHERE a.match_num = m.match_num
+	                      AND a.user_num = ?
+	                  )
+	            """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, club_num);
+	        pstmt.setLong(2, user_num);
+	        pstmt.setLong(3, club_num);
+	        pstmt.setLong(4, club_num);
+	        pstmt.setLong(5, user_num);
+
+	        pstmt.executeUpdate();
+
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
+	}
 	
 	
 	
