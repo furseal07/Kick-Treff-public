@@ -952,12 +952,11 @@ public class MatchDAO {
 	        pstmt = conn.prepareStatement(sql);
 	        pstmt.setLong(1, match_num);
 	        pstmt.setLong(2, club_num);
-	        pstmt.executeUpdate();
+	        pstmt.executeUpdate();  
 	        DBUtil.executeClose(null, pstmt, null);
 	        pstmt = null;
 
 	        // 2. 홈팀 생성자 정보 조회
-	     // 수정
 	        String selectSql = "SELECT user_num, match_title FROM matches WHERE match_num = ?";
 	        pstmt = conn.prepareStatement(selectSql);
 	        pstmt.setLong(1, match_num);
