@@ -868,3 +868,537 @@
     transform: none !important;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Service Intro v2 · Readability Upgrade
+   - 한글 가독성 개선
+   - 글꼴/글자크기/글자색 정리
+   - 기존 다크/라임 디자인 유지
+══════════════════════════════════════════════════════════════ */
+
+.si-page {
+  --si-text-main: rgba(255, 255, 255, 0.94);
+  --si-text-soft: rgba(255, 255, 255, 0.76);
+  --si-text-muted: rgba(255, 255, 255, 0.58);
+  --si-text-dim: rgba(255, 255, 255, 0.42);
+  --si-card-bg: #101010;
+  --si-card-bg-2: #151515;
+  --si-line: rgba(255, 255, 255, 0.105);
+  --si-line-strong: rgba(255, 255, 255, 0.18);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+
+  color: var(--si-text-main);
+}
+
+/* HERO 왼쪽 영역 */
+.si-hero-left {
+  padding: 76px 72px 70px !important;
+}
+
+.si-eyebrow,
+.si-section-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  color: var(--bs-lime) !important;
+}
+
+.si-eyebrow::before,
+.si-section-kicker::before {
+  width: 22px !important;
+  height: 1px !important;
+  background: var(--bs-lime) !important;
+}
+
+/* 한글 HERO 타이틀 */
+.si-hero-title.si-hero-title-ko {
+  max-width: 760px;
+  margin-top: 20px !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: clamp(54px, 6.2vw, 96px) !important;
+  font-weight: 950 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.085em !important;
+  text-transform: none !important;
+  color: var(--si-text-main) !important;
+
+  word-break: keep-all;
+}
+
+.si-hero-desc {
+  max-width: 720px !important;
+  margin-top: 28px !important;
+
+  color: var(--si-text-soft) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  line-height: 1.9 !important;
+  letter-spacing: -0.035em !important;
+
+  word-break: keep-all;
+}
+
+/* HERO 수치 카드 */
+.si-stat-strip {
+  max-width: 660px !important;
+  margin-top: 48px !important;
+  border-color: var(--si-line) !important;
+  background: rgba(0, 0, 0, 0.24) !important;
+}
+
+.si-stat {
+  padding: 20px 24px !important;
+  border-right-color: var(--si-line) !important;
+}
+
+.si-stat-num {
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 46px !important;
+  line-height: 0.95 !important;
+}
+
+.si-stat-label {
+  margin-top: 8px !important;
+  color: var(--si-text-muted) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+}
+
+/* 우측 콘솔 */
+.si-console-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--si-text-dim) !important;
+}
+
+.si-feature-line {
+  grid-template-columns: 48px 1fr !important;
+  gap: 18px !important;
+}
+
+.si-feature-line .num {
+  font-size: 30px !important;
+}
+
+.si-feature-line strong {
+  display: block;
+  color: var(--si-text-main) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 19px !important;
+  font-weight: 950 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.si-feature-line p {
+  margin-top: 7px !important;
+  color: var(--si-text-muted) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.75 !important;
+  letter-spacing: -0.03em !important;
+
+  word-break: keep-all;
+}
+
+/* QUICK NAV */
+.si-quick a {
+  min-width: 128px !important;
+  padding: 14px 18px !important;
+
+  color: var(--si-text-muted) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+}
+
+.si-quick a:hover {
+  color: var(--bs-lime) !important;
+}
+
+/* 섹션 공통 */
+.si-section {
+  padding: 86px 72px !important;
+}
+
+.si-section-head {
+  gap: 48px !important;
+  margin-bottom: 38px !important;
+}
+
+.si-section-title {
+  margin-top: 16px !important;
+
+  color: var(--si-text-main) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: clamp(38px, 4.1vw, 64px) !important;
+  font-weight: 950 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.075em !important;
+  text-transform: none !important;
+
+  word-break: keep-all;
+}
+
+.si-section-desc {
+  max-width: 760px !important;
+  color: var(--si-text-soft) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.9 !important;
+  letter-spacing: -0.035em !important;
+
+  word-break: keep-all;
+}
+
+/* 카드 공통 */
+.si-value-card,
+.si-user-card,
+.si-flow,
+.si-flow-step,
+.si-module-card,
+.si-contact {
+  border-color: var(--si-line) !important;
+}
+
+.si-value-card,
+.si-user-card,
+.si-module-card {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.028), rgba(255,255,255,0.01)),
+    var(--si-card-bg) !important;
+}
+
+/* 핵심 가치 카드 */
+.si-value-card {
+  min-height: 286px !important;
+  padding: 30px !important;
+}
+
+.si-card-num {
+  color: rgba(255,255,255,0.22) !important;
+}
+
+.si-card-icon {
+  margin-bottom: 32px !important;
+}
+
+.si-value-card h3,
+.si-user-card h3,
+.si-module-card h3,
+.si-flow-step h3 {
+  color: var(--si-text-main) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 22px !important;
+  font-weight: 950 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.055em !important;
+
+  word-break: keep-all;
+}
+
+.si-value-card p,
+.si-user-card p,
+.si-module-card p,
+.si-flow-step p {
+  color: var(--si-text-muted) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.82 !important;
+  letter-spacing: -0.035em !important;
+
+  word-break: keep-all;
+}
+
+/* 사용자 유형 카드 */
+.si-user-card {
+  min-height: 330px !important;
+  padding: 28px !important;
+}
+
+.si-user-code {
+  margin-bottom: 28px !important;
+  padding: 6px 12px !important;
+
+  font-family: var(--bs-font-display) !important;
+  font-size: 30px !important;
+  line-height: 1 !important;
+  letter-spacing: 1px !important;
+}
+
+.si-user-card li {
+  margin-top: 10px !important;
+  padding-left: 18px !important;
+
+  color: var(--si-text-soft) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.si-user-card li::before {
+  content: "";
+  left: 2px !important;
+  top: 0.65em !important;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bs-lime);
+}
+
+/* 이용 흐름 */
+.si-flow {
+  background: var(--si-card-bg) !important;
+}
+
+.si-flow-step {
+  min-height: 250px !important;
+  padding: 30px !important;
+  border-right-color: var(--si-line) !important;
+}
+
+.si-flow-no {
+  margin-bottom: 40px !important;
+  color: var(--bs-lime) !important;
+  font-size: 46px !important;
+}
+
+.si-flow-step::after {
+  color: rgba(255,255,255,0.28) !important;
+}
+
+/* 주요 기능 카드 */
+.si-module-card {
+  min-height: 200px !important;
+  padding: 26px !important;
+}
+
+.si-module-icon {
+  margin-bottom: 20px !important;
+  font-size: 30px !important;
+}
+
+/* 문의 CTA */
+.si-contact {
+  margin: 68px 72px !important;
+  padding: 40px 44px !important;
+  border-color: rgba(201,255,0,0.24) !important;
+  background:
+    linear-gradient(135deg, rgba(201,255,0,0.10), rgba(255,255,255,0.025)),
+    var(--si-card-bg) !important;
+}
+
+.si-contact h2 {
+  margin-top: 14px !important;
+
+  color: var(--si-text-main) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: clamp(34px, 4vw, 52px) !important;
+  font-weight: 950 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.075em !important;
+  text-transform: none !important;
+}
+
+.si-contact p {
+  max-width: 760px !important;
+  margin-top: 14px !important;
+
+  color: var(--si-text-soft) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.85 !important;
+  letter-spacing: -0.035em !important;
+
+  word-break: keep-all;
+}
+
+/* 버튼 */
+.si-btn {
+  min-height: 46px !important;
+  padding: 0 24px !important;
+  border-radius: 12px !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+}
+
+/* 반응형 보정 */
+@media (max-width: 1280px) {
+  .si-hero-left {
+    padding: 68px 56px 58px !important;
+  }
+
+  .si-hero-right {
+    padding: 48px 56px 68px !important;
+  }
+
+  .si-section {
+    padding: 72px 56px !important;
+  }
+
+  .si-contact {
+    margin: 56px !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .si-hero-left,
+  .si-hero-right,
+  .si-section {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+
+  .si-hero-title.si-hero-title-ko {
+    font-size: 48px !important;
+    letter-spacing: -0.075em !important;
+  }
+
+  .si-hero-desc,
+  .si-section-desc,
+  .si-contact p {
+    font-size: 15px !important;
+  }
+
+  .si-section-title {
+    font-size: 36px !important;
+  }
+
+  .si-contact {
+    margin: 36px 22px !important;
+    padding: 30px 24px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .si-hero-title.si-hero-title-ko {
+    font-size: 40px !important;
+  }
+
+  .si-feature-line {
+    grid-template-columns: 40px 1fr !important;
+  }
+
+  .si-value-card,
+  .si-user-card,
+  .si-module-card,
+  .si-flow-step {
+    padding: 24px !important;
+  }
+}
