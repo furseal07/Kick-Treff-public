@@ -45,7 +45,7 @@ public class ClubCreateAction implements Action {
         String descri = trim(request.getParameter("descri"));
         String maxNumberParam = trim(request.getParameter("max_number"));
 
-        int maxNumber = parseInt(maxNumberParam, 20);
+        int maxNumber = parseInt(maxNumberParam, 0);
 
         ClubVO club = new ClubVO();
         club.setUserNum(userNum);
@@ -160,6 +160,10 @@ public class ClubCreateAction implements Action {
 
         if (club.getDescri().length() > 4000) {
             return "클럽 소개는 최대 4000자까지 입력할 수 있습니다.";
+        }
+
+        if (club.getMaxNumber() <= 0) {
+            return "인원 제한을 선택하세요.";
         }
 
         if (club.getMaxNumber() < 2 || club.getMaxNumber() > 99) {
