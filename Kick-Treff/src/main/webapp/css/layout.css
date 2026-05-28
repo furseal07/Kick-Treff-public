@@ -819,3 +819,43 @@
   white-space: nowrap;
   text-align: center;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   User Dashboard Sidebar · No Internal Scroll
+   - 사용자 대시보드 왼쪽 사이드바 내부 스크롤 제거
+   - 페이지 전체 스크롤은 유지
+══════════════════════════════════════════════════════════════ */
+
+.kt-sidebar.kt-sidebar-user {
+  height: auto !important;
+  min-height: calc(100vh - 56px) !important;
+  max-height: none !important;
+
+  overflow: visible !important;
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.kt-sidebar.kt-sidebar-user::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.kt-sidebar.kt-sidebar-user::-webkit-scrollbar-thumb {
+  background: transparent !important;
+}
+
+/* 모바일에서는 기존처럼 자연스럽게 위/아래 배치 */
+@media (max-width: 960px) {
+  .kt-sidebar.kt-sidebar-user {
+    position: static !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}

@@ -934,7 +934,9 @@ public class ClubJoinRequestDAO {
              * 기존 탈퇴 이력이 있으면 INSERT 대신 재활성화한다.
              */
             reactivateOrInsertClubMember(conn, info.clubNum, info.userNum);
-
+            
+            
+            insertAttendanceForJoinedMember(conn, info.clubNum, info.userNum);
             /*
              * 3. 같은 사용자의 다른 대기 신청 자동 취소.
              * 1인 1팀 제약 때문에 승인 완료 후 다른 팀 신청은 대기 상태로 둘 수 없다.
@@ -1455,5 +1457,50 @@ public class ClubJoinRequestDAO {
         int leaderUserNum;
         String clubName;
         int status;
+    }
+    
+    
+    
+    // 클럽 가입 승인된 유저를 해당 클럽의 진행중 매치에 참가 대기로 추가
+    private void insertAttendanceForJoinedMember(Connection conn, int clubNum, int userNum) throws Exception {
+        PreparedStatement pstmt = null;
+        String sql = null;
+
+        try {
+            sql = """
+                INSERT INTO match_attendance
+                    (roster_num, match_num, club_num, user_num, status)
+                SELECT
+                    match_attendance_seq.NEXTVAL,
+                    m.match_num,
+                    ?,
+                    ?,
+                    1
+                FROM matches m
+                WHERE m.status IN (1, 2)
+                  AND (
+                        m.home_num = ?
+                        OR m.away_num = ?
+                      )
+                  AND NOT EXISTS (
+                        SELECT 1
+                        FROM match_attendance a
+                        WHERE a.match_num = m.match_num
+                          AND a.user_num = ?
+                      )
+                """;
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, userNum);
+            pstmt.setInt(3, clubNum);
+            pstmt.setInt(4, clubNum);
+            pstmt.setInt(5, userNum);
+
+            pstmt.executeUpdate();
+
+        } finally {
+            close(pstmt);
+        }
     }
 }

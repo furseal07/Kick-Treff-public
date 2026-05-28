@@ -9,7 +9,7 @@
 <c:set var="pageCss"    value="mypage-stats.css" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <c:set var="profileInitial" value="${myStats.initial}" />
 <c:set var="profileSrc" value="" />

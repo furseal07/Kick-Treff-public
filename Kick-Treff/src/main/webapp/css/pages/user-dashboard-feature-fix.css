@@ -856,3 +856,1149 @@
         grid-template-columns: 1fr !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Player Find Full Width Fix
+   - 기존 user-dashboard-feature-fix.css의 1040px 제한 해제
+   - 선수 찾기 화면을 클럽 찾기처럼 좌우 여백 없이 확장
+══════════════════════════════════════════════════════════════ */
+
+/* 선수 찾기 페이지에서 kt-shell-main의 기본 넓은 여백 축소 */
+.kt-shell-main:has(.player-find-team-style) {
+  padding: 28px 24px 60px !important;
+}
+
+/* 기존 .player-find-page { max-width:1040px; margin:auto; padding:48px 24px; } 무력화 */
+.kt-shell-main > .player-find-page.player-find-team-style,
+body .kt-shell .kt-shell-main > .player-find-page.player-find-team-style {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: grid !important;
+  grid-template-columns: 280px minmax(0, 1fr) !important;
+  gap: 24px !important;
+
+  align-items: start !important;
+}
+
+/* 왼쪽 필터 패널은 고정 폭 */
+.kt-shell-main > .player-find-page.player-find-team-style .pf-sidebar {
+  width: 280px !important;
+  min-width: 280px !important;
+  max-width: 280px !important;
+
+  margin: 0 !important;
+}
+
+/* 오른쪽 메인 영역은 남는 공간 전부 사용 */
+.kt-shell-main > .player-find-page.player-find-team-style .pf-main {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+/* 목록 패널도 폭 제한 제거 */
+.kt-shell-main > .player-find-page.player-find-team-style .pf-list-panel {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 카드 그리드가 오른쪽 빈 공간을 채우도록 자동 확장 */
+.kt-shell-main > .player-find-page.player-find-team-style .pf-grid {
+  width: 100% !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+  gap: 14px !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 검색바와 상단 영역도 오른쪽 전체 폭 사용 */
+.kt-shell-main > .player-find-page.player-find-team-style .pf-top-bar,
+.kt-shell-main > .player-find-page.player-find-team-style .pf-search,
+.kt-shell-main > .player-find-page.player-find-team-style .pf-af-row {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* 카드가 좁은 기존 보정값에 눌리지 않도록 */
+.kt-shell-main > .player-find-page.player-find-team-style .pf-card {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* 넓은 화면에서는 페이지가 사이드바 오른쪽 영역을 꽉 채우게 */
+@media (min-width: 1101px) {
+  .kt-shell-main:has(.player-find-team-style) {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .kt-shell-main > .player-find-page.player-find-team-style {
+    grid-template-columns: 280px minmax(0, 1fr) !important;
+  }
+}
+
+/* 태블릿 이하에서는 필터가 위로 올라가도록 유지 */
+@media (max-width: 1100px) {
+  .kt-shell-main > .player-find-page.player-find-team-style {
+    grid-template-columns: 1fr !important;
+  }
+
+  .kt-shell-main > .player-find-page.player-find-team-style .pf-sidebar {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+}
+
+/* 모바일 카드 1열 */
+@media (max-width: 700px) {
+  .kt-shell-main:has(.player-find-team-style) {
+    padding: 20px 16px 48px !important;
+  }
+
+  .kt-shell-main > .player-find-page.player-find-team-style .pf-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Player Detail · Club Detail Style Full Width
+   - 클럽 상세 페이지 스타일로 선수 상세 페이지 통일
+   - 중앙 max-width 제거
+   - 양옆 큰 여백 제거
+   - 각진 다크 카드 + 라임 포인트
+══════════════════════════════════════════════════════════════ */
+
+/* 선수 상세 페이지는 사용자 대시보드 본문 폭을 넓게 사용 */
+.kt-shell-main:has(.player-detail-page.player-detail-club-style) {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 28px 24px 72px !important;
+  box-sizing: border-box !important;
+}
+
+/* 기존 user-dashboard-feature-fix의 max-width:1040px 제거 */
+.kt-shell-main > .player-detail-page.player-detail-club-style,
+body .kt-shell .kt-shell-main > .player-detail-page.player-detail-club-style {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: var(--bs-white) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+}
+
+/* 상단 뒤로가기 */
+.player-detail-club-style .pd-top-nav {
+  margin: 0 0 18px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.player-detail-club-style .pd-back-link {
+  min-height: 36px !important;
+  padding: 0 13px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border-hi) !important;
+  background: var(--bs-black-80) !important;
+  color: var(--bs-gray-80) !important;
+
+  font-family: var(--bs-font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.8px !important;
+  text-decoration: none !important;
+}
+
+.player-detail-club-style .pd-back-link:hover {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+  background: rgba(201, 255, 0, 0.055) !important;
+}
+
+/* ═════════════════════════════════
+   HERO · 클럽 상세 페이지 톤
+═════════════════════════════════ */
+
+.player-detail-club-style .pd-hero {
+  position: relative !important;
+  overflow: hidden !important;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 280px !important;
+  gap: 26px !important;
+  align-items: center !important;
+
+  min-height: 250px !important;
+  margin: 0 0 22px !important;
+  padding: 30px !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  border-left: 0 !important;
+
+  background:
+    radial-gradient(circle at 6% 0%, rgba(201, 255, 0, 0.10), transparent 34%),
+    linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)),
+    var(--bs-black-90) !important;
+
+  box-shadow: none !important;
+}
+
+/* 클럽 상세 페이지의 라임 사각 장식 느낌 */
+.player-detail-club-style .pd-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  right: -90px !important;
+  bottom: -120px !important;
+
+  width: 310px !important;
+  height: 310px !important;
+
+  background: var(--bs-lime) !important;
+  opacity: 0.05 !important;
+  transform: rotate(45deg) !important;
+  pointer-events: none !important;
+
+  display: block !important;
+}
+
+.player-detail-club-style .pd-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+
+  background-image:
+    linear-gradient(rgba(201,255,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,255,0,0.025) 1px, transparent 1px) !important;
+  background-size: 42px 42px !important;
+
+  pointer-events: none !important;
+  display: block !important;
+}
+
+.player-detail-club-style .pd-hero-main,
+.player-detail-club-style .pd-hero-actions {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* HERO 내부: 클럽 상세처럼 왼쪽 로고 + 중앙 정보 */
+.player-detail-club-style .pd-hero-main {
+  display: grid !important;
+  grid-template-columns: 132px minmax(0, 1fr) !important;
+  gap: 26px !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+
+/* 프로필 이미지 */
+.player-detail-club-style .pd-avatar-wrap {
+  position: relative !important;
+
+  width: 118px !important;
+  height: 118px !important;
+
+  border-radius: 50% !important;
+  border: 1px solid var(--bs-border-hi) !important;
+  background: var(--bs-black-80) !important;
+  overflow: hidden !important;
+
+  box-shadow: 0 0 0 5px rgba(201,255,0,0.05) !important;
+}
+
+.player-detail-club-style .pd-avatar-img,
+.player-detail-club-style .pd-avatar-default {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border-radius: 50% !important;
+  border: 0 !important;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(201,255,0,0.18), transparent 42%),
+    var(--bs-black-80) !important;
+
+  color: var(--bs-lime) !important;
+
+  font-family: var(--bs-font-display) !important;
+  font-size: 42px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+
+.player-detail-club-style .pd-avatar-img {
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.player-detail-club-style .pd-avatar-dot {
+  position: absolute !important;
+  right: 10px !important;
+  bottom: 10px !important;
+
+  width: 12px !important;
+  height: 12px !important;
+
+  border-radius: 50% !important;
+  background: var(--bs-lime) !important;
+  border: 2px solid var(--bs-black-90) !important;
+  box-shadow: 0 0 12px rgba(201,255,0,0.7) !important;
+}
+
+/* 선수 기본 정보 */
+.player-detail-club-style .pd-hero-info {
+  min-width: 0 !important;
+}
+
+.player-detail-club-style .pd-eyebrow {
+  margin: 0 0 10px !important;
+
+  color: var(--bs-lime) !important;
+
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2.8px !important;
+  text-transform: uppercase !important;
+}
+
+.player-detail-club-style .pd-name-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+
+  margin-bottom: 8px !important;
+}
+
+.player-detail-club-style .pd-name {
+  margin: 0 !important;
+
+  min-width: 0 !important;
+  max-width: 100% !important;
+
+  color: var(--bs-white) !important;
+
+  font-family: var(--bs-font-display) !important;
+  font-size: clamp(42px, 5vw, 76px) !important;
+  font-weight: 900 !important;
+  line-height: 0.96 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.player-detail-club-style .pd-login-id {
+  margin-bottom: 12px !important;
+
+  color: var(--bs-gray-80) !important;
+
+  font-family: var(--bs-font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.8px !important;
+}
+
+.player-detail-club-style .pd-headline {
+  max-width: 760px !important;
+  margin: 0 0 16px !important;
+
+  color: var(--bs-gray-80) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.8 !important;
+  letter-spacing: -0.025em !important;
+  word-break: keep-all !important;
+}
+
+/* 배지 / 태그 */
+.player-detail-club-style .pd-role-badge,
+.player-detail-club-style .pd-status-badge,
+.player-detail-club-style .pd-tier,
+.player-detail-club-style .pd-tag,
+.player-detail-club-style .pd-club-leader-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+
+  min-height: 26px !important;
+  padding: 0 10px !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  background: var(--bs-black-80) !important;
+
+  color: var(--bs-gray-80) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.player-detail-club-style .pd-role-badge.leader,
+.player-detail-club-style .pd-club-leader-badge {
+  color: var(--bs-amber) !important;
+  border-color: rgba(245, 158, 11, 0.36) !important;
+  background: rgba(245, 158, 11, 0.10) !important;
+}
+
+.player-detail-club-style .pd-status-badge.active {
+  color: var(--bs-lime) !important;
+  border-color: rgba(201,255,0,0.35) !important;
+  background: rgba(201,255,0,0.08) !important;
+}
+
+.player-detail-club-style .pd-status-badge.warn {
+  color: var(--bs-amber) !important;
+  border-color: rgba(245,158,11,0.36) !important;
+  background: rgba(245,158,11,0.10) !important;
+}
+
+.player-detail-club-style .pd-status-badge.muted {
+  color: var(--bs-gray-80) !important;
+  border-color: var(--bs-border) !important;
+  background: var(--bs-black-80) !important;
+}
+
+.player-detail-club-style .pd-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.player-detail-club-style .pd-tag-label {
+  color: var(--bs-black-40) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* 티어별 색상 */
+.player-detail-club-style .pd-tier.tier-unranked {
+  color: #d1d5db !important;
+  border-color: rgba(209,213,219,0.38) !important;
+  background: rgba(107,114,128,0.12) !important;
+}
+
+.player-detail-club-style .pd-tier.tier-bronze {
+  color: var(--tier-bronze) !important;
+  border-color: rgba(205,127,50,0.42) !important;
+  background: rgba(205,127,50,0.08) !important;
+}
+
+.player-detail-club-style .pd-tier.tier-silver {
+  color: var(--tier-silver) !important;
+  border-color: rgba(192,192,192,0.42) !important;
+  background: rgba(192,192,192,0.08) !important;
+}
+
+.player-detail-club-style .pd-tier.tier-gold {
+  color: var(--tier-gold) !important;
+  border-color: rgba(255,215,0,0.42) !important;
+  background: rgba(255,215,0,0.08) !important;
+}
+
+.player-detail-club-style .pd-tier.tier-platinum {
+  color: var(--tier-platinum) !important;
+  border-color: rgba(0,206,209,0.42) !important;
+  background: rgba(0,206,209,0.08) !important;
+}
+
+.player-detail-club-style .pd-tier.tier-diamond {
+  color: var(--bs-lime) !important;
+  border-color: rgba(201,255,0,0.42) !important;
+  background: rgba(201,255,0,0.08) !important;
+}
+
+/* HERO 버튼 영역 */
+.player-detail-club-style .pd-hero-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.player-detail-club-style .pd-btn {
+  min-height: 44px !important;
+  padding: 0 16px !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border-hi) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.025em !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+.player-detail-club-style .pd-btn.primary {
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+}
+
+.player-detail-club-style .pd-btn.primary:hover {
+  background: #d8ff3c !important;
+  border-color: #d8ff3c !important;
+}
+
+.player-detail-club-style .pd-btn.ghost,
+.player-detail-club-style .pd-btn.outline {
+  background: var(--bs-black-80) !important;
+  border-color: var(--bs-border-hi) !important;
+  color: var(--bs-gray-80) !important;
+}
+
+.player-detail-club-style .pd-btn.ghost:hover,
+.player-detail-club-style .pd-btn.outline:hover {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+  background: rgba(201,255,0,0.055) !important;
+}
+
+.player-detail-club-style .pd-btn.disabled {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+}
+
+/* ═════════════════════════════════
+   핵심 스탯
+═════════════════════════════════ */
+
+.player-detail-club-style .pd-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+
+  margin: 0 0 22px !important;
+}
+
+.player-detail-club-style .pd-stat-card {
+  position: relative !important;
+  overflow: hidden !important;
+
+  min-height: 118px !important;
+  padding: 18px 20px !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  background: var(--bs-black-90) !important;
+  box-shadow: none !important;
+}
+
+.player-detail-club-style .pd-stat-card::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+
+  width: 3px !important;
+  background: var(--bs-border-hi) !important;
+
+  display: block !important;
+}
+
+.player-detail-club-style .pd-stat-card.goal::before,
+.player-detail-club-style .pd-stat-card.assist::before,
+.player-detail-club-style .pd-stat-card.point::before {
+  background: var(--bs-lime) !important;
+}
+
+.player-detail-club-style .pd-stat-label {
+  color: var(--bs-gray-80) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+}
+
+.player-detail-club-style .pd-stat-value {
+  margin-top: 12px !important;
+
+  color: var(--bs-white) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 44px !important;
+  line-height: 0.95 !important;
+  letter-spacing: 1px !important;
+}
+
+.player-detail-club-style .pd-stat-card.goal .pd-stat-value,
+.player-detail-club-style .pd-stat-card.assist .pd-stat-value,
+.player-detail-club-style .pd-stat-card.point .pd-stat-value {
+  color: var(--bs-lime) !important;
+}
+
+.player-detail-club-style .pd-stat-desc {
+  margin-top: 8px !important;
+
+  color: var(--bs-gray-80) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* ═════════════════════════════════
+   본문 레이아웃
+═════════════════════════════════ */
+
+.player-detail-club-style .pd-content-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 340px !important;
+  gap: 22px !important;
+  align-items: start !important;
+}
+
+.player-detail-club-style .pd-left-col,
+.player-detail-club-style .pd-right-col {
+  min-width: 0 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+
+/* 패널 공통: 클럽 상세 카드 스타일 */
+.player-detail-club-style .pd-panel {
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  background: var(--bs-black-90) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.player-detail-club-style .pd-panel-head {
+  margin: 0 !important;
+  padding: 20px 22px !important;
+
+  border-bottom: 1px solid var(--bs-border) !important;
+  background: var(--bs-black) !important;
+}
+
+.player-detail-club-style .pd-panel-title {
+  position: relative !important;
+
+  margin: 0 !important;
+  padding-left: 13px !important;
+
+  color: var(--bs-white) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 20px !important;
+  font-weight: 950 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.player-detail-club-style .pd-panel-title::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0.56em !important;
+
+  width: 6px !important;
+  height: 6px !important;
+
+  border-radius: 50% !important;
+  background: var(--bs-lime) !important;
+  box-shadow: 0 0 10px rgba(201,255,0,0.55) !important;
+}
+
+.player-detail-club-style .pd-panel-desc {
+  margin: 6px 0 0 !important;
+
+  color: var(--bs-gray-80) !important;
+
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+}
+
+/* 프로필 요약 정보 */
+.player-detail-club-style .pd-info-list {
+  padding: 0 !important;
+}
+
+.player-detail-club-style .pd-info-row {
+  display: grid !important;
+  grid-template-columns: 140px minmax(0, 1fr) !important;
+  gap: 16px !important;
+
+  padding: 16px 22px !important;
+
+  border-bottom: 1px solid var(--bs-border) !important;
+  background: transparent !important;
+}
+
+.player-detail-club-style .pd-info-row:last-child {
+  border-bottom: 0 !important;
+}
+
+.player-detail-club-style .pd-info-label {
+  color: var(--bs-gray-80) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.player-detail-club-style .pd-info-value {
+  color: var(--bs-white) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.player-detail-club-style .pd-info-value.strong,
+.player-detail-club-style .pd-unit {
+  color: var(--bs-lime) !important;
+  font-weight: 900 !important;
+}
+
+.player-detail-club-style .pd-info-value.mono {
+  font-family: var(--bs-font-mono) !important;
+  font-size: 12px !important;
+}
+
+/* 소속 클럽 카드 */
+.player-detail-club-style .pd-club-card {
+  margin: 22px !important;
+  padding: 18px !important;
+
+  display: grid !important;
+  grid-template-columns: 74px minmax(0, 1fr) !important;
+  gap: 16px !important;
+  align-items: center !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  background: var(--bs-black-80) !important;
+}
+
+.player-detail-club-style .pd-club-logo-wrap {
+  width: 74px !important;
+  height: 74px !important;
+}
+
+.player-detail-club-style .pd-club-logo,
+.player-detail-club-style .pd-club-logo-default {
+  width: 74px !important;
+  height: 74px !important;
+
+  border-radius: 50% !important;
+  border: 1px solid var(--bs-border-hi) !important;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(201,255,0,0.18), transparent 42%),
+    var(--bs-black-90) !important;
+
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 25px !important;
+  font-weight: 900 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  object-fit: cover !important;
+}
+
+.player-detail-club-style .pd-club-name {
+  color: var(--bs-white) !important;
+  font-size: 16px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.player-detail-club-style .pd-club-meta {
+  margin-top: 5px !important;
+
+  color: var(--bs-gray-80) !important;
+  font-size: 12px !important;
+}
+
+.player-detail-club-style .pd-club-link {
+  display: inline-flex !important;
+  margin-top: 12px !important;
+
+  color: var(--bs-lime) !important;
+
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  text-decoration: none !important;
+}
+
+.player-detail-club-style .pd-club-link:hover {
+  text-decoration: underline !important;
+}
+
+/* 빈 상태 */
+.player-detail-club-style .pd-empty-box {
+  margin: 22px !important;
+  padding: 38px 22px !important;
+
+  border-radius: 0 !important;
+  border: 1px dashed var(--bs-border-hi) !important;
+  background: rgba(255,255,255,0.025) !important;
+  text-align: center !important;
+}
+
+.player-detail-club-style .pd-empty-icon {
+  margin: 0 auto 12px !important;
+
+  width: 48px !important;
+  height: 48px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background: rgba(201,255,0,0.075) !important;
+  border: 1px solid rgba(201,255,0,0.22) !important;
+  border-radius: 50% !important;
+}
+
+.player-detail-club-style .pd-empty-title {
+  color: var(--bs-white) !important;
+  font-size: 17px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.player-detail-club-style .pd-empty-desc {
+  margin-top: 8px !important;
+  color: var(--bs-gray-80) !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+
+/* 오른쪽 기록 카드 */
+.player-detail-club-style .pd-record-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+
+  padding: 22px 22px 0 !important;
+}
+
+.player-detail-club-style .pd-record-card {
+  min-height: 92px !important;
+  padding: 16px !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  background: var(--bs-black-80) !important;
+}
+
+.player-detail-club-style .pd-record-label {
+  color: var(--bs-gray-80) !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.player-detail-club-style .pd-record-value {
+  margin-top: 10px !important;
+
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 34px !important;
+  line-height: 1 !important;
+}
+
+.player-detail-club-style .pd-record-value.amber {
+  color: var(--bs-amber) !important;
+}
+
+.player-detail-club-style .pd-summary-box {
+  margin: 16px 22px 22px !important;
+  padding: 16px !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  background: var(--bs-black-80) !important;
+}
+
+.player-detail-club-style .pd-summary-title {
+  color: var(--bs-lime) !important;
+  font-size: 13px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.player-detail-club-style .pd-summary-text {
+  margin-top: 7px !important;
+
+  color: var(--bs-gray-80) !important;
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+  word-break: keep-all !important;
+}
+
+/* 티어 / 매너 */
+.player-detail-club-style .pd-tier-box,
+.player-detail-club-style .pd-manner-box {
+  margin: 22px !important;
+  padding: 18px !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  background: var(--bs-black-80) !important;
+}
+
+.player-detail-club-style .pd-tier-box {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+
+.player-detail-club-style .pd-tier-label,
+.player-detail-club-style .pd-manner-label {
+  color: var(--bs-gray-80) !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.6px !important;
+}
+
+.player-detail-club-style .pd-tier-name {
+  margin-top: 6px !important;
+
+  color: var(--bs-white) !important;
+  font-size: 18px !important;
+  font-weight: 950 !important;
+}
+
+.player-detail-club-style .pd-tier-score,
+.player-detail-club-style .pd-manner-value {
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 34px !important;
+  line-height: 1 !important;
+}
+
+.player-detail-club-style .pd-tier-score span,
+.player-detail-club-style .pd-manner-value span {
+  color: var(--bs-gray-80) !important;
+  font-family: var(--bs-font-body) !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+.player-detail-club-style .pd-manner-box {
+  display: grid !important;
+  grid-template-columns: 48px minmax(0, 1fr) !important;
+  gap: 14px !important;
+  align-items: center !important;
+}
+
+.player-detail-club-style .pd-manner-icon {
+  width: 48px !important;
+  height: 48px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border-radius: 50% !important;
+  background: rgba(201,255,0,0.08) !important;
+  border: 1px solid rgba(201,255,0,0.22) !important;
+}
+
+/* 1:1 채팅 액션 패널 */
+.player-detail-club-style .pd-panel.action {
+  padding: 22px !important;
+
+  border-color: rgba(201,255,0,0.28) !important;
+  background:
+    linear-gradient(135deg, rgba(201,255,0,0.08), rgba(255,255,255,0.018)),
+    var(--bs-black-90) !important;
+}
+
+.player-detail-club-style .pd-action-title {
+  color: var(--bs-white) !important;
+
+  font-size: 20px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.player-detail-club-style .pd-action-desc {
+  margin-top: 8px !important;
+
+  color: var(--bs-gray-80) !important;
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+
+.player-detail-club-style .pd-action-row {
+  display: grid !important;
+  gap: 8px !important;
+  margin-top: 16px !important;
+}
+
+.player-detail-club-style .pd-action-warning {
+  margin-top: 12px !important;
+
+  color: var(--bs-amber) !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+}
+
+/* 반응형 */
+@media (max-width: 1180px) {
+  .kt-shell-main:has(.player-detail-page.player-detail-club-style) {
+    padding: 24px 20px 64px !important;
+  }
+
+  .player-detail-club-style .pd-hero {
+    grid-template-columns: 1fr !important;
+  }
+
+  .player-detail-club-style .pd-hero-actions {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .player-detail-club-style .pd-content-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .player-detail-club-style .pd-hero-main {
+    grid-template-columns: 1fr !important;
+    text-align: center !important;
+  }
+
+  .player-detail-club-style .pd-avatar-wrap {
+    margin: 0 auto !important;
+  }
+
+  .player-detail-club-style .pd-name-row,
+  .player-detail-club-style .pd-tags {
+    justify-content: center !important;
+  }
+
+  .player-detail-club-style .pd-name {
+    white-space: normal !important;
+    font-size: 42px !important;
+  }
+
+  .player-detail-club-style .pd-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .player-detail-club-style .pd-hero-actions {
+    grid-template-columns: 1fr !important;
+  }
+
+  .player-detail-club-style .pd-info-row {
+    grid-template-columns: 1fr !important;
+    gap: 5px !important;
+  }
+
+  .player-detail-club-style .pd-record-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .kt-shell-main:has(.player-detail-page.player-detail-club-style) {
+    padding: 20px 16px 56px !important;
+  }
+
+  .player-detail-club-style .pd-hero {
+    padding: 24px 20px !important;
+  }
+
+  .player-detail-club-style .pd-stat-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .player-detail-club-style .pd-club-card {
+    grid-template-columns: 1fr !important;
+    text-align: center !important;
+  }
+
+  .player-detail-club-style .pd-club-logo-wrap {
+    margin: 0 auto !important;
+  }
+} 

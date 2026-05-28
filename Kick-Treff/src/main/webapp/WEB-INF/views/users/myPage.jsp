@@ -14,7 +14,7 @@
 <c:set var="activeSide" value="mypage" />
 <c:set var="pageCss"    value="mypage.css?v=5" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <c:set var="profileInitial" value="K" />
 <c:if test="${not empty mypage.nickname}">
@@ -319,13 +319,16 @@
 	      <button type="button" class="withdraw-close" data-close="withdraw" aria-label="닫기">×</button>
 	
 	      <div class="withdraw-head">
-	        <div class="withdraw-eyebrow">USR-MYP-03 · ACCOUNT WITHDRAWAL</div>
-	        <h2 id="withdrawTitle">회원 탈퇴</h2>
-	        <p>
-	          회원 탈퇴는 실제 데이터를 삭제하지 않고 계정 상태를
-	          <strong>DELETED</strong>로 변경하는 Soft Delete 방식으로 처리됩니다.
-	          경기 기록은 보존되고, 닉네임은 탈퇴회원 형식으로 표시됩니다.
-	        </p>
+	        <div class="withdraw-eyebrow">계정 탈퇴 안내</div>
+
+				<h2 id="withdrawTitle">회원 탈퇴</h2>
+				
+				<p>
+				  회원 탈퇴 시 계정은 즉시 삭제되지 않고
+				  <strong>탈퇴 상태</strong>로 변경됩니다.
+				  경기 기록과 게시글 이력은 서비스 운영 기록으로 보존되며,
+				  닉네임은 탈퇴회원 형식으로 표시됩니다.
+				</p>
 	      </div>
 	
 	      <div class="withdraw-warnings">

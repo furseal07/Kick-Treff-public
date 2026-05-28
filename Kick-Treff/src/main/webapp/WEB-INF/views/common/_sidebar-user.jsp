@@ -55,7 +55,7 @@
 
 <c:set var="hasClub" value="${not empty sidebarClubNum and sidebarClubNum > 0}" />
 
-<aside class="kt-sidebar">
+<aside class="kt-sidebar kt-sidebar-user">
   <%-- 마이페이지 --%>
   <div class="sb-section">
     <div class="sb-group-title">마이페이지</div>
@@ -128,7 +128,7 @@
     </c:when>
     <c:otherwise>
       <div class="sb-section">
-        <div class="sb-group-title">클럽 가입/생성</div>
+        <div class="sb-group-title">클럽 가입 · 생성</div>
         <a class="sb-item ${activeSide eq 'club-list'    ? 'on' : ''}" href="${ctx}/user/team/list.do">
           <span class="sb-dot"></span>클럽 찾기
         </a>
@@ -140,23 +140,34 @@
     </c:otherwise>
   </c:choose>
 
-  <%-- 매치/경기 --%>
-  <div class="sb-section">
-    <div class="sb-group-title">매치 · 경기</div>
-    <a class="sb-item ${activeSide eq 'match-list'   ? 'on' : ''}" href="${ctx}/match/clubMatchList.do">
-      <span class="sb-dot"></span>경기 참여 선택
-    </a>
-    <a class="sb-item ${activeSide eq 'match-applications'   ? 'on' : ''}" href="${ctx}/match/received.do">
-      <span class="sb-dot"></span>내 매치 신청 현황
-    </a>
-    <a class="sb-item ${activeSide eq 'my-match-applications'   ? 'on' : ''}" href="${ctx}/match/my_match.do">
-      <span class="sb-dot"></span>클럽 매치신청 현황
-    </a>
-    <a class="sb-item ${activeSide eq 'my-matches'   ? 'on' : ''}" href="${ctx}/match/myMatchList.do">
-      <span class="sb-dot"></span>내 경기 일정 및 결과
-    </a>
-  </div>
-  <div class="sb-divider"></div>
+	<%-- 매치/경기 : 소속 클럽이 있는 사용자에게만 노출 --%>
+	<c:if test="${hasClub}">
+	  <div class="sb-section">
+	    <div class="sb-group-title">매치 · 경기</div>
+	
+	    <a class="sb-item ${activeSide eq 'match-list' ? 'on' : ''}"
+	       href="${ctx}/match/clubMatchList.do">
+	      <span class="sb-dot"></span>경기 참여 선택
+	    </a>
+	
+	    <a class="sb-item ${activeSide eq 'match-applications' ? 'on' : ''}"
+	       href="${ctx}/match/received.do">
+	      <span class="sb-dot"></span>내 매치 신청 현황
+	    </a>
+	
+	    <a class="sb-item ${activeSide eq 'my-match-applications' ? 'on' : ''}"
+	       href="${ctx}/match/my_match.do">
+	      <span class="sb-dot"></span>클럽 매치신청 현황
+	    </a>
+	
+	    <a class="sb-item ${activeSide eq 'my-matches' ? 'on' : ''}"
+	       href="${ctx}/match/myMatchList.do">
+	      <span class="sb-dot"></span>내 경기 일정 및 결과
+	    </a>
+	  </div>
+	
+	  <div class="sb-divider"></div>
+	</c:if>
 
 	  <%-- 선수/채팅 --%>
 	<div class="sb-section">
