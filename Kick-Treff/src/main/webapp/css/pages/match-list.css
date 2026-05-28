@@ -119,6 +119,7 @@
 .ml-st-dot.green  { background: var(--bs-green); }
 .ml-st-dot.gray   { background: var(--bs-black-40); }
 .ml-st-dot.red    { background: var(--bs-red); }
+.ml-st-dot.lime    { background: var(--bs-lime); }
 
 .ml-st-label {
   flex: 1;
@@ -874,3 +875,1071 @@
   color: var(--bs-black-40);
 }
 
+/* ══════════════════════════════════════════════════════════════
+   Match List v2 · Club Finder Style + Readability
+   - 클럽 찾기 필터 패널 톤으로 통일
+   - 왼쪽 필터 스크롤바 제거
+   - 매치 찾기 가독성 개선
+══════════════════════════════════════════════════════════════ */
+
+.ml-page {
+  --match-text-main: rgba(255, 255, 255, 0.92);
+  --match-text-sub: rgba(255, 255, 255, 0.68);
+  --match-text-dim: rgba(255, 255, 255, 0.48);
+  --match-lime-readable: #c9ff00;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system,
+               BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+/* ─────────────────────────────
+   왼쪽 필터 패널
+───────────────────────────── */
+
+.ml-sidebar {
+  background: var(--bs-black-90) !important;
+  border: 1px solid var(--bs-border) !important;
+  padding: 24px 22px !important;
+  align-self: start;
+  position: sticky;
+  top: 80px;
+
+  /* 요청사항: 필터 패널 내부 스크롤바 제거 */
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  font-family: inherit !important;
+}
+
+.ml-sidebar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.ml-fg {
+  margin-bottom: 24px !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid var(--bs-border) !important;
+}
+
+.ml-fg:last-of-type {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+/* 기존 라벨 안의 점 표시 제거 */
+.ml-dot {
+  display: none !important;
+}
+
+/* 클럽 찾기 필터 라벨 느낌으로 변경 */
+.ml-fg-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+  color: var(--match-text-main) !important;
+}
+
+.ml-fg-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--match-lime-readable);
+  box-shadow: 0 0 10px rgba(201, 255, 0, 0.55);
+  flex-shrink: 0;
+}
+
+/* 종목 버튼 */
+.ml-sport-toggle {
+  display: flex;
+  gap: 1px;
+  background: var(--bs-border) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.ml-sp-btn {
+  min-height: 38px !important;
+  padding: 9px 6px !important;
+  background: var(--bs-black-80) !important;
+  color: rgba(255, 255, 255, 0.66) !important;
+  border: 0 !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.ml-sp-btn:hover {
+  color: var(--match-text-main) !important;
+}
+
+.ml-sp-btn.on {
+  background: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+  font-weight: 950 !important;
+}
+
+/* 상태 버튼 */
+.ml-status-list {
+  gap: 6px !important;
+}
+
+.ml-st-btn {
+  min-height: 42px !important;
+  padding: 10px 12px !important;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  color: inherit !important;
+}
+
+.ml-st-btn:hover {
+  border-color: var(--bs-border-hi, var(--bs-border)) !important;
+}
+
+.ml-st-btn.on {
+  background: rgba(201, 255, 0, 0.06) !important;
+  border-color: var(--bs-lime) !important;
+}
+
+.ml-st-label {
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.ml-st-btn.on .ml-st-label {
+  color: var(--match-text-main) !important;
+}
+
+/* 지역 select */
+.ml-f-sel {
+  height: 41px !important;
+  margin-bottom: 7px !important;
+  background-color: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-bottom: 1px solid var(--bs-border-hi) !important;
+  border-radius: 0 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.ml-f-sel:focus {
+  border-color: rgba(201, 255, 0, 0.55) !important;
+  outline: none !important;
+}
+
+.ml-f-sel option {
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  background: #111111;
+  color: #ffffff;
+}
+
+/* 날짜 필터 */
+.ml-date-pills {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+}
+
+.ml-dp,
+.ml-tc {
+  min-height: 32px !important;
+  padding: 7px 12px !important;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-radius: 0 !important;
+  color: rgba(255, 255, 255, 0.66) !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.ml-dp:hover,
+.ml-tc:hover {
+  color: var(--match-text-main) !important;
+  border-color: var(--bs-border-hi, var(--bs-border)) !important;
+}
+
+.ml-dp.on {
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+  font-weight: 950 !important;
+}
+
+/* 티어 필터 */
+.ml-tc.on {
+  background: rgba(201, 255, 0, 0.06) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+  font-weight: 900 !important;
+}
+
+.ml-tc.bronze.on {
+  border-color: var(--tier-bronze) !important;
+  color: var(--tier-bronze) !important;
+  background: rgba(205, 127, 50, 0.08) !important;
+}
+
+.ml-tc.silver.on {
+  border-color: var(--tier-silver) !important;
+  color: var(--tier-silver) !important;
+  background: rgba(192, 192, 192, 0.08) !important;
+}
+
+.ml-tc.gold.on {
+  border-color: var(--tier-gold) !important;
+  color: var(--tier-gold) !important;
+  background: rgba(255, 215, 0, 0.08) !important;
+}
+
+.ml-tc.platinum.on {
+  border-color: var(--tier-platinum) !important;
+  color: var(--tier-platinum) !important;
+  background: rgba(0, 206, 209, 0.08) !important;
+}
+
+.ml-tc.diamond.on {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+  background: rgba(201, 255, 0, 0.08) !important;
+}
+
+/* 초기화 버튼 */
+.ml-reset-btn {
+  height: 42px !important;
+  margin-top: 8px !important;
+  background: transparent !important;
+  border: 1px solid var(--bs-border-hi, var(--bs-border)) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.ml-reset-btn:hover {
+  border-color: var(--match-lime-readable) !important;
+  color: var(--match-lime-readable) !important;
+}
+
+/* ─────────────────────────────
+   상단 타이틀 / 총 경기 수
+───────────────────────────── */
+
+.ml-page-title {
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 36px !important;
+  font-weight: 950 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.06em !important;
+  text-transform: none !important;
+  color: var(--match-text-main) !important;
+  margin-bottom: 6px !important;
+}
+
+.ml-result-cnt {
+  display: inline-block;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--match-text-sub) !important;
+}
+
+.ml-result-cnt .n {
+  font-size: 15px !important;
+  font-weight: 950 !important;
+  color: var(--match-lime-readable) !important;
+}
+
+.ml-btn-create {
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+}
+
+/* ─────────────────────────────
+   검색 / 적용 필터
+───────────────────────────── */
+
+.ml-search-input,
+.ml-search-btn,
+.ml-af-lbl,
+.ml-af-tag {
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+}
+
+.ml-search-input {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--match-text-main) !important;
+}
+
+.ml-search-input::placeholder {
+  color: var(--match-text-dim) !important;
+}
+
+.ml-search-btn {
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.ml-af-lbl {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  color: var(--match-text-dim) !important;
+}
+
+.ml-af-tag {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* ─────────────────────────────
+   매치 카드 가독성 보정
+───────────────────────────── */
+
+.ml-mc-sport,
+.ml-mc-bdg,
+.ml-mc-tier,
+.ml-mc-tn,
+.ml-mc-mt,
+.ml-mc-slots,
+.ml-mc-cta,
+.ml-empty-msg {
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.ml-mc-sport {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.ml-mc-bdg {
+  font-size: 11px !important;
+  font-weight: 850 !important;
+}
+
+.ml-mc-tier {
+  font-size: 11px !important;
+  font-weight: 850 !important;
+}
+
+.ml-mc-tn {
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  color: var(--match-text-main) !important;
+}
+
+.ml-mc-tn.empty {
+  color: rgba(255, 255, 255, 0.42) !important;
+}
+
+.ml-mc-mt {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.ml-mc-mt .hi {
+  color: var(--match-text-main) !important;
+  font-weight: 800 !important;
+}
+
+.ml-mc-slots {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.66) !important;
+}
+
+.ml-mc-cta {
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+/* 데스크톱에서는 왼쪽 필터 + 오른쪽 목록 유지 */
+@media (min-width: 1101px) {
+  .ml-page {
+    grid-template-columns: 280px minmax(0, 1fr) !important;
+  }
+}
+
+/* 태블릿/모바일에서는 필터가 위로 자연스럽게 내려감 */
+@media (max-width: 1100px) {
+  .ml-sidebar {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Match List v3 Compact Filter + Auth Button Control
+   - 왼쪽 필터 패널 높이 압축
+   - 필터 초기화 버튼 한 화면 노출
+   - 버튼 영역 정렬
+══════════════════════════════════════════════════════════════ */
+
+/* 왼쪽 필터 컬럼 살짝 축소 */
+@media (min-width: 1101px) {
+  .ml-page {
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    gap: 22px !important;
+  }
+}
+
+/* 필터 패널 압축 */
+.ml-sidebar {
+  padding: 16px 16px !important;
+  top: 76px !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* 내부 스크롤바 완전 제거 유지 */
+.ml-sidebar::-webkit-scrollbar {
+  display: none !important;
+}
+
+.ml-sidebar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+/* 필터 그룹 간격 줄이기 */
+.ml-fg {
+  margin-bottom: 14px !important;
+  padding-bottom: 12px !important;
+}
+
+.ml-fg:last-of-type {
+  margin-bottom: 10px !important;
+  padding-bottom: 0 !important;
+}
+
+/* 라벨 축소 */
+.ml-fg-label {
+  margin-bottom: 8px !important;
+  font-size: 12.5px !important;
+  line-height: 1.25 !important;
+}
+
+/* 종목 버튼 축소 */
+.ml-sport-toggle {
+  min-height: 32px !important;
+}
+
+.ml-sp-btn {
+  min-height: 32px !important;
+  padding: 7px 4px !important;
+  font-size: 11.5px !important;
+  line-height: 1.1 !important;
+}
+
+/* 상태 버튼 2열로 압축 */
+.ml-status-list {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 5px !important;
+}
+
+.ml-st-btn {
+  min-height: 34px !important;
+  padding: 7px 8px !important;
+  gap: 7px !important;
+}
+
+.ml-st-dot {
+  width: 7px !important;
+  height: 7px !important;
+}
+
+.ml-st-label {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+}
+
+/* 지역 셀렉트 축소 */
+.ml-f-sel {
+  height: 34px !important;
+  margin-bottom: 5px !important;
+  padding-left: 10px !important;
+  padding-right: 30px !important;
+  font-size: 12px !important;
+}
+
+/* 날짜 버튼 축소 */
+.ml-date-pills {
+  gap: 5px !important;
+}
+
+.ml-dp {
+  min-height: 29px !important;
+  padding: 6px 6px !important;
+  font-size: 11.5px !important;
+}
+
+/* 티어 칩 압축 */
+.ml-tier-chips {
+  gap: 5px !important;
+}
+
+.ml-tc {
+  min-height: 28px !important;
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+}
+
+/* 초기화 버튼이 한 화면에 보이도록 압축 */
+.ml-reset-btn {
+  height: 36px !important;
+  margin-top: 4px !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+/* 카드 하단 버튼 여러 개 정렬 */
+.ml-mc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.ml-mc-f {
+  gap: 10px !important;
+}
+
+.ml-mc-slots {
+  flex-shrink: 0;
+}
+
+/* 상세보기는 보조 버튼처럼 보이게 */
+.ml-mc-actions .ml-mc-cta.sec {
+  background: transparent !important;
+  border-color: var(--bs-border-hi) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.ml-mc-actions .ml-mc-cta.sec:hover {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+}
+
+/* 신청하기는 CTA 강조 유지 */
+.ml-mc-actions .ml-mc-cta.pri {
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+}
+
+/* 작은 화면에서는 상태 버튼 1열 복귀 */
+@media (max-width: 520px) {
+  .ml-status-list {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ml-mc-f {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .ml-mc-actions {
+    justify-content: stretch;
+  }
+
+  .ml-mc-actions .ml-mc-cta {
+    flex: 1;
+    text-align: center;
+  }
+}
+/* ══════════════════════════════════════════════════════════════
+   Match List v4 · Club Finder Filter Exact Match
+   - 클럽 찾기 왼쪽 필터 패널 스타일 기준으로 재정렬
+   - v3 compact filter override 무력화
+   - 내부 스크롤바는 계속 숨김
+══════════════════════════════════════════════════════════════ */
+
+/* 클럽 찾기와 동일한 좌측 280px 레이아웃 */
+@media (min-width: 1101px) {
+  .ml-page {
+    grid-template-columns: 280px minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+}
+
+/* 필터 패널 기본 박스 */
+.ml-sidebar {
+  background: var(--bs-black-90) !important;
+  border: 1px solid var(--bs-border) !important;
+  padding: 24px 22px !important;
+  align-self: start !important;
+  position: sticky !important;
+  top: 80px !important;
+
+  /* 요청했던 스크롤바 제거 유지 */
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+}
+
+.ml-sidebar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* 필터 그룹 간격: 클럽 찾기와 동일 */
+.ml-fg {
+  display: block !important;
+  margin-bottom: 24px !important;
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid var(--bs-border) !important;
+}
+
+.ml-fg:last-of-type {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* 라벨: 클럽 찾기 필터와 동일한 한글 가독성 스타일 */
+.ml-fg-label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* 기존 ● span은 숨기고, 클럽 찾기처럼 CSS 점으로 통일 */
+.ml-dot {
+  display: none !important;
+}
+
+.ml-fg-label::before {
+  content: "" !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: var(--bs-lime) !important;
+  box-shadow: 0 0 10px rgba(201, 255, 0, 0.55) !important;
+  flex-shrink: 0 !important;
+}
+
+/* 종목 토글: 클럽 찾기 버튼 톤 */
+.ml-sport-toggle {
+  display: flex !important;
+  gap: 1px !important;
+  background: var(--bs-border) !important;
+  border: 1px solid var(--bs-border) !important;
+  min-height: auto !important;
+}
+
+.ml-sp-btn {
+  flex: 1 !important;
+  min-height: 38px !important;
+  padding: 9px 4px !important;
+
+  background: var(--bs-black-80) !important;
+  border: none !important;
+  color: var(--bs-gray-80) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  text-align: center !important;
+
+  cursor: pointer !important;
+  transition: all 0.12s !important;
+}
+
+.ml-sp-btn:hover {
+  color: var(--bs-white) !important;
+  background: var(--bs-black-80) !important;
+}
+
+.ml-sp-btn.on {
+  background: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+  font-weight: 900 !important;
+}
+
+/* 매치 상태: v3의 2열 grid 제거, 클럽 찾기처럼 세로 리스트 */
+.ml-status-list {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 6px !important;
+}
+
+.ml-st-btn {
+  width: 100% !important;
+  min-height: 42px !important;
+  padding: 10px 12px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  color: inherit !important;
+
+  cursor: pointer !important;
+  text-align: left !important;
+  transition: all 0.12s !important;
+}
+
+.ml-st-btn:hover {
+  border-color: var(--bs-border-hi, var(--bs-border)) !important;
+}
+
+.ml-st-btn.on {
+  background: rgba(201, 255, 0, 0.05) !important;
+  border-color: var(--bs-lime) !important;
+}
+
+.ml-st-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+}
+
+.ml-st-label {
+  flex: 1 !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+.ml-st-btn.on .ml-st-label {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* 지역 select: 클럽 찾기 select와 동일 */
+.ml-f-sel {
+  width: 100% !important;
+  height: 41px !important;
+  margin-bottom: 7px !important;
+  padding: 0 32px 0 12px !important;
+
+  background-color: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-bottom: 1px solid var(--bs-border-hi) !important;
+  border-radius: 0 !important;
+
+  color: rgba(255, 255, 255, 0.86) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  line-height: 41px !important;
+  letter-spacing: -0.025em !important;
+
+  outline: none !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+}
+
+.ml-f-sel:last-child {
+  margin-bottom: 0 !important;
+}
+
+.ml-f-sel:focus {
+  border-color: var(--bs-border-hi, var(--bs-lime)) !important;
+}
+
+.ml-f-sel option {
+  background: #111111 !important;
+  color: #ffffff !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* 날짜 버튼: 클럽 찾기 칩 스타일 */
+.ml-date-pills {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 6px !important;
+}
+
+.ml-dp {
+  min-height: 32px !important;
+  padding: 7px 12px !important;
+
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-radius: 0 !important;
+
+  color: rgba(255, 255, 255, 0.66) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+
+  cursor: pointer !important;
+  transition: all 0.12s !important;
+}
+
+.ml-dp:hover {
+  color: rgba(255, 255, 255, 0.92) !important;
+  border-color: var(--bs-border-hi, var(--bs-border)) !important;
+}
+
+.ml-dp.on {
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+  font-weight: 900 !important;
+}
+
+/* 티어 칩: 클럽 찾기 티어 칩과 동일한 크기/톤 */
+.ml-tier-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+.ml-tc {
+  min-height: 32px !important;
+  padding: 7px 12px !important;
+
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-radius: 0 !important;
+
+  color: rgba(255, 255, 255, 0.66) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+
+  cursor: pointer !important;
+  transition: all 0.12s !important;
+}
+
+.ml-tc:hover {
+  color: rgba(255, 255, 255, 0.92) !important;
+  border-color: var(--bs-border-hi, var(--bs-border)) !important;
+}
+
+.ml-tc.on {
+  background: var(--bs-black-60, var(--bs-black-80)) !important;
+  color: var(--bs-white) !important;
+  font-weight: 900 !important;
+}
+
+.ml-tc:not(.bronze):not(.silver):not(.gold):not(.platinum):not(.diamond).on {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+  background: rgba(201, 255, 0, 0.06) !important;
+}
+
+.ml-tc.bronze.on {
+  border-color: var(--tier-bronze) !important;
+  color: var(--tier-bronze) !important;
+  background: rgba(205, 127, 50, 0.08) !important;
+}
+
+.ml-tc.silver.on {
+  border-color: var(--tier-silver) !important;
+  color: var(--tier-silver) !important;
+  background: rgba(192, 192, 192, 0.08) !important;
+}
+
+.ml-tc.gold.on {
+  border-color: var(--tier-gold) !important;
+  color: var(--tier-gold) !important;
+  background: rgba(255, 215, 0, 0.08) !important;
+}
+
+.ml-tc.platinum.on {
+  border-color: var(--tier-platinum) !important;
+  color: var(--tier-platinum) !important;
+  background: rgba(0, 206, 209, 0.08) !important;
+}
+
+.ml-tc.diamond.on {
+  border-color: var(--tier-diamond, var(--bs-lime)) !important;
+  color: var(--tier-diamond, var(--bs-lime)) !important;
+  background: rgba(201, 255, 0, 0.08) !important;
+}
+
+/* 초기화 버튼: 클럽 찾기 reset 버튼과 동일 */
+.ml-reset-btn {
+  width: 100% !important;
+  height: 42px !important;
+  margin-top: 8px !important;
+  padding: 0 !important;
+
+  display: block !important;
+
+  background: transparent !important;
+  border: 1px solid var(--bs-border-hi, var(--bs-border)) !important;
+  border-radius: 0 !important;
+
+  color: rgba(255, 255, 255, 0.72) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+
+  cursor: pointer !important;
+  transition: all 0.12s !important;
+}
+
+.ml-reset-btn:hover {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+}
+
+/* 태블릿/모바일 */
+@media (max-width: 1100px) {
+  .ml-sidebar {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .ml-status-list {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+  }
+}
