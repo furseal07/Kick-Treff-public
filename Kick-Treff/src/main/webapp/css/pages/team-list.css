@@ -1892,3 +1892,338 @@
     width: 100%;
   }
 }
+/* ═══════════════════════════════════════════════
+   TEAM LIST · join modal sync with team detail
+   클럽 찾기 가입 신청 모달을 클럽 상세 모달 스타일로 통일
+   ═══════════════════════════════════════════════ */
+
+.team-join-modal.join-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+
+  display: none !important;
+  align-items: initial !important;
+  justify-content: initial !important;
+
+  padding: 0 !important;
+}
+
+.team-join-modal.join-modal.is-open {
+  display: block !important;
+}
+
+.team-join-backdrop.join-modal-dim {
+  position: absolute !important;
+  inset: 0 !important;
+
+  background: rgba(0, 0, 0, 0.72) !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.team-join-dialog.join-modal-box {
+  position: relative !important;
+
+  width: min(520px, calc(100vw - 32px)) !important;
+  margin: 12vh auto 0 !important;
+
+  background: var(--bs-black-90) !important;
+  border: 1px solid var(--bs-border-hi) !important;
+
+  padding: 24px !important;
+
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55) !important;
+
+  color: var(--bs-white) !important;
+
+  animation: none !important;
+  box-sizing: border-box !important;
+}
+
+/* 상단 헤더 */
+.team-join-dialog .join-modal-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+
+  margin-bottom: 20px !important;
+  padding-bottom: 16px !important;
+
+  border-bottom: 1px solid var(--bs-border) !important;
+}
+
+.team-join-dialog .join-modal-kicker {
+  margin-bottom: 8px !important;
+
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  letter-spacing: 2px !important;
+
+  color: var(--bs-lime) !important;
+}
+
+.team-join-dialog .join-modal-head h3 {
+  margin: 0 !important;
+
+  font-family: var(--bs-font-display) !important;
+  font-size: 28px !important;
+  line-height: 1 !important;
+  letter-spacing: 1px !important;
+
+  color: var(--bs-white) !important;
+}
+
+/* 닫기 버튼 */
+.team-join-close.join-modal-close {
+  position: static !important;
+
+  width: 34px !important;
+  height: 34px !important;
+
+  background: transparent !important;
+  border: 1px solid var(--bs-border) !important;
+
+  color: var(--bs-gray-80) !important;
+
+  font-size: 22px !important;
+  line-height: 1 !important;
+
+  cursor: pointer !important;
+}
+
+.team-join-close.join-modal-close:hover {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+}
+
+/* 신청 클럽 표시 영역 */
+.join-target-club {
+  margin-bottom: 16px !important;
+  padding: 12px 13px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+
+  background: var(--bs-black) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.join-target-club span {
+  flex-shrink: 0 !important;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+
+  color: var(--bs-gray-80) !important;
+}
+
+.join-target-club strong {
+  min-width: 0 !important;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+
+  color: var(--bs-lime) !important;
+
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* 라벨 */
+.team-join-label.join-label {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+
+  margin-bottom: 10px !important;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.03em !important;
+
+  color: var(--bs-white) !important;
+}
+
+.team-join-label.join-label span {
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+
+  color: var(--bs-gray-80) !important;
+}
+
+/* textarea */
+.team-join-textarea.join-textarea {
+  width: 100% !important;
+  min-height: 140px !important;
+
+  resize: vertical !important;
+
+  background: var(--bs-black) !important;
+  border: 1px solid var(--bs-border) !important;
+
+  color: var(--bs-white) !important;
+
+  padding: 14px !important;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+  letter-spacing: -0.035em !important;
+
+  outline: none !important;
+  box-sizing: border-box !important;
+}
+
+.team-join-textarea.join-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.36) !important;
+}
+
+.team-join-textarea.join-textarea:focus {
+  border-color: var(--bs-lime) !important;
+  box-shadow: none !important;
+}
+
+/* 카운터 */
+.join-counter-row {
+  margin-top: 8px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -0.03em !important;
+
+  color: var(--bs-gray-80) !important;
+}
+
+.join-counter-row strong {
+  flex-shrink: 0 !important;
+
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-weight: 800 !important;
+}
+
+.join-counter-row strong.over {
+  color: #ff6b6b !important;
+}
+
+/* 버튼 */
+.team-join-actions.join-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+
+  margin-top: 18px !important;
+}
+
+.team-join-btn.join-btn {
+  height: 42px !important;
+  min-width: 110px !important;
+  padding: 0 18px !important;
+
+  border: 1px solid !important;
+
+  font-family:
+    'Pretendard',
+    'Noto Sans KR',
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+
+  cursor: pointer !important;
+}
+
+.team-join-btn.join-btn.ghost {
+  background: transparent !important;
+  border-color: var(--bs-border-hi) !important;
+  color: var(--bs-gray-80) !important;
+}
+
+.team-join-btn.join-btn.ghost:hover {
+  border-color: var(--bs-white) !important;
+  color: var(--bs-white) !important;
+}
+
+.team-join-btn.join-btn.primary {
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+}
+
+.team-join-btn.join-btn.primary:hover {
+  background: #d8ff3c !important;
+  border-color: #d8ff3c !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* 모바일 */
+@media (max-width: 560px) {
+  .team-join-dialog.join-modal-box {
+    width: calc(100vw - 32px) !important;
+    margin-top: 8vh !important;
+    padding: 20px !important;
+  }
+
+  .team-join-actions.join-actions {
+    flex-direction: column-reverse !important;
+  }
+
+  .team-join-btn.join-btn {
+    width: 100% !important;
+  }
+}

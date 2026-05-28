@@ -551,73 +551,68 @@
 
 </div><%-- /team-page --%>
 
-<%-- 가입 신청 모달 --%>
-<div class="team-join-modal" id="teamJoinModal" aria-hidden="true">
-  <div class="team-join-backdrop" data-join-close></div>
+<%-- 가입 신청 모달 : 클럽 상세 페이지 모달 스타일 통일 --%>
+<div class="team-join-modal join-modal" id="teamJoinModal" aria-hidden="true">
+  <div class="team-join-backdrop join-modal-dim" data-join-close></div>
 
-  <section class="team-join-dialog"
+  <section class="team-join-dialog join-modal-box"
            role="dialog"
            aria-modal="true"
            aria-labelledby="teamJoinTitle">
 
-    <button type="button"
-            class="team-join-close"
-            aria-label="가입 신청창 닫기"
-            data-join-close>
-      ×
-    </button>
+    <div class="join-modal-head">
+      <div>
+        <div class="join-modal-kicker">CLUB JOIN REQUEST</div>
+        <h3 id="teamJoinTitle">가입 신청</h3>
+      </div>
 
-    <div class="team-join-head">
-      <div class="team-join-kicker">CLUB JOIN REQUEST</div>
-
-      <h2 class="team-join-title" id="teamJoinTitle">
-        클럽 가입 신청
-      </h2>
-
-      <p class="team-join-desc">
-        간단한 자기소개나 가입 사유를 작성하면 팀장이 신청 내용을 확인할 수 있습니다.
-      </p>
+      <button type="button"
+              class="team-join-close join-modal-close"
+              aria-label="가입 신청창 닫기"
+              data-join-close>
+        ×
+      </button>
     </div>
 
     <form id="teamJoinApplyForm"
-          class="team-join-form"
+          class="team-join-form join-form"
           action="${ctx}/user/team/apply.do"
           method="post">
 
       <input type="hidden" name="club_num" id="joinClubNum">
       <input type="hidden" name="returnUrl" id="joinReturnUrl">
 
-      <div class="team-join-club-box">
-        <span class="team-join-club-label">신청 클럽</span>
+      <div class="join-target-club">
+        <span>신청 클럽</span>
         <strong id="joinClubName">-</strong>
       </div>
 
-      <label class="team-join-label" for="joinRequestMessage">
-        자기소개 / 가입 사유
+      <label class="team-join-label join-label" for="joinRequestMessage">
+        가입 신청 메시지
         <span>선택 · 최대 200자</span>
       </label>
 
       <textarea id="joinRequestMessage"
                 name="requestMessage"
-                class="team-join-textarea"
+                class="team-join-textarea join-textarea"
                 maxlength="200"
-                placeholder="예) 주말마다 꾸준히 참여 가능합니다. 포지션은 MF/FW이고 팀 활동을 성실히 하겠습니다."></textarea>
+                placeholder="팀장에게 전달할 간단한 자기소개나 가입 사유를 입력하세요."></textarea>
 
-      <div class="team-join-meta">
+      <div class="join-counter-row">
         <span>신청 후 팀장의 승인/거절 처리를 기다려주세요.</span>
         <strong id="joinMessageCounter">0 / 200</strong>
       </div>
 
-      <div class="team-join-actions">
+      <div class="team-join-actions join-actions">
         <button type="button"
-                class="team-join-btn ghost"
+                class="team-join-btn join-btn ghost"
                 data-join-close>
           취소
         </button>
 
         <button type="submit"
-                class="team-join-btn primary">
-          가입 신청하기
+                class="team-join-btn join-btn primary">
+          신청하기
         </button>
       </div>
     </form>
