@@ -431,3 +431,759 @@
     width: 100%;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Club Create v4 Final Fix
+   - header_dashboard.jsp 바깥에 layout 배치한 뒤 적용
+   - 폼 왼쪽 / 진행도 오른쪽 고정
+   - 어두운 폼 톤 유지
+   - 한글 타이틀 적용
+══════════════════════════════════════════════════════════════ */
+
+/* 대시보드 본문 여백 보정 */
+.kt-shell-main {
+  min-width: 0;
+}
+
+/* 왼쪽 폼 + 오른쪽 진행도 */
+.club-create-layout {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 300px !important;
+  gap: 28px;
+  align-items: start;
+}
+
+.club-create-main {
+  min-width: 0;
+}
+
+.club-create-main .cc-form {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* 페이지 헤더 */
+.club-create-main .pg-header {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.club-create-main .pg-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--bs-lime);
+}
+
+.club-create-main .pg-eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--bs-lime);
+}
+
+.club-create-main .pg-title.pg-title-ko {
+  margin-top: 14px;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 58px;
+  font-weight: 950;
+  line-height: 1.02;
+  letter-spacing: -0.08em;
+  text-transform: none;
+  color: var(--bs-white);
+}
+
+.club-create-main .pg-title.pg-title-ko .invert {
+  display: inline-block;
+  padding: 0 10px 5px;
+  background: var(--bs-lime);
+  color: var(--bs-black);
+  letter-spacing: -0.08em;
+}
+
+.club-create-main .pg-desc {
+  margin-top: 14px;
+  max-width: 640px;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--bs-gray-20);
+}
+
+/* 폼 패널: 흰색 제거 */
+.cc-panel {
+  background: var(--bs-black-90) !important;
+  color: var(--bs-white) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+  margin-bottom: 18px;
+}
+
+.cc-panel-head {
+  background: var(--bs-black) !important;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--bs-border) !important;
+}
+
+.cc-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--bs-white) !important;
+}
+
+.cc-panel-title::before {
+  content: "";
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: var(--bs-lime) !important;
+  box-shadow: 0 0 14px rgba(201, 255, 0, 0.75);
+  flex-shrink: 0;
+}
+
+.cc-panel-body {
+  background: var(--bs-black-90) !important;
+  padding: 26px 22px 28px;
+}
+
+/* 라벨/도움말 */
+.cc-label {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--bs-white) !important;
+  margin-bottom: 10px;
+}
+
+.cc-req {
+  color: var(--bs-red) !important;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.cc-optional {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(201, 255, 0, 0.08) !important;
+  border: 1px solid rgba(201, 255, 0, 0.22);
+  color: var(--bs-lime) !important;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.cc-help,
+.cc-msg,
+.cc-file-name {
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--bs-gray-80) !important;
+}
+
+.cc-msg.ok {
+  color: var(--bs-lime) !important;
+}
+
+.cc-msg.err {
+  color: var(--bs-red) !important;
+}
+
+/* 입력 요소: 어두운 톤 */
+.cc-input,
+.cc-textarea,
+.cc-select {
+  width: 100%;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-bottom: 2px solid var(--bs-border-hi) !important;
+  border-radius: 10px !important;
+  color: var(--bs-white) !important;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    border-bottom-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.cc-input,
+.cc-select {
+  height: 48px;
+  padding: 0 15px;
+}
+
+.cc-textarea {
+  min-height: 150px;
+  padding: 15px;
+  resize: vertical;
+  line-height: 1.75;
+  font-weight: 500;
+}
+
+.cc-input::placeholder,
+.cc-textarea::placeholder {
+  color: var(--bs-black-40) !important;
+}
+
+.cc-input:focus,
+.cc-textarea:focus,
+.cc-select:focus {
+  border-color: rgba(201, 255, 0, 0.45) !important;
+  border-bottom-color: var(--bs-lime) !important;
+  box-shadow: 0 0 0 4px rgba(201, 255, 0, 0.08);
+}
+
+.cc-input.success {
+  border-bottom-color: var(--bs-lime) !important;
+}
+
+.cc-input.error {
+  border-bottom-color: var(--bs-red) !important;
+}
+
+.cc-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  background-color: var(--bs-black-80) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23AAAAAA' stroke-width='2.2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 15px center !important;
+  padding-right: 42px;
+}
+
+.cc-select option {
+  background: var(--bs-black-80);
+  color: var(--bs-white);
+}
+
+/* 클럽명 행 */
+.cc-name-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.cc-name-row .cc-input {
+  flex: 1;
+}
+
+.cc-btn-check {
+  height: 48px;
+  min-width: 116px;
+  padding: 0 18px;
+  border-radius: 10px !important;
+  background: var(--bs-white) !important;
+  border-color: var(--bs-white) !important;
+  color: var(--bs-black) !important;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.cc-btn-check:hover {
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+}
+
+/* 지역 선택 */
+.cc-region-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* 로고 업로더 */
+.cc-logo-uploader {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-radius: 14px !important;
+  padding: 20px;
+}
+
+.cc-logo-preview {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(201, 255, 0, 0.22), transparent 42%),
+    var(--bs-black-90) !important;
+  border: 1px solid var(--bs-border-hi) !important;
+  box-shadow: none !important;
+}
+
+.cc-logo-initial {
+  font-family: var(--bs-font-display);
+  font-size: 24px;
+  color: var(--bs-lime) !important;
+  letter-spacing: 1px;
+}
+
+.cc-logo-title {
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--bs-white) !important;
+}
+
+.cc-logo-desc {
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--bs-gray-80) !important;
+}
+
+.cc-logo-btn {
+  height: 38px;
+  min-width: 94px;
+  border-radius: 10px !important;
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.cc-logo-btn.ghost {
+  background: transparent !important;
+  border-color: var(--bs-border-hi) !important;
+  color: var(--bs-gray-80) !important;
+}
+
+.cc-logo-btn.ghost:hover {
+  border-color: var(--bs-white) !important;
+  color: var(--bs-white) !important;
+}
+
+/* 액션 버튼 */
+.cc-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  margin-bottom: 28px;
+}
+
+.cc-btn {
+  height: 50px;
+  min-width: 142px;
+  border-radius: 12px !important;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.cc-btn-cancel {
+  background: var(--bs-black-80) !important;
+  border-color: var(--bs-border-hi) !important;
+  color: var(--bs-gray-20) !important;
+}
+
+.cc-btn-submit {
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+  box-shadow: 0 12px 28px rgba(201, 255, 0, 0.18);
+}
+
+/* 안내 문구 */
+.cc-notice {
+  width: 100%;
+  max-width: none !important;
+  margin: 18px 0 0 !important;
+  background: rgba(201, 255, 0, 0.06) !important;
+  border: 1px solid rgba(201, 255, 0, 0.22) !important;
+  border-radius: 16px !important;
+  padding: 20px 22px;
+}
+
+/* 오른쪽 진행도 패널 */
+.cc-progress-side {
+  width: 100%;
+  position: sticky !important;
+  top: 84px !important;
+  align-self: start;
+  order: initial !important;
+}
+
+.cc-progress-card {
+  position: relative;
+  overflow: hidden;
+  min-height: auto !important;
+  padding: 26px 22px;
+  background: var(--bs-black-90) !important;
+  border: 1px solid var(--bs-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+}
+
+.cc-progress-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201, 255, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 255, 0, 0.045) 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none;
+}
+
+.cc-progress-card::after {
+  content: "";
+  position: absolute;
+  right: -62px;
+  bottom: -62px;
+  width: 220px;
+  height: 220px;
+  background: var(--bs-lime);
+  opacity: 0.055;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.cc-progress-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ccp-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--bs-lime);
+  margin-bottom: 16px;
+}
+
+.ccp-eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--bs-lime);
+}
+
+.ccp-title {
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 42px;
+  font-weight: 950;
+  line-height: 1.02;
+  letter-spacing: -0.08em;
+  text-transform: none;
+  color: var(--bs-white);
+  margin: 0;
+}
+
+.ccp-title span {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 0 8px 4px;
+  background: var(--bs-lime);
+  color: var(--bs-black);
+}
+
+.ccp-desc {
+  margin-top: 16px;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--bs-gray-80);
+}
+
+.ccp-meter {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bs-border);
+}
+
+.ccp-meter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ccp-meter-top span {
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--bs-lime);
+}
+
+.ccp-meter-top strong {
+  font-family: var(--bs-font-display);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--bs-lime);
+}
+
+.ccp-bar {
+  height: 3px;
+  background: var(--bs-border);
+}
+
+.ccp-fill {
+  position: relative;
+  width: 0%;
+  height: 100%;
+  background: var(--bs-lime);
+  transition: width 0.28s ease;
+}
+
+.ccp-fill::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bs-lime);
+  box-shadow: 0 0 16px rgba(201, 255, 0, 0.8);
+}
+
+.ccp-status {
+  margin-top: 12px;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--bs-gray-60);
+}
+
+.ccp-index {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ccpi-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--bs-border);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ccpi-item:first-child {
+  border-top: 1px solid var(--bs-border);
+}
+
+.ccpi-num {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--bs-border-hi);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bs-gray-80);
+}
+
+.ccpi-name {
+  min-width: 0;
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--bs-gray-80);
+}
+
+.ccpi-tag {
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  font-family: var(--bs-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 999px;
+}
+
+.ccpi-tag.required {
+  color: var(--bs-lime);
+  background: rgba(201, 255, 0, 0.08);
+  border: 1px solid rgba(201, 255, 0, 0.24);
+}
+
+.ccpi-tag.optional {
+  color: var(--bs-gray-80);
+  border: 1px solid var(--bs-border-hi);
+}
+
+.ccpi-item.current .ccpi-num {
+  color: var(--bs-lime);
+  border-color: rgba(201, 255, 0, 0.55);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+.ccpi-item.current .ccpi-name {
+  color: var(--bs-white);
+}
+
+.ccpi-item.done .ccpi-num {
+  background: var(--bs-lime);
+  border-color: var(--bs-lime);
+  color: var(--bs-black);
+  font-size: 13px;
+}
+
+.ccpi-item.done .ccpi-name {
+  color: var(--bs-white);
+}
+
+.ccp-bottom {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bs-border);
+  font-family: "Pretendard", var(--bs-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--bs-gray-80);
+}
+
+.ccp-bottom strong {
+  margin-right: 6px;
+  color: var(--bs-lime);
+  font-family: var(--bs-font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* 기존 1180/1360 미디어쿼리 무력화: 데스크톱에서는 무조건 오른쪽 배치 */
+@media (min-width: 981px) {
+  .club-create-layout {
+    max-width: 1120px !important;
+    grid-template-columns: minmax(0, 1fr) 300px !important;
+  }
+
+  .cc-progress-side {
+    position: sticky !important;
+    top: 84px !important;
+    order: initial !important;
+  }
+}
+
+/* 태블릿/모바일에서만 아래로 이동 */
+@media (max-width: 980px) {
+  .club-create-layout {
+    max-width: 760px !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .cc-progress-side {
+    position: static !important;
+    order: -1 !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .club-create-main .pg-title.pg-title-ko {
+    font-size: 44px;
+  }
+
+  .cc-name-row,
+  .cc-logo-uploader,
+  .cc-actions {
+    flex-direction: column;
+  }
+
+  .cc-region-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-btn,
+  .cc-btn-check,
+  .cc-logo-btn {
+    width: 100%;
+  }
+
+  .ccpi-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  .ccpi-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+/* ══════════════════════════════════════════════════════════════
+   Club Logo Preview Fix v5
+   - JS 미리보기 이미지가 CSS background보다 우선 적용되도록 보정
+══════════════════════════════════════════════════════════════ */
+
+.cc-logo-preview {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.cc-logo-preview.has-image {
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.cc-logo-preview.has-image .cc-logo-initial {
+  display: none !important;
+}

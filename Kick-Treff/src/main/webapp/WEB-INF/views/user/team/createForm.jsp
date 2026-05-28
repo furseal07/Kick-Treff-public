@@ -18,16 +18,21 @@
 <c:set var="pageTitle" value="클럽 생성" />
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="club-create" />
-<c:set var="pageCss" value="club-create.css" />
+<c:set var="pageCss" value="club-create.css?v=4" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
 <%@ include file="/WEB-INF/views/common/header_dashboard.jsp"%>
 
+<div class="club-create-layout">
+  <div class="club-create-main">
+
+
+
 <%-- 페이지 헤더 --%>
 <div class="pg-header">
-	<div class="pg-eyebrow">USR · TEAM · CREATE</div>
+	<div class="pg-eyebrow">TEAM · CREATE</div>
 	<h1 class="pg-title">
-		CREATE <span class="invert">CLUB</span>
+		클럽 생성
 	</h1>
 	<p class="pg-desc">좋은 팀명과 매력적인 소개로 새로운 클럽을 만들어 보세요.</p>
 </div>
@@ -139,22 +144,39 @@
 				<textarea class="cc-textarea" id="descri" name="descri"
 					placeholder="클럽에 대해 자유롭게 소개해주세요.&#10;팀 분위기, 목표, 활동 방식 등을 작성하면 좋아요!"
 					maxlength="4000" rows="6" required></textarea>
-				<div class="cc-help">최대 4000자</div>
+				<div class="cc-help">
+				  <span id="descriCounter">0 / 4000자</span>
+				</div>
 			</div>
 
 			<div class="cc-field">
-				<label class="cc-label" for="max_number"> 인원 제한 <span
-					class="cc-req">*</span>
-				</label> <select class="cc-select" id="max_number" name="max_number"
-					required>
-					<option value="">인원 선택</option>
-					<option value="10">10명</option>
-					<option value="15">15명</option>
-					<option value="20" selected>20명</option>
-					<option value="25">25명</option>
-					<option value="30">30명</option>
-					<option value="50">50명</option>
-				</select>
+			  <label class="cc-label" for="max_number">
+			    인원 제한 <span class="cc-req">*</span>
+			  </label>
+			
+			  <select class="cc-select"
+			          id="max_number"
+			          name="max_number"
+			          required>
+			    <option value=""
+			            ${empty club or club.maxNumber == 0 ? 'selected' : ''}
+			            disabled
+			            hidden>
+			      인원 선택
+			    </option>
+			
+			    <option value="10" ${club.maxNumber == 10 ? 'selected' : ''}>10명</option>
+			    <option value="15" ${club.maxNumber == 15 ? 'selected' : ''}>15명</option>
+			    <option value="20" ${club.maxNumber == 20 ? 'selected' : ''}>20명</option>
+			    <option value="25" ${club.maxNumber == 25 ? 'selected' : ''}>25명</option>
+			    <option value="30" ${club.maxNumber == 30 ? 'selected' : ''}>30명</option>
+			    <option value="40" ${club.maxNumber == 40 ? 'selected' : ''}>40명</option>
+			    <option value="50" ${club.maxNumber == 50 ? 'selected' : ''}>50명</option>
+			  </select>
+			
+			  <div class="cc-help">
+			    클럽에서 받을 최대 인원을 선택해주세요.
+			  </div>
 			</div>
 
 		</div>
@@ -236,6 +258,108 @@
 	</div>
 
 </form>
+
+<%-- 안내 문구 --%>
+<div class="cc-notice">
+  <div class="cc-notice-title">💡 클럽 생성 안내</div>
+  <ul class="cc-notice-list">
+    <li>클럽을 생성하면 자동으로 <strong>클럽장(LDR)</strong> 권한이 부여됩니다.</li>
+    <li>1인 1팀 정책이 적용되어 있어 이미 다른 클럽에 소속된 경우 새 클럽을 만들 수 없습니다.</li>
+    <li>클럽명은 다른 클럽과 중복될 수 없습니다.</li>
+  </ul>
+</div>
+
+  </div><%-- /.club-create-main --%>
+
+  <aside class="cc-progress-side" aria-label="클럽 생성 진행도">
+    <div class="cc-progress-card">
+
+      <div class="ccp-eyebrow">클럽 생성</div>
+
+      <h2 class="ccp-title">
+        생성<br>
+        <span>진행도</span>
+      </h2>
+
+      <p class="ccp-desc">
+        필수 정보를 모두 입력하면 클럽 생성이 가능합니다.
+        현재 완료 상태를 확인하면서 작성하세요.
+      </p>
+
+      <div class="ccp-meter">
+        <div class="ccp-meter-top">
+          <span>REQUIRED PROGRESS</span>
+          <strong id="clubCreateProgressPct">0%</strong>
+        </div>
+
+        <div class="ccp-bar">
+          <div class="ccp-fill" id="clubCreateProgressFill"></div>
+        </div>
+
+        <div class="ccp-status" id="clubCreateProgressStatus">
+          클럽명 중복확인부터 시작하세요.
+        </div>
+      </div>
+
+      <div class="ccp-index" id="clubCreateProgressIndex">
+
+        <button type="button"
+                class="ccpi-item"
+                data-cc-progress="name"
+                data-focus-target="name">
+          <span class="ccpi-num">01</span>
+          <span class="ccpi-name">클럽명 중복확인</span>
+          <span class="ccpi-tag required">필수</span>
+        </button>
+
+        <button type="button"
+                class="ccpi-item"
+                data-cc-progress="region"
+                data-focus-target="sido">
+          <span class="ccpi-num">02</span>
+          <span class="ccpi-name">활동 지역</span>
+          <span class="ccpi-tag required">필수</span>
+        </button>
+
+        <button type="button"
+                class="ccpi-item"
+                data-cc-progress="descri"
+                data-focus-target="descri">
+          <span class="ccpi-num">03</span>
+          <span class="ccpi-name">클럽 소개</span>
+          <span class="ccpi-tag required">필수</span>
+        </button>
+
+        <button type="button"
+                class="ccpi-item"
+                data-cc-progress="max_number"
+                data-focus-target="max_number">
+          <span class="ccpi-num">04</span>
+          <span class="ccpi-name">인원 제한</span>
+          <span class="ccpi-tag required">필수</span>
+        </button>
+
+        <button type="button"
+                class="ccpi-item"
+                data-cc-progress="logo"
+                data-focus-target="clubLogoChangeBtn">
+          <span class="ccpi-num">05</span>
+          <span class="ccpi-name">클럽 로고</span>
+          <span class="ccpi-tag optional">선택</span>
+        </button>
+
+      </div>
+
+      <div class="ccp-bottom">
+        <strong>TIP</strong>
+        좋은 클럽명과 구체적인 소개는 가입 신청률을 높입니다.
+      </div>
+
+    </div>
+  </aside>
+
+</div><%-- /.club-create-layout --%>
+
 <script>
 (function() {
   document.addEventListener('DOMContentLoaded', function() {
@@ -385,70 +509,108 @@
     const preview = document.getElementById('clubLogoPreview');
     const fileName = document.getElementById('clubLogoFileName');
 
-    if (changeBtn && fileInput && preview) {
-      changeBtn.addEventListener('click', function() {
-        fileInput.click();
-      });
+    if (changeBtn && resetBtn && fileInput && preview && fileName && useDefaultLogo) {
 
-      resetBtn.addEventListener('click', function() {
-        fileInput.value = '';
-        useDefaultLogo.value = 'Y';
-        fileName.textContent = '기본 로고 사용';
+    	  function ensureLogoText() {
+    	    if (!preview.querySelector('.cc-logo-initial')) {
+    	      const span = document.createElement('span');
+    	      span.className = 'cc-logo-initial';
+    	      span.textContent = 'CLUB';
+    	      preview.appendChild(span);
+    	    }
+    	  }
 
-        preview.style.backgroundImage = '';
-        preview.classList.remove('has-image');
+    	  function clearLogoPreview(labelText) {
+    	    fileInput.value = '';
+    	    useDefaultLogo.value = 'Y';
 
-        if (!preview.querySelector('.cc-logo-initial')) {
-          const span = document.createElement('span');
-          span.className = 'cc-logo-initial';
-          span.textContent = 'CLUB';
-          preview.appendChild(span);
-        }
-      });
+    	    fileName.textContent = labelText || '기본 로고 사용';
 
-      fileInput.addEventListener('change', function() {
-        const file = fileInput.files[0];
+    	    preview.classList.remove('has-image');
 
-        if (!file) {
-          fileName.textContent = '선택된 파일 없음';
-          return;
-        }
+    	    /*
+    	     * CSS에 background: ... !important가 있어서
+    	     * 일반 backgroundImage = '' 방식으로는 확실히 초기화되지 않을 수 있음
+    	     */
+    	    preview.style.removeProperty('background-image');
+    	    preview.style.removeProperty('background-size');
+    	    preview.style.removeProperty('background-position');
+    	    preview.style.removeProperty('background-repeat');
 
-        const allowedTypes = ['image/jpeg', 'image/png'];
-        const maxSize = 5 * 1024 * 1024;
+    	    ensureLogoText();
+    	  }
 
-        if (!allowedTypes.includes(file.type)) {
-          alert('JPG, JPEG, PNG 파일만 업로드할 수 있습니다.');
-          fileInput.value = '';
-          fileName.textContent = '선택된 파일 없음';
-          return;
-        }
+    	  function showLogoPreview(imageSrc) {
+    	    useDefaultLogo.value = 'N';
 
-        if (file.size > maxSize) {
-          alert('클럽 로고는 최대 5MB까지 업로드할 수 있습니다.');
-          fileInput.value = '';
-          fileName.textContent = '선택된 파일 없음';
-          return;
-        }
+    	    /*
+    	     * CSS의 background !important보다 이 값이 우선되도록
+    	     * inline style에도 important를 직접 부여
+    	     */
+    	    preview.style.setProperty('background-image', 'url("' + imageSrc + '")', 'important');
+    	    preview.style.setProperty('background-size', 'cover', 'important');
+    	    preview.style.setProperty('background-position', 'center', 'important');
+    	    preview.style.setProperty('background-repeat', 'no-repeat', 'important');
 
-        useDefaultLogo.value = 'N';
-        fileName.textContent = file.name;
+    	    preview.classList.add('has-image');
 
-        const reader = new FileReader();
+    	    const initial = preview.querySelector('.cc-logo-initial');
+    	    if (initial) {
+    	      initial.remove();
+    	    }
+    	  }
 
-        reader.onload = function(e) {
-          preview.style.backgroundImage = "url('" + e.target.result + "')";
-          preview.classList.add('has-image');
+    	  changeBtn.addEventListener('click', function() {
+    	    fileInput.click();
+    	  });
 
-          const initial = preview.querySelector('.cc-logo-initial');
-          if (initial) {
-            initial.remove();
-          }
-        };
+    	  resetBtn.addEventListener('click', function() {
+    	    clearLogoPreview('기본 로고 사용');
+    	  });
 
-        reader.readAsDataURL(file);
-      });
-    }
+    	  fileInput.addEventListener('change', function() {
+    	    const file = fileInput.files && fileInput.files[0];
+
+    	    if (!file) {
+    	      clearLogoPreview('선택된 파일 없음');
+    	      useDefaultLogo.value = 'N';
+    	      return;
+    	    }
+
+    	    const allowedTypes = ['image/jpeg', 'image/png'];
+    	    const maxSize = 5 * 1024 * 1024;
+
+    	    if (!allowedTypes.includes(file.type)) {
+    	      alert('JPG, JPEG, PNG 파일만 업로드할 수 있습니다.');
+    	      clearLogoPreview('선택된 파일 없음');
+    	      useDefaultLogo.value = 'N';
+    	      return;
+    	    }
+
+    	    if (file.size > maxSize) {
+    	      alert('클럽 로고는 최대 5MB까지 업로드할 수 있습니다.');
+    	      clearLogoPreview('선택된 파일 없음');
+    	      useDefaultLogo.value = 'N';
+    	      return;
+    	    }
+
+    	    fileName.textContent = file.name;
+
+    	    const reader = new FileReader();
+
+    	    reader.onload = function(e) {
+    	      showLogoPreview(e.target.result);
+    	    };
+
+    	    reader.onerror = function() {
+    	      alert('이미지 미리보기를 불러오지 못했습니다.');
+    	      clearLogoPreview('선택된 파일 없음');
+    	      useDefaultLogo.value = 'N';
+    	    };
+
+    	    reader.readAsDataURL(file);
+    	  });
+    	}
 
     /* submit 전 region 동기화 */
     const form = document.getElementById('clubCreateForm');
@@ -469,16 +631,6 @@
   });
 })();
 </script>
-<%-- 안내 문구 --%>
-<div class="cc-notice">
-	<div class="cc-notice-title">💡 클럽 생성 안내</div>
-	<ul class="cc-notice-list">
-		<li>클럽을 생성하면 자동으로 <strong>클럽장(LDR)</strong> 권한이 부여됩니다.
-		</li>
-		<li>1인 1팀 정책이 적용되어 있어 이미 다른 클럽에 소속된 경우 새 클럽을 만들 수 없습니다.</li>
-		<li>클럽명은 다른 클럽과 중복될 수 없습니다.</li>
-	</ul>
-</div>
 <script>
 (function() {
   document.addEventListener('DOMContentLoaded', function() {
@@ -627,6 +779,203 @@
         nameInput.focus();
       }
     });
+  });
+})();
+</script>
+<script>
+(function() {
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('clubCreateForm');
+
+    if (!form) {
+      return;
+    }
+
+    const $ = function(id) {
+      return document.getElementById(id);
+    };
+
+    const progressPct = $('clubCreateProgressPct');
+    const progressFill = $('clubCreateProgressFill');
+    const progressStatus = $('clubCreateProgressStatus');
+    const progressItems = Array.prototype.slice.call(
+      document.querySelectorAll('[data-cc-progress]')
+    );
+
+    const requiredKeys = ['name', 'region', 'descri', 'max_number'];
+
+    const defaultNums = {};
+
+    progressItems.forEach(function(item) {
+      const key = item.getAttribute('data-cc-progress');
+      const num = item.querySelector('.ccpi-num');
+
+      if (key && num) {
+        defaultNums[key] = num.textContent;
+      }
+    });
+
+    function getValue(id) {
+      const el = $(id);
+      return el && el.value ? el.value.trim() : '';
+    }
+
+    function isNameDone() {
+      const nameInput = $('name');
+
+      return Boolean(
+        nameInput &&
+        nameInput.value.trim().length >= 2 &&
+        nameInput.classList.contains('success')
+      );
+    }
+
+    function isLogoDone() {
+      const fileInput = $('clubLogoFile');
+      const useDefaultLogo = $('useDefaultLogo');
+
+      return Boolean(
+        fileInput && fileInput.files && fileInput.files.length > 0 ||
+        useDefaultLogo && useDefaultLogo.value === 'Y'
+      );
+    }
+
+    function getDoneMap() {
+      return {
+        name: isNameDone(),
+        region: getValue('region').length > 0,
+        descri: getValue('descri').length > 0,
+        max_number: getValue('max_number').length > 0,
+        logo: isLogoDone()
+      };
+    }
+
+    function updateDescriCounter() {
+      const descri = $('descri');
+      const counter = $('descriCounter');
+
+      if (!descri || !counter) {
+        return;
+      }
+
+      const len = descri.value.length;
+      counter.textContent = len + ' / 4000자';
+
+      if (len > 3600) {
+        counter.style.color = '#dc2626';
+      } else if (len > 0) {
+        counter.style.color = '#15803d';
+      } else {
+        counter.style.color = '';
+      }
+    }
+
+    function updateProgress() {
+      const doneMap = getDoneMap();
+
+      const doneRequiredCount = requiredKeys.filter(function(key) {
+        return doneMap[key];
+      }).length;
+
+      const pct = Math.round(doneRequiredCount / requiredKeys.length * 100);
+      const firstPending = requiredKeys.find(function(key) {
+        return !doneMap[key];
+      });
+
+      if (progressPct) {
+        progressPct.textContent = pct + '%';
+      }
+
+      if (progressFill) {
+        progressFill.style.width = pct + '%';
+      }
+
+      if (progressStatus) {
+        if (pct === 100) {
+          progressStatus.textContent = '필수 정보가 모두 완료됐습니다. 클럽 생성이 가능합니다.';
+        } else {
+          progressStatus.textContent =
+            '필수 항목 ' + doneRequiredCount + ' / ' + requiredKeys.length + ' 완료';
+        }
+      }
+
+      progressItems.forEach(function(item) {
+        const key = item.getAttribute('data-cc-progress');
+        const num = item.querySelector('.ccpi-num');
+        const done = Boolean(doneMap[key]);
+        const current = key === firstPending;
+
+        item.classList.toggle('done', done);
+        item.classList.toggle('current', !done && current);
+
+        if (num) {
+          num.textContent = done ? '✓' : defaultNums[key];
+        }
+      });
+
+      updateDescriCounter();
+    }
+
+    /* 오른쪽 진행도 항목 클릭 시 해당 입력칸으로 이동 */
+    progressItems.forEach(function(item) {
+      item.addEventListener('click', function() {
+        const targetId = item.getAttribute('data-focus-target');
+        const target = $(targetId);
+
+        if (!target) {
+          return;
+        }
+
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+
+        setTimeout(function() {
+          try {
+            target.focus();
+          } catch (e) {}
+        }, 280);
+      });
+    });
+
+    /* 입력/선택 변화 감지 */
+    form.addEventListener('input', updateProgress, true);
+    form.addEventListener('change', updateProgress, true);
+
+    /* 클럽명 중복확인은 비동기 fetch 후 success/error class가 바뀌므로 class 변화 감지 */
+    const nameInput = $('name');
+
+    if (nameInput) {
+      const nameObserver = new MutationObserver(updateProgress);
+
+      nameObserver.observe(nameInput, {
+        attributes: true,
+        attributeFilter: ['class']
+      });
+    }
+
+    /* 중복확인 버튼 클릭 직후에도 몇 번 갱신 */
+    const checkBtn = $('clubNameCheckBtn');
+
+    if (checkBtn) {
+      checkBtn.addEventListener('click', function() {
+        setTimeout(updateProgress, 80);
+        setTimeout(updateProgress, 450);
+        setTimeout(updateProgress, 1000);
+      });
+    }
+
+    /* 로고 초기화 버튼 클릭 반영 */
+    const resetBtn = $('clubLogoResetBtn');
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function() {
+        setTimeout(updateProgress, 80);
+      });
+    }
+
+    updateProgress();
   });
 })();
 </script>
