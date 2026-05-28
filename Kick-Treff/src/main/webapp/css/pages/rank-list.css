@@ -1854,3 +1854,242 @@
 .rk-table-chip {
   display: none !important;
 }
+/* ═══════════════════════════════════════════════
+   Rank List v2 · My Rank Card Readability
+   - 랭킹 페이지의 내 스탯 보기 카드 가독성 개선
+═══════════════════════════════════════════════ */
+
+.rk-my-card.rk-my-card-v2 {
+  margin-bottom: 22px !important;
+  padding: 22px 24px !important;
+
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 132px 190px !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+
+  background:
+    linear-gradient(135deg, rgba(201,255,0,0.12), rgba(201,255,0,0.025) 44%, rgba(255,255,255,0.025)),
+    #101010 !important;
+
+  border: 1px solid rgba(201,255,0,0.28) !important;
+  border-radius: 20px !important;
+
+  box-shadow:
+    0 16px 42px rgba(0,0,0,0.28),
+    inset 0 1px 0 rgba(255,255,255,0.045) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+}
+
+.rk-my-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rk-my-card-v2 .rk-my-label {
+  width: fit-content;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px !important;
+  padding: 0 10px;
+
+  border-radius: 999px;
+  background: rgba(201,255,0,0.09);
+  border: 1px solid rgba(201,255,0,0.22);
+
+  color: var(--bs-lime) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.rk-my-card-v2 .rk-my-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bs-lime);
+  box-shadow: 0 0 10px rgba(201,255,0,0.65);
+}
+
+.rk-my-title {
+  display: block;
+  color: rgba(255,255,255,0.96) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 22px !important;
+  font-weight: 950 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.055em !important;
+}
+
+.rk-my-desc {
+  max-width: 620px;
+  margin: 9px 0 0 !important;
+  color: rgba(255,255,255,0.72) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.rk-my-desc b {
+  color: var(--bs-lime);
+  font-weight: 900;
+}
+
+.rk-my-rank-box {
+  min-height: 106px;
+  padding: 16px 14px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 16px;
+  background: rgba(0,0,0,0.28);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.rk-my-rank-caption {
+  margin-bottom: 8px;
+  color: rgba(255,255,255,0.48);
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.rk-my-card-v2 .rk-my-rank {
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 54px !important;
+  line-height: 0.9 !important;
+  letter-spacing: 1px !important;
+  text-shadow: 0 0 18px rgba(201,255,0,0.18);
+}
+
+.rk-my-card-v2 .rk-my-rank span {
+  margin-left: 3px;
+  color: rgba(255,255,255,0.72) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.rk-my-stat-link {
+  min-height: 106px;
+
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0 20px;
+
+  border-radius: 16px;
+  background: var(--bs-lime) !important;
+  border: 1px solid var(--bs-lime) !important;
+
+  color: #050505 !important;
+  text-decoration: none !important;
+
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    background 0.14s ease !important;
+}
+
+.rk-my-stat-link span {
+  color: #050505 !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 950 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.rk-my-stat-link em {
+  color: rgba(0,0,0,0.62) !important;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 12px !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.rk-my-stat-link:hover {
+  transform: translateY(-2px);
+  background: #d8ff3c !important;
+  border-color: #d8ff3c !important;
+  box-shadow: 0 12px 30px rgba(201,255,0,0.18);
+}
+
+@media (max-width: 980px) {
+  .rk-my-card.rk-my-card-v2 {
+    grid-template-columns: 1fr 128px !important;
+  }
+
+  .rk-my-stat-link {
+    grid-column: 1 / -1;
+    min-height: 68px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rk-my-card.rk-my-card-v2 {
+    grid-template-columns: 1fr !important;
+    text-align: left !important;
+  }
+
+  .rk-my-rank-box {
+    align-items: flex-start;
+  }
+
+  .rk-my-stat-link {
+    min-height: 62px;
+  }
+}

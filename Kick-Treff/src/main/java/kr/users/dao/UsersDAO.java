@@ -144,15 +144,21 @@ public class UsersDAO {
 			//SQL문 실행
 			rs = pstmt.executeQuery();
 			if(rs.next()) {
-				user = new UsersVO();
-				user.setUser_num(rs.getLong("user_num"));
-				user.setLogin_id(rs.getString("login_id"));
-				user.setRole(rs.getInt("role"));;
-				user.setPasswd(rs.getString("passwd"));
-				user.setStatus(rs.getInt("status"));
-				user.setProfile_image(rs.getString("profile_image"));
-				//회원탈퇴시 필요
-				user.setEmail(rs.getString("email"));
+			    user = new UsersVO();
+			    user.setUser_num(rs.getLong("user_num"));
+			    user.setLogin_id(rs.getString("login_id"));
+			    user.setRole(rs.getInt("role"));
+			    user.setPasswd(rs.getString("passwd"));
+			    user.setStatus(rs.getInt("status"));
+
+			    // 세션 loginUser에서 사용할 기본 회원 정보
+			    user.setName(rs.getString("name"));
+			    user.setNickname(rs.getString("nickname"));
+
+			    user.setProfile_image(rs.getString("profile_image"));
+
+			    // 회원탈퇴시 필요
+			    user.setEmail(rs.getString("email"));
 			}
 		}catch(Exception e) {
 			throw new Exception(e);

@@ -285,42 +285,71 @@
       </section>
     </c:if>
 
-    <%-- MY RANK --%>
-    <c:if test="${rankType eq 'player' and not empty sessionScope.loginUser}">
-      <section class="rk-my-card">
-        <div>
-          <div class="rk-my-label">MY RANK</div>
-
-          <strong>
-            <c:out value="${sessionScope.loginUser.nickname}" />님의 현재 순위
-          </strong>
-
-          <p>
-            <c:choose>
-              <c:when test="${not empty myRank}">
-                현재 <c:out value="${metricLabel}" /> 기준
-                <c:out value="${myRank.rank}" />위입니다.
-              </c:when>
-              <c:otherwise>
-                아직 해당 지표에 집계된 기록이 없습니다.
-              </c:otherwise>
-            </c:choose>
-          </p>
-        </div>
-
-        <div class="rk-my-rank">
-          <c:choose>
-            <c:when test="${not empty myRank}">
-              <c:out value="${myRank.rank}" />
-            </c:when>
-            <c:otherwise>-</c:otherwise>
-          </c:choose>
-          <span>위</span>
-        </div>
-
-        <a href="${ctx}/user/mypage/stats.do">내 스탯 보기 →</a>
-      </section>
-    </c:if>
+		<%-- MY RANK --%>
+		<c:if test="${rankType eq 'player' and not empty sessionScope.loginUser}">
+		
+		  <%-- 
+		    로그인 세션의 nickname이 비어 있을 수 있어서
+		    myRank.nickname → sessionScope.user_id → 회원 순서로 fallback 처리
+		  --%>
+		  <c:set var="myDisplayNickname" value="${sessionScope.loginUser.nickname}" />
+		
+		  <c:if test="${empty myDisplayNickname and not empty myRank.nickname}">
+		    <c:set var="myDisplayNickname" value="${myRank.nickname}" />
+		  </c:if>
+		
+		  <c:if test="${empty myDisplayNickname and not empty sessionScope.user_id}">
+		    <c:set var="myDisplayNickname" value="${sessionScope.user_id}" />
+		  </c:if>
+		
+		  <c:if test="${empty myDisplayNickname}">
+		    <c:set var="myDisplayNickname" value="회원" />
+		  </c:if>
+		
+		  <section class="rk-my-card rk-my-card-v2">
+	
+	    <div class="rk-my-info">
+	      <div class="rk-my-label">내 랭킹 요약</div>
+	
+		<strong class="rk-my-title">
+		  <c:out value="${myDisplayNickname}" />님의 현재 기록
+		</strong>
+	
+	      <p class="rk-my-desc">
+	        <c:choose>
+	          <c:when test="${not empty myRank}">
+	            현재 <b><c:out value="${metricLabel}" /></b> 기준으로
+	            전체 선수 중 <b><c:out value="${myRank.rank}" />위</b>입니다.
+	          </c:when>
+	          <c:otherwise>
+	            아직 <b><c:out value="${metricLabel}" /></b> 기준으로 집계된 기록이 없습니다.
+	            경기 기록이 등록되면 자동으로 반영됩니다.
+	          </c:otherwise>
+	        </c:choose>
+	      </p>
+	    </div>
+	
+	    <div class="rk-my-rank-box">
+	      <span class="rk-my-rank-caption">현재 순위</span>
+	
+	      <div class="rk-my-rank">
+	        <c:choose>
+	          <c:when test="${not empty myRank}">
+	            <c:out value="${myRank.rank}" />
+	          </c:when>
+	          <c:otherwise>-</c:otherwise>
+	        </c:choose>
+	        <span>위</span>
+	      </div>
+	    </div>
+	
+	    <a class="rk-my-stat-link" href="${ctx}/user/mypage/stats.do">
+	      <span>내 스탯 보기</span>
+	      <em>상세 기록 확인 →</em>
+	    </a>
+	
+	  </section>
+	</c:if>
 
     <%-- TABLE --%>
     <section class="rk-table-panel">
