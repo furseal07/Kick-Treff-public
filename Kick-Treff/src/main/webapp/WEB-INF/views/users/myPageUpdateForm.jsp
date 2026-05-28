@@ -14,37 +14,83 @@
 <c:set var="activeSide" value="mypage-edit" />
 <c:set var="pageCss"    value="mypage-update.css" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <c:set var="profileInitial" value="K" />
 <c:if test="${not empty profile.nickname}">
   <c:set var="profileInitial" value="${fn:substring(profile.nickname, 0, 1)}" />
 </c:if>
 
+<c:set var="mpeTierLabel" value="${profile.tierLabel}" />
+<c:if test="${empty mpeTierLabel}">
+  <c:set var="mpeTierLabel" value="UNRANKED" />
+</c:if>
+
 <div class="mpe-page">
 
-  <section class="mpe-hero">
-    <div class="mpe-hero-main">
-      <div class="mpe-eyebrow">USR · MY PAGE · EDIT</div>
-      <h1 class="mpe-title">프로필 <span>수정</span></h1>
-      <p class="mpe-desc">
-        닉네임, 연락처, 주소, 포지션 정보를 수정합니다. 아이디, 이름, 가입일, 티어 점수는 변경할 수 없습니다.
-      </p>
-    </div>
-
-    <div class="mpe-profile-card">
-      <c:choose>
-        <c:when test="${not empty profile.profileImage}">
-          <div class="mpe-avatar image" style="background-image:url('${ctx}${profile.profileImage}');"></div>
-        </c:when>
-        <c:otherwise>
-          <div class="mpe-avatar"><c:out value="${profileInitial}"/></div>
-        </c:otherwise>
-      </c:choose>
-      <div class="mpe-profile-name"><c:out value="${profile.nickname}"/></div>
-      <div class="mpe-profile-id">@<c:out value="${profile.loginId}"/></div>
-    </div>
-  </section>
+	<section class="mpe-hero">
+	  <div class="mpe-hero-main">
+	
+	    <div class="mpe-eyebrow">MY PAGE EDIT</div>
+	    <h1 class="mpe-title">
+	      프로필 수정
+	    </h1>
+	    <p class="mpe-desc">
+	      닉네임, 연락처, 주소, 포지션 정보를 수정합니다.
+	      아이디, 이름, 가입일, 티어 점수는 변경할 수 없습니다.
+	    </p>
+	
+	    <div class="mpe-tags mpe-hero-tags">
+	
+	      <span class="mpe-tag mpe-tier-tag tier-${fn:toLowerCase(mpeTierLabel)}">
+	        <c:out value="${mpeTierLabel}" />
+	      </span>
+	
+	      <span class="mpe-hero-sep">/</span>
+	
+	      <span class="mpe-tag mpe-profile-chip">
+	        <span class="mpe-tag-key">상태 :</span>
+	        <strong class="mpe-tag-value">프로필 수정</strong>
+	      </span>
+	
+	      <span class="mpe-hero-sep">/</span>
+	
+	      <span class="mpe-tag mpe-id-chip">
+	        <span class="mpe-tag-key">아이디 :</span>
+	        <strong class="mpe-tag-value">@<c:out value="${profile.loginId}" /></strong>
+	      </span>
+	
+	    </div>
+	
+	  </div>
+	
+	  <div class="mpe-profile-card">
+	    <c:choose>
+	      <c:when test="${not empty profile.profileImage}">
+	        <div class="mpe-avatar image"
+	             style="background-image:url('${ctx}${profile.profileImage}');"></div>
+	      </c:when>
+	
+	      <c:otherwise>
+	        <div class="mpe-avatar">
+	          <c:out value="${profileInitial}" />
+	        </div>
+	      </c:otherwise>
+	    </c:choose>
+	
+	    <div class="mpe-profile-name">
+	      <c:out value="${profile.nickname}" />
+	    </div>
+	
+	    <div class="mpe-profile-id">
+	      @<c:out value="${profile.loginId}" />
+	    </div>
+	
+	    <div class="mpe-profile-role">
+	      프로필 수정 모드
+	    </div>
+	  </div>
+	</section>
 
   <c:if test="${not empty errorMsg}">
     <div class="mpe-alert error">

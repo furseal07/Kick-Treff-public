@@ -12,8 +12,8 @@ public class ModifyPasswordFormAction implements Action {
 		HttpSession session = request.getSession();
 		Long user_num = 
 				(Long)session.getAttribute("user_num");
-		if(user_num==null) {//로그인이 되지 않은 경우
-			return "redirect:/member/loginForm.do";
+		if (user_num == null) {
+		    return "redirect:/users/loginUserForm.do";
 		}
 		
 		return "users/modifyPassword.jsp";

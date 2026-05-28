@@ -1662,3 +1662,508 @@ button.myp-action {
 .myp-hero-tags .myp-club-chip .myp-tag-value {
   color: #FFFFFF;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   MyPage v6 · Withdraw Modal Readability
+   - 회원 탈퇴 모달 한글 가독성 개선
+   - 글꼴 / 글자 크기 / 글자색 / 입력창 대비 보정
+══════════════════════════════════════════════════════════════ */
+
+.withdraw-modal {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+}
+
+/* 모달 카드 */
+.withdraw-modal-card {
+  width: min(720px, 100%) !important;
+  padding: 32px !important;
+
+  color: rgba(255, 255, 255, 0.92) !important;
+
+  border-color: rgba(255, 82, 82, 0.44) !important;
+  background:
+    linear-gradient(rgba(255, 82, 82, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 82, 82, 0.035) 1px, transparent 1px),
+    #101010 !important;
+
+  background-size: 34px 34px !important;
+}
+
+/* 닫기 버튼 */
+.withdraw-close {
+  width: 36px !important;
+  height: 36px !important;
+
+  color: rgba(255, 255, 255, 0.62) !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 400 !important;
+
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.withdraw-close:hover {
+  color: #ffffff !important;
+  border-color: #ff5252 !important;
+}
+
+/* 헤더 */
+.withdraw-head {
+  padding-right: 42px !important;
+  margin-bottom: 22px !important;
+}
+
+.withdraw-eyebrow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+
+  margin-bottom: 11px !important;
+
+  color: #ff6b6b !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.withdraw-eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: #ff6b6b;
+  flex-shrink: 0;
+}
+
+.withdraw-head h2 {
+  margin-bottom: 12px !important;
+
+  color: rgba(255, 255, 255, 0.96) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 34px !important;
+  font-weight: 950 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.07em !important;
+}
+
+.withdraw-head p {
+  color: rgba(255, 255, 255, 0.74) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.85 !important;
+  letter-spacing: -0.035em !important;
+
+  word-break: keep-all;
+}
+
+.withdraw-head strong {
+  color: #ff6b6b !important;
+  font-weight: 900 !important;
+}
+
+/* 경고 박스 */
+.withdraw-warnings {
+  gap: 10px !important;
+  margin-bottom: 20px !important;
+}
+
+.withdraw-warning-item {
+  grid-template-columns: 42px minmax(0, 1fr) !important;
+  gap: 13px !important;
+
+  padding: 14px 15px !important;
+
+  background: rgba(255, 255, 255, 0.035) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.withdraw-warning-item span {
+  width: 42px !important;
+  height: 42px !important;
+
+  color: #ff6b6b !important;
+  background: rgba(255, 82, 82, 0.10) !important;
+  border-color: rgba(255, 82, 82, 0.35) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 12px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.withdraw-warning-item p {
+  color: rgba(255, 255, 255, 0.76) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.78 !important;
+  letter-spacing: -0.035em !important;
+
+  word-break: keep-all;
+}
+
+.withdraw-warning-item p strong {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+}
+
+.withdraw-warning-item.match {
+  background: rgba(255, 184, 0, 0.075) !important;
+  border-color: rgba(255, 184, 0, 0.35) !important;
+}
+
+.withdraw-warning-item.match span {
+  color: #ffcc4d !important;
+  background: rgba(255, 184, 0, 0.12) !important;
+  border-color: rgba(255, 184, 0, 0.42) !important;
+}
+
+/* 탈퇴 차단 안내 박스 */
+.withdraw-blocked-box {
+  padding: 18px !important;
+  margin: 18px 0 20px !important;
+
+  background:
+    linear-gradient(135deg, rgba(255, 184, 0, 0.12), rgba(255, 184, 0, 0.035)) !important;
+
+  border-color: rgba(255, 184, 0, 0.42) !important;
+}
+
+.withdraw-blocked-title {
+  margin-bottom: 9px !important;
+
+  color: #ffcc4d !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 16px !important;
+  font-weight: 950 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.withdraw-blocked-box p {
+  color: rgba(255, 255, 255, 0.76) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.82 !important;
+  letter-spacing: -0.035em !important;
+
+  word-break: keep-all;
+}
+
+/* 탈퇴 차단 액션 버튼 */
+.withdraw-link-btn {
+  min-height: 40px !important;
+  padding: 0 15px !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+}
+
+/* 입력 폼 */
+.withdraw-form {
+  padding-top: 20px !important;
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.withdraw-field {
+  gap: 9px !important;
+  margin-bottom: 16px !important;
+}
+
+.withdraw-field label {
+  color: rgba(255, 255, 255, 0.88) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+}
+
+.withdraw-field input[type="password"],
+.withdraw-field input[type="text"] {
+  height: 48px !important;
+
+  background: #181818 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.24) !important;
+
+  color: rgba(255, 255, 255, 0.94) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.025em !important;
+
+  padding: 0 15px !important;
+}
+
+.withdraw-field input[type="password"]::placeholder,
+.withdraw-field input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.36) !important;
+  font-weight: 500 !important;
+}
+
+.withdraw-field input[type="password"]:focus,
+.withdraw-field input[type="text"]:focus {
+  background: #1d1d1d !important;
+  border-color: rgba(255, 82, 82, 0.56) !important;
+  border-bottom-color: #ff5252 !important;
+  box-shadow: 0 0 0 4px rgba(255, 82, 82, 0.10) !important;
+}
+
+.withdraw-field input:disabled {
+  color: rgba(255, 255, 255, 0.42) !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+}
+
+/* 도움말 */
+.withdraw-help {
+  color: rgba(255, 255, 255, 0.58) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
+  letter-spacing: -0.03em !important;
+
+  word-break: keep-all;
+}
+
+.withdraw-help strong {
+  color: #ffffff !important;
+  font-weight: 900 !important;
+}
+
+/* inline style로 amber가 들어간 안내문도 가독성 보정 */
+.withdraw-form .withdraw-help[style] {
+  color: #ffcc4d !important;
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+}
+
+/* 체크박스 */
+.withdraw-check {
+  grid-template-columns: 20px minmax(0, 1fr) !important;
+  gap: 12px !important;
+
+  margin: 12px 0 !important;
+
+  color: rgba(255, 255, 255, 0.74) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.72 !important;
+  letter-spacing: -0.035em !important;
+
+  word-break: keep-all;
+}
+
+.withdraw-check input {
+  width: 16px !important;
+  height: 16px !important;
+  margin-top: 4px !important;
+  accent-color: #ff5252 !important;
+}
+
+.withdraw-check span {
+  display: block;
+}
+
+.withdraw-check:has(input:checked) span {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.withdraw-check:has(input:disabled) {
+  opacity: 0.55 !important;
+}
+
+/* 하단 버튼 */
+.withdraw-actions {
+  gap: 10px !important;
+  margin-top: 22px !important;
+}
+
+.withdraw-actions button {
+  min-width: 128px !important;
+  min-height: 44px !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+
+  font-size: 14px !important;
+  font-weight: 950 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+}
+
+.withdraw-cancel {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: rgba(255, 255, 255, 0.76) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+.withdraw-cancel:hover {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+}
+
+.withdraw-submit {
+  background: #ff5252 !important;
+  border-color: #ff5252 !important;
+  color: #ffffff !important;
+}
+
+.withdraw-submit:hover {
+  background: #ff6868 !important;
+  border-color: #ff6868 !important;
+}
+
+.withdraw-submit:disabled,
+.withdraw-submit:disabled:hover {
+  background: rgba(255, 82, 82, 0.46) !important;
+  border-color: rgba(255, 82, 82, 0.46) !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* 모달 내부 스크롤바도 너무 튀지 않게 */
+.withdraw-modal-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.withdraw-modal-card::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.withdraw-modal-card::-webkit-scrollbar-thumb {
+  background: rgba(255, 82, 82, 0.42);
+}
+
+.withdraw-modal-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 82, 82, 0.68);
+}
+
+/* 모바일 */
+@media (max-width: 700px) {
+  .withdraw-modal-card {
+    padding: 24px 18px !important;
+  }
+
+  .withdraw-head {
+    padding-right: 34px !important;
+  }
+
+  .withdraw-head h2 {
+    font-size: 29px !important;
+  }
+
+  .withdraw-head p,
+  .withdraw-warning-item p,
+  .withdraw-blocked-box p,
+  .withdraw-check {
+    font-size: 13px !important;
+  }
+
+  .withdraw-warning-item {
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+  }
+
+  .withdraw-warning-item span {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .withdraw-actions {
+    flex-direction: column !important;
+  }
+
+  .withdraw-actions button {
+    width: 100% !important;
+  }
+}

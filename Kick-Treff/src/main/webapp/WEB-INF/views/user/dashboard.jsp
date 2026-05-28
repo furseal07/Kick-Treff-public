@@ -17,7 +17,7 @@
 <c:set var="hideFooter" value="true" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <script>
   document.body.classList.add('page-user-dashboard');
@@ -197,7 +197,6 @@
                 <span class="hi"><c:out value="${dashboard.winRate}" />%</span>
               </div>
             </div>
-            <div class="stat-arrow">›</div>
           </div>
 
           <div class="stat-card">
@@ -210,7 +209,6 @@
                 <span class="hi"><c:out value="${dashboard.assistCount}" /></span>
               </div>
             </div>
-            <div class="stat-arrow">›</div>
           </div>
         </div>
 

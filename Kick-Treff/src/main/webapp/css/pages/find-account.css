@@ -1777,3 +1777,604 @@ body.find-body {
     margin-top: 8px !important;
   }
 }
+/* ══════════════════════════════════════════════════════════════
+   Find Account v6 · MyPage Password Change Style
+   - 마이페이지 비밀번호 변경 화면을 아이디/비밀번호 찾기 화면과 통일
+══════════════════════════════════════════════════════════════ */
+
+.fa-password-page .fa-center-panel {
+  justify-content: flex-start !important;
+}
+
+.fa-password-page .fa-form-header {
+  margin-bottom: 16px !important;
+}
+
+.fa-password-page .fa-panel {
+  display: block !important;
+}
+
+.fa-password-page .fa-password-panel {
+  flex: 0 0 auto !important;
+}
+
+.fa-password-page .fa-form.reset {
+  padding: 18px 18px !important;
+}
+
+.fa-password-page .fa-panel-head {
+  margin-bottom: 18px !important;
+  padding-bottom: 16px !important;
+}
+
+.fa-password-page .fa-panel-sub strong {
+  color: var(--bs-lime, #c9ff00) !important;
+  font-weight: 900 !important;
+}
+
+.fa-password-page .fa-submit-btn {
+  margin-top: 8px !important;
+}
+
+.fa-password-page .fa-left-title {
+  letter-spacing: 1.5px !important;
+}
+
+.fa-password-page .fa-left-desc {
+  word-break: keep-all;
+}
+
+.fa-password-page .fa-step-item {
+  cursor: default !important;
+}
+
+.fa-password-page .fa-step-item:hover {
+  border-color: var(--bs-border, rgba(255,255,255,0.12)) !important;
+}
+
+.fa-password-page .fa-step-item.on:hover {
+  border-color: rgba(201, 255, 0, 0.42) !important;
+}
+
+.fa-password-page .fa-footer-links {
+  margin-top: 14px !important;
+}
+
+.fa-password-page .fa-guide-list {
+  display: grid !important;
+  gap: 14px !important;
+}
+
+.fa-password-page .fa-policy-box {
+  margin-top: 20px !important;
+}
+
+.fa-password-page .fa-help-link {
+  margin-top: 18px !important;
+}
+
+/* 작은 높이 화면에서도 버튼과 하단 링크가 겹치지 않게 */
+@media (max-height: 850px) {
+  .fa-password-page .fa-form-header {
+    margin-bottom: 12px !important;
+  }
+
+  .fa-password-page .fa-form.reset {
+    padding: 14px 17px !important;
+  }
+
+  .fa-password-page .fa-panel-head {
+    margin-bottom: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .fa-password-page .fa-footer-links {
+    margin-top: 8px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Find Account v7 · Password Change Panel Sync + Motion
+   - 비밀번호 변경 페이지 좌우 패널 동일 너비
+   - 좌우 패널 동적 효과
+══════════════════════════════════════════════════════════════ */
+
+/* 비밀번호 변경 페이지 전용 3단 레이아웃 */
+.fa-page.fa-password-page {
+  width: 100%;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+
+  display: grid !important;
+  grid-template-columns:
+    minmax(320px, 360px)
+    minmax(420px, 520px)
+    minmax(320px, 360px) !important;
+
+  gap: 28px !important;
+  align-items: stretch !important;
+}
+
+/* 좌우 패널 동일 너비/높이 기준 */
+.fa-password-page .fa-left-panel,
+.fa-password-page .fa-right-panel {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  align-self: stretch !important;
+}
+
+/* 가운데 폼 패널 */
+.fa-password-page .fa-center-panel {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 좌우 패널 동적 효과 기본값 */
+.fa-password-page .fa-left-panel,
+.fa-password-page .fa-right-panel {
+  --fx-x: 50%;
+  --fx-y: 35%;
+  --fx-rx: 0deg;
+  --fx-ry: 0deg;
+
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+
+  transform:
+    perspective(1000px)
+    rotateX(var(--fx-rx))
+    rotateY(var(--fx-ry))
+    translateY(0);
+
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease !important;
+
+  will-change: transform;
+}
+
+/* 좌우 패널 공통 빛 효과 */
+.fa-password-page .fa-left-panel::before,
+.fa-password-page .fa-right-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at var(--fx-x) var(--fx-y),
+      rgba(201, 255, 0, 0.15),
+      rgba(201, 255, 0, 0.045) 24%,
+      transparent 52%
+    );
+
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+/* 패널 내부 컨텐츠는 빛 효과 위로 */
+.fa-password-page .fa-left-panel > *,
+.fa-password-page .fa-right-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* hover 시 패널이 살짝 살아나는 느낌 */
+.fa-password-page .fa-left-panel:hover,
+.fa-password-page .fa-right-panel:hover {
+  border-color: rgba(201, 255, 0, 0.34) !important;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(201, 255, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+}
+
+.fa-password-page .fa-left-panel:hover::before,
+.fa-password-page .fa-right-panel:hover::before {
+  opacity: 1;
+}
+
+/* 페이지 진입 애니메이션 */
+.fa-password-page .fa-left-panel {
+  animation: faSlideInLeft 0.55s ease both;
+}
+
+.fa-password-page .fa-center-panel {
+  animation: faFadeUp 0.48s ease 0.08s both;
+}
+
+.fa-password-page .fa-right-panel {
+  animation: faSlideInRight 0.55s ease 0.12s both;
+}
+
+@keyframes faSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes faSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes faFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 왼쪽 단계 카드 동적 효과 */
+.fa-password-page .fa-step-item {
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease,
+    opacity 0.16s ease !important;
+}
+
+.fa-password-page .fa-step-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 255, 0, 0.08),
+      transparent
+    );
+
+  transform: translateX(-120%);
+  transition: transform 0.42s ease;
+}
+
+.fa-password-page .fa-step-item:hover {
+  transform: translateX(4px);
+  border-color: rgba(201, 255, 0, 0.34) !important;
+  background: rgba(201, 255, 0, 0.045) !important;
+}
+
+.fa-password-page .fa-step-item:hover::after,
+.fa-password-page .fa-step-item.is-current::after {
+  transform: translateX(120%);
+}
+
+.fa-password-page .fa-step-item.is-current {
+  border-color: rgba(201, 255, 0, 0.48) !important;
+  background: rgba(201, 255, 0, 0.07) !important;
+}
+
+.fa-password-page .fa-step-item.is-current .fa-step-num {
+  color: var(--bs-black, #050505) !important;
+  background: var(--bs-lime, #c9ff00) !important;
+}
+
+
+/* 오른쪽 가이드 카드 동적 효과 */
+.fa-password-page .fa-guide-card {
+  position: relative;
+  overflow: hidden;
+
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease,
+    opacity 0.16s ease !important;
+}
+
+.fa-password-page .fa-guide-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 16px 0 16px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 255, 0, 0.9),
+    transparent
+  );
+
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.fa-password-page .fa-guide-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 255, 0, 0.34) !important;
+  background: rgba(201, 255, 0, 0.045) !important;
+}
+
+.fa-password-page .fa-guide-card:hover::after,
+.fa-password-page .fa-guide-card.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* 비밀번호 조건 충족 시 오른쪽 가이드 카드 활성화 */
+.fa-password-page .fa-guide-card.is-active {
+  border-color: rgba(201, 255, 0, 0.44) !important;
+  background:
+    linear-gradient(135deg, rgba(201, 255, 0, 0.09), rgba(255,255,255,0.025)),
+    rgba(255,255,255,0.025) !important;
+}
+
+.fa-password-page .fa-guide-card.is-active .fg-num {
+  color: var(--bs-black, #050505) !important;
+  background: var(--bs-lime, #c9ff00) !important;
+}
+
+.fa-password-page .fa-guide-card.is-active .fg-title {
+  color: var(--bs-lime, #c9ff00) !important;
+}
+
+/* 오른쪽 정책 박스 */
+.fa-password-page .fa-policy-box {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    transform 0.16s ease !important;
+}
+
+.fa-password-page .fa-policy-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 255, 0, 0.28) !important;
+  background: rgba(201, 255, 0, 0.04) !important;
+}
+
+/* 하단 도움 링크 */
+.fa-password-page .fa-help-link {
+  transition:
+    transform 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    background 0.16s ease !important;
+}
+
+.fa-password-page .fa-help-link:hover {
+  transform: translateX(4px);
+  color: var(--bs-lime, #c9ff00) !important;
+}
+
+/* 모션 감소 설정 사용자는 과한 움직임 제거 */
+@media (prefers-reduced-motion: reduce) {
+  .fa-password-page .fa-left-panel,
+  .fa-password-page .fa-center-panel,
+  .fa-password-page .fa-right-panel,
+  .fa-password-page .fa-step-item,
+  .fa-password-page .fa-guide-card,
+  .fa-password-page .fa-policy-box,
+  .fa-password-page .fa-help-link {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* 화면이 좁아질 때는 1열로 자연스럽게 */
+@media (max-width: 1180px) {
+  .fa-page.fa-password-page {
+    max-width: 760px !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .fa-password-page .fa-left-panel,
+  .fa-password-page .fa-right-panel,
+  .fa-password-page .fa-center-panel {
+    width: 100% !important;
+  }
+}
+/* ══════════════════════════════════════════════════════════════
+   Find Account v8 · Password Change Full Width Layout
+   - 양옆 여백 제거
+   - 왼쪽/오른쪽 패널이 남는 공간을 동일하게 채움
+   - 가운데 폼 영역은 읽기 좋은 너비 유지
+══════════════════════════════════════════════════════════════ */
+
+/* header 아래 main 자체가 좁게 잡혀 있으면 풀어줌 */
+body.find-body .kt-main,
+body.find-body .find-main {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 비밀번호 변경 페이지 전체를 화면 끝까지 사용 */
+.fa-page.fa-password-page {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: calc(100vh - 122px) !important;
+
+  margin: 0 !important;
+
+  display: grid !important;
+
+  /*
+    왼쪽과 오른쪽은 1fr로 동일하게 남는 공간을 먹고,
+    가운데 폼만 적당한 고정 폭을 유지
+  */
+  grid-template-columns:
+    minmax(360px, 1fr)
+    minmax(480px, 540px)
+    minmax(360px, 1fr) !important;
+
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+
+/* 세 패널이 화면 높이와 너비를 꽉 채우도록 */
+.fa-password-page .fa-left-panel,
+.fa-password-page .fa-center-panel,
+.fa-password-page .fa-right-panel {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: calc(100vh - 122px) !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+}
+
+/* 가운데 폼 패널은 좌우 구분선만 유지 */
+.fa-password-page .fa-center-panel {
+  border-left: 1px solid var(--bs-border, rgba(255,255,255,0.12)) !important;
+  border-right: 1px solid var(--bs-border, rgba(255,255,255,0.12)) !important;
+}
+
+/* 왼쪽 패널 내용은 너무 퍼지지 않게 내부 최대폭만 잡음 */
+.fa-password-page .fa-left-top,
+.fa-password-page .fa-left-bottom {
+  width: 100% !important;
+  max-width: 430px !important;
+}
+
+/* 왼쪽 내용 위치 */
+.fa-password-page .fa-left-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+
+  padding-left: clamp(32px, 5vw, 96px) !important;
+  padding-right: clamp(32px, 4vw, 72px) !important;
+}
+
+/* 오른쪽 패널 내용도 너무 퍼지지 않게 내부 최대폭만 잡음 */
+.fa-password-page .fa-right-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+
+  padding-left: clamp(32px, 4vw, 72px) !important;
+  padding-right: clamp(32px, 5vw, 96px) !important;
+}
+
+.fa-password-page .fa-right-panel > * {
+  width: 100% !important;
+  max-width: 430px !important;
+}
+
+/* 가운데 폼은 현재처럼 중앙 정렬 */
+.fa-password-page .fa-center-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+
+  padding-left: clamp(32px, 3vw, 56px) !important;
+  padding-right: clamp(32px, 3vw, 56px) !important;
+}
+
+/* 가운데 폼 내부 폭 */
+.fa-password-page .fa-form-header,
+.fa-password-page .fa-password-panel,
+.fa-password-page .fa-footer-links {
+  width: 100% !important;
+  max-width: 420px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 왼쪽/오른쪽 패널의 배경 효과가 넓은 영역에서도 자연스럽게 보이도록 */
+.fa-password-page .fa-left-panel::before,
+.fa-password-page .fa-right-panel::before {
+  opacity: 0.7;
+}
+
+.fa-password-page .fa-left-panel:hover::before,
+.fa-password-page .fa-right-panel:hover::before {
+  opacity: 1;
+}
+
+/* 노트북 폭에서는 기존 3단 유지하되 조금 압축 */
+@media (max-width: 1280px) {
+  .fa-page.fa-password-page {
+    grid-template-columns:
+      minmax(300px, 1fr)
+      minmax(440px, 500px)
+      minmax(300px, 1fr) !important;
+  }
+
+  .fa-password-page .fa-left-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+
+  .fa-password-page .fa-right-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+}
+
+/* 화면이 좁을 때만 1열 전환 */
+@media (max-width: 1080px) {
+  .fa-page.fa-password-page {
+    max-width: 760px !important;
+    margin: 0 auto !important;
+
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  .fa-password-page .fa-left-panel,
+  .fa-password-page .fa-center-panel,
+  .fa-password-page .fa-right-panel {
+    min-height: auto !important;
+  }
+
+  .fa-password-page .fa-left-panel,
+  .fa-password-page .fa-right-panel {
+    align-items: stretch !important;
+    padding: 32px 24px !important;
+  }
+
+  .fa-password-page .fa-left-top,
+  .fa-password-page .fa-left-bottom,
+  .fa-password-page .fa-right-panel > *,
+  .fa-password-page .fa-form-header,
+  .fa-password-page .fa-password-panel,
+  .fa-password-page .fa-footer-links {
+    max-width: none !important;
+  }
+
+  .fa-password-page .fa-center-panel {
+    border-left: 0 !important;
+    border-right: 0 !important;
+    padding: 32px 24px !important;
+  }
+}

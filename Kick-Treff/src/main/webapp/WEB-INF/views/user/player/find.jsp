@@ -34,253 +34,260 @@
 
 <%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
 
-<div class="player-find-page">
+<div class="player-find-page player-find-team-style">
 
-    <!-- 상단 히어로 -->
-    <section class="pf-hero">
-        <div class="pf-hero-copy">
-            <div class="pf-eyebrow">USER DASHBOARD · PLAYER FINDER</div>
+    <%-- 왼쪽 필터 패널 --%>
+    <aside class="pf-sidebar">
 
-            <h1 class="pf-title">
-                선수 <span>찾기</span>
-            </h1>
+        <%-- 포지션 --%>
+        <div class="pf-fg">
+            <div class="pf-fg-label">포지션</div>
 
-            <p class="pf-desc">
-                포지션, 티어, 소속팀 기준으로 함께 뛸 선수를 찾고
-                프로필 또는 1:1 채팅으로 바로 연결합니다.
-            </p>
-        </div>
+            <div class="pf-side-chips">
+                <button type="button"
+                        class="pf-side-chip ${empty pPosition ? 'on' : ''}"
+                        onclick="setPlayerQuery('position', '')">
+                    전체
+                    <span><c:out value="${summary.totalPlayerCount}" /></span>
+                </button>
 
-        <div class="pf-hero-stats">
-            <div class="pf-stat-card">
-                <div class="pf-stat-label">TOTAL</div>
-                <div class="pf-stat-value">
-                    <c:out value="${summary.totalPlayerCount}" />
-                </div>
-                <div class="pf-stat-desc">검색 가능 선수</div>
-            </div>
+                <button type="button"
+                        class="pf-side-chip ${pPosition eq 'GK' ? 'on' : ''}"
+                        onclick="setPlayerQuery('position', 'GK')">
+                    GK
+                    <span><c:out value="${summary.gkCount}" /></span>
+                </button>
 
-            <div class="pf-stat-card on">
-                <div class="pf-stat-label">CLUB</div>
-                <div class="pf-stat-value">
-                    <c:out value="${summary.clubPlayerCount}" />
-                </div>
-                <div class="pf-stat-desc">소속 선수</div>
-            </div>
+                <button type="button"
+                        class="pf-side-chip ${pPosition eq 'DF' ? 'on' : ''}"
+                        onclick="setPlayerQuery('position', 'DF')">
+                    DF
+                    <span><c:out value="${summary.dfCount}" /></span>
+                </button>
 
-            <div class="pf-stat-card">
-                <div class="pf-stat-label">FREE</div>
-                <div class="pf-stat-value">
-                    <c:out value="${summary.freePlayerCount}" />
-                </div>
-                <div class="pf-stat-desc">무소속 선수</div>
-            </div>
+                <button type="button"
+                        class="pf-side-chip ${pPosition eq 'MF' ? 'on' : ''}"
+                        onclick="setPlayerQuery('position', 'MF')">
+                    MF
+                    <span><c:out value="${summary.mfCount}" /></span>
+                </button>
 
-            <div class="pf-stat-card">
-                <div class="pf-stat-label">LEADER</div>
-                <div class="pf-stat-value">
-                    <c:out value="${summary.leaderCount}" />
-                </div>
-                <div class="pf-stat-desc">클럽장</div>
+                <button type="button"
+                        class="pf-side-chip ${pPosition eq 'FW' ? 'on' : ''}"
+                        onclick="setPlayerQuery('position', 'FW')">
+                    FW
+                    <span><c:out value="${summary.fwCount}" /></span>
+                </button>
             </div>
         </div>
-    </section>
 
+        <%-- 티어 --%>
+        <div class="pf-fg">
+            <div class="pf-fg-label">티어</div>
 
-    <!-- 포지션 요약 -->
-    <section class="pf-position-summary">
-        <button type="button"
-                class="pf-pos-card ${empty pPosition ? 'on' : ''}"
-                onclick="setPlayerQuery('position', '')">
-            <span class="pf-pos-name">ALL</span>
-            <span class="pf-pos-count">
-                <c:out value="${summary.totalPlayerCount}" />
-            </span>
-        </button>
+            <div class="pf-tier-chips">
+                <button type="button"
+                        class="pf-tier-chip t-all ${empty pTier ? 'on' : ''}"
+                        onclick="setPlayerQuery('tier', '')">
+                    전체
+                </button>
 
-        <button type="button"
-                class="pf-pos-card ${pPosition eq 'GK' ? 'on' : ''}"
-                onclick="setPlayerQuery('position', 'GK')">
-            <span class="pf-pos-name">GK</span>
-            <span class="pf-pos-count">
-                <c:out value="${summary.gkCount}" />
-            </span>
-        </button>
+                <button type="button"
+                        class="pf-tier-chip t-u ${pTier eq 'UNRANKED' ? 'on' : ''}"
+                        onclick="setPlayerQuery('tier', 'UNRANKED')">
+                    미배치
+                </button>
 
-        <button type="button"
-                class="pf-pos-card ${pPosition eq 'DF' ? 'on' : ''}"
-                onclick="setPlayerQuery('position', 'DF')">
-            <span class="pf-pos-name">DF</span>
-            <span class="pf-pos-count">
-                <c:out value="${summary.dfCount}" />
-            </span>
-        </button>
+                <button type="button"
+                        class="pf-tier-chip t-b ${pTier eq 'BRONZE' ? 'on' : ''}"
+                        onclick="setPlayerQuery('tier', 'BRONZE')">
+                    Bronze
+                </button>
 
-        <button type="button"
-                class="pf-pos-card ${pPosition eq 'MF' ? 'on' : ''}"
-                onclick="setPlayerQuery('position', 'MF')">
-            <span class="pf-pos-name">MF</span>
-            <span class="pf-pos-count">
-                <c:out value="${summary.mfCount}" />
-            </span>
-        </button>
+                <button type="button"
+                        class="pf-tier-chip t-s ${pTier eq 'SILVER' ? 'on' : ''}"
+                        onclick="setPlayerQuery('tier', 'SILVER')">
+                    Silver
+                </button>
 
-        <button type="button"
-                class="pf-pos-card ${pPosition eq 'FW' ? 'on' : ''}"
-                onclick="setPlayerQuery('position', 'FW')">
-            <span class="pf-pos-name">FW</span>
-            <span class="pf-pos-count">
-                <c:out value="${summary.fwCount}" />
-            </span>
-        </button>
-    </section>
+                <button type="button"
+                        class="pf-tier-chip t-g ${pTier eq 'GOLD' ? 'on' : ''}"
+                        onclick="setPlayerQuery('tier', 'GOLD')">
+                    Gold
+                </button>
 
+                <button type="button"
+                        class="pf-tier-chip t-p ${pTier eq 'PLATINUM' ? 'on' : ''}"
+                        onclick="setPlayerQuery('tier', 'PLATINUM')">
+                    Platinum
+                </button>
 
-    <!-- 검색 / 필터 / 정렬 -->
-    <section class="pf-toolbar">
+                <button type="button"
+                        class="pf-tier-chip t-d ${pTier eq 'DIAMOND' ? 'on' : ''}"
+                        onclick="setPlayerQuery('tier', 'DIAMOND')">
+                    Diamond
+                </button>
+            </div>
+        </div>
 
+        <%-- 소속 상태 --%>
+        <div class="pf-fg">
+            <div class="pf-fg-label">소속 상태</div>
+
+            <div class="pf-status-list">
+                <button type="button"
+                        class="pf-status-btn ${empty pClubStatus or pClubStatus eq 'all' ? 'on' : ''}"
+                        onclick="setPlayerQuery('clubStatus', 'all')">
+                    <span class="pf-status-dot" style="background:#C9FF00"></span>
+                    <span class="pf-status-name">전체</span>
+                    <span class="pf-status-count"><c:out value="${summary.totalPlayerCount}" /></span>
+                </button>
+
+                <button type="button"
+                        class="pf-status-btn ${pClubStatus eq 'club' ? 'on' : ''}"
+                        onclick="setPlayerQuery('clubStatus', 'club')">
+                    <span class="pf-status-dot" style="background:#00CC44"></span>
+                    <span class="pf-status-name">소속 선수</span>
+                    <span class="pf-status-count"><c:out value="${summary.clubPlayerCount}" /></span>
+                </button>
+
+                <button type="button"
+                        class="pf-status-btn ${pClubStatus eq 'free' ? 'on' : ''}"
+                        onclick="setPlayerQuery('clubStatus', 'free')">
+                    <span class="pf-status-dot" style="background:#888888"></span>
+                    <span class="pf-status-name">무소속 선수</span>
+                    <span class="pf-status-count"><c:out value="${summary.freePlayerCount}" /></span>
+                </button>
+            </div>
+        </div>
+
+        <%-- 정렬 --%>
+        <div class="pf-fg">
+            <div class="pf-fg-label">정렬</div>
+
+            <div class="pf-sort-chips">
+                <button type="button"
+                        class="pf-sort-chip ${empty pSort or pSort eq 'latest' ? 'on' : ''}"
+                        onclick="setPlayerQuery('sort', 'latest')">
+                    최신순
+                </button>
+
+                <button type="button"
+                        class="pf-sort-chip ${pSort eq 'name' ? 'on' : ''}"
+                        onclick="setPlayerQuery('sort', 'name')">
+                    닉네임순
+                </button>
+
+                <button type="button"
+                        class="pf-sort-chip ${pSort eq 'tier' ? 'on' : ''}"
+                        onclick="setPlayerQuery('sort', 'tier')">
+                    티어순
+                </button>
+
+                <button type="button"
+                        class="pf-sort-chip ${pSort eq 'goal' ? 'on' : ''}"
+                        onclick="setPlayerQuery('sort', 'goal')">
+                    골순
+                </button>
+            </div>
+        </div>
+
+        <a class="pf-reset" href="${ctx}/user/player/find.do">
+            <span>↺</span> 필터 초기화
+        </a>
+
+    </aside>
+
+    <%-- 오른쪽 메인 콘텐츠 --%>
+    <div class="pf-main">
+
+        <%-- 상단 바 --%>
+        <div class="pf-top-bar">
+            <div class="pf-top-left">
+                <h1 class="pf-page-title">선수 찾기</h1>
+
+                <span class="pf-result-cnt">
+                    총 <span class="n"><c:out value="${totalCount}" /></span>명의 선수
+                </span>
+            </div>
+        </div>
+
+        <%-- 검색바 --%>
         <form class="pf-search" method="get" action="${ctx}/user/player/find.do">
             <input type="hidden" name="position" value="<c:out value='${pPosition}' />">
             <input type="hidden" name="tier" value="<c:out value='${pTier}' />">
             <input type="hidden" name="clubStatus" value="<c:out value='${pClubStatus}' />">
             <input type="hidden" name="sort" value="<c:out value='${pSort}' />">
 
-            <input class="pf-search-input"
-                   type="text"
-                   name="keyword"
-                   value="<c:out value='${pKeyword}' />"
-                   placeholder="닉네임, 아이디, 클럽명 검색">
+            <div class="pf-search-bar">
+                <input class="pf-search-input"
+                       type="text"
+                       name="keyword"
+                       value="<c:out value='${pKeyword}' />"
+                       placeholder="닉네임, 아이디, 클럽명으로 검색하세요">
 
-            <button class="pf-search-btn" type="submit">
-                SEARCH
-            </button>
+                <div class="pf-search-divider"></div>
+
+                <button class="pf-search-btn" type="submit">
+                    🔍 &nbsp;검색
+                </button>
+            </div>
         </form>
 
+        <%-- 적용된 필터 --%>
+        <div class="pf-af-row">
+            <span class="pf-af-lbl">적용된 필터</span>
 
-        <div class="pf-filter-block">
-            <div class="pf-filter-label">티어</div>
-
-            <div class="pf-filter-row">
+            <c:if test="${not empty pPosition}">
                 <button type="button"
-                        class="pf-filter ${empty pTier ? 'on' : ''}"
+                        class="pf-af-tag"
+                        onclick="setPlayerQuery('position', '')">
+                    포지션: <c:out value="${pPosition}" />
+                    <span>✕</span>
+                </button>
+            </c:if>
+
+            <c:if test="${not empty pTier}">
+                <button type="button"
+                        class="pf-af-tag"
                         onclick="setPlayerQuery('tier', '')">
-                    전체
+                    티어:
+                    <c:choose>
+                        <c:when test="${pTier eq 'UNRANKED'}">미배치</c:when>
+                        <c:when test="${pTier eq 'BRONZE'}">Bronze</c:when>
+                        <c:when test="${pTier eq 'SILVER'}">Silver</c:when>
+                        <c:when test="${pTier eq 'GOLD'}">Gold</c:when>
+                        <c:when test="${pTier eq 'PLATINUM'}">Platinum</c:when>
+                        <c:when test="${pTier eq 'DIAMOND'}">Diamond</c:when>
+                    </c:choose>
+                    <span>✕</span>
                 </button>
+            </c:if>
 
+            <c:if test="${not empty pClubStatus and pClubStatus ne 'all'}">
                 <button type="button"
-                        class="pf-filter ${pTier eq 'UNRANKED' ? 'on' : ''}"
-                        onclick="setPlayerQuery('tier', 'UNRANKED')">
-                    미배치
-                </button>
-
-                <button type="button"
-                        class="pf-filter ${pTier eq 'BRONZE' ? 'on' : ''}"
-                        onclick="setPlayerQuery('tier', 'BRONZE')">
-                    브론즈
-                </button>
-
-                <button type="button"
-                        class="pf-filter ${pTier eq 'SILVER' ? 'on' : ''}"
-                        onclick="setPlayerQuery('tier', 'SILVER')">
-                    실버
-                </button>
-
-                <button type="button"
-                        class="pf-filter ${pTier eq 'GOLD' ? 'on' : ''}"
-                        onclick="setPlayerQuery('tier', 'GOLD')">
-                    골드
-                </button>
-
-                <button type="button"
-                        class="pf-filter ${pTier eq 'PLATINUM' ? 'on' : ''}"
-                        onclick="setPlayerQuery('tier', 'PLATINUM')">
-                    플래티넘
-                </button>
-
-                <button type="button"
-                        class="pf-filter ${pTier eq 'DIAMOND' ? 'on' : ''}"
-                        onclick="setPlayerQuery('tier', 'DIAMOND')">
-                    다이아
-                </button>
-            </div>
-        </div>
-
-
-        <div class="pf-filter-block">
-            <div class="pf-filter-label">소속 / 정렬</div>
-
-            <div class="pf-filter-row">
-                <button type="button"
-                        class="pf-filter ${pClubStatus eq 'all' ? 'on' : ''}"
+                        class="pf-af-tag"
                         onclick="setPlayerQuery('clubStatus', 'all')">
-                    전체
+                    <c:choose>
+                        <c:when test="${pClubStatus eq 'club'}">소속 선수</c:when>
+                        <c:when test="${pClubStatus eq 'free'}">무소속 선수</c:when>
+                    </c:choose>
+                    <span>✕</span>
                 </button>
+            </c:if>
 
+            <c:if test="${not empty pKeyword}">
                 <button type="button"
-                        class="pf-filter ${pClubStatus eq 'club' ? 'on' : ''}"
-                        onclick="setPlayerQuery('clubStatus', 'club')">
-                    소속
+                        class="pf-af-tag"
+                        onclick="location.href='${ctx}/user/player/find.do'">
+                    검색어: <c:out value="${pKeyword}" />
+                    <span>✕</span>
                 </button>
-
-                <button type="button"
-                        class="pf-filter ${pClubStatus eq 'free' ? 'on' : ''}"
-                        onclick="setPlayerQuery('clubStatus', 'free')">
-                    무소속
-                </button>
-
-                <span class="pf-filter-sep"></span>
-
-                <button type="button"
-                        class="pf-filter ${pSort eq 'latest' ? 'on' : ''}"
-                        onclick="setPlayerQuery('sort', 'latest')">
-                    최신순
-                </button>
-
-                <button type="button"
-                        class="pf-filter ${pSort eq 'name' ? 'on' : ''}"
-                        onclick="setPlayerQuery('sort', 'name')">
-                    닉네임순
-                </button>
-
-                <button type="button"
-                        class="pf-filter ${pSort eq 'tier' ? 'on' : ''}"
-                        onclick="setPlayerQuery('sort', 'tier')">
-                    티어순
-                </button>
-
-                <button type="button"
-                        class="pf-filter ${pSort eq 'goal' ? 'on' : ''}"
-                        onclick="setPlayerQuery('sort', 'goal')">
-                    골순
-                </button>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- 결과 헤더 -->
-    <section class="pf-result-head">
-        <div>
-            <h2 class="pf-result-title">선수 목록</h2>
-            <p class="pf-result-desc">
-                조회 결과
-                <strong><c:out value="${totalCount}" /></strong>명
-
-                <c:if test="${not empty pKeyword}">
-                    · 검색어
-                    <strong>“<c:out value="${pKeyword}" />”</strong>
-                </c:if>
-            </p>
+            </c:if>
         </div>
 
-        <a class="pf-reset" href="${ctx}/user/player/find.do">
-            필터 초기화
-        </a>
-    </section>
-
-
-    <!-- 선수 목록 -->
-    <section class="pf-list-panel">
+        <%-- 선수 목록 --%>
+        <section class="pf-list-panel">
 
         <c:choose>
             <c:when test="${empty players}">
@@ -600,8 +607,9 @@
             </div>
         </c:if>
 
-    </section>
-</div>
+        </section>
+    </div><%-- /.pf-main --%>
+</div><%-- /.player-find-page --%>
 
 
 <script>
