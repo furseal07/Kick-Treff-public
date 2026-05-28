@@ -55,6 +55,29 @@ public class MatchListVO {
 	private String result_text;
 	
 	private int has_result;
+	// 현재 로그인한 팀의 이 매치 신청 상태
+	// 0 = 신청 없음
+	// 1 = 신청중
+	// 2 = 승인됨
+	// 3 = 거절됨
+	// 4 = 취소됨
+	private int my_application_status;
+	
+	public int getMy_application_status() {
+	    return my_application_status;
+	}
+
+	public void setMy_application_status(int my_application_status) {
+	    this.my_application_status = my_application_status;
+	}
+
+	/*
+	 * 목록 JSP에서 쓰기 편한 보조 메서드
+	 * 신청중/승인됨 상태면 이미 신청한 경기로 본다.
+	 */
+	public boolean isAlreadyApplied() {
+	    return my_application_status == 1 || my_application_status == 2;
+	}
 	
 	public int getHas_result() {
 		return has_result;

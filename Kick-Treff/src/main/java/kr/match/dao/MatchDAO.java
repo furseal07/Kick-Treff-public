@@ -211,108 +211,162 @@ public class MatchDAO {
 		return count;
 	}
 	
-	//매치 조회(검색/필터)
-	public List<MatchListVO> getListMatch(int start, int end, String sType,String status,String region,String resDate,String tier) throws Exception{
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		ResultSet rs = null;
-		List<MatchListVO> list = null;
-		String sql = null;
-		String sub_sql = "where 1=1";
-		int cnt = 0;
-		
-		try {
-			conn = DBUtil.getConnection();
-			
-			if (sType != null && !"".equals(sType.trim())) {
+	// 매치 조회(검색/필터)
+	// myClubNum: 현재 로그인 사용자의 소속 클럽 번호. 비로그인/무소속이면 0.
+	public List<MatchListVO> getListMatch(int start, int end,
+	                                      String sType, String status,
+	                                      String region, String resDate,
+	                                      String tier, long myClubNum) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    List<MatchListVO> list = null;
+	    String sql = null;
+	    String sub_sql = " WHERE 1=1 ";
+	    int cnt = 0;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        if (sType != null && !"".equals(sType.trim())) {
 	            sub_sql += " AND s.s_type = ? ";
 	        }
+
 	        if (region != null && !"".equals(region.trim())) {
 	            sub_sql += " AND s.address LIKE '%' || ? || '%' ";
 	        }
+
 	        if (resDate != null && !"".equals(resDate.trim())) {
-	        	if (resDate.equals("1")) {
-					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM-DD') = TO_CHAR(SYSDATE, 'YYYY-MM-DD') ";
-				} else if (resDate.equals("2")) {
-					sub_sql += " AND r.res_date BETWEEN TRUNC(SYSDATE, 'IW') AND TRUNC(SYSDATE, 'IW') + 7 ";
-				} else if (resDate.equals("3")) {
-					sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM') ";
-				}
+	            if (resDate.equals("1")) {
+	                sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM-DD') = TO_CHAR(SYSDATE, 'YYYY-MM-DD') ";
+	            } else if (resDate.equals("2")) {
+	                sub_sql += " AND r.res_date BETWEEN TRUNC(SYSDATE, 'IW') AND TRUNC(SYSDATE, 'IW') + 7 ";
+	            } else if (resDate.equals("3")) {
+	                sub_sql += " AND TO_CHAR(r.res_date, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM') ";
+	            }
 	        }
+
 	        if (tier != null && !"".equals(tier.trim())) {
 	            sub_sql += " AND m.tier = ? ";
 	        }
-	        if(status != null && !"".equals(status.trim())) {
-	        	sub_sql += " and m.status = ? ";
+
+	        if (status != null && !"".equals(status.trim())) {
+	            sub_sql += " AND m.status = ? ";
 	        }
-	        
-			sql = """
-					select
-					m.match_num, m.match_title,m.status,m.tier,m.pnum,
-					r.res_date,r.res_time,
-					s.name as stadium_name, s.s_type,s.address,
-					ch.name as home_name, ch.photo as home_photo,
-					ch.club_num as home_num,
-					ca.name as away_name,ca.photo as away_photo,
-					ca.club_num as away_num
-					from matches m
-					join stadium_reservations r using(res_num)
-					join stadiums s using(stadium_num)
-					join clubs ch on m.home_num = ch.club_num
-					left join clubs ca on m.away_num = ca.club_num
-					"""
-					+ sub_sql +
-					"""
-					order by m.match_num desc
-					offset ? rows fetch next ? rows only
-					""";
-			
-			pstmt = conn.prepareStatement(sql);
-			
-			if (sType != null && !"".equals(sType.trim())) {
+
+	        sql = """
+	                SELECT
+	                    m.match_num,
+	                    m.match_title,
+	                    m.status,
+	                    m.tier,
+	                    m.pnum,
+	                    r.res_date,
+	                    r.res_time,
+	                    s.name AS stadium_name,
+	                    s.s_type,
+	                    s.address,
+	                    ch.name AS home_name,
+	                    ch.photo AS home_photo,
+	                    ch.club_num AS home_num,
+	                    ca.name AS away_name,
+	                    ca.photo AS away_photo,
+	                    ca.club_num AS away_num,
+
+	                    /*
+	                     * 현재 로그인한 내 팀이 이 매치에 이미 신청했는지 조회
+	                     * 0 = 신청 없음
+	                     * 1 = 신청중
+	                     * 2 = 승인됨
+	                     *
+	                     * 거절/취소는 재신청 가능하게 보기 위해 제외한다.
+	                     */
+	                    (
+	                        SELECT NVL(MAX(ma.status), 0)
+	                        FROM match_applications ma
+	                        WHERE ma.match_num = m.match_num
+	                          AND ma.club_num = ?
+	                          AND ma.status IN (1, 2)
+	                    ) AS my_application_status
+
+	                FROM matches m
+	                JOIN stadium_reservations r USING(res_num)
+	                JOIN stadiums s USING(stadium_num)
+	                JOIN clubs ch ON m.home_num = ch.club_num
+	                LEFT JOIN clubs ca ON m.away_num = ca.club_num
+	                """
+	                + sub_sql +
+	                """
+	                ORDER BY m.match_num DESC
+	                OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
+	                """;
+
+	        pstmt = conn.prepareStatement(sql);
+
+	        /*
+	         * SELECT 절의 서브쿼리 파라미터가 제일 먼저 들어간다.
+	         * 비로그인/무소속이면 0이 들어가고, 결과는 항상 0으로 나온다.
+	         */
+	        pstmt.setLong(++cnt, myClubNum);
+
+	        if (sType != null && !"".equals(sType.trim())) {
 	            pstmt.setInt(++cnt, Integer.parseInt(sType));
 	        }
+
 	        if (region != null && !"".equals(region.trim())) {
 	            pstmt.setString(++cnt, region.trim());
 	        }
+
 	        if (tier != null && !"".equals(tier.trim())) {
 	            pstmt.setInt(++cnt, Integer.parseInt(tier));
 	        }
-	        if(status != null && !"".equals(status.trim())) {
-	        	pstmt.setInt(++cnt,Integer.parseInt(status));
+
+	        if (status != null && !"".equals(status.trim())) {
+	            pstmt.setInt(++cnt, Integer.parseInt(status));
 	        }
-	        
-			pstmt.setInt(++cnt, start - 1);
-			pstmt.setInt(++cnt, end - start + 1);
-			rs = pstmt.executeQuery();
-			list = new ArrayList<MatchListVO>();
-			while(rs.next()) {
-				MatchListVO match = new MatchListVO();
-				match.setMatch_num(rs.getLong("match_num"));
-				match.setMatch_title(rs.getString("match_title"));
-				match.setStatus(rs.getInt("status"));
-				match.setTier(rs.getInt("tier"));
-				match.setPnum(rs.getInt("pnum"));
-				match.setRes_date(rs.getDate("res_date"));
-				match.setRes_time(rs.getString("res_time"));
-				match.setHome_num(rs.getLong("home_num"));
-				match.setHome_name(rs.getString("home_name"));
-				match.setHome_photo(rs.getString("home_photo"));
-				match.setAway_num(rs.getLong("away_num"));
-				match.setAway_name(rs.getString("away_name"));
-				match.setAway_photo(rs.getString("away_photo"));
-				match.setStadiumName(rs.getString("stadium_name"));
-				match.setS_type(rs.getInt("s_type"));
-				match.setAddress(rs.getString("address"));
-				list.add(match);
-				
-			}
-		}catch(Exception e) {
-			throw new Exception(e);
-		}finally {
-			DBUtil.executeClose(rs, pstmt, conn);
-		}
-		return list;
+
+	        pstmt.setInt(++cnt, start - 1);
+	        pstmt.setInt(++cnt, end - start + 1);
+
+	        rs = pstmt.executeQuery();
+	        list = new ArrayList<MatchListVO>();
+
+	        while (rs.next()) {
+	            MatchListVO match = new MatchListVO();
+
+	            match.setMatch_num(rs.getLong("match_num"));
+	            match.setMatch_title(rs.getString("match_title"));
+	            match.setStatus(rs.getInt("status"));
+	            match.setTier(rs.getInt("tier"));
+	            match.setPnum(rs.getInt("pnum"));
+
+	            match.setRes_date(rs.getDate("res_date"));
+	            match.setRes_time(rs.getString("res_time"));
+
+	            match.setHome_num(rs.getLong("home_num"));
+	            match.setHome_name(rs.getString("home_name"));
+	            match.setHome_photo(rs.getString("home_photo"));
+
+	            match.setAway_num(rs.getLong("away_num"));
+	            match.setAway_name(rs.getString("away_name"));
+	            match.setAway_photo(rs.getString("away_photo"));
+
+	            match.setStadiumName(rs.getString("stadium_name"));
+	            match.setS_type(rs.getInt("s_type"));
+	            match.setAddress(rs.getString("address"));
+
+	            match.setMy_application_status(rs.getInt("my_application_status"));
+
+	            list.add(match);
+	        }
+
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return list;
 	}
 	
 	//매치 상세
@@ -905,33 +959,43 @@ public class MatchDAO {
 		
 	}
 	
-	//매치 신청 중복 조회
-	public boolean hasMatchApplication (long match_num, long club_num) throws Exception{
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		ResultSet rs = null;
-		String sql = null;
-		boolean result = false;
-		
-		try {
-			conn = DBUtil.getConnection();
-			
-			sql = """
-					select count(*) from match_applications where match_num = ? and club_num = ? and status in (1,2)
-					""";
-			
-			pstmt = conn .prepareStatement(sql);
-			pstmt.setLong(1, match_num);
-			pstmt.setLong(2, club_num);
-			rs = pstmt.executeQuery();
-			if(rs.next()) {
-				result = rs.getInt(1) > 0;
-			}	
-		}catch(Exception e) {
-			throw new Exception(e);
-		}
-		
-		return result;
+	// 매치 신청 중복 조회
+	// status 1 = 신청중, status 2 = 승인됨
+	public boolean hasMatchApplication(long match_num, long club_num) throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    ResultSet rs = null;
+	    String sql = null;
+	    boolean result = false;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        sql = """
+	                SELECT COUNT(*)
+	                FROM match_applications
+	                WHERE match_num = ?
+	                  AND club_num = ?
+	                  AND status IN (1, 2)
+	                """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.setLong(1, match_num);
+	        pstmt.setLong(2, club_num);
+
+	        rs = pstmt.executeQuery();
+
+	        if (rs.next()) {
+	            result = rs.getInt(1) > 0;
+	        }
+
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(rs, pstmt, conn);
+	    }
+
+	    return result;
 	}
 	
 	//매치 신청하기

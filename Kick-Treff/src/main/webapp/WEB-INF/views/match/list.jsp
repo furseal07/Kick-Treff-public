@@ -152,7 +152,7 @@ function clearFilter(targetId) {
       <div class="ml-fg-label">매치 상태</div>
       <div class="ml-status-list">
      	 <button type="button" class="ml-st-btn btn-filter ${empty param.status ? 'on' : '' }" data-target="status" data-val="">
-          <span class="ml-st-dot blue"></span>
+          <span class="ml-st-dot lime"></span>
           <span class="ml-st-label">전체</span>
         </button>
         <button type="button" class="ml-st-btn btn-filter ${param.status == '1' ? 'on' : '' }" data-target="status" data-val="1">
@@ -203,15 +203,15 @@ function clearFilter(targetId) {
         <button type="button" class="ml-tc btn-filter ${empty param.tier ? 'on' : ''}" data-target="tier" data-val="">제한 없음</button>
   		<button type="button" class="ml-tc bronze btn-filter ${param.tier == '1' ? 'on' : ''}" data-target="tier" data-val="1">Bronze</button>
   		<button type="button" class="ml-tc silver btn-filter ${param.tier == '2' ? 'on' : ''}" data-target="tier" data-val="2">Silver</button>
-        <button type="button" class="ml-tc silver btn-filter ${param.tier == '3' ? 'on' : ''}" data-target="tier" data-val="3">Gold</button>
-        <button type="button" class="ml-tc silver btn-filter ${param.tier == '4' ? 'on' : ''}" data-target="tier" data-val="4">Platinum</button>
-        <button type="button" class="ml-tc silver btn-filter ${param.tier == '5' ? 'on' : ''}" data-target="tier" data-val="5">Diamond</button>
+		<button type="button" class="ml-tc gold btn-filter ${param.tier == '3' ? 'on' : ''}" data-target="tier" data-val="3">Gold</button>
+		<button type="button" class="ml-tc platinum btn-filter ${param.tier == '4' ? 'on' : ''}" data-target="tier" data-val="4">Platinum</button>
+		<button type="button" class="ml-tc diamond btn-filter ${param.tier == '5' ? 'on' : ''}" data-target="tier" data-val="5">Diamond</button>
       </div>
     </div>
 
-    <button class="ml-reset-btn">
-      <span>↺</span> 필터 초기화
-    </button>
+	<button type="button" class="ml-reset-btn">
+	  <span>↺</span> 필터 초기화
+	</button>
     </form>
   </aside>
 
@@ -220,9 +220,13 @@ function clearFilter(targetId) {
 
     <%-- 상단 바 --%>
     <div class="ml-top-bar">
-      <div class="ml-top-left">
-        <h1 class="ml-page-title">매치 찾기</h1>
-      </div>
+		<div class="ml-top-left">
+		  <h1 class="ml-page-title">매치 찾기</h1>
+		
+		  <span class="ml-result-cnt">
+		    총 <span class="n">${empty count ? 0 : count}</span>개의 경기
+		  </span>
+		</div>
       <div class="ml-top-right">
         <a class="ml-btn-create" href="${ctx}/com/match/matchCreateForm.do">+ 매치 개설</a>
       </div>
@@ -333,9 +337,51 @@ function clearFilter(targetId) {
       </c:when>
       <c:otherwise>
         <div class="ml-mgrid">
-          <c:forEach var="m" items="${list}">
-            <div class="ml-mc">
-              <%-- 카드 헤더 --%>
+			<c:forEach var="m" items="${list}">
+			
+			  <%--
+			    목록의 신청하기 노출 조건
+			    - 로그인 상태
+			    - 내 클럽이 있음
+			    - 내가 팀장임
+			    - 모집중 상태
+			    - 아직 상대팀이 없음
+			    - 내 클럽이 홈팀이 아님
+			  --%>
+			<c:set var="isLogin" value="${not empty sessionScope.user_num}" />
+			<c:set var="myClubNum" value="${requestScope.myClubNum}" />
+			<c:set var="isClubLeader" value="${requestScope.isClubLeader eq true}" />
+			
+			<%--
+			  이미 내 팀이 이 매치에 신청한 상태인지 확인
+			  1 = 신청중
+			  2 = 승인됨
+			  0 = 신청 없음
+			--%>
+			<c:set var="alreadyApplied"
+			       value="${m.my_application_status == 1 or m.my_application_status == 2}" />
+			
+			<%--
+			  신청하기 노출 조건
+			  - 로그인 상태
+			  - 내 클럽 있음
+			  - 내가 팀장
+			  - 모집중 경기
+			  - 상대팀 아직 없음
+			  - 내 팀이 홈팀이 아님
+			  - 내 팀이 아직 이 경기에 신청하지 않음
+			--%>
+			<c:set var="canShowApply"
+			       value="${isLogin
+			                and myClubNum > 0
+			                and isClubLeader
+			                and m.status == 1
+			                and empty m.away_name
+			                and myClubNum ne m.home_num
+			                and not alreadyApplied}" />
+			
+			  <div class="ml-mc">
+			              <%-- 카드 헤더 --%>
               <div class="ml-mc-h">
                 <span class="ml-mc-sport">
                   <c:choose>
@@ -478,32 +524,124 @@ function clearFilter(targetId) {
                 </div>
               </div>
 
-              <%-- 카드 푸터 (버튼 영역) --%>
-              <div class="ml-mc-f">
-                <c:choose>
-                  <c:when test="${m.status == 1}">
-                    <span class="ml-mc-slots">
-                      팀 모집인원: <span class="avail">${m.pnum}</span>명
-                    </span>
-                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">신청하기</a>
-                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
-                  </c:when>
-                  <c:when test="${m.status == 2}">
-                    <span class="ml-mc-slots">
-                      팀 모집인원: <span class="avail">${m.pnum}</span>명
-                    </span>
-                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세보기</a>
-                  </c:when>
-                  <c:when test="${m.status == 3}">
-                  	<span class="ml-mc-slots">경기 종료</span>
-                    <a class="ml-mc-cta pri" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">결과 보기</a>
-                  </c:when>
-                  <c:otherwise>
-                    <span class="ml-mc-slots">경기 취소</span>
-                    <a class="ml-mc-cta sec" href="${ctx}/com/match/detail.do?match_num=${m.match_num}">상세 보기</a>
-                  </c:otherwise>
-                </c:choose>
-              </div>
+				<%-- 카드 푸터 (버튼 영역) --%>
+				<div class="ml-mc-f">
+				  <c:choose>
+				
+				    <%-- 모집중 --%>
+				    <c:when test="${m.status == 1}">
+				      <span class="ml-mc-slots">
+				        팀 모집인원: <span class="avail">${m.pnum}</span>명
+				      </span>
+				
+				      <div class="ml-mc-actions">
+				
+				        <%-- 신청하기: 로그인 + 클럽 소속 + 팀장 + 내 팀 매치 아님일 때만 노출 --%>
+				        <c:if test="${canShowApply}">
+				          <a class="ml-mc-cta pri"
+				             href="${ctx}/com/match/detail.do?match_num=${m.match_num}">
+				            신청하기
+				          </a>
+				        </c:if>
+				
+				        <%-- 상세보기: 비로그인은 alert 후 로그인 이동 --%>
+				        <c:choose>
+				          <c:when test="${isLogin}">
+				            <a class="ml-mc-cta sec"
+				               href="${ctx}/com/match/detail.do?match_num=${m.match_num}">
+				              상세보기
+				            </a>
+				          </c:when>
+				
+				          <c:otherwise>
+				            <a class="ml-mc-cta sec js-login-required"
+				               href="${ctx}/users/loginUserForm.do"
+				               data-message="로그인 후 경기 상세정보를 확인할 수 있습니다.">
+				              상세보기
+				            </a>
+				          </c:otherwise>
+				        </c:choose>
+				
+				      </div>
+				    </c:when>
+				
+				    <%-- 확정됨 --%>
+				    <c:when test="${m.status == 2}">
+				      <span class="ml-mc-slots">
+				        팀 모집인원: <span class="avail">${m.pnum}</span>명
+				      </span>
+				
+				      <div class="ml-mc-actions">
+				        <c:choose>
+				          <c:when test="${isLogin}">
+				            <a class="ml-mc-cta sec"
+				               href="${ctx}/com/match/detail.do?match_num=${m.match_num}">
+				              상세보기
+				            </a>
+				          </c:when>
+				
+				          <c:otherwise>
+				            <a class="ml-mc-cta sec js-login-required"
+				               href="${ctx}/users/loginUserForm.do"
+				               data-message="로그인 후 경기 상세정보를 확인할 수 있습니다.">
+				              상세보기
+				            </a>
+				          </c:otherwise>
+				        </c:choose>
+				      </div>
+				    </c:when>
+				
+				    <%-- 경기완료 --%>
+				    <c:when test="${m.status == 3}">
+				      <span class="ml-mc-slots">경기 종료</span>
+				
+				      <div class="ml-mc-actions">
+				        <c:choose>
+				          <c:when test="${isLogin}">
+				            <a class="ml-mc-cta sec"
+				               href="${ctx}/com/match/detail.do?match_num=${m.match_num}">
+				              결과 보기
+				            </a>
+				          </c:when>
+				
+				          <c:otherwise>
+				            <a class="ml-mc-cta sec js-login-required"
+				               href="${ctx}/users/loginUserForm.do"
+				               data-message="로그인 후 경기 결과를 확인할 수 있습니다.">
+				              결과 보기
+				            </a>
+				          </c:otherwise>
+				        </c:choose>
+				      </div>
+				    </c:when>
+				
+				    <%-- 취소 --%>
+				    <c:otherwise>
+				      <span class="ml-mc-slots">경기 취소</span>
+				
+				      <div class="ml-mc-actions">
+				        <c:choose>
+				          <c:when test="${isLogin}">
+				            <a class="ml-mc-cta sec"
+				               href="${ctx}/com/match/detail.do?match_num=${m.match_num}">
+				              상세보기
+				            </a>
+				          </c:when>
+				
+				          <c:otherwise>
+				            <a class="ml-mc-cta sec js-login-required"
+				               href="${ctx}/users/loginUserForm.do"
+				               data-message="로그인 후 경기 상세정보를 확인할 수 있습니다.">
+				              상세보기
+				            </a>
+				          </c:otherwise>
+				        </c:choose>
+				      </div>
+				    </c:otherwise>
+				
+				  </c:choose>
+				</div>
+
             </div>
           </c:forEach>
         </div>
@@ -517,6 +655,22 @@ function clearFilter(targetId) {
 	</div>
   </main>
 </div>
+<script>
+document.addEventListener('click', function(event) {
+  const loginRequiredLink = event.target.closest('.js-login-required');
 
+  if (!loginRequiredLink) {
+    return;
+  }
+
+  event.preventDefault();
+
+  const message = loginRequiredLink.dataset.message || '로그인 후 이용 가능합니다.';
+  const loginUrl = loginRequiredLink.getAttribute('href');
+
+  alert(message);
+  location.href = loginUrl;
+});
+</script>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
 
