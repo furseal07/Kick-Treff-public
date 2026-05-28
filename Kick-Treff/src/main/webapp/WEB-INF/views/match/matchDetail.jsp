@@ -12,7 +12,10 @@
 <div class="md-page">
 
   <div class="md-top">
-    <a href="${ctx}/com/match/list.do" class="md-back">← 매치 목록</a>
+    <a href="${ctx}/com/match/list.do" class="md-back">
+	  <span>←</span>
+	  매치 목록으로
+	</a>
   </div>
 
   <section class="md-hero">
@@ -162,7 +165,7 @@
       </div>
     </div>
 
-    <div class="md-score-card">
+    <div class="md-score-card md-status-${detail.status}">
       <div class="md-score-label">MATCH UP</div>
 
       <div class="md-teams">
@@ -363,7 +366,6 @@
 
         </c:choose>
 
-        <a href="${ctx}/com/match/list.do" class="md-btn outline">목록으로</a>
       </div>
 
     </div>

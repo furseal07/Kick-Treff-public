@@ -1104,3 +1104,2145 @@
   font-size: 26px;
   font-weight: 1000;
 }
+/* ══════════════════════════════════════════════════════════════
+   Match Detail v2 · Premium Detail Redesign
+   - 배경 그래픽 제거
+   - 카드 톤 정리
+   - 타이포/간격/위계 개선
+   - 기존 JSP 기능 구조 유지
+══════════════════════════════════════════════════════════════ */
+
+/* 페이지 폭 확장 */
+.kt-main:has(.md-page) {
+  max-width: 1440px;
+}
+
+/* 전체 배경 제거 */
+.md-page {
+  min-height: auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--bs-white) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+}
+
+/* 상단 뒤로가기 */
+.md-top {
+  max-width: 1180px !important;
+  margin: 0 auto 18px !important;
+}
+
+.md-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+
+  height: 38px !important;
+  padding: 0 14px !important;
+
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border-hi) !important;
+  background: transparent !important;
+
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  text-decoration: none !important;
+
+  transition: all 0.15s ease !important;
+}
+
+.md-back:hover {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+  background: rgba(201, 255, 0, 0.04) !important;
+}
+
+.md-back span {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* 상단 히어로 레이아웃 */
+.md-hero {
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) 460px !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+
+/* 공통 카드 */
+.md-hero-left,
+.md-score-card,
+.md-panel,
+.md-side-card {
+  border-radius: 0 !important;
+  background: var(--bs-black-90) !important;
+  border: 1px solid var(--bs-border) !important;
+  box-shadow: none !important;
+}
+
+/* 메인 정보 카드 */
+.md-hero-left {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 34px 32px !important;
+  border-top: 3px solid var(--bs-lime) !important;
+}
+
+.md-hero-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(201, 255, 0, 0.075), transparent 42%),
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: auto, 46px 46px, 46px 46px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.md-hero-left > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 종목 라벨 */
+.md-eyebrow {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+
+  height: 28px;
+  padding: 0 10px !important;
+
+  border-radius: 0 !important;
+  border: 1px solid rgba(201, 255, 0, 0.28) !important;
+  background: rgba(201, 255, 0, 0.055) !important;
+
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.6px !important;
+  text-transform: uppercase;
+}
+
+/* 제목 */
+.md-title {
+  max-width: 780px;
+  margin: 22px 0 16px !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 44px !important;
+  font-weight: 950 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.07em !important;
+
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+/* 배지 */
+.md-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 26px !important;
+}
+
+.md-badge {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+
+  min-height: 28px;
+  padding: 0 10px !important;
+
+  border-radius: 999px !important;
+  border: 1px solid transparent;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.md-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-recruiting {
+  color: #7ec8ff !important;
+  background: rgba(126, 200, 255, 0.08) !important;
+  border-color: rgba(126, 200, 255, 0.28) !important;
+}
+
+.status-recruiting::before {
+  background: #7ec8ff;
+}
+
+.status-confirmed {
+  color: var(--bs-lime) !important;
+  background: rgba(201, 255, 0, 0.075) !important;
+  border-color: rgba(201, 255, 0, 0.28) !important;
+}
+
+.status-confirmed::before {
+  background: var(--bs-lime);
+}
+
+.status-done {
+  color: rgba(255,255,255,0.72) !important;
+  background: rgba(255,255,255,0.055) !important;
+  border-color: rgba(255,255,255,0.14) !important;
+}
+
+.status-done::before {
+  background: rgba(255,255,255,0.45);
+}
+
+.status-cancelled {
+  color: #ff7777 !important;
+  background: rgba(255, 80, 80, 0.08) !important;
+  border-color: rgba(255, 80, 80, 0.22) !important;
+}
+
+.status-cancelled::before {
+  background: #ff7777;
+}
+
+.tier-bronze,
+.tier-silver,
+.tier-gold,
+.tier-platinum,
+.tier-diamond {
+  background: rgba(255,255,255,0.045) !important;
+}
+
+.tier-bronze {
+  color: var(--tier-bronze) !important;
+  border-color: rgba(205,127,50,0.28) !important;
+}
+
+.tier-bronze::before {
+  background: var(--tier-bronze);
+}
+
+.tier-silver {
+  color: var(--tier-silver) !important;
+  border-color: rgba(192,192,192,0.26) !important;
+}
+
+.tier-silver::before {
+  background: var(--tier-silver);
+}
+
+.tier-gold {
+  color: var(--tier-gold) !important;
+  border-color: rgba(255,215,0,0.26) !important;
+}
+
+.tier-gold::before {
+  background: var(--tier-gold);
+}
+
+.tier-platinum {
+  color: var(--tier-platinum) !important;
+  border-color: rgba(0,206,209,0.26) !important;
+}
+
+.tier-platinum::before {
+  background: var(--tier-platinum);
+}
+
+.tier-diamond {
+  color: var(--bs-lime) !important;
+  border-color: rgba(201,255,0,0.26) !important;
+}
+
+.tier-diamond::before {
+  background: var(--bs-lime);
+}
+
+/* 메타 카드 */
+.md-meta-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.md-meta-card {
+  min-height: 82px;
+  border-radius: 0 !important;
+  padding: 15px 14px !important;
+  background: rgba(0,0,0,0.22) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.md-meta-label {
+  display: block !important;
+  margin-bottom: 8px !important;
+
+  color: rgba(255,255,255,0.42) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.3px !important;
+  text-transform: uppercase !important;
+}
+
+.md-meta-card strong {
+  display: block;
+  color: rgba(255,255,255,0.92) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+
+/* 매치업 카드 */
+.md-score-card {
+  position: relative;
+  overflow: hidden;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.md-score-card::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--bs-lime);
+}
+
+.md-score-card.md-status-1::before {
+  background: #7ec8ff;
+}
+
+.md-score-card.md-status-2::before {
+  background: var(--bs-lime);
+}
+
+.md-score-card.md-status-3::before {
+  background: rgba(255,255,255,0.35);
+}
+
+.md-score-card.md-status-4::before {
+  background: #ff7777;
+}
+
+.md-score-label {
+  margin: 0 !important;
+  padding: 22px 24px 18px !important;
+
+  border-bottom: 1px solid var(--bs-border);
+
+  color: rgba(255,255,255,0.42) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+}
+
+.md-teams {
+  flex: 1;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 104px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 34px 26px 30px !important;
+}
+
+.md-team {
+  min-width: 0;
+  text-align: center;
+}
+
+.md-logo {
+  width: 96px !important;
+  height: 96px !important;
+  margin: 0 auto 14px !important;
+
+  border-radius: 50% !important;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(201,255,0,0.10), transparent 42%),
+    var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border-hi) !important;
+}
+
+.md-logo span {
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-display);
+  font-size: 34px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px;
+}
+
+.md-logo.empty {
+  background: transparent !important;
+  border-style: dashed !important;
+  color: rgba(255,255,255,0.28);
+  opacity: 1 !important;
+}
+
+.md-team-name {
+  max-width: 150px;
+  margin: 0 auto;
+
+  color: rgba(255,255,255,0.93) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 950 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.045em !important;
+
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.md-team-name.empty {
+  color: rgba(255,255,255,0.36) !important;
+}
+
+.md-vs-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  border-left: 1px solid var(--bs-border);
+  border-right: 1px solid var(--bs-border);
+}
+
+.md-vs {
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 44px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px;
+}
+
+.md-result-label {
+  color: rgba(255,255,255,0.42) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.6px !important;
+}
+
+.md-score {
+  color: rgba(255,255,255,0.96) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 48px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px;
+}
+
+.md-score span {
+  color: rgba(255,255,255,0.26) !important;
+}
+
+/* 경기 결과 박스 */
+.md-result-box {
+  margin: 0 24px 24px !important;
+  padding: 18px !important;
+  border-radius: 0 !important;
+  background: rgba(0,0,0,0.20) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.md-result-title {
+  margin-bottom: 14px !important;
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.8px !important;
+}
+
+.md-result-score-row {
+  display: grid;
+  grid-template-columns: 1fr 26px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.md-result-team {
+  border-radius: 0 !important;
+  padding: 14px !important;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.md-result-team .team-name {
+  color: rgba(255,255,255,0.58) !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.md-result-team strong {
+  font-family: var(--bs-font-display);
+  font-size: 38px !important;
+  font-weight: 900;
+  color: rgba(255,255,255,0.96) !important;
+}
+
+.md-result-vs {
+  color: rgba(255,255,255,0.28) !important;
+}
+
+.md-winner,
+.md-draw {
+  margin-top: 14px !important;
+  border-radius: 0 !important;
+  border: 1px solid rgba(201,255,0,0.28) !important;
+  background: rgba(201,255,0,0.055) !important;
+  color: rgba(255,255,255,0.78) !important;
+  font-weight: 800 !important;
+}
+
+.md-winner strong {
+  color: var(--bs-lime) !important;
+}
+
+/* 액션 버튼 */
+.md-actions {
+  display: flex !important;
+  gap: 8px !important;
+  margin: auto 24px 24px !important;
+}
+
+.md-actions form {
+  flex: 1;
+  display: flex;
+}
+
+.md-actions form .md-btn {
+  width: 100%;
+}
+
+.md-btn {
+  min-height: 44px;
+  border-radius: 0 !important;
+  padding: 0 14px !important;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.025em !important;
+  text-decoration: none !important;
+
+  transition: all 0.14s ease !important;
+}
+
+.md-btn.primary {
+  background: var(--bs-lime) !important;
+  border: 1px solid var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+}
+
+.md-btn.primary:hover {
+  background: #d8ff3c !important;
+  border-color: #d8ff3c !important;
+}
+
+.md-btn.outline {
+  background: transparent !important;
+  border: 1px solid var(--bs-border-hi) !important;
+  color: rgba(255,255,255,0.76) !important;
+}
+
+.md-btn.outline:hover {
+  border-color: var(--bs-lime) !important;
+  color: var(--bs-lime) !important;
+}
+
+.md-btn.disabled {
+  background: rgba(255,255,255,0.045) !important;
+  border: 1px solid var(--bs-border) !important;
+  color: rgba(255,255,255,0.34) !important;
+}
+
+/* 본문 레이아웃 */
+.md-content {
+  max-width: 1180px !important;
+  margin: 18px auto 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 320px !important;
+  gap: 18px !important;
+  align-items: start;
+}
+
+.md-main-col,
+.md-side-col {
+  gap: 18px !important;
+}
+
+/* 일반 패널 */
+.md-panel {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.md-panel-head {
+  margin: 0 !important;
+  padding: 20px 24px !important;
+  border-bottom: 1px solid var(--bs-border);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.md-panel-head h2 {
+  position: relative;
+  margin: 0 !important;
+  padding-left: 14px;
+
+  color: rgba(255,255,255,0.95) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 950 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.md-panel-head h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bs-lime);
+  box-shadow: 0 0 10px rgba(201,255,0,0.55);
+}
+
+.md-panel-head span {
+  color: rgba(255,255,255,0.34) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.8px !important;
+}
+
+/* 구장 정보 */
+.md-info-list {
+  display: grid !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+.md-info-row {
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--bs-border) !important;
+  background: transparent !important;
+  padding: 16px 24px !important;
+
+  display: grid !important;
+  grid-template-columns: 120px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 14px !important;
+}
+
+.md-info-row:last-child {
+  border-bottom: 0 !important;
+}
+
+.md-info-row span {
+  color: rgba(255,255,255,0.42) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+.md-info-row strong {
+  text-align: right !important;
+  color: rgba(255,255,255,0.88) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 850 !important;
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+}
+
+/* 로스터 */
+.md-roster-wrap {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+  padding: 24px !important;
+}
+
+.md-roster-box {
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+  overflow: hidden;
+}
+
+.md-roster-title {
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--bs-border);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.md-roster-title span {
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.6px !important;
+}
+
+.md-roster-title strong {
+  min-width: 0;
+  color: rgba(255,255,255,0.88) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.md-player-list {
+  display: grid !important;
+  gap: 0 !important;
+}
+
+.md-player {
+  border-radius: 0 !important;
+  padding: 11px 14px !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.md-player:last-child {
+  border-bottom: 0;
+}
+
+.md-player-img {
+  width: 34px !important;
+  height: 34px !important;
+  background: rgba(255,255,255,0.065) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.md-player-img span {
+  color: var(--bs-lime) !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+.md-player-name {
+  color: rgba(255,255,255,0.84) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.025em;
+}
+
+/* 빈 상태 */
+.md-empty {
+  border-radius: 0 !important;
+  border: 1px dashed var(--bs-border-hi) !important;
+  color: rgba(255,255,255,0.42) !important;
+  background: rgba(255,255,255,0.025) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 650;
+}
+
+/* 사이드 카드 */
+.md-side-col {
+  position: sticky;
+  top: 80px;
+}
+
+.md-side-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.md-side-title {
+  margin: 0 !important;
+  padding: 18px 20px !important;
+  border-bottom: 1px solid var(--bs-border);
+
+  color: rgba(255,255,255,0.46) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.8px !important;
+  text-transform: uppercase !important;
+}
+
+.md-ref-name {
+  margin: 20px !important;
+  border-radius: 0 !important;
+  padding: 16px !important;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.md-ref-name span {
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-mono);
+  font-size: 10px !important;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.md-ref-name strong {
+  color: rgba(255,255,255,0.92) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em;
+}
+
+.md-status-flow {
+  display: grid !important;
+  gap: 0 !important;
+  padding: 12px 20px 20px !important;
+}
+
+.md-flow-item {
+  position: relative;
+  padding: 12px 0 12px 28px;
+
+  color: rgba(255,255,255,0.36) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.md-flow-item::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--bs-border);
+}
+
+.md-flow-item:first-child::before {
+  top: 50%;
+}
+
+.md-flow-item:last-child::before {
+  bottom: 50%;
+}
+
+.md-flow-item span {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 50% !important;
+  background: var(--bs-black-60) !important;
+  border: 1px solid var(--bs-border-hi);
+  z-index: 1;
+}
+
+.md-flow-item.on {
+  color: rgba(255,255,255,0.94) !important;
+}
+
+.md-flow-item.on span {
+  background: var(--bs-lime) !important;
+  border-color: var(--bs-lime);
+  box-shadow: 0 0 16px rgba(201,255,0,0.55) !important;
+}
+
+/* 매치 관리 */
+.md-owner-card {
+  gap: 0 !important;
+}
+
+.md-owner-card .md-side-title {
+  margin-bottom: 0 !important;
+}
+
+.md-owner-card > a,
+.md-owner-card > input {
+  margin: 0 20px 0 !important;
+}
+
+.md-owner-card > a {
+  margin-top: 20px !important;
+}
+
+.md-owner-card > input {
+  margin-top: 8px !important;
+  margin-bottom: 20px !important;
+}
+
+.md-owner-btn {
+  min-height: 42px !important;
+  border-radius: 0 !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.md-owner-btn.edit {
+  background: rgba(201,255,0,0.065) !important;
+  border: 1px solid rgba(201,255,0,0.24) !important;
+  color: var(--bs-lime) !important;
+}
+
+.md-owner-btn.edit:hover {
+  background: rgba(201,255,0,0.105) !important;
+  border-color: var(--bs-lime) !important;
+}
+
+.md-owner-btn.delete {
+  background: rgba(255,80,80,0.065) !important;
+  border: 1px solid rgba(255,80,80,0.24) !important;
+  color: #ff7777 !important;
+}
+
+.md-owner-btn.delete:hover {
+  background: rgba(255,80,80,0.105) !important;
+  border-color: #ff7777 !important;
+}
+
+/* 기록/투표 패널 */
+.md-record-wait {
+  margin: 24px !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--bs-border) !important;
+  background: rgba(255,255,255,0.035) !important;
+}
+
+.md-record-summary {
+  padding: 24px !important;
+}
+
+.md-record-group {
+  border-radius: 0 !important;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.md-record-group-title {
+  color: var(--bs-lime) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.6px !important;
+}
+
+.md-record-item strong {
+  color: rgba(255,255,255,0.88) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em;
+}
+
+.md-record-item span {
+  color: rgba(255,255,255,0.44) !important;
+}
+
+.md-record-item em {
+  color: var(--bs-lime) !important;
+}
+
+/* 상단 기록 요약 카드 */
+.md-meta-card.md-record-meta.full {
+  border-radius: 0 !important;
+  background: rgba(0,0,0,0.20) !important;
+}
+
+.md-meta-card.md-record-meta.full.mom {
+  background:
+    linear-gradient(90deg, rgba(201,255,0,0.10), rgba(0,0,0,0.20) 56%) !important;
+}
+
+.md-meta-card.md-record-meta.full.processing {
+  border-radius: 0 !important;
+}
+
+/* 투표 영역 */
+.md-vote-panel {
+  margin: 0 24px 24px !important;
+  border-color: rgba(201,255,0,0.20) !important;
+}
+
+.md-vote-panel .md-panel-head {
+  padding: 18px 20px !important;
+}
+
+.md-vote-wrap {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+  padding: 20px !important;
+}
+
+.md-vote-box {
+  border-radius: 0 !important;
+  background: var(--bs-black-80) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.md-vote-title span {
+  color: var(--bs-lime) !important;
+}
+
+.md-vote-title strong,
+.md-vote-player-info strong,
+.md-vote-result-row strong {
+  color: rgba(255,255,255,0.9) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  letter-spacing: -0.03em;
+}
+
+.md-vote-title p,
+.md-vote-player-info span,
+.md-vote-complete p {
+  color: rgba(255,255,255,0.46) !important;
+}
+
+.md-vote-player {
+  border-radius: 0 !important;
+  background: rgba(255,255,255,0.035) !important;
+  border: 1px solid var(--bs-border) !important;
+}
+
+.md-vote-player:hover {
+  background: rgba(201,255,0,0.055) !important;
+  border-color: rgba(201,255,0,0.34) !important;
+}
+
+.md-vote-btn {
+  border-radius: 0 !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.025em;
+}
+
+.md-vote-btn.mom {
+  background: var(--bs-lime) !important;
+  color: var(--bs-black) !important;
+}
+
+.md-vote-btn.manner {
+  background: #7ec8ff !important;
+  color: var(--bs-black) !important;
+}
+
+.md-vote-complete,
+.md-vote-empty {
+  border-radius: 0 !important;
+  background: rgba(255,255,255,0.035) !important;
+}
+
+/* 반응형 */
+@media (max-width: 1120px) {
+  .md-hero {
+    grid-template-columns: 1fr !important;
+  }
+
+  .md-content {
+    grid-template-columns: 1fr !important;
+  }
+
+  .md-side-col {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .md-title {
+    font-size: 34px !important;
+  }
+
+  .md-hero-left {
+    padding: 26px 22px !important;
+  }
+
+  .md-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .md-teams {
+    grid-template-columns: 1fr !important;
+    padding: 24px 20px !important;
+  }
+
+  .md-vs-box {
+    min-height: 56px;
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid var(--bs-border);
+    border-bottom: 1px solid var(--bs-border);
+  }
+
+  .md-actions {
+    flex-direction: column !important;
+  }
+
+  .md-info-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .md-info-row strong {
+    text-align: left !important;
+  }
+
+  .md-roster-wrap {
+    grid-template-columns: 1fr !important;
+    padding: 20px !important;
+  }
+
+  .md-vote-wrap {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .md-meta-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Match Detail v3 · Rounded Premium + Column Sync + Readability
+   - 둥근 카드 UI 복구
+   - 상단 왼쪽 패널 / 본문 왼쪽 패널 너비 통일
+   - MATCH UP / 오른쪽 사이드 패널 너비 통일
+   - 한글 가독성 강화
+══════════════════════════════════════════════════════════════ */
+
+/* 페이지 전체 */
+.kt-main:has(.md-page) {
+  max-width: 1440px;
+}
+
+.md-page {
+  --md-left-width: minmax(0, 780px);
+  --md-right-width: 380px;
+  --md-gap: 20px;
+
+  --md-card-bg: #101010;
+  --md-card-bg-2: #151515;
+  --md-card-inner: #0b0b0b;
+  --md-line: rgba(255, 255, 255, 0.105);
+  --md-line-strong: rgba(255, 255, 255, 0.18);
+
+  --md-text: rgba(255, 255, 255, 0.94);
+  --md-text-soft: rgba(255, 255, 255, 0.74);
+  --md-text-muted: rgba(255, 255, 255, 0.52);
+  --md-text-dim: rgba(255, 255, 255, 0.36);
+
+  --md-lime: var(--bs-lime);
+  --md-radius-xl: 24px;
+  --md-radius-lg: 20px;
+  --md-radius-md: 16px;
+  --md-radius-sm: 12px;
+
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--md-text) !important;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+}
+
+/* 상단 뒤로가기 */
+.md-top {
+  max-width: 1180px !important;
+  margin: 0 auto 18px !important;
+}
+
+.md-back {
+  height: 40px !important;
+  padding: 0 15px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--md-line-strong) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+
+  color: var(--md-text-soft) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.md-back:hover {
+  border-color: rgba(201, 255, 0, 0.55) !important;
+  background: rgba(201, 255, 0, 0.06) !important;
+  color: var(--md-lime) !important;
+}
+
+/* 핵심: hero와 content의 컬럼을 완전히 동일하게 맞춤 */
+.md-hero,
+.md-content {
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+
+  display: grid !important;
+  grid-template-columns: var(--md-left-width) var(--md-right-width) !important;
+  gap: var(--md-gap) !important;
+  align-items: start !important;
+}
+
+/* hero는 위쪽 여백만 별도 */
+.md-hero {
+  margin-top: 0 !important;
+}
+
+/* content는 아래쪽 여백만 별도 */
+.md-content {
+  margin-top: var(--md-gap) !important;
+}
+
+/*
+  왼쪽 컬럼 너비 통일:
+  - 마포구 보안관들 주말 정기전 패널 = .md-hero-left
+  - 구장 정보 / 참가 인원 패널 = .md-main-col 안의 .md-panel
+*/
+.md-hero-left,
+.md-main-col,
+.md-main-col > .md-panel {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/*
+  오른쪽 컬럼 너비 통일:
+  - MATCH UP 패널 = .md-score-card
+  - 심판 정보 / 경기 상태 패널 = .md-side-col 안의 .md-side-card
+*/
+.md-score-card,
+.md-side-col,
+.md-side-col > .md-side-card {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* 오른쪽 패널 sticky 유지 */
+.md-side-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--md-gap) !important;
+  position: sticky !important;
+  top: 82px !important;
+}
+
+/* 왼쪽 패널 간격 */
+.md-main-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--md-gap) !important;
+}
+
+/* 공통 카드: 둥근 카드형으로 복구 */
+.md-hero-left,
+.md-score-card,
+.md-panel,
+.md-side-card {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015)),
+    var(--md-card-bg) !important;
+
+  border: 1px solid var(--md-line) !important;
+  border-radius: var(--md-radius-xl) !important;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255,255,255,0.035) !important;
+
+  overflow: hidden !important;
+}
+
+/* hover 시 아주 미세하게 고급스럽게 */
+.md-hero-left:hover,
+.md-score-card:hover,
+.md-panel:hover,
+.md-side-card:hover {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* 상단 메인 패널 */
+.md-hero-left {
+  padding: 34px 34px 32px !important;
+  position: relative;
+}
+
+.md-hero-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(201,255,0,0.09), transparent 34%),
+    linear-gradient(135deg, rgba(255,255,255,0.026), transparent 46%);
+  pointer-events: none;
+}
+
+.md-hero-left > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 종목 라벨 */
+.md-eyebrow {
+  height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(201, 255, 0, 0.25) !important;
+  background: rgba(201, 255, 0, 0.07) !important;
+
+  color: var(--md-lime) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.015em !important;
+  text-transform: none !important;
+}
+
+/* 제목 가독성 강화 */
+.md-title {
+  margin: 22px 0 16px !important;
+
+  color: var(--md-text) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 42px !important;
+  font-weight: 950 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.075em !important;
+
+  word-break: keep-all;
+}
+
+/* 배지 */
+.md-badges {
+  gap: 8px !important;
+  margin-bottom: 28px !important;
+}
+
+.md-badge {
+  min-height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.md-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* 상태 배지 */
+.status-recruiting {
+  color: #83caff !important;
+  background: rgba(131, 202, 255, 0.105) !important;
+  border-color: rgba(131, 202, 255, 0.30) !important;
+}
+.status-recruiting::before { background: #83caff; }
+
+.status-confirmed {
+  color: var(--md-lime) !important;
+  background: rgba(201, 255, 0, 0.095) !important;
+  border-color: rgba(201, 255, 0, 0.30) !important;
+}
+.status-confirmed::before { background: var(--md-lime); }
+
+.status-done {
+  color: var(--md-text-muted) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.status-done::before { background: rgba(255,255,255,0.42); }
+
+.status-cancelled {
+  color: #ff7b7b !important;
+  background: rgba(255, 80, 80, 0.085) !important;
+  border-color: rgba(255, 80, 80, 0.26) !important;
+}
+.status-cancelled::before { background: #ff7b7b; }
+
+/* 티어 배지 */
+.tier-bronze,
+.tier-silver,
+.tier-gold,
+.tier-platinum,
+.tier-diamond {
+  background: rgba(255,255,255,0.055) !important;
+}
+
+.tier-bronze {
+  color: var(--tier-bronze) !important;
+  border-color: rgba(205,127,50,0.32) !important;
+}
+.tier-bronze::before { background: var(--tier-bronze); }
+
+.tier-silver {
+  color: var(--tier-silver) !important;
+  border-color: rgba(192,192,192,0.30) !important;
+}
+.tier-silver::before { background: var(--tier-silver); }
+
+.tier-gold {
+  color: var(--tier-gold) !important;
+  border-color: rgba(255,215,0,0.32) !important;
+}
+.tier-gold::before { background: var(--tier-gold); }
+
+.tier-platinum {
+  color: var(--tier-platinum) !important;
+  border-color: rgba(0,206,209,0.30) !important;
+}
+.tier-platinum::before { background: var(--tier-platinum); }
+
+.tier-diamond {
+  color: var(--md-lime) !important;
+  border-color: rgba(201,255,0,0.30) !important;
+}
+.tier-diamond::before { background: var(--md-lime); }
+
+/* 날짜/시간/모집 인원/개설자 카드 */
+.md-meta-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.md-meta-card {
+  min-height: 86px !important;
+  padding: 15px 16px !important;
+  border-radius: var(--md-radius-md) !important;
+
+  background: rgba(0, 0, 0, 0.24) !important;
+  border: 1px solid var(--md-line) !important;
+}
+
+.md-meta-label {
+  display: block !important;
+  margin-bottom: 8px !important;
+
+  color: var(--md-text-muted) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.md-meta-card strong {
+  display: block !important;
+
+  color: var(--md-text) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.04em !important;
+}
+
+/* MATCH UP 카드 */
+.md-score-card {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.md-score-card::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--md-lime);
+}
+
+.md-score-card.md-status-1::before {
+  background: #83caff;
+}
+.md-score-card.md-status-2::before {
+  background: var(--md-lime);
+}
+.md-score-card.md-status-3::before {
+  background: rgba(255,255,255,0.36);
+}
+.md-score-card.md-status-4::before {
+  background: #ff7b7b;
+}
+
+.md-score-label {
+  margin: 0 !important;
+  padding: 22px 24px 18px !important;
+  border-bottom: 1px solid var(--md-line) !important;
+
+  color: var(--md-text-muted) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.md-teams {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 82px minmax(0, 1fr) !important;
+  gap: 10px !important;
+  padding: 34px 24px 28px !important;
+  align-items: center !important;
+}
+
+.md-logo {
+  width: 92px !important;
+  height: 92px !important;
+  margin-bottom: 14px !important;
+
+  border-radius: 50% !important;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(201,255,0,0.13), transparent 42%),
+    rgba(0,0,0,0.24) !important;
+  border: 1px solid var(--md-line-strong) !important;
+}
+
+.md-logo span {
+  color: var(--md-lime) !important;
+  font-family: var(--bs-font-display);
+  font-size: 32px !important;
+  font-weight: 900 !important;
+}
+
+.md-logo.empty {
+  background: rgba(0,0,0,0.12) !important;
+  border-style: dashed !important;
+  opacity: 1 !important;
+}
+
+.md-team-name {
+  max-width: 135px;
+  margin: 0 auto;
+
+  color: var(--md-text) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.045em !important;
+
+  word-break: keep-all;
+}
+
+.md-team-name.empty {
+  color: var(--md-text-dim) !important;
+}
+
+.md-vs-box {
+  min-height: 106px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid var(--md-line);
+  border-right: 1px solid var(--md-line);
+}
+
+.md-vs {
+  color: var(--md-lime) !important;
+  font-family: var(--bs-font-display);
+  font-size: 40px !important;
+  line-height: 1 !important;
+  letter-spacing: 1px !important;
+}
+
+.md-result-label {
+  color: var(--md-text-dim) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.md-score {
+  color: var(--md-text) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 44px !important;
+  line-height: 1 !important;
+}
+
+/* 신청/목록 버튼 */
+.md-actions {
+  display: flex !important;
+  gap: 10px !important;
+  margin: auto 24px 24px !important;
+}
+
+.md-actions form {
+  flex: 1;
+  display: flex;
+}
+
+.md-actions form .md-btn {
+  width: 100%;
+}
+
+.md-btn {
+  min-height: 46px !important;
+  border-radius: 14px !important;
+
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.md-btn.primary {
+  background: var(--md-lime) !important;
+  border: 1px solid var(--md-lime) !important;
+  color: #050505 !important;
+}
+
+.md-btn.primary:hover {
+  background: #d8ff3c !important;
+  border-color: #d8ff3c !important;
+}
+
+.md-btn.outline {
+  background: rgba(255,255,255,0.035) !important;
+  border: 1px solid var(--md-line-strong) !important;
+  color: var(--md-text-soft) !important;
+}
+
+.md-btn.outline:hover {
+  border-color: rgba(201,255,0,0.55) !important;
+  color: var(--md-lime) !important;
+}
+
+.md-btn.disabled {
+  background: rgba(255,255,255,0.055) !important;
+  border: 1px solid var(--md-line) !important;
+  color: var(--md-text-dim) !important;
+}
+
+/* 일반 패널 */
+.md-panel {
+  padding: 0 !important;
+}
+
+.md-panel-head {
+  margin: 0 !important;
+  padding: 22px 24px !important;
+  border-bottom: 1px solid var(--md-line) !important;
+}
+
+.md-panel-head h2 {
+  position: relative;
+  margin: 0 !important;
+  padding-left: 14px;
+
+  color: var(--md-text) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 950 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.055em !important;
+}
+
+.md-panel-head h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--md-lime);
+  box-shadow: 0 0 10px rgba(201,255,0,0.55);
+}
+
+.md-panel-head span {
+  color: var(--md-text-dim) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+}
+
+/* 구장 정보 */
+.md-info-list {
+  display: grid !important;
+  gap: 10px !important;
+  padding: 24px !important;
+}
+
+.md-info-row {
+  display: grid !important;
+  grid-template-columns: 120px minmax(0, 1fr) !important;
+  gap: 14px !important;
+  align-items: start !important;
+
+  padding: 15px 16px !important;
+  border-radius: var(--md-radius-md) !important;
+  background: rgba(0,0,0,0.23) !important;
+  border: 1px solid var(--md-line) !important;
+}
+
+.md-info-row span {
+  color: var(--md-text-muted) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.md-info-row strong {
+  text-align: right !important;
+  color: var(--md-text-soft) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 850 !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* 참가 인원 */
+.md-roster-wrap {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+  padding: 24px !important;
+}
+
+.md-roster-box {
+  border-radius: var(--md-radius-lg) !important;
+  background: rgba(0,0,0,0.24) !important;
+  border: 1px solid var(--md-line) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.md-roster-title {
+  margin: 0 !important;
+  padding: 16px 18px !important;
+  border-bottom: 1px solid var(--md-line) !important;
+}
+
+.md-roster-title span {
+  color: var(--md-lime) !important;
+  font-family: var(--bs-font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.md-roster-title strong {
+  color: var(--md-text) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.md-player-list {
+  display: grid !important;
+  gap: 0 !important;
+}
+
+.md-player {
+  padding: 12px 16px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.md-player:last-child {
+  border-bottom: 0;
+}
+
+.md-player-img {
+  width: 36px !important;
+  height: 36px !important;
+  border: 1px solid var(--md-line) !important;
+  background: rgba(255,255,255,0.055) !important;
+}
+
+.md-player-name {
+  color: var(--md-text-soft) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* 빈 상태 */
+.md-empty,
+.md-empty.small {
+  border-radius: var(--md-radius-md) !important;
+  border: 1px dashed var(--md-line-strong) !important;
+  background: rgba(255,255,255,0.025) !important;
+
+  color: var(--md-text-dim) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+
+/* 오른쪽 사이드 카드 */
+.md-side-card {
+  padding: 0 !important;
+}
+
+.md-side-title {
+  margin: 0 !important;
+  padding: 18px 20px !important;
+  border-bottom: 1px solid var(--md-line) !important;
+
+  color: var(--md-text-muted) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+}
+
+/* 심판 정보 */
+.md-ref-name {
+  margin: 20px !important;
+  padding: 16px !important;
+  border-radius: var(--md-radius-md) !important;
+
+  background: rgba(0,0,0,0.24) !important;
+  border: 1px solid var(--md-line) !important;
+}
+
+.md-ref-name span {
+  color: var(--md-lime) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.md-ref-name strong {
+  color: var(--md-text) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em !important;
+}
+
+/* 경기 상태 */
+.md-status-flow {
+  display: grid !important;
+  gap: 0 !important;
+  padding: 14px 20px 20px !important;
+}
+
+.md-flow-item {
+  position: relative !important;
+  min-height: 42px !important;
+  padding-left: 30px !important;
+
+  display: flex !important;
+  align-items: center !important;
+
+  color: var(--md-text-dim) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.md-flow-item::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--md-line);
+}
+
+.md-flow-item:first-child::before {
+  top: 50%;
+}
+
+.md-flow-item:last-child::before {
+  bottom: 50%;
+}
+
+.md-flow-item span {
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+
+  width: 13px !important;
+  height: 13px !important;
+  border-radius: 50% !important;
+  background: #303030 !important;
+  border: 1px solid var(--md-line-strong) !important;
+  z-index: 1;
+}
+
+.md-flow-item.on {
+  color: var(--md-text) !important;
+}
+
+.md-flow-item.on span {
+  background: var(--md-lime) !important;
+  border-color: var(--md-lime) !important;
+  box-shadow: 0 0 16px rgba(201,255,0,0.55) !important;
+}
+
+/* 매치 번호 */
+.md-match-num {
+  padding: 20px !important;
+  color: var(--md-lime) !important;
+  font-family: var(--bs-font-display) !important;
+  font-size: 38px !important;
+  line-height: 1 !important;
+  letter-spacing: 1px !important;
+}
+
+/* 경기 결과 박스 */
+.md-result-box {
+  margin: 0 24px 24px !important;
+  padding: 18px !important;
+  border-radius: var(--md-radius-lg) !important;
+  background: rgba(0,0,0,0.24) !important;
+  border: 1px solid rgba(201,255,0,0.24) !important;
+}
+
+.md-result-title {
+  color: var(--md-lime) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.md-result-team {
+  border-radius: var(--md-radius-md) !important;
+  background: rgba(255,255,255,0.035) !important;
+  border: 1px solid var(--md-line) !important;
+}
+
+.md-result-team .team-name {
+  color: var(--md-text-muted) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+.md-result-team strong {
+  color: var(--md-text) !important;
+  font-size: 38px !important;
+}
+
+/* 선수 기록 / 투표 / 기타 내부 카드 */
+.md-record-wait,
+.md-record-group,
+.md-vote-box,
+.md-vote-player,
+.md-vote-complete,
+.md-vote-empty,
+.md-meta-card.md-record-meta.full {
+  border-radius: var(--md-radius-lg) !important;
+  background: rgba(0,0,0,0.24) !important;
+  border: 1px solid var(--md-line) !important;
+}
+
+.md-record-wait {
+  margin: 24px !important;
+}
+
+.md-record-wait strong,
+.md-record-item strong,
+.md-vote-title strong,
+.md-vote-player-info strong,
+.md-vote-result-row strong {
+  color: var(--md-text) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  letter-spacing: -0.035em !important;
+}
+
+.md-record-wait p,
+.md-record-item span,
+.md-vote-title p,
+.md-vote-player-info span,
+.md-vote-complete p {
+  color: var(--md-text-muted) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+}
+
+/* 투표 패널이 참가 인원 패널 안에서 너무 각지지 않게 */
+.md-vote-panel {
+  margin: 0 24px 24px !important;
+  border-radius: var(--md-radius-lg) !important;
+}
+
+.md-vote-wrap {
+  padding: 20px !important;
+}
+
+/* 투표 버튼 */
+.md-vote-btn {
+  border-radius: 14px !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* 매치 관리 버튼 */
+.md-owner-btn {
+  border-radius: 14px !important;
+  min-height: 44px !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.md-owner-card > a,
+.md-owner-card > input,
+.md-owner-card form {
+  margin-left: 20px !important;
+  margin-right: 20px !important;
+}
+
+.md-owner-card > a:first-of-type,
+.md-owner-card form:first-of-type {
+  margin-top: 20px !important;
+}
+
+.md-owner-card > a:last-child,
+.md-owner-card > input:last-child,
+.md-owner-card form:last-child {
+  margin-bottom: 20px !important;
+}
+
+/* 반응형 */
+@media (max-width: 1180px) {
+  .md-hero,
+  .md-content {
+    grid-template-columns: 1fr !important;
+    max-width: 780px !important;
+  }
+
+  .md-side-col {
+    position: static !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .md-title {
+    font-size: 34px !important;
+  }
+
+  .md-hero-left {
+    padding: 26px 22px !important;
+  }
+
+  .md-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .md-teams {
+    grid-template-columns: 1fr !important;
+    padding: 24px 20px !important;
+  }
+
+  .md-vs-box {
+    min-height: 60px !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 1px solid var(--md-line) !important;
+    border-bottom: 1px solid var(--md-line) !important;
+  }
+
+  .md-actions {
+    flex-direction: column !important;
+  }
+
+  .md-info-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .md-info-row strong {
+    text-align: left !important;
+  }
+
+  .md-roster-wrap {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .md-meta-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
