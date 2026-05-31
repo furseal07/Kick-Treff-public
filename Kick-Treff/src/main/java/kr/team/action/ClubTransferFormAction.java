@@ -57,7 +57,7 @@ public class ClubTransferFormAction implements Action {
         }
 
         // ── 4. 팀장 권한 체크 ───────────────────────────────────────────
-        if (club.getUserNum() != userNum) {
+        if (!dao.isClubLeader(clubNum, userNum)) {
             request.setAttribute("alertMsg", "팀장만 권한을 양도할 수 있습니다.");
             request.setAttribute("redirectUrl",
                     request.getContextPath() + "/user/team/detail.do?club_num=" + clubNum);

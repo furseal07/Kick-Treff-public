@@ -85,9 +85,6 @@
         <a class="sb-item ${activeSide eq 'club-info'    ? 'on' : ''}" href="${ctx}/user/team/detail.do">
           <span class="sb-dot"></span>클럽 정보
         </a>
-        <a class="sb-item ${activeSide eq 'club-edit'    ? 'on' : ''}" href="${ctx}/user/team/updateForm.do">
-          <span class="sb-dot"></span>클럽 정보 수정
-        </a>
         <a class="sb-item ${activeSide eq 'club-board' ? 'on' : ''}"
 		   href="${ctx}/user/team/board/list.do?club_num=${sidebarClubNum}">
 		  <span class="sb-dot"></span>클럽 게시판

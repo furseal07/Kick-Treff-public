@@ -72,7 +72,7 @@ public class ClubDisbandAction implements Action {
             return "common/alert.jsp";
         }
 
-        if (club.getUserNum() != userNum) {
+        if (!dao.isClubLeader(clubNum, userNum)) {
             request.setAttribute("alertMsg", "클럽 해체는 팀장만 가능합니다.");
             request.setAttribute("redirectUrl",
                     request.getContextPath() + "/user/team/detail.do?club_num=" + clubNum);

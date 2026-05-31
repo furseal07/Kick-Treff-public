@@ -77,7 +77,7 @@ public class TeamDetailAction implements Action {
                 if (myClub != null) {
                     request.getSession().setAttribute("myClubNum", myClub.getClubNum());
                     isMyClub = myClub.getClubNum() == club.getClubNum();
-                    isLeader = isMyClub && club.getUserNum() == userNum;
+                    isLeader = dao.isClubLeader(club.getClubNum(), userNum);
                 } else {
                     request.getSession().removeAttribute("myClubNum");
                 }

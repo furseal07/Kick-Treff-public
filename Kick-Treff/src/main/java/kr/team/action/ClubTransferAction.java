@@ -70,7 +70,7 @@ public class ClubTransferAction implements Action {
             return "common/alert.jsp";
         }
 
-        if (club.getUserNum() != userNum) {
+        if (!dao.isClubLeader(clubNum, userNum)) {
             request.setAttribute("alertMsg", "팀장만 권한을 양도할 수 있습니다.");
             request.setAttribute("redirectUrl",
                     request.getContextPath() + "/user/team/detail.do?club_num=" + clubNum);
