@@ -41,32 +41,32 @@ public class RecordDAO {
 				conn = DBUtil.getConnection();
 				sql = """
 			SELECT 
-    u.user_num,
-    u.nickname,
-    CASE 
-        WHEN c.status = 3 OR c.name IS NULL 
-        THEN '무소속'
-        ELSE c.name
-    END AS club_name,
-    NVL(SUM(mpr.goal), 0) AS t_goal
-FROM users u
-LEFT JOIN match_player_records mpr
-    ON u.user_num = mpr.user_num
-LEFT JOIN clubs_member cm
-    ON u.user_num = cm.user_num
-LEFT JOIN clubs c
-    ON cm.clubs_num = c.club_num
-GROUP BY 
-    u.user_num,
-    u.nickname,
-    CASE 
-        WHEN c.status = 3 OR c.name IS NULL 
-        THEN '무소속'
-        ELSE c.name
-    END
-ORDER BY 
-    t_goal DESC,
-    u.nickname DESC
+				    u.user_num,
+				    u.nickname,
+				    CASE 
+				        WHEN c.status = 3 OR c.name IS NULL 
+				        THEN '무소속'
+				        ELSE c.name
+				    END AS club_name,
+				    NVL(SUM(mpr.goal), 0) AS t_goal
+				FROM users u
+				LEFT JOIN match_player_records mpr
+				    ON u.user_num = mpr.user_num
+				LEFT JOIN clubs_member cm
+				    ON u.user_num = cm.user_num
+				LEFT JOIN clubs c
+				    ON cm.clubs_num = c.club_num
+				GROUP BY 
+				    u.user_num,
+				    u.nickname,
+				    CASE 
+				        WHEN c.status = 3 OR c.name IS NULL 
+				        THEN '무소속'
+				        ELSE c.name
+				    END
+				ORDER BY 
+				    t_goal DESC,
+				    u.nickname DESC
 						""";
 				pstmt = conn.prepareStatement(sql);
 				rs = pstmt.executeQuery();
@@ -76,6 +76,7 @@ ORDER BY
 				{
 					if(cnt == 11) break;
 					RecordVO t = new RecordVO();
+					t.setUserNum(rs.getInt("user_num"));
 					t.setNickName(rs.getString("nickname"));
 					t.setClubName(rs.getString("club_name"));
 					t.setTotalGoal(rs.getInt("t_goal"));
@@ -138,6 +139,7 @@ ORDER BY
 				{
 					if(cnt == 11) break;
 					RecordVO t = new RecordVO();
+					t.setUserNum(rs.getInt("user_num"));
 					t.setNickName(rs.getString("nickname"));
 					t.setClubName(rs.getString("club_name"));
 					t.setAssist_score(rs.getInt("t_assist"));
@@ -201,6 +203,7 @@ ORDER BY
 						{
 							if(cnt == 11) break;
 							RecordVO t = new RecordVO();
+							t.setUserNum(rs.getInt("user_num"));
 							t.setNickName(rs.getString("nickname"));
 							t.setClubName(rs.getString("club_name"));
 							t.setMom_score(rs.getInt("t_mom"));
@@ -271,6 +274,7 @@ ORDER BY
 				            if (cnt == 11) break;
 
 				            RecordVO t = new RecordVO();
+				            t.setUserNum(rs.getInt("user_num"));
 				            t.setNickName(rs.getString("nickname"));
 				            t.setClubName(rs.getString("club_name"));
 				            t.setManner_score(rs.getInt("t_manner"));
@@ -302,15 +306,15 @@ ORDER BY
 					{
 						conn = DBUtil.getConnection();
 						sql = """
-							SELECT c.name, c.region,
-							SUM(mpr.goal) AS total_goal
-							FROM clubs_member cm
-							JOIN match_player_records mpr
-							ON cm.user_num = mpr.user_num
-							Join clubs c on c.club_num = cm.clubs_num
-							where c.status != 3
-							GROUP BY c.name, c.region 
-							Order by total_goal desc, c.name desc
+							SELECT c.club_num, c.name, c.region,
+						    SUM(mpr.goal) AS total_goal
+						    FROM clubs_member cm
+						    JOIN match_player_records mpr
+						    ON cm.user_num = mpr.user_num
+						    JOIN clubs c ON c.club_num = cm.clubs_num
+						    WHERE c.status != 3
+						    GROUP BY c.club_num, c.name, c.region
+						    ORDER BY total_goal DESC, c.name DESC
 								""";
 						pstmt = conn.prepareStatement(sql);
 						rs = pstmt.executeQuery();
@@ -320,6 +324,7 @@ ORDER BY
 						{
 							if(cnt == 11) break;
 							RecordVO t = new RecordVO();
+							t.setClubNum(rs.getInt("club_num"));
 							t.setClubName(rs.getString("name"));
 							t.setRegion(rs.getString("region"));
 							t.setTotalGoal(rs.getInt("total_goal"));
@@ -353,16 +358,16 @@ ORDER BY
 					{
 						conn = DBUtil.getConnection();
 						sql = """
-							SELECT c.name, c.region,
-							SUM(mpr.assist) AS total_assist
-							FROM clubs_member cm
-							JOIN match_player_records mpr
-							ON cm.user_num = mpr.user_num
-							Join clubs c on c.club_num = cm.clubs_num
-							where c.status != 3
-							GROUP BY c.name, c.region
-							order by total_assist desc
-								""";
+							    SELECT c.club_num, c.name, c.region,
+							    SUM(mpr.assist) AS total_assist
+							    FROM clubs_member cm
+							    JOIN match_player_records mpr
+							    ON cm.user_num = mpr.user_num
+							    JOIN clubs c ON c.club_num = cm.clubs_num
+							    WHERE c.status != 3
+							    GROUP BY c.club_num, c.name, c.region
+							    ORDER BY total_assist DESC
+							        """;
 						pstmt = conn.prepareStatement(sql);
 						rs = pstmt.executeQuery();
 						list = new ArrayList<RecordVO>();
@@ -371,6 +376,7 @@ ORDER BY
 						{
 							if(cnt == 11) break;
 							RecordVO t = new RecordVO();
+							t.setClubNum(rs.getInt("club_num"));
 							t.setClubName(rs.getString("name"));
 							t.setRegion(rs.getString("region"));
 							t.setAssist_score(rs.getInt("total_assist"));
@@ -404,18 +410,19 @@ ORDER BY
 					{
 						conn = DBUtil.getConnection();
 						sql = """
-								SELECT c.name,
-								c.region,
-								NVL(COUNT(m.target_user_num),0) AS total_mom
-								FROM clubs_member cm
-								JOIN clubs c
-								ON cm.clubs_num = c.club_num
-								LEFT JOIN mom_votes m
-								ON cm.user_num = m.target_user_num
-								where c.status != 3
-								GROUP BY c.name, c.region
-								ORDER BY total_mom DESC, c.name desc
-								""";
+							    SELECT c.club_num,
+							    c.name,
+							    c.region,
+							    NVL(COUNT(m.target_user_num),0) AS total_mom
+							    FROM clubs_member cm
+							    JOIN clubs c
+							    ON cm.clubs_num = c.club_num
+							    LEFT JOIN mom_votes m
+							    ON cm.user_num = m.target_user_num
+							    WHERE c.status != 3
+							    GROUP BY c.club_num, c.name, c.region
+							    ORDER BY total_mom DESC, c.name DESC
+							        """;
 						pstmt = conn.prepareStatement(sql);
 						rs = pstmt.executeQuery();
 						list = new ArrayList<RecordVO>();
@@ -424,6 +431,7 @@ ORDER BY
 						{
 							if(cnt == 11) break;
 							RecordVO t = new RecordVO();
+							t.setClubNum(rs.getInt("club_num"));
 							t.setClubName(rs.getString("name"));
 							t.setRegion(rs.getString("region"));
 							t.setMom_score(rs.getInt("total_mom"));

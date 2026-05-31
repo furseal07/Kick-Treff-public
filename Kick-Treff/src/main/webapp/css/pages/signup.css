@@ -1856,3 +1856,277 @@ body.signup-body .submit-note {
   margin: 14px auto 0 !important;
   text-align: center !important;
 }
+
+/* =========================================================
+   SIGNUP TERMS MODAL
+   약관 동의 화살표 클릭 시 상세 약관 모달 표시
+========================================================= */
+
+/* 기존 agree-item이 label에서 div로 바뀌었으므로 체크 영역을 별도 label로 정렬 */
+body.signup-body .agree-item {
+  cursor: default;
+}
+
+body.signup-body .agree-check-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* 약관 화살표 버튼 */
+body.signup-body .terms-open-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(201, 255, 0, 0.22);
+  background: rgba(201, 255, 0, 0.05);
+  color: var(--lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+body.signup-body .terms-open-btn:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--k);
+  transform: translateX(2px);
+}
+
+body.signup-body .terms-open-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 255, 0, 0.18);
+}
+
+body.signup-body .terms-open-btn .a-arrow {
+  margin-left: 0;
+  color: inherit;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* 모달 열렸을 때 배경 스크롤 방지 */
+body.signup-body.terms-modal-open {
+  overflow: hidden !important;
+}
+
+/* 모달 전체 */
+body.signup-body .terms-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+body.signup-body .terms-modal.is-open {
+  display: flex;
+}
+
+/* 모달 배경 */
+body.signup-body .terms-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(201, 255, 0, 0.08), transparent 34%),
+    rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* 모달 카드 */
+body.signup-body .terms-modal-card {
+  position: relative;
+  width: min(720px, calc(100vw - 40px));
+  max-height: min(720px, calc(100vh - 56px));
+  background: #101010;
+  border: 1px solid rgba(201, 255, 0, 0.28);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  color: var(--w);
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  animation: termsModalIn 0.18s ease-out;
+}
+
+@keyframes termsModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 모달 헤더 */
+body.signup-body .terms-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 30px 20px;
+  border-bottom: 1px solid var(--k6);
+  background:
+    linear-gradient(135deg, rgba(201, 255, 0, 0.08), transparent 46%),
+    var(--k8);
+}
+
+body.signup-body .terms-modal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 3px 8px;
+  border: 1px solid rgba(201, 255, 0, 0.26);
+  background: rgba(201, 255, 0, 0.08);
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+body.signup-body .terms-modal-title {
+  margin: 0;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  line-height: 1.25;
+}
+
+body.signup-body .terms-modal-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--k6);
+  background: transparent;
+  color: var(--g8);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+body.signup-body .terms-modal-close:hover {
+  color: var(--lime);
+  border-color: var(--lime);
+  background: rgba(201, 255, 0, 0.06);
+}
+
+/* 모달 본문 */
+body.signup-body .terms-modal-body {
+  padding: 24px 30px;
+  overflow-y: auto;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.75;
+}
+
+body.signup-body .terms-modal-section {
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.signup-body .terms-modal-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+body.signup-body .terms-modal-section h3 {
+  margin: 0 0 10px;
+  color: var(--lime);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+body.signup-body .terms-modal-section ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+body.signup-body .terms-modal-section li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  word-break: keep-all;
+}
+
+body.signup-body .terms-modal-section li:last-child {
+  margin-bottom: 0;
+}
+
+/* 모달 하단 */
+body.signup-body .terms-modal-foot {
+  padding: 18px 30px 26px;
+  border-top: 1px solid var(--k6);
+  background: #0b0b0b;
+}
+
+body.signup-body .terms-modal-confirm {
+  width: 100%;
+  height: 52px;
+  border: none;
+  background: var(--lime);
+  color: var(--k);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+body.signup-body .terms-modal-confirm:hover {
+  background: #d8ff3c;
+}
+
+body.signup-body .terms-modal-confirm:active {
+  transform: scale(0.99);
+}
+
+/* 작은 화면 대응 */
+@media (max-width: 640px) {
+  body.signup-body .terms-modal {
+    padding: 18px;
+  }
+
+  body.signup-body .terms-modal-card {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 36px);
+  }
+
+  body.signup-body .terms-modal-head,
+  body.signup-body .terms-modal-body,
+  body.signup-body .terms-modal-foot {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  body.signup-body .terms-modal-title {
+    font-size: 22px;
+  }
+
+  body.signup-body .agree-check-label {
+    gap: 10px;
+  }
+
+  body.signup-body .terms-open-btn {
+    width: 32px;
+    height: 32px;
+  }
+}

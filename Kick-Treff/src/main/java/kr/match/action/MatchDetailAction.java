@@ -22,8 +22,15 @@ public class MatchDetailAction implements Action {
 
         HttpSession session = request.getSession();
         Long user_num = (Long) session.getAttribute("user_num");
+        
+        if (user_num == null) {
+            request.setAttribute("notice_msg", "로그인 후 경기 상세정보를 확인할 수 있습니다.");
+            request.setAttribute("notice_url", request.getContextPath() + "/users/loginUserForm.do");
+            return "common/alert_view.jsp";
+        }
 
         long match_num = Long.parseLong(request.getParameter("match_num"));
+        
 
         MatchDAO dao = MatchDAO.getInstance();
         ClubDAO clubDAO = ClubDAO.getInstance();
