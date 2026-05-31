@@ -3,6 +3,7 @@ package kr.team.dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -701,7 +702,26 @@ public class ClubJoinRequestDAO {
             inner.append("       TO_CHAR(up.position) AS primary_position, ");
 
             inner.append("       NVL(myc.current_club_num, 0) AS current_club_num, ");
-            inner.append("       curc.name AS current_club_name ");
+            inner.append("       curc.name AS current_club_name, ");
+
+            inner.append("       NVL(stat.played_count, 0) AS played_count, ");
+            inner.append("       NVL(stat.win_count, 0) AS win_count, ");
+            inner.append("       NVL(stat.draw_count, 0) AS draw_count, ");
+            inner.append("       NVL(stat.lose_count, 0) AS lose_count, ");
+            inner.append("       CASE ");
+            inner.append("         WHEN NVL(stat.played_count, 0) > 0 ");
+            inner.append("         THEN ROUND(NVL(stat.win_count, 0) * 100 / stat.played_count, 1) ");
+            inner.append("         ELSE 0 ");
+            inner.append("       END AS win_rate, ");
+
+            inner.append("       NVL(rec.goal_count, 0) AS goal_count, ");
+            inner.append("       NVL(rec.assist_count, 0) AS assist_count, ");
+            inner.append("       NVL(rec.yellow_cards, 0) AS yellow_cards, ");
+            inner.append("       NVL(rec.red_cards, 0) AS red_cards, ");
+            inner.append("       NVL(rec.goal_count, 0) + NVL(rec.assist_count, 0) AS attack_point, ");
+
+            inner.append("       NVL(mom.mom_count, 0) AS mom_count, ");
+            inner.append("       NVL(manner.manner_score, 0) AS manner_score ");
 
             inner.append("  FROM club_join_requests r ");
             inner.append("  JOIN clubs c ON c.club_num = r.club_num ");
@@ -731,7 +751,92 @@ public class ClubJoinRequestDAO {
 
             inner.append("  LEFT JOIN clubs curc ON curc.club_num = myc.current_club_num ");
 
+            /*
+             * 신청자 누적 승/무/패/경기수.
+             * match_attendance.status = 2 참석
+             * matches.status = 3 경기 완료
+             */
+            inner.append("  LEFT JOIN ( ");
+            inner.append("        SELECT ma.user_num, ");
+            inner.append("               COUNT(*) AS played_count, ");
+            inner.append("               NVL(SUM(CASE ");
+            inner.append("                     WHEN mr.home_score <> mr.away_score ");
+            inner.append("                      AND NVL(mr.win_club, CASE WHEN mr.home_score > mr.away_score THEN m.home_num ELSE m.away_num END) = ma.club_num ");
+            inner.append("                     THEN 1 ELSE 0 END), 0) AS win_count, ");
+            inner.append("               NVL(SUM(CASE ");
+            inner.append("                     WHEN mr.home_score = mr.away_score ");
+            inner.append("                     THEN 1 ELSE 0 END), 0) AS draw_count, ");
+            inner.append("               NVL(SUM(CASE ");
+            inner.append("                     WHEN mr.home_score <> mr.away_score ");
+            inner.append("                      AND NVL(mr.win_club, CASE WHEN mr.home_score > mr.away_score THEN m.home_num ELSE m.away_num END) <> ma.club_num ");
+            inner.append("                     THEN 1 ELSE 0 END), 0) AS lose_count ");
+            inner.append("          FROM match_attendance ma ");
+            inner.append("          JOIN matches m ON m.match_num = ma.match_num ");
+            inner.append("          JOIN match_results mr ON mr.match_num = m.match_num ");
+            inner.append("         WHERE ma.status = 2 ");
+            inner.append("           AND m.status = 3 ");
+            inner.append("         GROUP BY ma.user_num ");
+            inner.append("  ) stat ON stat.user_num = u.user_num ");
+
+            /*
+             * 신청자 누적 골/어시/카드.
+             */
+            inner.append("  LEFT JOIN ( ");
+            inner.append("        SELECT mpr.user_num, ");
+            inner.append("               NVL(SUM(mpr.goal), 0) AS goal_count, ");
+            inner.append("               NVL(SUM(mpr.assist), 0) AS assist_count, ");
+            inner.append("               NVL(SUM(mpr.yellow_cards), 0) AS yellow_cards, ");
+            inner.append("               NVL(SUM(mpr.red_cards), 0) AS red_cards ");
+            inner.append("          FROM match_player_records mpr ");
+            inner.append("          JOIN matches m ON m.match_num = mpr.match_num ");
+            inner.append("         WHERE m.status = 3 ");
+            inner.append("         GROUP BY mpr.user_num ");
+            inner.append("  ) rec ON rec.user_num = u.user_num ");
+
+            /*
+             * 신청자 MOM 선정 횟수.
+             * 경기별 최다 득표자를 MOM으로 보고 집계.
+             */
+            inner.append("  LEFT JOIN ( ");
+            inner.append("        SELECT target_user_num AS user_num, COUNT(*) AS mom_count ");
+            inner.append("          FROM ( ");
+            inner.append("                SELECT match_num, target_user_num ");
+            inner.append("                  FROM ( ");
+            inner.append("                        SELECT v.match_num, ");
+            inner.append("                               v.target_user_num, ");
+            inner.append("                               ROW_NUMBER() OVER ( ");
+            inner.append("                                   PARTITION BY v.match_num ");
+            inner.append("                                   ORDER BY v.vote_count DESC, v.target_user_num ASC ");
+            inner.append("                               ) AS rn ");
+            inner.append("                          FROM ( ");
+            inner.append("                                SELECT mv.match_num, ");
+            inner.append("                                       mv.target_user_num, ");
+            inner.append("                                       COUNT(*) AS vote_count ");
+            inner.append("                                  FROM mom_votes mv ");
+            inner.append("                                  JOIN matches m ON m.match_num = mv.match_num ");
+            inner.append("                                 WHERE m.status = 3 ");
+            inner.append("                                 GROUP BY mv.match_num, mv.target_user_num ");
+            inner.append("                               ) v ");
+            inner.append("                       ) ");
+            inner.append("                 WHERE rn = 1 ");
+            inner.append("               ) ");
+            inner.append("         GROUP BY target_user_num ");
+            inner.append("  ) mom ON mom.user_num = u.user_num ");
+
+            /*
+             * 신청자 매너 점수.
+             */
+            inner.append("  LEFT JOIN ( ");
+            inner.append("        SELECT mv.target_user_id AS user_num, ");
+            inner.append("               COUNT(*) AS manner_score ");
+            inner.append("          FROM manner_votes mv ");
+            inner.append("          JOIN matches m ON m.match_num = mv.match_num ");
+            inner.append("         WHERE m.status = 3 ");
+            inner.append("         GROUP BY mv.target_user_id ");
+            inner.append("  ) manner ON manner.user_num = u.user_num ");
+            
             inner.append(" WHERE c.status <> 3 ");
+            
             inner.append("   AND ( ");
             inner.append("         c.user_num = ? ");
             inner.append("         OR EXISTS ( ");
@@ -811,6 +916,24 @@ public class ClubJoinRequestDAO {
                 vo.setCurrentClubNum(rs.getInt("current_club_num"));
                 vo.setCurrentClubName(rs.getString("current_club_name"));
 
+                vo.setPlayedCount(rs.getInt("played_count"));
+                vo.setWinCount(rs.getInt("win_count"));
+                vo.setDrawCount(rs.getInt("draw_count"));
+                vo.setLoseCount(rs.getInt("lose_count"));
+                vo.setWinRate(rs.getDouble("win_rate"));
+
+                vo.setGoalCount(rs.getInt("goal_count"));
+                vo.setAssistCount(rs.getInt("assist_count"));
+                vo.setAttackPoint(rs.getInt("attack_point"));
+                vo.setMomCount(rs.getInt("mom_count"));
+                vo.setMannerScore(rs.getInt("manner_score"));
+
+                vo.setYellowCards(rs.getInt("yellow_cards"));
+                vo.setRedCards(rs.getInt("red_cards"));
+                
+             // 프로필 보기 모달용 신청자 누적 스탯 세팅
+                fillApplicantStats(conn, vo);
+                
                 list.add(vo);
             }
 
@@ -1613,6 +1736,185 @@ public class ClubJoinRequestDAO {
             }
 
             return true;
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+    
+    /**
+     * 클럽장 가입 신청 관리 > 프로필 보기 모달용 신청자 누적 스탯 세팅.
+     *
+     * 집계 기준:
+     * - 경기 수/승무패: match_attendance.status = 2, matches.status = 3
+     * - 골/어시/카드: match_player_records + 완료 경기
+     * - MOM: 완료 경기에서 받은 MOM 투표 수
+     * - 매너: 완료 경기에서 받은 매너 투표 수
+     */
+    private void fillApplicantStats(Connection conn, ClubJoinRequestVO vo) throws Exception {
+        if (vo == null || vo.getUserNum() <= 0) {
+            return;
+        }
+
+        fillApplicantMatchStats(conn, vo);
+        fillApplicantRecordStats(conn, vo);
+        fillApplicantMomStats(conn, vo);
+        fillApplicantMannerStats(conn, vo);
+
+        vo.setAttackPoint(vo.getGoalCount() + vo.getAssistCount());
+
+        if (vo.getPlayedCount() > 0) {
+            double rate = Math.round((vo.getWinCount() * 1000.0) / vo.getPlayedCount()) / 10.0;
+            vo.setWinRate(rate);
+        } else {
+            vo.setWinRate(0.0);
+        }
+    }
+
+    private void fillApplicantMatchStats(Connection conn, ClubJoinRequestVO vo) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT COUNT(*) AS played_count, " +
+                "       NVL(SUM(CASE " +
+                "                 WHEN mr.home_score = mr.away_score " +
+                "                 THEN 1 ELSE 0 END), 0) AS draw_count, " +
+                "       NVL(SUM(CASE " +
+                "                 WHEN mr.home_score <> mr.away_score " +
+                "                  AND NVL(mr.win_club, " +
+                "                          CASE WHEN mr.home_score > mr.away_score " +
+                "                               THEN m.home_num ELSE m.away_num END) = ma.club_num " +
+                "                 THEN 1 ELSE 0 END), 0) AS win_count, " +
+                "       NVL(SUM(CASE " +
+                "                 WHEN mr.home_score <> mr.away_score " +
+                "                  AND NVL(mr.win_club, " +
+                "                          CASE WHEN mr.home_score > mr.away_score " +
+                "                               THEN m.home_num ELSE m.away_num END) <> ma.club_num " +
+                "                 THEN 1 ELSE 0 END), 0) AS lose_count " +
+                "  FROM match_attendance ma " +
+                "  JOIN matches m ON m.match_num = ma.match_num " +
+                "  JOIN match_results mr ON mr.match_num = ma.match_num " +
+                " WHERE ma.user_num = ? " +
+                "   AND ma.status = 2 " +
+                "   AND m.status = 3";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, vo.getUserNum());
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                vo.setPlayedCount(rs.getInt("played_count"));
+                vo.setWinCount(rs.getInt("win_count"));
+                vo.setDrawCount(rs.getInt("draw_count"));
+                vo.setLoseCount(rs.getInt("lose_count"));
+            }
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+
+    private void fillApplicantRecordStats(Connection conn, ClubJoinRequestVO vo) throws Exception {
+        /*
+         * DB마다 경고 컬럼명이 yellow_cards 또는 yello_cards로 다를 수 있어서
+         * 먼저 yellow_cards로 조회하고, 실패하면 yello_cards로 재시도한다.
+         */
+        try {
+            fillApplicantRecordStatsByCardColumn(conn, vo, "yellow_cards");
+        } catch (SQLException e) {
+            fillApplicantRecordStatsByCardColumn(conn, vo, "yello_cards");
+        }
+    }
+
+    private void fillApplicantRecordStatsByCardColumn(
+            Connection conn,
+            ClubJoinRequestVO vo,
+            String yellowColumnName) throws Exception {
+
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT NVL(SUM(mpr.goal), 0) AS goal_count, " +
+                "       NVL(SUM(mpr.assist), 0) AS assist_count, " +
+                "       NVL(SUM(mpr." + yellowColumnName + "), 0) AS yellow_cards, " +
+                "       NVL(SUM(mpr.red_cards), 0) AS red_cards " +
+                "  FROM match_player_records mpr " +
+                "  JOIN matches m ON m.match_num = mpr.match_num " +
+                " WHERE mpr.user_num = ? " +
+                "   AND m.status = 3";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, vo.getUserNum());
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                vo.setGoalCount(rs.getInt("goal_count"));
+                vo.setAssistCount(rs.getInt("assist_count"));
+                vo.setYellowCards(rs.getInt("yellow_cards"));
+                vo.setRedCards(rs.getInt("red_cards"));
+            }
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+
+    private void fillApplicantMomStats(Connection conn, ClubJoinRequestVO vo) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT COUNT(*) AS mom_count " +
+                "  FROM mom_votes mv " +
+                "  JOIN matches m ON m.match_num = mv.match_num " +
+                " WHERE mv.target_user_num = ? " +
+                "   AND m.status = 3";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, vo.getUserNum());
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                vo.setMomCount(rs.getInt("mom_count"));
+            }
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
+
+    private void fillApplicantMannerStats(Connection conn, ClubJoinRequestVO vo) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT COUNT(*) AS manner_score " +
+                "  FROM manner_votes mv " +
+                "  JOIN matches m ON m.match_num = mv.match_num " +
+                " WHERE mv.target_user_id = ? " +
+                "   AND m.status = 3";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, vo.getUserNum());
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                vo.setMannerScore(rs.getInt("manner_score"));
+            }
 
         } finally {
             close(rs);

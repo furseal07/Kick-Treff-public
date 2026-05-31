@@ -51,6 +51,22 @@ public class ClubJoinRequestVO {
     private String primaryPosition;
     private int tierScore;
     private int userStatus;
+    
+    /*
+     * 클럽장 가입 신청 관리 모달 출력용 신청자 누적 스탯
+     */
+    private int playedCount;
+    private int winCount;
+    private int drawCount;
+    private int loseCount;
+    private double winRate;
+    private int goalCount;
+    private int assistCount;
+    private int attackPoint;
+    private int momCount;
+    private int mannerScore;
+    private int yellowCards;
+    private int redCards;
 
     /*
      * 수락 전 재검증/화면 안내용 현재 소속팀 정보
@@ -233,6 +249,102 @@ public class ClubJoinRequestVO {
 
     public void setCurrentClubName(String currentClubName) {
         this.currentClubName = currentClubName;
+    }
+    
+    public int getPlayedCount() {
+        return playedCount;
+    }
+
+    public void setPlayedCount(int playedCount) {
+        this.playedCount = playedCount;
+    }
+
+    public int getWinCount() {
+        return winCount;
+    }
+
+    public void setWinCount(int winCount) {
+        this.winCount = winCount;
+    }
+
+    public int getDrawCount() {
+        return drawCount;
+    }
+
+    public void setDrawCount(int drawCount) {
+        this.drawCount = drawCount;
+    }
+
+    public int getLoseCount() {
+        return loseCount;
+    }
+
+    public void setLoseCount(int loseCount) {
+        this.loseCount = loseCount;
+    }
+
+    public double getWinRate() {
+        return winRate;
+    }
+
+    public void setWinRate(double winRate) {
+        this.winRate = winRate;
+    }
+
+    public int getGoalCount() {
+        return goalCount;
+    }
+
+    public void setGoalCount(int goalCount) {
+        this.goalCount = goalCount;
+    }
+
+    public int getAssistCount() {
+        return assistCount;
+    }
+
+    public void setAssistCount(int assistCount) {
+        this.assistCount = assistCount;
+    }
+
+    public int getAttackPoint() {
+        return attackPoint;
+    }
+
+    public void setAttackPoint(int attackPoint) {
+        this.attackPoint = attackPoint;
+    }
+
+    public int getMomCount() {
+        return momCount;
+    }
+
+    public void setMomCount(int momCount) {
+        this.momCount = momCount;
+    }
+
+    public int getMannerScore() {
+        return mannerScore;
+    }
+
+    public void setMannerScore(int mannerScore) {
+        this.mannerScore = mannerScore;
+    }
+
+    public int getYellowCards() {
+        return yellowCards;
+    }
+
+    public void setYellowCards(int yellowCards) {
+        this.yellowCards = yellowCards;
+    }
+
+    public int getRedCards() {
+        return redCards;
+    }
+
+    public void setRedCards(int redCards) {
+        this.redCards = redCards;
     }
 
     /*

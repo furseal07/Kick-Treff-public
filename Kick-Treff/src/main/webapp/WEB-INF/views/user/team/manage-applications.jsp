@@ -7,7 +7,7 @@
 <c:set var="activeNav" value="team" />
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="club-apps-manage" />
-<c:set var="pageCss" value="team-join-manage-applications.css" />
+<c:set var="pageCss" value="team-join-manage-applications.css?v=4" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
 <%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
@@ -538,6 +538,68 @@
                       <c:otherwise>처리 전</c:otherwise>
                     </c:choose>
                   </strong>
+                </div>
+              </div>
+              
+                            <%-- 신청자 누적 경기 스탯 --%>
+              <div class="modal-stat-section">
+                <div class="modal-section-title">PLAYER STATS</div>
+
+                <div class="modal-stat-grid">
+                  <div class="modal-stat-card">
+                    <strong>${app.playedCount}</strong>
+                    <span>경기</span>
+                  </div>
+
+                  <div class="modal-stat-card win">
+                    <strong>${app.winCount}</strong>
+                    <span>승</span>
+                  </div>
+
+                  <div class="modal-stat-card draw">
+                    <strong>${app.drawCount}</strong>
+                    <span>무</span>
+                  </div>
+
+                  <div class="modal-stat-card lose">
+                    <strong>${app.loseCount}</strong>
+                    <span>패</span>
+                  </div>
+
+                  <div class="modal-stat-card rate">
+                    <strong>${app.winRate}%</strong>
+                    <span>승률</span>
+                  </div>
+
+                  <div class="modal-stat-card goal">
+                    <strong>${app.goalCount}</strong>
+                    <span>골</span>
+                  </div>
+
+                  <div class="modal-stat-card assist">
+                    <strong>${app.assistCount}</strong>
+                    <span>어시</span>
+                  </div>
+				<br>
+                  <div class="modal-stat-card mom">
+                    <strong>${app.momCount}</strong>
+                    <span>MOM</span>
+                  </div>
+
+                  <div class="modal-stat-card manner">
+                    <strong>${app.mannerScore}</strong>
+                    <span>매너</span>
+                  </div>
+
+                  <div class="modal-stat-card card-yellow">
+                    <strong>${app.yellowCards}</strong>
+                    <span>경고</span>
+                  </div>
+
+                  <div class="modal-stat-card card-red">
+                    <strong>${app.redCards}</strong>
+                    <span>퇴장</span>
+                  </div>
                 </div>
               </div>
 

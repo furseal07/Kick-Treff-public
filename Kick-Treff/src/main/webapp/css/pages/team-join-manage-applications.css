@@ -2258,4 +2258,217 @@ body.modal-open {
   .manage-pagination {
     flex-wrap: wrap;
   }
+  
+  /* =========================================================
+   Applicant Modal Stats
+   가입 신청 관리 > 프로필 보기 모달 > 신청자 누적 스탯
+========================================================= */
+
+.modal-stat-section {
+  margin-bottom: 14px;
+  padding: 13px 14px;
+  border: 1px solid #242424;
+  border-radius: 4px;
+  background: #070707;
+}
+
+.modal-section-title {
+  margin-bottom: 10px;
+  color: #a3e635;
+  font-family: var(--kt-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.modal-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.modal-stat-card {
+  min-height: 64px;
+  padding: 10px 8px;
+  border: 1px solid #242424;
+  border-radius: 4px;
+  background: #101010;
+  text-align: center;
+}
+
+.modal-stat-card strong {
+  display: block;
+  color: #ffffff;
+  font-family: var(--kt-font-display, Impact, sans-serif);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+
+.modal-stat-card span {
+  display: block;
+  margin-top: 6px;
+  color: #8a8a8a;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* 주요 수치 컬러 */
+.modal-stat-card.win strong,
+.modal-stat-card.goal strong,
+.modal-stat-card.manner strong {
+  color: #a3e635;
+}
+
+.modal-stat-card.draw strong,
+.modal-stat-card.assist strong {
+  color: #d1d5db;
+}
+
+.modal-stat-card.lose strong,
+.modal-stat-card.card-red strong {
+  color: #ef4444;
+}
+
+.modal-stat-card.rate strong,
+.modal-stat-card.mom strong,
+.modal-stat-card.point strong,
+.modal-stat-card.card-yellow strong {
+  color: #f59e0b;
+}
+
+.modal-stat-card.goal {
+  border-color: rgba(163, 230, 53, 0.24);
+  background: rgba(163, 230, 53, 0.045);
+}
+
+.modal-stat-card.assist {
+  border-color: rgba(59, 130, 246, 0.24);
+  background: rgba(59, 130, 246, 0.045);
+}
+
+.modal-stat-card.mom,
+.modal-stat-card.point {
+  border-color: rgba(245, 158, 11, 0.26);
+  background: rgba(245, 158, 11, 0.055);
+}
+
+.modal-stat-card.card-red {
+  border-color: rgba(239, 68, 68, 0.26);
+  background: rgba(239, 68, 68, 0.055);
+}
+
+@media (max-width: 620px) {
+  .modal-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+}
+
+/* =========================================================
+   가입 신청 관리 > 프로필 보기 모달 > PLAYER STATS
+   카드 그리드 강제 적용 패치
+========================================================= */
+
+.applicant-modal-panel .modal-stat-section {
+  margin: 16px 0 14px !important;
+  padding: 14px !important;
+  border: 1px solid #2b2b2b !important;
+  background: #080808 !important;
+}
+
+.applicant-modal-panel .modal-section-title {
+  margin-bottom: 11px !important;
+  color: var(--bs-lime, #c9ff00) !important;
+  font-family: var(--bs-font-mono, monospace) !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.8px !important;
+}
+
+.applicant-modal-panel .modal-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.applicant-modal-panel .modal-stat-card {
+  min-height: 68px !important;
+  padding: 11px 8px !important;
+  border: 1px solid #262626 !important;
+  background: #111111 !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.applicant-modal-panel .modal-stat-card strong {
+  display: block !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-family: var(--bs-font-display, Impact, sans-serif) !important;
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.3px !important;
+}
+
+.applicant-modal-panel .modal-stat-card span {
+  display: block !important;
+  margin-top: 7px !important;
+  color: #8a8a8a !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+}
+
+/* 주요 수치 색상 */
+.applicant-modal-panel .modal-stat-card.win strong,
+.applicant-modal-panel .modal-stat-card.goal strong,
+.applicant-modal-panel .modal-stat-card.manner strong {
+  color: var(--bs-lime, #c9ff00) !important;
+}
+
+.applicant-modal-panel .modal-stat-card.draw strong,
+.applicant-modal-panel .modal-stat-card.assist strong {
+  color: #d1d5db !important;
+}
+
+.applicant-modal-panel .modal-stat-card.lose strong,
+.applicant-modal-panel .modal-stat-card.card-red strong {
+  color: #ef4444 !important;
+}
+
+.applicant-modal-panel .modal-stat-card.rate strong,
+.applicant-modal-panel .modal-stat-card.point strong,
+.applicant-modal-panel .modal-stat-card.mom strong,
+.applicant-modal-panel .modal-stat-card.card-yellow strong {
+  color: #f59e0b !important;
+}
+
+.applicant-modal-panel .modal-stat-card.goal {
+  border-color: rgba(201, 255, 0, 0.32) !important;
+  background: rgba(201, 255, 0, 0.045) !important;
+}
+
+.applicant-modal-panel .modal-stat-card.assist {
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  background: rgba(59, 130, 246, 0.045) !important;
+}
+
+.applicant-modal-panel .modal-stat-card.point,
+.applicant-modal-panel .modal-stat-card.mom {
+  border-color: rgba(245, 158, 11, 0.32) !important;
+  background: rgba(245, 158, 11, 0.055) !important;
+}
+
+.applicant-modal-panel .modal-stat-card.card-red {
+  border-color: rgba(239, 68, 68, 0.32) !important;
+  background: rgba(239, 68, 68, 0.055) !important;
+}
+
+@media (max-width: 620px) {
+  .applicant-modal-panel .modal-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
 }
