@@ -4,13 +4,12 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <c:set var="pageTitle" value="가입 신청 관리" />
-<c:set var="activeNav" value="team" />
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="club-apps-manage" />
 <c:set var="pageCss" value="team-join-manage-applications.css?v=4" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <div class="manage-app-page">
 

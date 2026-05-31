@@ -44,7 +44,7 @@
 <c:set var="hasSidebar" value="true" />
 <c:set var="activeSide" value="club-board" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <link rel="stylesheet" href="${ctx}/css/pages/club-board.css">
@@ -66,7 +66,7 @@
 
     <%-- 상단 히어로 --%>
     <section class="tb-hero">
-        <div class="tb-kicker">USR · TEAM · BOARD</div>
+        <div class="tb-kicker">TEAM · BOARD</div>
 
         <div class="tb-title-row">
             <div>
@@ -235,7 +235,7 @@
                         <c:choose>
                             <c:when test="${not empty boardList}">
                                 <c:forEach var="board" items="${boardList}">
-                                    <tr onclick="location.href='${ctx}/user/team/board/detail.do?club_num=${clubNum}&board_num=${board.boardNum}'">
+                                    <tr onclick="markClubBoardListNeedRefresh(); location.href='${ctx}/user/team/board/detail.do?club_num=${clubNum}&board_num=${board.boardNum}'">
                                         <td class="tb-td-center">
                                             <span class="tb-num">
                                                 <c:out value="${board.boardNum}" />
@@ -258,8 +258,8 @@
 
                                         <td>
                                             <a class="tb-title-link"
-                                               href="${ctx}/user/team/board/detail.do?club_num=${clubNum}&board_num=${board.boardNum}"
-                                               onclick="event.stopPropagation();">
+											   href="${ctx}/user/team/board/detail.do?club_num=${clubNum}&board_num=${board.boardNum}"
+											   onclick="event.stopPropagation(); markClubBoardListNeedRefresh();">
                                                 <c:if test="${board.category eq 2}">
                                                     <span class="tb-notice-mark">●</span>
                                                 </c:if>
@@ -331,5 +331,46 @@
         </main>
     </div>
 </div>
+
+<script>
+/* =========================================================
+   Club Board List Refresh
+   - 상세 진입 후 브라우저 뒤로가기로 목록 복귀 시
+     BFCache에 남아 있는 예전 조회수 대신 최신 목록을 다시 조회
+========================================================= */
+(function() {
+    var REFRESH_KEY = 'clubBoardListNeedRefresh';
+
+    window.markClubBoardListNeedRefresh = function() {
+        try {
+            sessionStorage.setItem(REFRESH_KEY, 'Y');
+        } catch (e) {
+            // sessionStorage 사용 불가 환경에서는 무시
+        }
+    };
+
+    window.addEventListener('pageshow', function(event) {
+        var needRefresh = false;
+
+        try {
+            needRefresh = sessionStorage.getItem(REFRESH_KEY) === 'Y';
+        } catch (e) {
+            needRefresh = false;
+        }
+
+        /*
+         * event.persisted = 브라우저 뒤로가기 캐시에서 복원된 경우
+         * needRefresh = 게시글 상세로 들어간 뒤 다시 목록으로 돌아온 경우
+         */
+        if (event.persisted || needRefresh) {
+            try {
+                sessionStorage.removeItem(REFRESH_KEY);
+            } catch (e) {}
+
+            location.reload();
+        }
+    });
+})();
+</script>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

@@ -6,12 +6,12 @@
 <c:set var="pageTitle"  value="클럽 정보" />
 <c:set var="useSidebar" value="user" />
 <c:set var="hasSidebar" value="true" />
-<c:set var="activeSide" value="team-info" />
+<c:set var="activeSide" value="club-info" />
 <c:set var="pageCss"    value="user-team-detail.css" />
 
 <c:set var="ctx"        value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <div class="utd-page">
 
@@ -102,22 +102,18 @@
       <div class="utd-actions">
       	<c:choose>
 		  <c:when test="${isCaptain}">
-			  <a class="utd-btn primary"
-			     href="${ctx}/user/team/board/list.do?club_num=${club.clubNum}">
-			    클럽 게시판
-			  </a>
-			
-			  <a class="utd-btn ghost"
-			     href="${ctx}/user/team/manage.do?club_num=${club.clubNum}">
-			    클럽 관리
+
+			  <a class="utd-btn club-manage"
+			     href="${ctx}/user/team/members.do?club_num=${club.clubNum}">
+			    클럽원 관리
 			  </a>
 			
 			  <a class="utd-btn amber"
 			     href="${ctx}/user/team/transferForm.do?club_num=${club.clubNum}">
-			    팀장 양도
+			    클럽장 양도
 			  </a>
 			
-			  <a class="utd-btn ghost"
+			  <a class="utd-btn club-edit"
 			     href="${ctx}/user/team/updateForm.do?club_num=${club.clubNum}">
 			    정보 수정
 			  </a>
@@ -130,11 +126,6 @@
 		
 		    <%-- 내 소속팀 --%>
 		    <c:when test="${isMyClub}">
-			  <a class="utd-btn primary"
-			     href="${ctx}/user/team/board/list.do?club_num=${club.clubNum}">
-			    클럽 게시판
-			  </a>
-			
 			  <a class="utd-btn ghost"
 			     href="${ctx}/user/dashboard.do">
 			    내 대시보드
@@ -454,5 +445,5 @@ function closeJoinRequestModal() {
 }
 </script>
 
-
+<%@ include file="/WEB-INF/views/common/footer.jsp" %>
 

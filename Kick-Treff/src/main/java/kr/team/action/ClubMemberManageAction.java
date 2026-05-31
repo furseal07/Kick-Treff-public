@@ -164,7 +164,7 @@ public class ClubMemberManageAction implements Action {
         request.setAttribute("totalPages", Integer.valueOf(totalPages));
         request.setAttribute("startPage", Integer.valueOf(startPage));
         request.setAttribute("endPage", Integer.valueOf(endPage));
-
+        request.setAttribute("clubNum", clubNum);
         /*
          * JSP는 다음 단계에서 생성한다.
          */

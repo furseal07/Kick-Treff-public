@@ -6,13 +6,40 @@
 <c:set var="pageTitle" value="클럽 선수 관리" />
 <c:set var="activeNav" value="team" />
 <c:set var="useSidebar" value="user" />
-<c:set var="activeSide" value="club-members" />
-<c:set var="pageCss" value="team-member-manage.css" />
+<c:set var="activeSide" value="club-info" />
+<c:set var="pageCss" value="team-member-manage.css?v=2" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <div class="member-manage-page">
+
+<c:set var="returnClubNum" value="${param.club_num}" />
+
+<c:if test="${empty returnClubNum and not empty clubNum}">
+  <c:set var="returnClubNum" value="${clubNum}" />
+</c:if>
+
+<c:if test="${empty returnClubNum and not empty club}">
+  <c:set var="returnClubNum" value="${club.clubNum}" />
+</c:if>
+
+<c:if test="${empty returnClubNum and not empty myClub}">
+  <c:set var="returnClubNum" value="${myClub.clubNum}" />
+</c:if>
+
+<c:url var="clubDetailBackUrl" value="/user/team/detail.do">
+  <c:if test="${not empty returnClubNum}">
+    <c:param name="club_num" value="${returnClubNum}" />
+  </c:if>
+</c:url>
+
+<div class="member-top-actions">
+  <a class="member-back-btn member-back-btn-top" href="${clubDetailBackUrl}">
+    <span class="member-back-icon">←</span>
+    <span>이전으로</span>
+  </a>
+</div>
 
   <section class="member-manage-hero">
     <div class="member-hero-main">
@@ -33,22 +60,22 @@
       </p>
     </div>
 
-    <div class="member-summary">
-      <div class="summary-box primary">
-        <span>활동중</span>
-        <strong>${activeCount}</strong>
-      </div>
-
-      <div class="summary-box">
-        <span>전체 이력</span>
-        <strong>${allCount}</strong>
-      </div>
-
-      <div class="summary-box danger">
-        <span>강퇴 이력</span>
-        <strong>${kickedCount}</strong>
-      </div>
-    </div>
+	<div class="member-summary">
+	  <div class="summary-box primary">
+	    <span>전체 선수</span>
+	    <strong>${allCount}</strong>
+	  </div>
+	
+	  <div class="summary-box">
+	    <span>활동중</span>
+	    <strong>${activeCount}</strong>
+	  </div>
+	
+	  <div class="summary-box danger">
+	    <span>강퇴 이력</span>
+	    <strong>${kickedCount}</strong>
+	  </div>
+	</div>
   </section>
 
   <c:if test="${not empty param.result}">
@@ -136,47 +163,49 @@
 
   <section class="member-toolbar">
 
-    <div class="member-status-tabs" aria-label="선수 상태 필터">
-      <c:url var="activeUrl" value="/user/team/members.do">
-        <c:param name="status" value="1" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="member-status-tab active ${selectedStatus == 1 ? 'on' : ''}" href="${activeUrl}">
-        활동중 <span>${activeCount}</span>
-      </a>
-
-      <c:url var="allUrl" value="/user/team/members.do">
-        <c:param name="status" value="0" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="member-status-tab ${selectedStatus == 0 ? 'on' : ''}" href="${allUrl}">
-        전체 <span>${allCount}</span>
-      </a>
-
-      <c:url var="leftUrl" value="/user/team/members.do">
-        <c:param name="status" value="2" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="member-status-tab left ${selectedStatus == 2 ? 'on' : ''}" href="${leftUrl}">
-        탈퇴 <span>${leftCount}</span>
-      </a>
-
-      <c:url var="kickedUrl" value="/user/team/members.do">
-        <c:param name="status" value="3" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="member-status-tab kicked ${selectedStatus == 3 ? 'on' : ''}" href="${kickedUrl}">
-        강퇴 <span>${kickedCount}</span>
-      </a>
-    </div>
+	<div class="member-status-tabs" aria-label="선수 상태 필터">
+	
+	  <c:url var="allUrl" value="/user/team/members.do">
+	    <c:param name="status" value="0" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="member-status-tab ${selectedStatus == 0 ? 'on' : ''}" href="${allUrl}">
+	    전체 <span>${allCount}</span>
+	  </a>
+	
+	  <c:url var="activeUrl" value="/user/team/members.do">
+	    <c:param name="status" value="1" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="member-status-tab active ${selectedStatus == 1 ? 'on' : ''}" href="${activeUrl}">
+	    활동중 <span>${activeCount}</span>
+	  </a>
+	
+	  <c:url var="leftUrl" value="/user/team/members.do">
+	    <c:param name="status" value="2" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="member-status-tab left ${selectedStatus == 2 ? 'on' : ''}" href="${leftUrl}">
+	    탈퇴 <span>${leftCount}</span>
+	  </a>
+	
+	  <c:url var="kickedUrl" value="/user/team/members.do">
+	    <c:param name="status" value="3" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="member-status-tab kicked ${selectedStatus == 3 ? 'on' : ''}" href="${kickedUrl}">
+	    강퇴 <span>${kickedCount}</span>
+	  </a>
+	
+	</div>
 
     <form class="member-search" method="get" action="${ctx}/user/team/members.do">
       <input type="hidden" name="status" value="${selectedStatus}">
@@ -673,6 +702,7 @@
 
         </nav>
       </c:if>
+      
     </c:otherwise>
   </c:choose>
 

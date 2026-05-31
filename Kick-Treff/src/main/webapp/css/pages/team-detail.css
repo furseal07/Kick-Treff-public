@@ -1382,3 +1382,54 @@
     width: 100% !important;
   }
 }
+/* =========================================================
+   Team Detail · Leader Action Button Colors
+   클럽 관리 / 정보 수정 버튼 색상 분리
+========================================================= */
+
+/* 공통 버튼 가독성 보정 */
+.td-action {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+}
+
+/* 클럽 관리: 클럽 선수 관리로 이어지는 메인 운영 버튼 */
+.td-action.td-action-manage {
+  background: var(--bs-lime, #c9ff00) !important;
+  border-color: var(--bs-lime, #c9ff00) !important;
+  color: #050505 !important;
+  box-shadow: 0 0 0 1px rgba(201, 255, 0, 0.12) inset !important;
+}
+
+.td-action.td-action-manage:hover {
+  background: #d8ff3c !important;
+  border-color: #d8ff3c !important;
+  color: #050505 !important;
+  transform: translateY(-1px);
+}
+
+/* 정보 수정: 수정/설정 성격의 앰버 버튼 */
+.td-action.td-action-edit {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.58) !important;
+  color: #fbbf24 !important;
+}
+
+.td-action.td-action-edit:hover {
+  background: rgba(245, 158, 11, 0.22) !important;
+  border-color: #f59e0b !important;
+  color: #ffdf7e !important;
+  transform: translateY(-1px);
+}
+
+/* 버튼이 붙어 있을 때 간격 보정 */
+.td-actions {
+  gap: 10px !important;
+}

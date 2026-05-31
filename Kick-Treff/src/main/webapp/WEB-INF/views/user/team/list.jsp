@@ -44,7 +44,7 @@
 <c:set var="pPage"     value="${empty param.page ? 1 : param.page}" />
 <c:set var="ctx"       value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <%-- ══════════════════ 팀 찾기 페이지 ══════════════════ --%>
 <div class="team-page team-page-dashboard">

@@ -13,14 +13,14 @@
 --%>
 <c:set var="pageTitle" value="클럽 해체" />
 <c:set var="useSidebar" value="user" />
-<c:set var="activeSide" value="club-disband" />
+<c:set var="activeSide" value="club-info" />
 <c:set var="pageCss"    value="club-disband.css" />
 <c:set var="ctx"        value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp"%>
+<%@ include file="/WEB-INF/views/common/header.jsp"%>
 
 <div class="pg-header">
-    <div class="pg-eyebrow">LDR · TEAM · DISBAND</div>
+    <div class="pg-eyebrow">TEAM · DISBAND</div>
     <h1 class="pg-title">DISBAND <span class="invert-red">CLUB</span></h1>
     <p class="pg-desc">이 작업은 되돌릴 수 없습니다.</p>
 </div>
