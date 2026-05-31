@@ -65,6 +65,8 @@ public class ClubJoinApplyAction implements Action {
                 msg = "해체된 클럽입니다.";
             } else if ("CLUB_NOT_RECRUITING".equals(e.getMessage())) {
                 msg = "현재 모집중인 클럽이 아닙니다.";
+            } else if ("CLUB_FULL".equals(e.getMessage())) {
+                msg = "클럽 정원이 모두 찼습니다. 가입 신청할 수 없습니다.";
             } else if ("ALREADY_PENDING".equals(e.getMessage())) {
                 msg = "이미 해당 클럽에 가입 신청 중입니다.";
             } else if ("KICKED_HISTORY".equals(e.getMessage())) {

@@ -5,8 +5,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import kr.team.vo.ClubJoinRequestVO;
 import kr.util.DBUtil;
@@ -78,7 +80,43 @@ public class ClubJoinRequestDAO {
         }
     }
 
-    
+    /**
+     * 로그인 사용자가 현재 가입 신청 대기중인 클럽 번호 목록 조회.
+     *
+     * club_join_requests.status
+     * 1 = PENDING
+     */
+    public Set<Integer> getMyPendingClubNumSet(int userNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        Set<Integer> pendingClubNumSet = new HashSet<Integer>();
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql =
+                "SELECT club_num " +
+                "  FROM club_join_requests " +
+                " WHERE user_num = ? " +
+                "   AND status = 1";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, userNum);
+
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                pendingClubNumSet.add(Integer.valueOf(rs.getInt("club_num")));
+            }
+
+            return pendingClubNumSet;
+
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
 
     /**
      * 가입 신청 처리.
@@ -120,6 +158,11 @@ public class ClubJoinRequestDAO {
 
             if (clubInfo.status != 1) {
                 throw new IllegalStateException("CLUB_NOT_RECRUITING");
+            }
+
+            // 정원이 이미 찬 클럽은 가입 신청 불가
+            if (isClubFull(conn, clubNum)) {
+                throw new IllegalStateException("CLUB_FULL");
             }
 
             // 3. 같은 팀에 PENDING 신청 중복 방지
@@ -905,6 +948,10 @@ public class ClubJoinRequestDAO {
             if (getMyActiveClubNum(conn, info.userNum) > 0) {
                 throw new IllegalStateException("USER_ALREADY_IN_CLUB");
             }
+            
+            if (isClubFullForUpdate(conn, info.clubNum)) {
+                throw new IllegalStateException("CLUB_FULL");
+            }
 
             /*
              * 1. 신청 상태 승인 처리
@@ -1205,6 +1252,40 @@ public class ClubJoinRequestDAO {
             close(pstmt);
         }
     }
+    
+    private boolean isClubFull(Connection conn, int clubNum) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT c.max_number, " +
+                "       (SELECT COUNT(*) " +
+                "          FROM clubs_member cm " +
+                "         WHERE cm.clubs_num = c.club_num " +
+                "           AND cm.status = 1) AS current_count " +
+                "  FROM clubs c " +
+                " WHERE c.club_num = ?";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                int maxNumber = rs.getInt("max_number");
+                int currentCount = rs.getInt("current_count");
+
+                return maxNumber > 0 && currentCount >= maxNumber;
+            }
+
+            return false;
+
+        } finally {
+            close(rs);
+            close(pstmt);
+        }
+    }
 
     private ClubInfo getClubInfo(Connection conn, int clubNum) throws Exception {
         PreparedStatement pstmt = null;
@@ -1500,6 +1581,41 @@ public class ClubJoinRequestDAO {
             pstmt.executeUpdate();
 
         } finally {
+            close(pstmt);
+        }
+    }
+    
+    private boolean isClubFullForUpdate(Connection conn, int clubNum) throws Exception {
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            String sql =
+                "SELECT c.max_number, " +
+                "       (SELECT COUNT(*) " +
+                "          FROM clubs_member cm " +
+                "         WHERE cm.clubs_num = c.club_num " +
+                "           AND cm.status = 1) AS current_count " +
+                "  FROM clubs c " +
+                " WHERE c.club_num = ? " +
+                " FOR UPDATE";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+
+            rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                int maxNumber = rs.getInt("max_number");
+                int currentCount = rs.getInt("current_count");
+
+                return maxNumber > 0 && currentCount >= maxNumber;
+            }
+
+            return true;
+
+        } finally {
+            close(rs);
             close(pstmt);
         }
     }

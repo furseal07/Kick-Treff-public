@@ -93,6 +93,10 @@ public class ClubJoinRequestApproveAction implements Action {
                 return buildRedirect(request, "userAlreadyInClub");
             }
 
+            if ("CLUB_FULL".equals(message)) {
+                return buildRedirect(request, "clubFull");
+            }
+
             e.printStackTrace();
             return buildRedirect(request, "approveFailed");
 

@@ -163,6 +163,20 @@
 	          목록으로
 	        </a>
 	      </c:when>
+	      
+	      <%-- 정원마감 --%>
+			<c:when test="${club.maxNumber gt 0 and club.memberCount ge club.maxNumber}">
+			  <button type="button"
+			          class="td-action disabled"
+			          disabled>
+			    정원마감
+			  </button>
+			
+			  <a class="td-action ghost"
+			     href="${ctx}/com/team/list.do">
+			    목록으로
+			  </a>
+			</c:when>
 	
 	      <%-- 모집마감 --%>
 	      <c:when test="${club.status ne 1}">

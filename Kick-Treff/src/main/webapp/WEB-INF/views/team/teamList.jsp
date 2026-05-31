@@ -32,7 +32,7 @@
 <c:set var="pageTitle"  value="팀 찾기" />
 <c:set var="activeNav"  value="team" />
 <c:set var="ticker"     value="true" />
-<c:set var="pageCss"    value="team-list.css" />
+<c:set var="pageCss"    value="team-list.css?v=2" />
 <%-- 필터 파라미터 기본값 처리 --%>
 <c:set var="pStatus"   value="${param.status}"  />
 <c:set var="pSido"     value="${param.sido}"    />
@@ -480,7 +480,18 @@
 					<%-- 무소속 + 모집중 --%>
 					<c:when test="${club.status eq 1 and empty myClub}">
 					  <c:choose>
-					    <%-- 로그인 상태: 가입 신청 모달 오픈 --%>
+					
+					    <%-- 로그인 + 이미 가입 신청 대기중 --%>
+					    <c:when test="${not empty sessionScope.loginUser and club.pendingJoinRequest}">
+					      <button type="button"
+					              class="tc-cta wait"
+					              aria-disabled="true"
+					              onclick="event.preventDefault(); event.stopPropagation(); return false;">
+					        신청 대기중
+					      </button>
+					    </c:when>
+					
+					    <%-- 로그인 + 아직 신청 안 함: 가입 신청 모달 오픈 --%>
 					    <c:when test="${not empty sessionScope.loginUser}">
 					      <button type="button"
 					              class="tc-cta pri js-open-join-modal"
@@ -498,6 +509,7 @@
 					        로그인 후 신청
 					      </button>
 					    </c:otherwise>
+					
 					  </c:choose>
 					</c:when>
 				
