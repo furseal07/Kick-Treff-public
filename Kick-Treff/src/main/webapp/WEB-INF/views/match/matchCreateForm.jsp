@@ -5,6 +5,8 @@
 
 <c:set var="pageTitle" value="매치 개설" />
 <c:set var="activeNav" value="match" />
+<c:set var="useSidebar" value="user" />
+<c:set var="activeSide" value="match-create" />
 <c:set var="pageCss" value="match-create.css" />
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 <script>

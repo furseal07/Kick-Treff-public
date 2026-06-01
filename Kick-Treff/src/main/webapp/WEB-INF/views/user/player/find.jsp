@@ -32,7 +32,7 @@
 <c:set var="pageCss" value="player-find.css" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <div class="player-find-page player-find-team-style">
 

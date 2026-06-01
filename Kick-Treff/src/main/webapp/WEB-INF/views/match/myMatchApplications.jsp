@@ -8,7 +8,7 @@
 <c:set var="activeSide" value="my-match-applications" />
 <c:set var="pageCss" value="match-application-list.css" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <section class="ma-main">
 
