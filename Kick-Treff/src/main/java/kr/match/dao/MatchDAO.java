@@ -1220,7 +1220,7 @@ public class MatchDAO {
 					    ON m.match_num = mr.match_num
 					
 					WHERE m.away_num IS NOT NULL
-					AND TO_CHAR(sr.res_date, 'FMMM/FMDD') = ?
+					AND TO_CHAR(sr.res_date, 'FMMM/DD') = ?
 					and hc.status != 3
 					and ac.status != 3
 					
