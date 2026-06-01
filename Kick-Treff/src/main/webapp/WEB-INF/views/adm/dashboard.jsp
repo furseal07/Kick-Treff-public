@@ -26,7 +26,7 @@
 <c:set var="safeOverdueRecordCount"  value="${empty overdueRecordCount ? 0 : overdueRecordCount}" />
 <c:set var="safeTotalPending"        value="${safePendingReportCount + safePendingInquiryCount + safeOverdueRecordCount}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <div class="adm-dashboard-page">
 

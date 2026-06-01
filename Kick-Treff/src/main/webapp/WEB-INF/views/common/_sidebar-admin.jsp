@@ -22,9 +22,6 @@
     <a class="sb-item ${activeSide eq 'adm-users'      ? 'on' : ''}" href="${ctx}/adm/user/list.do">
       <span class="sb-dot"></span>회원 목록
     </a>
-    <a class="sb-item ${activeSide eq 'adm-suspended'  ? 'on' : ''}" href="${ctx}/adm/user/list.do?status=2">
-      <span class="sb-dot"></span>정지된 회원
-    </a>
     <a class="sb-item ${activeSide eq 'adm-referees' ? 'on' : ''}" href="${ctx}/adm/referee/list.do">
 	  <span class="sb-dot"></span>심판 계정
 	</a>
@@ -56,17 +53,7 @@
     <a class="sb-item ${activeSide eq 'adm-stadiums'  ? 'on' : ''}" href="${ctx}/adm/stadium/list.do">
       <span class="sb-dot"></span>구장 관리
     </a>
-    <a class="sb-item ${activeSide eq 'adm-points'    ? 'on' : ''}" href="${ctx}/adm/dashboard.do#quick">
-      <span class="sb-dot"></span>포인트 아이템
-    </a>
   </div>
   <div class="sb-divider"></div>
-
-  <div class="sb-section">
-    <div class="sb-group-title">통계</div>
-    <a class="sb-item ${activeSide eq 'adm-stats' ? 'on' : ''}" href="${ctx}/adm/dashboard.do#stats">
-      <span class="sb-dot"></span>전체 통계
-    </a>
-  </div>
 
 </aside>
