@@ -8,7 +8,7 @@
 <c:set var="activeSide" value="match-list" />
 <c:set var="pageCss" value="club-match-list.css" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <section class="cm-main">
 
