@@ -35,6 +35,12 @@ public class MatchRecordUpdateFormAction implements Action {
 
         MatchDAO matchDAO = MatchDAO.getInstance();
 
+        if (!matchDAO.hasMatchResult(match_num)) {
+            request.setAttribute("notice_msg", "아직 등록된 경기 결과가 없습니다. 먼저 경기 결과를 작성해주세요.");
+            request.setAttribute("notice_url", request.getContextPath() + "/ref/recordForm.do?match_num=" + match_num);
+            return "common/alert_view.jsp";
+        }
+
         MatchDetailVO detail = matchDAO.getMatchDetail(match_num);
         List<MatchPlayerRecordVO> playerList = matchDAO.getPlayerRecordList(match_num);
 

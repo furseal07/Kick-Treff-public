@@ -137,8 +137,8 @@
                     </span>
                   </c:when>
 
-                  <%-- 경기 완료 --%>
-                  <c:when test="${m.status == 3}">
+                  <%-- 경기 완료 + 결과 있음 --%>
+					<c:when test="${m.status == 3 and m.has_result == 1}">
 					  <span class="rd-action-badge info">
 					    ${m.home_score} : ${m.away_score}
 					  </span>
@@ -147,7 +147,19 @@
 					     href="${ctx}/ref/recordUpdateForm.do?match_num=${m.match_num}">
 					    결과 수정 →
 					  </a>
-				   </c:when>
+					</c:when>
+					
+					<%-- 완료 상태지만 결과 행이 없는 예외 데이터 방어 --%>
+					<c:when test="${m.status == 3 and m.has_result != 1}">
+					  <span class="rd-action-badge danger">
+					    결과 미등록
+					  </span>
+					
+					  <a class="rd-action-badge urgent"
+					     href="${ctx}/ref/recordForm.do?match_num=${m.match_num}">
+					    경기결과 작성 →
+					  </a>
+					</c:when>
 
                   <%-- 확정 + 경기시간 지남 + 결과 없음 --%>
                   <c:when test="${m.can_record == 1}">

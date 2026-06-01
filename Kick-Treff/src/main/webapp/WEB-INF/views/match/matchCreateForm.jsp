@@ -350,7 +350,11 @@ window.onload = function () {
         </div>
       </c:otherwise>
     </c:choose>
-    ${page }
+    <c:if test="${not empty page}">
+      <nav class="mc-pagination-wrap" aria-label="구장 목록 페이지 이동">
+        ${page}
+      </nav>
+    </c:if>
 
   </main>
 </div>

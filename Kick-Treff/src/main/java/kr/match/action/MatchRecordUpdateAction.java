@@ -32,6 +32,12 @@ public class MatchRecordUpdateAction implements Action {
         String[] redCards = request.getParameterValues("red_cards");
 
         MatchDAO dao = MatchDAO.getInstance();
+        
+        if (!dao.hasMatchResult(match_num)) {
+            request.setAttribute("notice_msg", "수정할 경기 결과가 없습니다. 먼저 경기 결과를 작성해주세요.");
+            request.setAttribute("notice_url", request.getContextPath() + "/ref/recordForm.do?match_num=" + match_num);
+            return "common/alert_view.jsp";
+        }
 
         dao.updateFullMatchRecord(
                 match_num,

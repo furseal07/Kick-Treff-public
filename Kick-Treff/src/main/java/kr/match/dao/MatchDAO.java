@@ -999,70 +999,29 @@ public class MatchDAO {
 	}
 	
 	//매치 신청하기
-	public void insertMatchApplication(long match_num, long club_num) throws Exception {
-	    Connection conn = null;
-	    PreparedStatement pstmt = null;
-	    ResultSet rs = null;
-
-	    try {
-	        conn = DBUtil.getConnection();
-	        conn.setAutoCommit(false);
-
-	        // 1. 매치 신청 INSERT
-	        String sql = """
-	                insert into match_applications(apply_num,match_num,club_num)
-	                values(match_applications_seq.nextval,?,?)
-	                """;
-	        pstmt = conn.prepareStatement(sql);
-	        pstmt.setLong(1, match_num);
-	        pstmt.setLong(2, club_num);
-	        pstmt.executeUpdate();  
-	        DBUtil.executeClose(null, pstmt, null);
-	        pstmt = null;
-
-	        // 2. 홈팀 생성자 정보 조회
-	        String selectSql = "SELECT user_num, match_title FROM matches WHERE match_num = ?";
-	        pstmt = conn.prepareStatement(selectSql);
-	        pstmt.setLong(1, match_num);
-	        rs = pstmt.executeQuery();
-
-	        if (rs.next()) {
-	            long homeUserNum = rs.getLong("user_num");
-	            String matchTitle = rs.getString("match_title");
-
-	            DBUtil.executeClose(rs, pstmt, null);
-	            rs = null;
-	            pstmt = null;
-
-	            // 3. 홈팀에게 알림 INSERT
-	            String notiSql = ""
-	                + "INSERT INTO notification ("
-	                + "    notification_num, user_num, title, content,"
-	                + "    notification_type, is_read, created_at, link_url"
-	                + ") VALUES ("
-	                + "    notification_seq.NEXTVAL, ?, ?, ?, 2, 0, SYSDATE, ?"
-	                + ")";
-	            pstmt = conn.prepareStatement(notiSql);
-	            pstmt.setLong(1, homeUserNum);
-	            pstmt.setString(2, "새 매치 신청");
-	            pstmt.setString(3, "\"" + matchTitle + "\" 매치에 새로운 신청이 도착했습니다.");
-	            pstmt.setString(4, "/match/received.do");
-	            pstmt.executeUpdate();
-	        }
-
-	        conn.commit();
-
-	    } catch (Exception e) {
-	        if (conn != null) {
-	            try { conn.rollback(); } catch (Exception ignored) {}
-	        }
-	        throw e;
-	    } finally {
-	        if (conn != null) {
-	            try { conn.setAutoCommit(true); } catch (Exception ignored) {}
-	        }
-	        DBUtil.executeClose(rs, pstmt, conn);
-	    }
+	public void insertMatchApplication(long match_num,long club_num) throws Exception{
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		String sql = null;
+		
+		try {
+			conn = DBUtil.getConnection();
+			
+			sql = """
+					insert into match_applications(apply_num,match_num,club_num)
+					values(match_applications_seq.nextval,?,?)
+					""";
+			
+			pstmt = conn.prepareStatement(sql);
+			pstmt.setLong(1, match_num);
+			pstmt.setLong(2, club_num);
+			pstmt.executeUpdate();
+			
+		}catch(Exception e) {
+			throw new Exception(e);
+		}finally {
+			DBUtil.executeClose(null, pstmt, conn);
+		}
 	}
 	
 
@@ -1729,13 +1688,14 @@ public class MatchDAO {
 	            vo.setWin_name(rs.getString("win_name"));
 	            
 	            boolean hasResult = rs.getObject("result_match_num") != null;
-	            
-	            boolean timePassed = isMatchTimePassed(rs.getDate("res_date"),rs.getString("res_time"));
-	            
-	            if(vo.getStatus() == 2 && !hasResult && timePassed) {
-	            	vo.setCan_record(1);
-	            }else {
-	            	vo.setCan_record(0);
+	            vo.setHas_result(hasResult ? 1 : 0);
+
+	            boolean timePassed = isMatchTimePassed(rs.getDate("res_date"), rs.getString("res_time"));
+
+	            if (vo.getStatus() == 2 && !hasResult && timePassed) {
+	                vo.setCan_record(1);
+	            } else {
+	                vo.setCan_record(0);
 	            }
 	            
 	            list.add(vo);
@@ -1750,17 +1710,38 @@ public class MatchDAO {
 		
 	}
 	
-	//경기 시간 끝났는지 조회
-	public boolean isMatchTimePassed(Date resDate, String resTime) throws Exception{
-		LocalDate matchDate = resDate.toLocalDate();		//년-월-일
-		
-		int endHour = Integer.parseInt(resTime.substring(2,4));
-		
-		LocalDateTime matchEndTime = matchDate.atTime(endHour,0);
-		
-		LocalDateTime now = LocalDateTime.now();
-		
-		return now.isAfter(matchEndTime) || now.isEqual(matchEndTime);
+	// 경기 종료 시간이 지났는지 확인
+	public boolean isMatchTimePassed(Date resDate, String resTime) throws Exception {
+	    LocalDate matchDate = resDate.toLocalDate();
+
+	    int endHour = parseEndHour(resTime);
+
+	    LocalDateTime matchEndTime = matchDate.atTime(endHour, 0);
+	    LocalDateTime now = LocalDateTime.now();
+
+	    return now.isAfter(matchEndTime) || now.isEqual(matchEndTime);
+	}
+
+	// res_time 형식 대응:
+	// 1) "20:00-22:00"
+	// 2) "2022"
+	private int parseEndHour(String resTime) throws Exception {
+	    if (resTime == null || resTime.trim().isEmpty()) {
+	        throw new Exception("경기 시간이 비어 있습니다.");
+	    }
+
+	    String time = resTime.trim();
+
+	    if (time.contains("-")) {
+	        String endTime = time.substring(time.indexOf("-") + 1).trim(); // 22:00
+	        return Integer.parseInt(endTime.substring(0, 2));
+	    }
+
+	    if (time.length() >= 4) {
+	        return Integer.parseInt(time.substring(2, 4));
+	    }
+
+	    throw new Exception("경기 시간 형식이 올바르지 않습니다: " + resTime);
 	}
 	
 	
@@ -2189,38 +2170,45 @@ public class MatchDAO {
 	    return list;
 	}
 	
-	//시간이 지난 매치 상태 자동 변경
-	public void updateExpiredMatchStatus() throws Exception{
-		Connection conn = null;
-		PreparedStatement pstmt = null;
-		String sql = null;
-		
-		try {
-			conn = DBUtil.getConnection();
-			
-			sql = """
-					update matches m 
-					set m.status = 
-						case
-							when m.status = 1 then 4
-							when m.status = 2 then 3
-						end
-					where m.status in (1,2)
-					and exists (
-						select 1
-						from stadium_reservations r
-						where r.res_num = m.res_num
-						 and trunc(r.res_date) + (to_number(substr(r.res_time,3,2))/24) <= sysdate
-						 )	
-					""";
-			
-			pstmt = conn.prepareStatement(sql);
-			pstmt.executeUpdate();
-		}catch(Exception e) {
-			throw new Exception(e);
-		}finally {
-			DBUtil.executeClose(null, pstmt, conn);
-		}
+	// 시간이 지난 모집중 매치만 자동 취소 처리
+	// 확정 경기(status=2)는 결과 입력 전까지 완료(status=3)로 바꾸면 안 됨
+	public void updateExpiredMatchStatus() throws Exception {
+	    Connection conn = null;
+	    PreparedStatement pstmt = null;
+	    String sql = null;
+
+	    try {
+	        conn = DBUtil.getConnection();
+
+	        sql = """
+	            UPDATE matches m
+	            SET m.status = 4
+	            WHERE m.status = 1
+	              AND EXISTS (
+	                  SELECT 1
+	                  FROM stadium_reservations r
+	                  WHERE r.res_num = m.res_num
+	                    AND TRUNC(r.res_date)
+	                        + (
+	                            CASE
+	                                WHEN INSTR(r.res_time, '-') > 0 THEN
+	                                    TO_NUMBER(SUBSTR(r.res_time, INSTR(r.res_time, '-') + 1, 2))
+	                                ELSE
+	                                    TO_NUMBER(SUBSTR(r.res_time, 3, 2))
+	                            END
+	                          / 24
+	                        ) <= SYSDATE
+	              )
+	            """;
+
+	        pstmt = conn.prepareStatement(sql);
+	        pstmt.executeUpdate();
+
+	    } catch (Exception e) {
+	        throw new Exception(e);
+	    } finally {
+	        DBUtil.executeClose(null, pstmt, conn);
+	    }
 	}
 		
 		
