@@ -4,7 +4,6 @@
 <%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 
 <c:set var="pageTitle"  value="심판 대시보드" />
-<c:set var="activeNav"  value="match" />
 <c:set var="useSidebar" value="ref" />
 <c:set var="activeSide" value="ref-dashboard" />
 <c:set var="pageCss"    value="ref-dashboard.css" />
@@ -15,12 +14,11 @@
 
   <section class="rd-hero">
     <div class="rd-hero-main">
-      <div class="rd-eyebrow">REF-MAIN · MATCH CONTROL</div>
-      <h1 class="rd-title">REFEREE<br>DASHBOARD</h1>
-      <p class="rd-desc">
-        오늘 기록할 경기, 48시간 내 기록 대기 경기, 이번 주 확정 경기와
-        최근 기록 이력을 한 화면에서 확인합니다.
-      </p>
+      <div class="rd-eyebrow">심판 운영</div>
+		<h1 class="rd-title">심판 대시보드</h1>
+		<p class="rd-desc">
+		  오늘 기록 대상, 기록 대기 경기, 이번 주 예정 경기와 최근 기록 이력을 확인합니다.
+		</p>
 
       <div class="rd-ref-card">
         <div class="rd-ref-avatar">
@@ -109,15 +107,15 @@
       </span>
     </section>
   </c:if>
-
+  <div class="rd-panel-grid">
   <section id="stadiums" class="rd-section">
     <div class="rd-section-head">
       <div>
-        <div class="rd-section-kicker">MY STADIUMS</div>
+        <div class="rd-section-kicker">배정 구장</div>
         <h2 class="rd-section-title">소속 구장</h2>
       </div>
       <p class="rd-section-sub">
-        STADIUMS.user_num 기준으로 연결된 구장입니다.
+        관리자가 배정한 구장 정보입니다.
       </p>
     </div>
 
@@ -159,7 +157,7 @@
   <section id="today" class="rd-section">
     <div class="rd-section-head">
       <div>
-        <div class="rd-section-kicker">TODAY RECORD TARGETS</div>
+        <div class="rd-section-kicker">오늘 경기</div>
         <h2 class="rd-section-title">오늘 기록 대상 경기</h2>
       </div>
       <p class="rd-section-sub">
@@ -211,7 +209,7 @@
   <section id="pending" class="rd-section">
     <div class="rd-section-head">
       <div>
-        <div class="rd-section-kicker">PENDING RECORDS</div>
+        <div class="rd-section-kicker">기록 대기</div>
         <h2 class="rd-section-title">기록 대기 중 경기</h2>
       </div>
       <p class="rd-section-sub">
@@ -261,7 +259,7 @@
   <section id="upcoming" class="rd-section">
     <div class="rd-section-head">
       <div>
-        <div class="rd-section-kicker">UPCOMING MATCHES</div>
+        <div class="rd-section-kicker">예정 경기</div>
         <h2 class="rd-section-title">다가오는 확정 경기</h2>
       </div>
       <p class="rd-section-sub">
@@ -313,7 +311,7 @@
   <section id="history" class="rd-section rd-section-last">
     <div class="rd-section-head">
       <div>
-        <div class="rd-section-kicker">RECENT RECORD HISTORY</div>
+        <div class="rd-section-kicker">기록 이력</div>
         <h2 class="rd-section-title">최근 기록 이력</h2>
       </div>
       <p class="rd-section-sub">
@@ -351,6 +349,9 @@
       </c:otherwise>
     </c:choose>
   </section>
+
+</div>
+<!-- /.rd-panel-grid -->
 
 </div>
 

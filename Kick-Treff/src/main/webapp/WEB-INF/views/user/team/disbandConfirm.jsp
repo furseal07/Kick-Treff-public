@@ -19,9 +19,9 @@
 
 <%@ include file="/WEB-INF/views/common/header.jsp"%>
 
-<div class="pg-header">
+<div class="pg-header db-page-header">
     <div class="pg-eyebrow">TEAM · DISBAND</div>
-    <h1 class="pg-title">DISBAND <span class="invert-red">CLUB</span></h1>
+    <h1 class="pg-title">클럽 해체</h1>
     <p class="pg-desc">이 작업은 되돌릴 수 없습니다.</p>
 </div>
 
@@ -469,6 +469,190 @@
 }
 
 .db-final-warn strong { color: var(--bs-white); }
+
+/* ── 가독성 보강: 클럽 해체 화면 전용 텍스트 스타일 ── */
+.db-page-header .pg-eyebrow {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #FF8A8A;
+}
+
+.db-page-header .pg-title {
+    color: #FFFFFF;
+}
+
+.db-page-header .pg-desc {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.7;
+    color: #DCDCDC;
+}
+
+.db-wrap {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    color: #F2F2F2;
+}
+
+.db-warning-box,
+.db-club-card,
+.db-form {
+    word-break: keep-all;
+}
+
+.db-warning-title {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0;
+    color: #FFF7F7;
+}
+
+.db-warning-icon {
+    font-size: 22px;
+}
+
+.db-warning-list {
+    gap: 9px;
+}
+
+.db-warning-list li {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.75;
+    color: #EDEDED;
+}
+
+.db-warning-list li::before {
+    color: #FF7777;
+    font-size: 18px;
+    top: -1px;
+}
+
+.db-warning-list li.danger {
+    color: #FFD6D6;
+    font-weight: 700;
+}
+
+.db-warning-list strong {
+    color: #FFFFFF;
+    font-weight: 800;
+}
+
+.db-club-name {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    color: #FFFFFF;
+}
+
+.db-club-meta {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #D6D6D6;
+}
+
+.db-status-badge {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0;
+    color: #FFB8B8;
+}
+
+.db-step-num {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: #D8D8D8;
+}
+
+.db-label {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.1px;
+    text-transform: none;
+    color: #F2F2F2;
+}
+
+.db-name-hint {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.65;
+    color: #DCDCDC;
+}
+
+.db-name-hint strong {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.db-input {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.db-input::placeholder {
+    color: #8F8F8F;
+    font-weight: 500;
+}
+
+.db-msg {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.5;
+}
+
+.db-msg.ok {
+    color: #48E37A;
+}
+
+.db-msg.err {
+    color: #FF8A8A;
+}
+
+.db-btn {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.db-btn-cancel {
+    color: #D8D8D8;
+}
+
+.db-btn-danger {
+    color: #FFFFFF;
+}
+
+.db-final-warn {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.75;
+    color: #D2D2D2;
+}
+
+.db-final-warn strong {
+    color: #FFFFFF;
+    font-weight: 800;
+}
 
 @media (max-width: 640px) {
     .db-actions { flex-direction: column-reverse; }

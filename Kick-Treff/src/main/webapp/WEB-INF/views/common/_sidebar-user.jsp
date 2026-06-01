@@ -38,7 +38,9 @@
   클럽장 여부는 USERS.role이 아니라 clubs_member.role 기준.
   sessionScope.clubRole = 2 또는 sessionScope.isClubLeader = true이면 LDR.
 --%>
-<c:if test="${sessionScope.clubRole == 2 or sessionScope.isClubLeader eq true}">
+<c:if test="${sessionScope.clubRole == 2 
+          or sessionScope.isClubLeader eq true 
+          or (not empty dashboard.myClub and dashboard.myClub.roleLabel eq 'CAPTAIN')}">
   <c:set var="userRole" value="LDR" />
 </c:if>
 
@@ -51,6 +53,12 @@
 
 <c:if test="${(empty sidebarClubNum or sidebarClubNum <= 0) and not empty club}">
   <c:set var="sidebarClubNum" value="${club.clubNum}" />
+</c:if>
+
+<c:if test="${(empty sidebarClubNum or sidebarClubNum <= 0) 
+          and not empty dashboard.myClub 
+          and dashboard.myClub.clubNum > 0}">
+  <c:set var="sidebarClubNum" value="${dashboard.myClub.clubNum}" />
 </c:if>
 
 <c:set var="hasClub" value="${not empty sidebarClubNum and sidebarClubNum > 0}" />
@@ -134,12 +142,19 @@
 	<c:if test="${hasClub}">
 	  <div class="sb-section">
 	    <div class="sb-group-title">매치 · 경기</div>
+	    
+	    <c:if test="${userRole eq 'LDR'}">
+	      <a class="sb-item ${activeSide eq 'match-create' ? 'on' : ''}"
+	         href="${ctx}/com/match/matchCreateForm.do">
+	        <span class="sb-dot"></span>매치 개설
+	      </a>
+	    </c:if>
 	
 	    <a class="sb-item ${activeSide eq 'match-list' ? 'on' : ''}"
 	       href="${ctx}/match/clubMatchList.do">
 	      <span class="sb-dot"></span>경기 참여 선택
 	    </a>
-	
+		
 	    <a class="sb-item ${activeSide eq 'match-applications' ? 'on' : ''}"
 	       href="${ctx}/match/received.do">
 	      <span class="sb-dot"></span>내 매치 신청 현황

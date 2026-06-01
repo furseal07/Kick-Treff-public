@@ -28,7 +28,7 @@
 <c:set var="pKeyword" value="${param.keyword}" />
 
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 <script src="${pageContext.request.contextPath}/js/jquery-3.7.1.min.js"></script>
 <script>
 $(function(){

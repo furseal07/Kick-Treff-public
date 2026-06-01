@@ -309,6 +309,19 @@
 
 .db-final-warn strong { color: var(--bs-white); }
 
+.db-final-warn strong { color: var(--bs-white); }
+
+/* ── 가독성 보강: 클럽 해체 화면 전용 텍스트 스타일 ── */
+.db-page-header .pg-eyebrow {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", var(--bs-font-body), sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #FF8A8A;
+}
+
+/* 나머지는 2단계 코드와 동일 */
+
 /* ══════════════════════════════════════════════════════════════
    tf-* : 팀장 양도 폼 전용
    ══════════════════════════════════════════════════════════════ */
