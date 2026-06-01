@@ -749,3 +749,1246 @@
     align-items: stretch;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Admin User List Readability Override
+   적용 대상: WEB-INF/views/adm/userList.jsp
+   목적:
+   - 기존 다크/라임 컨셉 유지
+   - 관리자 회원 목록의 글꼴, 글자크기, 글자색 가독성 개선
+   - 회원 상세 페이지에는 영향 주지 않도록 .au-user-list-page 내부만 적용
+══════════════════════════════════════════════════════════════ */
+
+.au-user-list-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+/* ─────────────────────────────────────────────
+   상단 헤더
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-eyebrow,
+.au-user-list-page .au-panel-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  color: var(--bs-lime, #C9FF00);
+}
+
+.au-user-list-page .au-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+  text-transform: none;
+  color: #FFFFFF;
+}
+
+.au-user-list-page .au-desc {
+  max-width: 760px;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+  color: #D4D4D4;
+}
+
+/* ─────────────────────────────────────────────
+   통계 카드
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-stat-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+  color: #D2D2D2;
+}
+
+.au-user-list-page .au-stat-value {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.au-user-list-page .au-stat-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  color: #AAAAAA;
+}
+
+/* ─────────────────────────────────────────────
+   Role 필터 칩
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-role-chip span {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0;
+  color: #D8D8D8;
+}
+
+.au-user-list-page .au-role-chip strong {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.au-user-list-page .au-role-chip.on span,
+.au-user-list-page .au-role-chip:hover span {
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   검색/필터 폼
+───────────────────────────────────────────── */
+
+.au-user-list-page .bs-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #E6E6E6;
+}
+
+.au-user-list-page .bs-select,
+.au-user-list-page .bs-input {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #080808;
+}
+
+.au-user-list-page .bs-input::placeholder {
+  color: #888888;
+  font-weight: 500;
+}
+
+.au-user-list-page .bs-select option {
+  color: #111111;
+}
+
+/* 버튼 글자 */
+.au-user-list-page .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   회원 목록 패널 헤더
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-panel-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  text-transform: none;
+  color: #FFFFFF;
+}
+
+.au-user-list-page .au-panel-count {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  color: #D8D8D8;
+}
+
+/* ─────────────────────────────────────────────
+   테이블 헤더
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-thead {
+  min-height: 48px;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+  color: #CFCFCF;
+  background: #050505;
+}
+
+.au-user-list-page .au-thead > div {
+  color: #CFCFCF;
+}
+
+/* ─────────────────────────────────────────────
+   테이블 본문
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-row {
+  min-height: 92px;
+}
+
+.au-user-list-page .au-cell {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #E8E8E8;
+}
+
+/* 번호 / 날짜 */
+.au-user-list-page .au-num,
+.au-user-list-page .au-date {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  color: #BDBDBD;
+}
+
+/* 회원 아바타 */
+.au-user-list-page .au-avatar {
+  width: 46px;
+  height: 46px;
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* 회원명 */
+.au-user-list-page .au-user-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+  color: #FFFFFF;
+}
+
+/* 아이디 / 이메일 */
+.au-user-list-page .au-user-id,
+.au-user-list-page .au-user-email {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.05px;
+  color: #B6B6B6;
+}
+
+.au-user-list-page .au-user-email {
+  color: #9F9F9F;
+}
+
+/* 소속팀 */
+.au-user-list-page .au-club-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+  color: #F2F2F2;
+}
+
+.au-user-list-page .au-club-meta {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #AFAFAF;
+}
+
+/* 티어 */
+.au-user-list-page .au-tier-score {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #AFAFAF;
+}
+
+/* ─────────────────────────────────────────────
+   Role / 상태 / 티어 배지
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-role,
+.au-user-list-page .au-status,
+.au-user-list-page .au-tier {
+  min-height: 28px;
+  padding: 5px 10px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Role 색상 선명하게 */
+.au-user-list-page .role-usr {
+  color: #EDEDED;
+}
+
+.au-user-list-page .role-ldr {
+  color: #FFD166;
+  border-color: rgba(255, 209, 102, 0.45);
+}
+
+.au-user-list-page .role-ref {
+  color: #74B9FF;
+  border-color: rgba(116, 185, 255, 0.45);
+}
+
+.au-user-list-page .role-adm {
+  color: #FF8A8A;
+  border-color: rgba(255, 138, 138, 0.45);
+}
+
+/* 상태 색상 */
+.au-user-list-page .status-active {
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.au-user-list-page .status-suspended {
+  color: #FFCB66;
+  border-color: rgba(255, 203, 102, 0.45);
+  background: rgba(255, 203, 102, 0.08);
+}
+
+.au-user-list-page .status-deleted {
+  color: #AFAFAF;
+  border-color: rgba(175, 175, 175, 0.35);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* 티어 색상 */
+.au-user-list-page .tier-unranked {
+  color: #BDBDBD;
+}
+
+.au-user-list-page .tier-bronze {
+  color: #D89A5B;
+}
+
+.au-user-list-page .tier-silver {
+  color: #D8D8D8;
+}
+
+.au-user-list-page .tier-gold {
+  color: #FFD84D;
+}
+
+.au-user-list-page .tier-platinum {
+  color: #6EE7F9;
+}
+
+.au-user-list-page .tier-diamond {
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* 상세 버튼 */
+.au-user-list-page .au-action {
+  min-width: 64px;
+  min-height: 32px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.au-user-list-page .au-action:hover {
+  color: #050505;
+  background: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   빈 상태
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-empty-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  color: #FFFFFF;
+}
+
+.au-user-list-page .au-empty-desc {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #BDBDBD;
+}
+
+/* ─────────────────────────────────────────────
+   페이징
+───────────────────────────────────────────── */
+
+.au-user-list-page .au-paging .anl-page-num,
+.au-user-list-page .au-paging .anl-page-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  color: #CFCFCF;
+}
+
+.au-user-list-page .au-paging .anl-page-num.active {
+  color: #050505;
+  background: var(--bs-lime, #C9FF00);
+  border-color: var(--bs-lime, #C9FF00);
+}
+
+.au-user-list-page .au-paging .anl-page-num:hover,
+.au-user-list-page .au-paging .anl-page-btn:hover {
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.7);
+}
+
+/* ─────────────────────────────────────────────
+   모바일 보정
+───────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .au-user-list-page .au-title {
+    font-size: 36px;
+  }
+
+  .au-user-list-page .au-desc {
+    font-size: 14.5px;
+  }
+
+  .au-user-list-page .au-stat-value {
+    font-size: 40px;
+  }
+
+  .au-user-list-page .au-panel-title {
+    font-size: 22px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Admin User Detail Readability Override
+   적용 대상: WEB-INF/views/adm/userDetail.jsp
+   목적:
+   - 기존 다크/라임 컨셉 유지
+   - 회원 상세 화면의 글꼴, 글자크기, 글자색 가독성 개선
+   - 회원 목록 화면과 충돌하지 않도록 .au-user-detail-page 내부만 적용
+══════════════════════════════════════════════════════════════ */
+
+.au-user-detail-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+/* ─────────────────────────────────────────────
+   상단 HERO
+───────────────────────────────────────────── */
+
+.au-user-detail-page .au-eyebrow,
+.au-user-detail-page .au-panel-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.au-user-detail-page .au-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(38px, 4.2vw, 56px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1.1px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.au-user-detail-page .au-desc {
+  max-width: 780px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+
+  color: #D4D4D4;
+}
+
+/* 상단 버튼 */
+.au-user-detail-page .au-hero-actions .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   프로필 헤더
+───────────────────────────────────────────── */
+
+.au-user-detail-page .au-profile-avatar {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--bs-lime, #C9FF00);
+}
+
+.au-user-detail-page .au-profile-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+
+  color: #FFFFFF;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.au-user-detail-page .au-profile-id {
+  margin-top: 8px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.1px;
+
+  color: #BDBDBD;
+}
+
+/* Role / 상태 / 티어 배지 */
+.au-user-detail-page .au-role,
+.au-user-detail-page .au-status,
+.au-user-detail-page .au-tier {
+  min-height: 28px;
+  padding: 5px 10px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 배지 색상 대비 보강 */
+.au-user-detail-page .role-usr {
+  color: #EDEDED;
+}
+
+.au-user-detail-page .role-ldr {
+  color: #FFD166;
+  border-color: rgba(255, 209, 102, 0.45);
+}
+
+.au-user-detail-page .role-ref {
+  color: #74B9FF;
+  border-color: rgba(116, 185, 255, 0.45);
+}
+
+.au-user-detail-page .role-adm {
+  color: #FF8A8A;
+  border-color: rgba(255, 138, 138, 0.45);
+}
+
+.au-user-detail-page .status-active {
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.48);
+}
+
+.au-user-detail-page .status-suspended {
+  color: #FFCB66;
+  border-color: rgba(255, 203, 102, 0.48);
+}
+
+.au-user-detail-page .status-deleted {
+  color: #BDBDBD;
+  border-color: rgba(189, 189, 189, 0.38);
+}
+
+.au-user-detail-page .tier-diamond {
+  color: var(--bs-lime, #C9FF00);
+}
+
+.au-user-detail-page .tier-gold {
+  color: #FFD84D;
+}
+
+.au-user-detail-page .tier-silver {
+  color: #D8D8D8;
+}
+
+.au-user-detail-page .tier-bronze {
+  color: #D89A5B;
+}
+
+.au-user-detail-page .tier-platinum {
+  color: #6EE7F9;
+}
+
+.au-user-detail-page .tier-unranked {
+  color: #BDBDBD;
+}
+
+/* 가입일 / 최근 로그인 */
+.au-user-detail-page .au-profile-side-item span {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #AFAFAF;
+}
+
+.au-user-detail-page .au-profile-side-item strong {
+  margin-top: 7px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+
+  color: #FFFFFF;
+}
+
+/* ─────────────────────────────────────────────
+   상단 지표 카드
+───────────────────────────────────────────── */
+
+.au-user-detail-page .au-detail-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D8D8D8;
+}
+
+.au-user-detail-page .au-detail-value {
+  margin-top: 10px;
+
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+
+  color: #FFFFFF;
+}
+
+.au-user-detail-page .au-detail-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+
+  color: #AAAAAA;
+}
+
+/* 카드별 포인트 숫자 색상 */
+.au-user-detail-page .au-detail-card.success .au-detail-value {
+  color: #4ADE80;
+}
+
+.au-user-detail-page .au-detail-card.warning .au-detail-value {
+  color: #FFCB66;
+}
+
+.au-user-detail-page .au-detail-card.danger .au-detail-value {
+  color: #FF8A8A;
+}
+
+/* ─────────────────────────────────────────────
+   패널 헤더
+───────────────────────────────────────────── */
+
+.au-user-detail-page .au-panel-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+/* ─────────────────────────────────────────────
+   기본 정보 / 소속 및 포인트
+───────────────────────────────────────────── */
+
+.au-user-detail-page .au-info-row span {
+  flex-shrink: 0;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.15px;
+  text-transform: none;
+
+  color: #BDBDBD;
+}
+
+.au-user-detail-page .au-info-row strong {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+  text-align: right;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 주소처럼 긴 값은 줄바꿈이 더 자연스럽게 */
+.au-user-detail-page .au-info-row--wide {
+  align-items: flex-start;
+}
+
+.au-user-detail-page .au-info-row--wide strong {
+  max-width: 78%;
+  text-align: right;
+}
+
+/* ─────────────────────────────────────────────
+   활동 요약
+───────────────────────────────────────────── */
+
+.au-user-detail-page .au-activity-item span {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #BDBDBD;
+}
+
+.au-user-detail-page .au-activity-item strong {
+  margin-top: 10px;
+
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   계정 상태 변경 패널
+───────────────────────────────────────────── */
+
+.au-user-detail-page .au-status-current span,
+.au-user-detail-page .au-status-current em {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #BDBDBD;
+}
+
+.au-user-detail-page .au-status-current strong {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+/* 폼 라벨 */
+.au-user-detail-page .bs-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+
+  color: #E6E6E6;
+}
+
+/* select / textarea */
+.au-user-detail-page .bs-select,
+.au-user-detail-page .bs-textarea {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  color: #FFFFFF;
+}
+
+.au-user-detail-page .bs-textarea::placeholder {
+  color: #888888;
+  font-weight: 500;
+}
+
+.au-user-detail-page .bs-select option {
+  color: #111111;
+}
+
+/* 도움말 */
+.au-user-detail-page .form-hint {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: #AAAAAA;
+}
+
+/* 상태 변경 저장 버튼 */
+.au-user-detail-page .au-status-form .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  text-transform: none;
+}
+
+/* 관리자 보호 안내 */
+.au-user-detail-page .au-protected-box {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: -0.15px;
+
+  color: #E6E6E6;
+}
+
+/* ─────────────────────────────────────────────
+   연결 기능
+───────────────────────────────────────────── */
+
+.au-user-detail-page .au-shortcut-list a {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.15px;
+
+  color: #E6E6E6;
+}
+
+.au-user-detail-page .au-shortcut-list a:hover {
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   모바일 보정
+───────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .au-user-detail-page .au-title {
+    font-size: 34px;
+  }
+
+  .au-user-detail-page .au-desc {
+    font-size: 14.5px;
+  }
+
+  .au-user-detail-page .au-profile-name {
+    font-size: 28px;
+  }
+
+  .au-user-detail-page .au-detail-value {
+    font-size: 36px;
+  }
+
+  .au-user-detail-page .au-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .au-user-detail-page .au-info-row strong,
+  .au-user-detail-page .au-info-row--wide strong {
+    max-width: none;
+    text-align: left;
+  }
+}

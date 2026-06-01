@@ -11,6 +11,7 @@
 <c:set var="pagingCss"  value="paging-util.css" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
+<div class="arf-referee-list-page">
 
 <section class="arf-hero">
   <div>
@@ -220,5 +221,8 @@
     </c:otherwise>
   </c:choose>
 </section>
+
+</div>
+<!-- /.arf-referee-list-page -->
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

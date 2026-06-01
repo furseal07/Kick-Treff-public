@@ -203,22 +203,10 @@
           </div>
         </div>
 
-        <%-- VS 또는 점수 --%>
-        <div class="md-vs-box">
-          <c:choose>
-            <c:when test="${detail.status == 3}">
-              <div class="md-result-label">RESULT</div>
-              <div class="md-score">
-                ${detail.home_score}
-                <span>:</span>
-                ${detail.away_score}
-              </div>
-            </c:when>
-            <c:otherwise>
-              <div class="md-vs">VS</div>
-            </c:otherwise>
-          </c:choose>
-        </div>
+        <%-- MATCH UP 상단은 항상 VS만 표시 --%>
+		<div class="md-vs-box">
+		  <div class="md-vs">VS</div>
+		</div>
 
         <%-- 어웨이팀 --%>
         <div class="md-team">

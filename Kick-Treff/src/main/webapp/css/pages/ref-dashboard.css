@@ -1527,3 +1527,182 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Ref Match List Result Action Layout
+   내 심판 경기 완료 카드:
+   [경기 점수]            [결과 수정]
+                          [상세 보기]
+══════════════════════════════════════════════════════════════ */
+
+.rd-match-action-result {
+  width: 300px;
+  min-width: 300px;
+}
+
+.rd-result-layout {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 왼쪽 점수 패널 */
+.rd-score-panel {
+  min-height: 66px;
+  padding: 12px 14px;
+
+  border: 1px solid rgba(201, 255, 0, 0.28);
+  background:
+    linear-gradient(135deg, rgba(201, 255, 0, 0.08), rgba(0, 0, 0, 0.18)),
+    var(--bs-black-80, #1A1A1A);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.rd-score-label {
+  margin-bottom: 7px;
+
+  font-family: "Pretendard", var(--bs-font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+
+  color: var(--bs-gray-80, #AAAAAA);
+}
+
+.rd-score-value {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+
+  font-family: var(--bs-font-display), "Pretendard", sans-serif;
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.5px;
+
+  color: var(--bs-white, #FFFFFF);
+}
+
+.rd-score-value span {
+  color: var(--bs-lime, #C9FF00);
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* 오른쪽 버튼 세로 정렬 */
+.rd-result-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.rd-result-buttons .rd-result-btn {
+  width: 100%;
+  min-height: 29px;
+  padding: 0 11px;
+
+  font-family: "Pretendard", var(--bs-font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.rd-result-buttons .rd-detail-btn {
+  border-color: var(--bs-border, #2E2E2E);
+  background: var(--bs-black-90, #111111);
+  color: var(--bs-gray-20, #D8D8D8);
+}
+
+.rd-result-buttons .rd-detail-btn:hover {
+  border-color: rgba(201, 255, 0, 0.54);
+  color: var(--bs-lime, #C9FF00);
+  background: rgba(201, 255, 0, 0.06);
+}
+
+/* 완료 경기 카드에서는 오른쪽 액션 영역을 조금 더 안정적으로 고정 */
+.rd-match-card:has(.rd-match-action-result) {
+  grid-template-columns: 76px minmax(0, 1fr) 300px;
+}
+
+/* 브라우저 :has 미지원 대비: action 자체 폭으로도 배치 유지 */
+.rd-match-card .rd-match-action-result {
+  justify-self: end;
+}
+
+/* 태블릿 이하에서는 오른쪽 영역이 너무 좁지 않게 전체 줄 사용 */
+@media (max-width: 900px) {
+  .rd-match-action-result {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+
+  .rd-result-layout {
+    grid-template-columns: minmax(0, 1fr) 116px;
+  }
+}
+
+/* 모바일에서는 점수와 버튼을 위아래로 배치 */
+@media (max-width: 520px) {
+  .rd-result-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rd-result-buttons {
+    flex-direction: row;
+  }
+
+  .rd-result-buttons .rd-result-btn {
+    flex: 1;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Ref Match Score Panel - Box Remove
+   경기 점수 뒤 배경 칸 제거
+══════════════════════════════════════════════════════════════ */
+
+.rd-score-panel {
+  min-height: auto;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.rd-score-label {
+  margin-bottom: 6px;
+
+  color: var(--bs-gray-70, #9A9A9A);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.rd-score-value {
+  color: var(--bs-white, #FFFFFF);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.rd-score-value span {
+  color: var(--bs-lime, #C9FF00);
+}

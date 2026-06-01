@@ -3,8 +3,7 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ taglib prefix="fn"  uri="http://java.sun.com/jsp/jstl/functions" %>
 
-<c:set var="pageTitle" value="내 심판 경기" />
-<c:set var="activeNav" value="match" />
+<c:set var="pageTitle" value="내 경기 목록" />
 <c:set var="useSidebar" value="ref" />
 <c:set var="activeSide" value="ref-matches" />
 <c:set var="pageCss" value="ref-dashboard.css" />
@@ -17,7 +16,7 @@
     <div class="rd-section-head">
       <div>
         <div class="rd-section-kicker">REFEREE MATCHES</div>
-        <h2 class="rd-section-title">내 심판 경기</h2>
+        <h2 class="rd-section-title">내 경기 목록</h2>
       </div>
       <p class="rd-section-sub">
         내가 심판으로 배정된 경기 목록입니다.
@@ -127,69 +126,76 @@
                 </div>
               </div>
 
-              <div class="rd-match-action">
-                <c:choose>
-
-                  <%-- 취소 경기 --%>
-                  <c:when test="${m.status == 4}">
-                    <span class="rd-action-badge danger">
-                      취소된 경기
-                    </span>
-                  </c:when>
-
-                  <%-- 경기 완료 + 결과 있음 --%>
-					<c:when test="${m.status == 3 and m.has_result == 1}">
-					  <span class="rd-action-badge info">
-					    ${m.home_score} : ${m.away_score}
-					  </span>
-					
-					  <a class="rd-action-badge urgent"
-					     href="${ctx}/ref/recordUpdateForm.do?match_num=${m.match_num}">
-					    결과 수정 →
-					  </a>
-					</c:when>
-					
-					<%-- 완료 상태지만 결과 행이 없는 예외 데이터 방어 --%>
-					<c:when test="${m.status == 3 and m.has_result != 1}">
-					  <span class="rd-action-badge danger">
-					    결과 미등록
-					  </span>
-					
-					  <a class="rd-action-badge urgent"
-					     href="${ctx}/ref/recordForm.do?match_num=${m.match_num}">
-					    경기결과 작성 →
-					  </a>
-					</c:when>
-
-                  <%-- 확정 + 경기시간 지남 + 결과 없음 --%>
-                  <c:when test="${m.can_record == 1}">
-                    <a class="rd-action-badge urgent"
-                       href="${ctx}/ref/recordForm.do?match_num=${m.match_num}">
-                      경기결과 작성 →
-                    </a>
-                  </c:when>
-
-                  <%-- 확정이지만 아직 시간 안 지남 --%>
-                  <c:when test="${m.status == 2}">
-                    <span class="rd-action-badge info">
-                      아직 경기가 끝나지 않았습니다
-                    </span>
-                  </c:when>
-
-                  <%-- 모집중/예정 --%>
-                  <c:when test="${m.status == 1}">
-                    <span class="rd-action-badge">
-                      경기 확정 전
-                    </span>
-                  </c:when>
-
-                </c:choose>
-
-                <a class="rd-action-badge"
-                   href="${ctx}/com/match/detail.do?match_num=${m.match_num}">
-                  상세보기
-                </a>
-              </div>
+				<div class="rd-match-action ${m.status == 3 ? 'rd-match-action-result' : ''}">
+				  <c:choose>
+				
+				    <%-- 취소 경기 --%>
+				    <c:when test="${m.status == 4}">
+				      <span class="rd-action-badge danger">
+				        취소된 경기
+				      </span>
+				    </c:when>
+				
+				    <%-- 경기 완료: 점수 왼쪽 / 버튼 오른쪽 --%>
+				    <c:when test="${m.status == 3}">
+				      <div class="rd-result-layout">
+				
+				        <div class="rd-score-panel">
+				          <span class="rd-score-label">경기 점수</span>
+				          <strong class="rd-score-value">
+				            <c:out value="${m.home_score}" />
+				            <span>:</span>
+				            <c:out value="${m.away_score}" />
+				          </strong>
+				        </div>
+				
+				        <div class="rd-result-buttons">
+				          <a class="rd-action-badge urgent rd-result-btn"
+				             href="${ctx}/ref/recordUpdateForm.do?match_num=${m.match_num}">
+				            결과 수정
+				          </a>
+				
+				          <a class="rd-action-badge rd-result-btn rd-detail-btn"
+				             href="${ctx}/com/match/detail.do?match_num=${m.match_num}">
+				            상세 보기
+				          </a>
+				        </div>
+				
+				      </div>
+				    </c:when>
+				
+				    <%-- 확정 + 경기시간 지남 + 결과 없음 --%>
+				    <c:when test="${m.can_record == 1}">
+				      <a class="rd-action-badge urgent"
+				         href="${ctx}/ref/recordForm.do?match_num=${m.match_num}">
+				        경기결과 작성 →
+				      </a>
+				    </c:when>
+				
+				    <%-- 확정이지만 아직 시간 안 지남 --%>
+				    <c:when test="${m.status == 2}">
+				      <span class="rd-action-badge info">
+				        아직 경기가 끝나지 않았습니다
+				      </span>
+				    </c:when>
+				
+				    <%-- 모집중/예정 --%>
+				    <c:when test="${m.status == 1}">
+				      <span class="rd-action-badge">
+				        경기 확정 전
+				      </span>
+				    </c:when>
+				
+				  </c:choose>
+				
+				  <%-- 완료 경기에서는 상세 보기 버튼을 rd-result-layout 안에서 출력하므로 중복 출력 방지 --%>
+				  <c:if test="${m.status != 3}">
+				    <a class="rd-action-badge"
+				       href="${ctx}/com/match/detail.do?match_num=${m.match_num}">
+				      상세 보기
+				    </a>
+				  </c:if>
+				</div>
 
             </div>
 

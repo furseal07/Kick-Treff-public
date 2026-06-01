@@ -13,7 +13,7 @@
     </a>
 
     <a class="sb-item ${activeSide eq 'ref-matches' ? 'on' : ''}" href="${ctx}/ref/refMatchesList.do">
- 	 <span class="sb-dot"></span>내 심판 경기
+ 	 <span class="sb-dot"></span>내 경기 목록
 	</a>
 
     <a class="sb-item ${activeSide eq 'ref-pending' ? 'on' : ''}" href="${ctx}/ref/refRecordPendingList.do">
@@ -22,17 +22,6 @@
 	  	<span class="sb-badge red">${pendingRecordCount}</span>
 		</c:if>
 	</a>
-
-    <a class="sb-item ${activeSide eq 'ref-upcoming' ? 'on' : ''}" href="${ctx}/ref/dashboard.do#upcoming">
-      <span class="sb-dot"></span>이번 주 경기 예정
-      <c:if test="${not empty assignedCount and assignedCount > 0}">
-        <span class="sb-badge">${assignedCount}</span>
-      </c:if>
-    </a>
-
-    <a class="sb-item ${activeSide eq 'ref-history' ? 'on' : ''}" href="${ctx}/ref/dashboard.do#history">
-      <span class="sb-dot"></span>최근 기록 이력
-    </a>
   </div>
 
   <div class="sb-divider"></div>

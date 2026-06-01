@@ -11,6 +11,8 @@
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
+<div class="au-user-detail-page">
+
 <section class="au-hero au-hero--detail">
   <div>
     <div class="au-eyebrow">ADM · USER DETAIL</div>
@@ -322,5 +324,5 @@
 
   </aside>
 </section>
-
+</div>
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

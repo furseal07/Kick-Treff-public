@@ -54,16 +54,43 @@
       <div class="rr-score-row">
 
         <div class="rr-team-box">
-          <div class="rr-logo">
-            <c:choose>
-              <c:when test="${not empty detail.home_photo}">
-                <img src="${ctx}/upload/${detail.home_photo}" alt="홈팀 로고">
-              </c:when>
-              <c:otherwise>
-                <span>H</span>
-              </c:otherwise>
-            </c:choose>
-          </div>
+          <div class="rr-logo rr-logo-home">
+			  <c:set var="recordHomePhoto" value="${fn:trim(detail.home_photo)}" />
+			
+			  <c:choose>
+			    <c:when test="${not empty recordHomePhoto}">
+			      <c:choose>
+			        <c:when test="${fn:startsWith(recordHomePhoto, 'http://') or fn:startsWith(recordHomePhoto, 'https://')}">
+			          <c:set var="recordHomePhotoSrc" value="${recordHomePhoto}" />
+			        </c:when>
+			
+			        <c:when test="${fn:startsWith(recordHomePhoto, '/')}">
+			          <c:set var="recordHomePhotoSrc" value="${ctx}${recordHomePhoto}" />
+			        </c:when>
+			
+			        <c:when test="${fn:startsWith(recordHomePhoto, 'upload/') or fn:startsWith(recordHomePhoto, 'uploads/')}">
+			          <c:set var="recordHomePhotoSrc" value="${ctx}/${recordHomePhoto}" />
+			        </c:when>
+			
+			        <c:when test="${fn:startsWith(recordHomePhoto, 'images/') or recordHomePhoto eq 'default-club.svg'}">
+			          <c:set var="recordHomePhotoSrc" value="${ctx}/images/default-club.svg" />
+			        </c:when>
+			
+			        <c:otherwise>
+			          <c:set var="recordHomePhotoSrc" value="${ctx}/upload/${recordHomePhoto}" />
+			        </c:otherwise>
+			      </c:choose>
+			
+			      <img src="${recordHomePhotoSrc}"
+			           alt="홈팀 로고"
+			           onerror="this.onerror=null;this.src='${ctx}/images/default-club.svg';">
+			    </c:when>
+			
+			    <c:otherwise>
+			      <img src="${ctx}/images/default-club.svg" alt="기본 홈팀 로고">
+			    </c:otherwise>
+			  </c:choose>
+			</div>
 
           <strong>
             <c:out value="${detail.home_name}" />
@@ -81,16 +108,43 @@
         <div class="rr-vs">VS</div>
 
         <div class="rr-team-box">
-          <div class="rr-logo">
-            <c:choose>
-              <c:when test="${not empty detail.away_photo}">
-                <img src="${ctx}/upload/${detail.away_photo}" alt="어웨이팀 로고">
-              </c:when>
-              <c:otherwise>
-                <span>A</span>
-              </c:otherwise>
-            </c:choose>
-          </div>
+		<div class="rr-logo rr-logo-away">
+		  <c:set var="recordAwayPhoto" value="${fn:trim(detail.away_photo)}" />
+		
+		  <c:choose>
+		    <c:when test="${not empty recordAwayPhoto}">
+		      <c:choose>
+		        <c:when test="${fn:startsWith(recordAwayPhoto, 'http://') or fn:startsWith(recordAwayPhoto, 'https://')}">
+		          <c:set var="recordAwayPhotoSrc" value="${recordAwayPhoto}" />
+		        </c:when>
+		
+		        <c:when test="${fn:startsWith(recordAwayPhoto, '/')}">
+		          <c:set var="recordAwayPhotoSrc" value="${ctx}${recordAwayPhoto}" />
+		        </c:when>
+		
+		        <c:when test="${fn:startsWith(recordAwayPhoto, 'upload/') or fn:startsWith(recordAwayPhoto, 'uploads/')}">
+		          <c:set var="recordAwayPhotoSrc" value="${ctx}/${recordAwayPhoto}" />
+		        </c:when>
+		
+		        <c:when test="${fn:startsWith(recordAwayPhoto, 'images/') or recordAwayPhoto eq 'default-club.svg'}">
+		          <c:set var="recordAwayPhotoSrc" value="${ctx}/images/default-club.svg" />
+		        </c:when>
+		
+		        <c:otherwise>
+		          <c:set var="recordAwayPhotoSrc" value="${ctx}/upload/${recordAwayPhoto}" />
+		        </c:otherwise>
+		      </c:choose>
+		
+		      <img src="${recordAwayPhotoSrc}"
+		           alt="어웨이팀 로고"
+		           onerror="this.onerror=null;this.src='${ctx}/images/default-club.svg';">
+		    </c:when>
+		
+		    <c:otherwise>
+		      <img src="${ctx}/images/default-club.svg" alt="기본 어웨이팀 로고">
+		    </c:otherwise>
+		  </c:choose>
+		</div>
 
           <strong>
             <c:choose>

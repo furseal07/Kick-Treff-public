@@ -577,3 +577,699 @@
     flex-direction: column;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Admin Referee List Readability Override
+   적용 대상: WEB-INF/views/adm/refereeList.jsp
+   목적:
+   - 기존 다크/라임 컨셉 유지
+   - 심판 계정 목록 화면의 글꼴, 글자크기, 글자색 개선
+   - 심판 계정 생성 화면에는 영향 최소화
+══════════════════════════════════════════════════════════════ */
+
+.arf-referee-list-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+/* ─────────────────────────────────────────────
+   상단 HERO
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-eyebrow,
+.arf-referee-list-page .arf-panel-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.arf-referee-list-page .arf-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(38px, 4.2vw, 58px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1.1px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.arf-referee-list-page .arf-desc {
+  max-width: 820px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+
+  color: #D6D6D6;
+}
+
+/* 상단 버튼 */
+.arf-referee-list-page .arf-hero-actions .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   통계 카드
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-stat-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D4D4D4;
+}
+
+.arf-referee-list-page .arf-stat-value {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+
+  color: #FFFFFF;
+}
+
+.arf-referee-list-page .arf-stat-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #AFAFAF;
+}
+
+.arf-referee-list-page .arf-stat-card.success .arf-stat-value {
+  color: #4ADE80;
+}
+
+.arf-referee-list-page .arf-stat-card.warning .arf-stat-value {
+  color: #FFCB66;
+}
+
+.arf-referee-list-page .arf-stat-card.danger .arf-stat-value {
+  color: #FF8A8A;
+}
+
+/* ─────────────────────────────────────────────
+   미배정 ACTIVE 심판 안내 바
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-mini-strip span {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D8D8D8;
+}
+
+.arf-referee-list-page .arf-mini-strip strong {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--bs-lime, #C9FF00);
+}
+
+.arf-referee-list-page .arf-mini-strip em {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #BDBDBD;
+}
+
+/* ─────────────────────────────────────────────
+   검색/필터 폼
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .bs-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+
+  color: #E8E8E8;
+}
+
+.arf-referee-list-page .bs-select,
+.arf-referee-list-page .bs-input,
+.arf-referee-list-page .bs-textarea {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+
+  color: #FFFFFF;
+}
+
+.arf-referee-list-page .bs-input::placeholder,
+.arf-referee-list-page .bs-textarea::placeholder {
+  color: #8C8C8C;
+  font-weight: 500;
+}
+
+.arf-referee-list-page .bs-select option {
+  color: #111111;
+}
+
+/* 검색/초기화/저장 버튼 */
+.arf-referee-list-page .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   목록 패널 헤더
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-panel-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.arf-referee-list-page .arf-panel-count {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+
+  color: #D8D8D8;
+}
+
+/* ─────────────────────────────────────────────
+   테이블 헤더
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-thead {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D0D0D0;
+}
+
+.arf-referee-list-page .arf-thead > div {
+  color: #D0D0D0;
+}
+
+/* ─────────────────────────────────────────────
+   테이블 본문 공통
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-cell {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+
+  color: #E6E6E6;
+}
+
+/* 번호 / 날짜 */
+.arf-referee-list-page .arf-num,
+.arf-referee-list-page .arf-date {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+
+  color: #BDBDBD;
+}
+
+/* REF 아바타 */
+.arf-referee-list-page .arf-avatar {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+
+  color: #74B9FF;
+}
+
+/* 심판 이름 */
+.arf-referee-list-page .arf-user-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+}
+
+/* 아이디 / 이메일 */
+.arf-referee-list-page .arf-user-id,
+.arf-referee-list-page .arf-user-email {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.05px;
+
+  color: #B8B8B8;
+}
+
+.arf-referee-list-page .arf-user-email {
+  color: #9F9F9F;
+}
+
+/* 소속 구장 */
+.arf-referee-list-page .arf-stadium-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14.5px;
+  font-weight: 850;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+
+  color: #F2F2F2;
+}
+
+/* 건수 */
+.arf-referee-list-page .arf-count-main {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+
+  color: #FFFFFF;
+}
+
+/* 부가 설명 */
+.arf-referee-list-page .arf-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.05px;
+
+  color: #AFAFAF;
+}
+
+/* ─────────────────────────────────────────────
+   상태 배지
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-status {
+  min-height: 28px;
+  padding: 5px 10px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.arf-referee-list-page .status-active {
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.48);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.arf-referee-list-page .status-suspended {
+  color: #FFCB66;
+  border-color: rgba(255, 203, 102, 0.48);
+  background: rgba(255, 203, 102, 0.08);
+}
+
+.arf-referee-list-page .status-deleted {
+  color: #BDBDBD;
+  border-color: rgba(189, 189, 189, 0.38);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.arf-referee-list-page .status-unknown {
+  color: #AFAFAF;
+  border-color: rgba(175, 175, 175, 0.35);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* ─────────────────────────────────────────────
+   상태 변경 details/form
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-status-box summary {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.arf-referee-list-page .arf-status-box summary:hover {
+  color: #E0FF68;
+}
+
+.arf-referee-list-page .arf-reason {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+
+  color: #FFFFFF;
+}
+
+/* 미래 경기 배정 경고 */
+.arf-referee-list-page .arf-warning {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.55;
+
+  color: #FFD166;
+}
+
+/* 삭제 완료 */
+.arf-referee-list-page .arf-disabled-text {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+
+  color: #AFAFAF;
+}
+
+/* ─────────────────────────────────────────────
+   빈 상태
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-empty-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+
+  color: #FFFFFF;
+}
+
+.arf-referee-list-page .arf-empty-desc {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.7;
+
+  color: #BDBDBD;
+}
+
+/* ─────────────────────────────────────────────
+   페이징
+───────────────────────────────────────────── */
+
+.arf-referee-list-page .arf-paging .anl-page-num,
+.arf-referee-list-page .arf-paging .anl-page-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  color: #CFCFCF;
+}
+
+.arf-referee-list-page .arf-paging .anl-page-num.active {
+  color: #050505;
+  background: var(--bs-lime, #C9FF00);
+  border-color: var(--bs-lime, #C9FF00);
+}
+
+.arf-referee-list-page .arf-paging .anl-page-num:hover,
+.arf-referee-list-page .arf-paging .anl-page-btn:hover {
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.7);
+}
+
+/* ─────────────────────────────────────────────
+   모바일 보정
+───────────────────────────────────────────── */
+
+@media (max-width: 820px) {
+  .arf-referee-list-page .arf-title {
+    font-size: 34px;
+  }
+
+  .arf-referee-list-page .arf-desc {
+    font-size: 14.5px;
+  }
+
+  .arf-referee-list-page .arf-stat-value {
+    font-size: 40px;
+  }
+
+  .arf-referee-list-page .arf-panel-title {
+    font-size: 22px;
+  }
+}

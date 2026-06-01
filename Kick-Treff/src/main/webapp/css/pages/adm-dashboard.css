@@ -730,3 +730,592 @@ a.adm-list-item:hover .adm-list-title {
     display: none;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Admin Dashboard Readability Override
+   목적:
+   - 기존 다크/라임 컨셉 유지
+   - 관리자 화면답게 한글 가독성 개선
+   - 글꼴, 글자 크기, 글자색 중심 보강
+══════════════════════════════════════════════════════════════ */
+
+.adm-dashboard-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+/* ─────────────────────────────────────────────
+   공통 작은 라벨
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .adm-eyebrow,
+.adm-dashboard-page .adm-section-kicker,
+.adm-dashboard-page .adm-panel-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   상단 HERO 영역
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .adm-hero__title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(38px, 4.2vw, 58px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-hero__desc {
+  max-width: 680px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+
+  color: #D6D6D6;
+}
+
+.adm-dashboard-page .adm-meta-chip__label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #AFAFAF;
+}
+
+.adm-dashboard-page .adm-meta-chip strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* 처리 대기 합계 카드 */
+.adm-dashboard-page .adm-alert-card__label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #FF7777;
+}
+
+.adm-dashboard-page .adm-alert-card__value {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 68px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-alert-card__unit {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  color: #CCCCCC;
+}
+
+.adm-dashboard-page .adm-alert-card__link {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #FF8A8A;
+}
+
+/* ─────────────────────────────────────────────
+   섹션 헤더
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .adm-section-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-section-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: -0.15px;
+
+  color: #BDBDBD;
+}
+
+/* ─────────────────────────────────────────────
+   처리 대기 카드
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .adm-pending-card__label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+  text-transform: none;
+
+  color: #EDEDED;
+}
+
+.adm-dashboard-page .adm-pending-card__count strong {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 48px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-pending-card__count span {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  color: #CFCFCF;
+}
+
+.adm-dashboard-page .adm-pending-card__hint {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: #B8B8B8;
+}
+
+/* ─────────────────────────────────────────────
+   운영 통계 카드
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .adm-stat-card__label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+  text-transform: none;
+
+  color: #D8D8D8;
+}
+
+.adm-dashboard-page .adm-stat-card__value {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.adm-dashboard-page .adm-stat-card__change {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-stat-card__period {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: #AFAFAF;
+}
+
+/* ─────────────────────────────────────────────
+   빠른 액션
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .adm-quick-action__body strong {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.35px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-quick-action__body em {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.55;
+
+  color: #BDBDBD;
+}
+
+.adm-dashboard-page .adm-quick-action__arrow {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   하단 패널 / 리스트
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .adm-panel-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.35px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-panel-more {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.adm-dashboard-page .adm-panel-more--disabled {
+  color: #8F8F8F;
+}
+
+.adm-dashboard-page .adm-list-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-list-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+
+  color: #B6B6B6;
+}
+
+.adm-dashboard-page .adm-list-meta {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #AFAFAF;
+}
+
+/* 배지 내부 글자도 관리자 화면에서는 조금 더 또렷하게 */
+.adm-dashboard-page .bs-badge {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+}
+
+/* ─────────────────────────────────────────────
+   최근 공지사항
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .adm-notice-tag {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.adm-dashboard-page .adm-notice-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+
+  color: #FFFFFF;
+}
+
+.adm-dashboard-page .adm-notice-date {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #AFAFAF;
+}
+
+/* ─────────────────────────────────────────────
+   빈 상태 메시지
+───────────────────────────────────────────── */
+
+.adm-dashboard-page .bs-empty-msg {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #D8D8D8;
+}
+
+/* ─────────────────────────────────────────────
+   모바일 보정
+───────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .adm-dashboard-page .adm-hero__title {
+    font-size: 34px;
+  }
+
+  .adm-dashboard-page .adm-hero__desc {
+    font-size: 15px;
+  }
+
+  .adm-dashboard-page .adm-section-title {
+    font-size: 22px;
+  }
+
+  .adm-dashboard-page .adm-section-sub {
+    font-size: 13.5px;
+  }
+
+  .adm-dashboard-page .adm-stat-card__value {
+    font-size: 40px;
+  }
+}

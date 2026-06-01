@@ -3246,3 +3246,128 @@
     grid-template-columns: 1fr !important;
   }
 }
+/* ══════════════════════════════════════════════════════════════
+   Match Detail - MATCH UP Result Cleanup
+   1) 상단 MATCH UP 중앙은 완료 경기여도 VS만 표시
+   2) 아래 경기 결과 박스에서 긴 클럽명 줄바꿈 시 점수 겹침 방지
+══════════════════════════════════════════════════════════════ */
+
+/* 상단 MATCH UP 중앙 영역: RESULT/점수 제거 후 VS 전용으로 안정화 */
+.md-vs-box {
+  min-width: 0 !important;
+}
+
+.md-vs-box .md-vs {
+  display: block !important;
+  color: var(--md-lime, var(--bs-lime, #C9FF00)) !important;
+  font-family: var(--bs-font-display), "Pretendard", "Noto Sans KR", sans-serif !important;
+  font-size: 42px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: 1px !important;
+}
+
+/* 기존 RESULT/상단 점수 스타일이 남아 있어도 영향 최소화 */
+.md-vs-box .md-result-label,
+.md-vs-box .md-score {
+  display: none !important;
+}
+
+/* 아래 경기 결과 박스 레이아웃 보강 */
+.md-result-score-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+
+/* 긴 클럽명 때문에 점수와 겹치지 않도록 결과 팀 박스를 세로 flex로 정리 */
+.md-result-team {
+  min-width: 0 !important;
+  min-height: 116px !important;
+  padding: 15px 12px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+
+  text-align: center !important;
+}
+
+/* 클럽명: 두 줄까지 안정적으로 허용 */
+.md-result-team .team-name {
+  display: block !important;
+  width: 100% !important;
+  min-height: 38px !important;
+  margin: 0 !important;
+
+  color: var(--md-text-muted, rgba(255,255,255,0.58)) !important;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.04em !important;
+
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: anywhere !important;
+
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+/* 점수: 클럽명 아래에서 독립적으로 표시 */
+.md-result-team strong {
+  display: block !important;
+  margin: 0 !important;
+
+  color: var(--md-text, rgba(255,255,255,0.94)) !important;
+  font-family: var(--bs-font-display), "Pretendard", sans-serif !important;
+  font-size: 38px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: 1px !important;
+}
+
+/* 가운데 콜론도 세로 중앙 정렬 */
+.md-result-vs {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  color: rgba(255,255,255,0.34) !important;
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+
+/* 승리팀 이름도 길어질 수 있으니 겹침 방지 */
+.md-winner,
+.md-draw {
+  line-height: 1.55 !important;
+  word-break: keep-all !important;
+}
+
+.md-winner strong {
+  display: inline !important;
+  line-height: inherit !important;
+}
+
+/* 좁은 화면에서는 결과 박스를 세로 배치 */
+@media (max-width: 520px) {
+  .md-result-score-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .md-result-vs {
+    min-height: 18px !important;
+  }
+
+  .md-result-team {
+    min-height: 104px !important;
+  }
+}

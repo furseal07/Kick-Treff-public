@@ -12,6 +12,8 @@
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
+<div class="au-user-list-page">
+
 <section class="au-hero">
   <div>
     <div class="au-eyebrow">ADM · USER MANAGEMENT</div>
@@ -233,5 +235,7 @@
     </c:otherwise>
   </c:choose>
 </section>
+
+</div>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
