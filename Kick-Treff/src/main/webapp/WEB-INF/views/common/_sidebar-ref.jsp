@@ -45,18 +45,4 @@
 	</a>
   </div>
 
-  <div class="sb-divider"></div>
-
-  <div class="sb-section">
-    <div class="sb-group-title">고객센터</div>
-
-    <a class="sb-item" href="${ctx}/com/inquiry/inquiryWriteForm.do">
-      <span class="sb-dot"></span>문의하기
-    </a>
-
-    <a class="sb-item" href="${ctx}/com/inquiry/inquiryList.do">
-      <span class="sb-dot"></span>내 문의 내역
-    </a>
-  </div>
-
 </aside>
