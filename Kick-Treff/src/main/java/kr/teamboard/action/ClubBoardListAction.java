@@ -39,6 +39,15 @@ public class ClubBoardListAction implements Action {
             HttpServletRequest request,
             HttpServletResponse response) throws Exception {
 
+    	/*
+         * 뒤로가기 시 목록이 브라우저 캐시로 복원되면
+         * 상세 조회 후 증가한 조회수가 바로 보이지 않을 수 있으므로
+         * 클럽 게시판 목록은 항상 최신 데이터로 다시 조회하게 한다.
+         */
+        response.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        response.setHeader("Pragma", "no-cache");
+        response.setDateHeader("Expires", 0);
+    	
         // 1. 로그인 체크
         if (!AuthUtil.isLogin(request)) {
             return AuthUtil.loginRequired(request);

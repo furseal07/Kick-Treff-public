@@ -4,13 +4,12 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 
 <c:set var="pageTitle" value="가입 신청 관리" />
-<c:set var="activeNav" value="team" />
 <c:set var="useSidebar" value="user" />
 <c:set var="activeSide" value="club-apps-manage" />
-<c:set var="pageCss" value="team-join-manage-applications.css" />
+<c:set var="pageCss" value="team-join-manage-applications.css?v=4" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <div class="manage-app-page">
 
@@ -24,22 +23,22 @@
       </p>
     </div>
 
-    <div class="manage-app-summary">
-      <div class="summary-box primary">
-        <span>대기중</span>
-        <strong>${pendingCount}</strong>
-      </div>
-
-      <div class="summary-box">
-        <span>승인됨</span>
-        <strong>${approvedCount}</strong>
-      </div>
-
-      <div class="summary-box">
-        <span>전체</span>
-        <strong>${allCount}</strong>
-      </div>
-    </div>
+	<div class="manage-app-summary">
+	  <div class="summary-box primary">
+	    <span>전체 신청</span>
+	    <strong>${allCount}</strong>
+	  </div>
+	
+	  <div class="summary-box">
+	    <span>대기중</span>
+	    <strong>${pendingCount}</strong>
+	  </div>
+	
+	  <div class="summary-box">
+	    <span>승인됨</span>
+	    <strong>${approvedCount}</strong>
+	  </div>
+	</div>
   </section>
 
   <c:if test="${not empty param.result}">
@@ -100,6 +99,13 @@
             <p>해당 사용자가 이미 다른 클럽에 소속되어 있습니다.</p>
           </div>
         </c:when>
+        
+        <c:when test="${param.result eq 'clubFull'}">
+		 <div class="manage-alert warning">
+		   <span>!</span>
+		   <p>클럽 정원이 모두 찼습니다. 더 이상 가입 승인을 할 수 없습니다.</p>
+		 </div>
+		</c:when>
 
         <c:when test="${param.result eq 'rejectReasonTooLong'}">
           <div class="manage-alert warning">
@@ -127,57 +133,59 @@
 
   <section class="manage-app-toolbar">
 
-    <div class="manage-status-tabs" aria-label="가입 신청 상태 필터">
-      <c:url var="pendingUrl" value="/user/team/applications/manage.do">
-        <c:param name="status" value="1" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="manage-status-tab pending ${selectedStatus == 1 ? 'on' : ''}" href="${pendingUrl}">
-        대기중 <span>${pendingCount}</span>
-      </a>
-
-      <c:url var="allUrl" value="/user/team/applications/manage.do">
-        <c:param name="status" value="0" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="manage-status-tab ${selectedStatus == 0 ? 'on' : ''}" href="${allUrl}">
-        전체 <span>${allCount}</span>
-      </a>
-
-      <c:url var="approvedUrl" value="/user/team/applications/manage.do">
-        <c:param name="status" value="2" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="manage-status-tab approved ${selectedStatus == 2 ? 'on' : ''}" href="${approvedUrl}">
-        승인됨 <span>${approvedCount}</span>
-      </a>
-
-      <c:url var="rejectedUrl" value="/user/team/applications/manage.do">
-        <c:param name="status" value="3" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="manage-status-tab rejected ${selectedStatus == 3 ? 'on' : ''}" href="${rejectedUrl}">
-        거절됨 <span>${rejectedCount}</span>
-      </a>
-
-      <c:url var="canceledUrl" value="/user/team/applications/manage.do">
-        <c:param name="status" value="4" />
-        <c:if test="${not empty keyword}">
-          <c:param name="keyword" value="${keyword}" />
-        </c:if>
-      </c:url>
-      <a class="manage-status-tab canceled ${selectedStatus == 4 ? 'on' : ''}" href="${canceledUrl}">
-        취소됨 <span>${canceledCount}</span>
-      </a>
-    </div>
+	<div class="manage-status-tabs" aria-label="가입 신청 상태 필터">
+	
+	  <c:url var="allUrl" value="/user/team/applications/manage.do">
+	    <c:param name="status" value="0" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="manage-status-tab ${selectedStatus == 0 ? 'on' : ''}" href="${allUrl}">
+	    전체 <span>${allCount}</span>
+	  </a>
+	
+	  <c:url var="pendingUrl" value="/user/team/applications/manage.do">
+	    <c:param name="status" value="1" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="manage-status-tab pending ${selectedStatus == 1 ? 'on' : ''}" href="${pendingUrl}">
+	    대기중 <span>${pendingCount}</span>
+	  </a>
+	
+	  <c:url var="approvedUrl" value="/user/team/applications/manage.do">
+	    <c:param name="status" value="2" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="manage-status-tab approved ${selectedStatus == 2 ? 'on' : ''}" href="${approvedUrl}">
+	    승인됨 <span>${approvedCount}</span>
+	  </a>
+	
+	  <c:url var="rejectedUrl" value="/user/team/applications/manage.do">
+	    <c:param name="status" value="3" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="manage-status-tab rejected ${selectedStatus == 3 ? 'on' : ''}" href="${rejectedUrl}">
+	    거절됨 <span>${rejectedCount}</span>
+	  </a>
+	
+	  <c:url var="canceledUrl" value="/user/team/applications/manage.do">
+	    <c:param name="status" value="4" />
+	    <c:if test="${not empty keyword}">
+	      <c:param name="keyword" value="${keyword}" />
+	    </c:if>
+	  </c:url>
+	  <a class="manage-status-tab canceled ${selectedStatus == 4 ? 'on' : ''}" href="${canceledUrl}">
+	    취소됨 <span>${canceledCount}</span>
+	  </a>
+	
+	</div>
 
     <form class="manage-search" method="get" action="${ctx}/user/team/applications/manage.do">
       <input type="hidden" name="status" value="${selectedStatus}">
@@ -529,6 +537,68 @@
                       <c:otherwise>처리 전</c:otherwise>
                     </c:choose>
                   </strong>
+                </div>
+              </div>
+              
+                            <%-- 신청자 누적 경기 스탯 --%>
+              <div class="modal-stat-section">
+                <div class="modal-section-title">PLAYER STATS</div>
+
+                <div class="modal-stat-grid">
+                  <div class="modal-stat-card">
+                    <strong>${app.playedCount}</strong>
+                    <span>경기</span>
+                  </div>
+
+                  <div class="modal-stat-card win">
+                    <strong>${app.winCount}</strong>
+                    <span>승</span>
+                  </div>
+
+                  <div class="modal-stat-card draw">
+                    <strong>${app.drawCount}</strong>
+                    <span>무</span>
+                  </div>
+
+                  <div class="modal-stat-card lose">
+                    <strong>${app.loseCount}</strong>
+                    <span>패</span>
+                  </div>
+
+                  <div class="modal-stat-card rate">
+                    <strong>${app.winRate}%</strong>
+                    <span>승률</span>
+                  </div>
+
+                  <div class="modal-stat-card goal">
+                    <strong>${app.goalCount}</strong>
+                    <span>골</span>
+                  </div>
+
+                  <div class="modal-stat-card assist">
+                    <strong>${app.assistCount}</strong>
+                    <span>어시</span>
+                  </div>
+				<br>
+                  <div class="modal-stat-card mom">
+                    <strong>${app.momCount}</strong>
+                    <span>MOM</span>
+                  </div>
+
+                  <div class="modal-stat-card manner">
+                    <strong>${app.mannerScore}</strong>
+                    <span>매너</span>
+                  </div>
+
+                  <div class="modal-stat-card card-yellow">
+                    <strong>${app.yellowCards}</strong>
+                    <span>경고</span>
+                  </div>
+
+                  <div class="modal-stat-card card-red">
+                    <strong>${app.redCards}</strong>
+                    <span>퇴장</span>
+                  </div>
                 </div>
               </div>
 

@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%--
   LDR-TEAM-02 · 클럽 정보 수정 폼 (v2 - 디자인 개선)
   URL  : /user/team/updateForm.do?club_num=...
@@ -7,17 +8,81 @@
 --%>
 <c:set var="pageTitle" value="클럽 정보 수정" />
 <c:set var="useSidebar" value="user" />
-<c:set var="activeSide" value="club-update" />
-<c:set var="pageCss"    value="club-update.css" />
+<c:set var="activeSide" value="club-info" />
+<c:set var="pageCss"    value="club-update.css?v=3" />
 <c:set var="ctx"        value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp"%>
+<%@ include file="/WEB-INF/views/common/header.jsp"%>
 
-<div class="pg-header">
-    <div class="pg-eyebrow">LDR · TEAM · UPDATE</div>
-    <h1 class="pg-title">EDIT <span class="invert">CLUB</span></h1>
-    <p class="pg-desc">팀 소개, 활동 지역, 모집 상태를 수정할 수 있습니다.</p>
-</div>
+<c:set var="clubInitial" value="K" />
+<c:if test="${not empty club.name}">
+  <c:set var="clubInitial" value="${fn:substring(club.name, 0, 1)}" />
+</c:if>
+
+<c:set var="clubStatusLabel" value="모집중" />
+<c:if test="${club.status eq 2}">
+  <c:set var="clubStatusLabel" value="모집마감" />
+</c:if>
+
+<div class="cu-page">
+
+  <section class="cu-hero">
+    <div class="cu-hero-main">
+      <div class="cu-eyebrow">CLUB INFO EDIT</div>
+
+      <h1 class="cu-title">
+        클럽 정보 수정
+      </h1>
+
+      <p class="cu-desc">
+        클럽 소개, 활동 지역, 모집 상태, 최대 인원, 팀 로고를 수정합니다.
+        팀명, 창설일, 클럽장은 별도 정책에 따라 변경할 수 없습니다.
+      </p>
+
+      <div class="cu-hero-tags">
+        <span class="cu-hero-tag cu-status-tag status-${club.status}">
+          <span class="cu-tag-key">상태</span>
+          <strong><c:out value="${clubStatusLabel}" /></strong>
+        </span>
+
+        <span class="cu-hero-sep">/</span>
+
+        <span class="cu-hero-tag">
+          <span class="cu-tag-key">지역</span>
+          <strong><c:out value="${empty club.region ? '미설정' : club.region}" /></strong>
+        </span>
+
+        <span class="cu-hero-sep">/</span>
+
+        <span class="cu-hero-tag">
+          <span class="cu-tag-key">팀원</span>
+          <strong><c:out value="${memberCount}" /> / <c:out value="${club.max_number}" />명</strong>
+        </span>
+      </div>
+    </div>
+
+    <div class="cu-hero-card">
+      <c:choose>
+        <c:when test="${not empty club.photo}">
+          <div class="cu-hero-logo image"
+               style="background-image:url('${ctx}${club.photo}');"></div>
+        </c:when>
+        <c:otherwise>
+          <div class="cu-hero-logo">
+            <c:out value="${clubInitial}" />
+          </div>
+        </c:otherwise>
+      </c:choose>
+
+      <div class="cu-hero-club-name">
+        <c:out value="${club.name}" />
+      </div>
+
+      <div class="cu-hero-mode">
+        클럽 정보 수정 모드
+      </div>
+    </div>
+  </section>
 
 <c:if test="${param.updated eq '1'}">
     <div class="kt-alert kt-alert-success" style="max-width:720px;margin:0 auto 20px;">
@@ -41,7 +106,7 @@
 
 <form class="cu-form" id="clubUpdateForm" method="post"
       action="${ctx}/user/team/update.do" enctype="multipart/form-data">
-
+	<div class="cu-col cu-col-left">
     <input type="hidden" name="club_num"     value="${club.club_num}">
     <input type="hidden" name="region"       id="region"       value="${club.region}">
     <input type="hidden" name="currentPhoto" id="currentPhoto" value="${club.photo}">
@@ -71,12 +136,31 @@
             </div>
         </div>
     </section>
+    
+        <section class="cu-panel cu-panel--guide">
+	        <div class="cu-panel-head">
+	            <div class="cu-panel-title">수정 안내</div>
+	        </div>
+	
+	        <div class="cu-panel-body">
+	            <ul class="cu-guide-list">
+	                <li>팀명, 창설일, 클럽장은 이 화면에서 변경할 수 없습니다.</li>
+	                <li>활동 지역은 시/도와 시/군/구를 선택하면 자동으로 저장됩니다.</li>
+	                <li>팀 소개는 최대 500자까지 입력할 수 있습니다.</li>
+	                <li>최대 인원은 현재 팀원 수보다 작게 설정할 수 없습니다.</li>
+	                <li>팀 로고는 JPG, JPEG, PNG 파일만 등록할 수 있습니다.</li>
+	            </ul>
+	        </div>
+	    </section>
+	    
+	    </div>
+	    <div class="cu-col cu-col-right">
 
     <%-- ══ 수정 가능 ══ --%>
-    <section class="cu-panel">
-        <div class="cu-panel-head">
-            <div class="cu-panel-title">수정 정보</div>
-        </div>
+    <section class="cu-panel cu-panel--edit">
+	    <div class="cu-panel-head">
+	        <div class="cu-panel-title">수정 정보</div>
+	    </div>
         <div class="cu-panel-body">
 
             <%-- 활동 지역 --%>
@@ -162,7 +246,7 @@
                         </c:forEach>
                     </select>
                     <span class="cu-member-info">
-                        현재 팀원 <strong class="cu-member-count">${memberCount}명</strong> 이상
+                        현재 팀원 <strong class="cu-member-count">${memberCount}명</strong>
                     </span>
                 </div>
                 <div id="maxNumMsg" class="cu-msg"></div>
@@ -172,10 +256,10 @@
     </section>
 
     <%-- ══ 팀 로고 ══ --%>
-    <section class="cu-panel">
-        <div class="cu-panel-head">
-            <div class="cu-panel-title">팀 로고</div>
-        </div>
+    <section class="cu-panel cu-panel--logo">
+	    <div class="cu-panel-head">
+	        <div class="cu-panel-title">팀 로고</div>
+	    </div>
         <div class="cu-panel-body">
             <div class="cu-field">
                 <div class="cu-logo-wrap">
@@ -217,7 +301,7 @@
         <a href="${ctx}/user/team/detail.do?club_num=${club.club_num}" class="cu-btn cu-btn-cancel">취소</a>
         <button type="submit" class="cu-btn cu-btn-save">저장 →</button>
     </div>
-
+	</div>
 </form>
 
 <script>
@@ -362,5 +446,5 @@
     });
 })();
 </script>
-
+</div>
 <%@ include file="/WEB-INF/views/common/footer.jsp"%>

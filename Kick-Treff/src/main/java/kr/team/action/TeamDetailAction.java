@@ -77,13 +77,15 @@ public class TeamDetailAction implements Action {
                 if (myClub != null) {
                     request.getSession().setAttribute("myClubNum", myClub.getClubNum());
                     isMyClub = myClub.getClubNum() == club.getClubNum();
-                    isLeader = isMyClub && club.getUserNum() == userNum;
+                    isLeader = dao.isClubLeader(club.getClubNum(), userNum);
                 } else {
                     request.getSession().removeAttribute("myClubNum");
                 }
 
-                // status 1 = 모집중, 무소속 로그인 사용자만 가입 신청 가능
-                canJoin = myClub == null && club.getStatus() == 1;
+             // status 1 = 모집중, 무소속 로그인 사용자, 정원 미달일 때만 가입 신청 가능
+                boolean clubHasRoom = club.getMemberCount() < club.getMaxNumber();
+
+                canJoin = myClub == null && club.getStatus() == 1 && clubHasRoom;
             }
         }
 

@@ -2243,3 +2243,20 @@
     width: 100% !important;
   }
 }
+
+/* 가입 신청 대기중 버튼 */
+.tc-cta.wait {
+  min-width: 104px !important;
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.48) !important;
+  color: #fbbf24 !important;
+  cursor: default !important;
+  box-shadow: none !important;
+}
+
+.tc-cta.wait:hover {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.48) !important;
+  color: #fbbf24 !important;
+  transform: none !important;
+}

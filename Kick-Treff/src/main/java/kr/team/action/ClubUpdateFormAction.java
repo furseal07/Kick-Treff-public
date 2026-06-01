@@ -62,7 +62,7 @@ public class ClubUpdateFormAction implements Action {
         }
 
         // ── 4. 팀장 권한 체크 (LDR-TEAM-02.01 조건 1) ───────────────────
-        if (club.getUserNum() != userNum) {
+        if (!dao.isClubLeader(clubNum, userNum)) {
             request.setAttribute("alertMsg", "팀 정보 수정은 팀장만 가능합니다.");
             request.setAttribute("redirectUrl",
                     request.getContextPath() + "/user/team/detail.do?club_num=" + clubNum);

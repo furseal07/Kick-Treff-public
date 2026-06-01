@@ -27,6 +27,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="ctx" content="${pageContext.request.contextPath}">
 <title><c:out value="${pageTitle}"/> · KICK-TREFF</title>
 
 <%-- Web Fonts --%>
@@ -70,7 +71,73 @@
 	  </nav>
 	
 		<div class="bs-nav-right">
-		  <jsp:include page="/WEB-INF/views/common/profile-menu.jsp" />
+		  <c:choose>
+		    <c:when test="${not empty sessionScope.loginUser}">
+		
+		      <%-- 알림 드롭다운 --%>
+		      <div class="bs-notif-wrap" id="notifWrap">
+		
+		        <button class="bs-nav-notif"
+		                id="notifBtn"
+		                aria-label="알림"
+		                aria-haspopup="true"
+		                aria-expanded="false"
+		                aria-controls="notifDropdown">
+		          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+		               stroke="currentColor" stroke-width="1.5"
+		               stroke-linecap="round" stroke-linejoin="round"
+		               aria-hidden="true">
+		            <path d="M6 10a6 6 0 0 1 12 0c0 3.5 1.5 5 1.5 5H4.5S6 13.5 6 10Z"/>
+		            <path d="M10 18a2 2 0 0 0 4 0"/>
+		          </svg>
+		          <span class="notif-badge" id="notifBadge" aria-live="polite"></span>
+		        </button>
+		
+		        <div class="bs-notif-dropdown"
+		             id="notifDropdown"
+		             role="dialog"
+		             aria-label="알림 목록">
+		
+		          <div class="bs-notif-header">
+		            <span class="bs-notif-title">알림</span>
+		            <span class="bs-notif-count-badge"
+		                  id="notifCountBadge"
+		                  style="display:none;">0</span>
+		          </div>
+		
+		          <ul class="bs-notif-list" id="notifList">
+		            <li class="bs-notif-state">불러오는 중...</li>
+		          </ul>
+		
+		          <div class="bs-notif-footer">
+		            <button class="bs-notif-read-all" id="notifReadAll" type="button">
+		              모두 읽음
+		            </button>
+		
+		            <a class="bs-notif-all-link" href="${ctx}/user/notification/list.do">
+		              전체보기 →
+		            </a>
+		          </div>
+		        </div>
+		      </div>
+		
+		      <%-- 프로필 드롭다운 --%>
+		      <jsp:include page="/WEB-INF/views/common/profile-menu.jsp" />
+		
+		    </c:when>
+		
+		    <c:otherwise>
+		      <a class="bs-btn bs-btn-outline-white bs-btn-sm"
+		         href="${ctx}/users/loginUserForm.do">
+		        로그인
+		      </a>
+		
+		      <a class="bs-btn bs-btn-primary bs-btn-sm"
+		         href="${ctx}/users/registerUserForm.do">
+		        회원가입
+		      </a>
+		    </c:otherwise>
+		  </c:choose>
 		</div>
 	</header>
 

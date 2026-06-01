@@ -43,8 +43,8 @@
 <c:set var="activeNav"  value="team" />
 <c:set var="useSidebar" value="user" />
 <c:set var="hasSidebar" value="true" />
-<c:set var="activeSide" value="club-info" />
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<c:set var="activeSide" value="club-board" />
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <link rel="stylesheet" href="${ctx}/css/pages/club-board.css">
@@ -53,7 +53,7 @@
 
     <section class="tbd-hero">
         <div class="tbd-kicker">
-            USR · TEAM · BOARD
+            TEAM · BOARD DETAIL
         </div>
 
         <h1 class="tbd-hero-title">
@@ -83,36 +83,6 @@
                             <span class="tbd-badge tbd-badge-free">자유</span>
                         </c:otherwise>
                     </c:choose>
-                </div>
-
-                <div class="tbd-post-actions">
-                    <a class="tbd-btn tbd-btn-ghost tbd-btn-sm"
-                       href="${listUrl}">
-                        목록
-                    </a>
-
-                    <a class="tbd-btn tbd-btn-report tbd-btn-sm"
-                       href="${reportPostUrl}">
-                        신고
-                    </a>
-
-                    <c:if test="${isWriter}">
-                        <a class="tbd-btn tbd-btn-outline tbd-btn-sm"
-                           href="${updateUrl}">
-                            수정
-                        </a>
-
-                        <form action="${deleteUrl}"
-                              method="post"
-                              style="display:inline;"
-                              onsubmit="return confirm('정말 이 게시글을 삭제하시겠습니까? 삭제 후 복구할 수 없습니다.');">
-                            <input type="hidden" name="club_num" value="${clubNum}">
-                            <input type="hidden" name="board_num" value="${board.boardNum}">
-                            <button type="submit" class="tbd-btn tbd-btn-danger tbd-btn-sm">
-                                삭제
-                            </button>
-                        </form>
-                    </c:if>
                 </div>
             </div>
 
@@ -245,12 +215,14 @@
                     ← 목록으로
                 </a>
             </div>
-
+			
             <div class="tbd-bottom-right">
+           		<c:if test="${!isWriter}">
                 <a class="tbd-btn tbd-btn-report"
                    href="${reportPostUrl}">
-                    부적절한 글 신고
+                    신고하기
                 </a>
+                </c:if>
 
                 <c:if test="${isWriter}">
                     <a class="tbd-btn tbd-btn-outline"

@@ -3,12 +3,14 @@ package kr.team.action;
 import java.net.URLEncoder;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import kr.controller.Action;
 import kr.team.dao.ClubDAO;
+import kr.team.dao.ClubJoinRequestDAO;
 import kr.team.vo.ClubSearchVO;
 import kr.team.vo.ClubVO;
 import kr.util.AuthUtil;
@@ -67,6 +69,15 @@ public class UserTeamListAction implements Action {
         int endRow = currentPage * PAGE_SIZE;
 
         List<ClubVO> teamList = dao.getClubList(search, startRow, endRow);
+        
+        Set<Integer> pendingClubNumSet =
+                ClubJoinRequestDAO.getInstance().getMyPendingClubNumSet(userNum);
+
+        for (ClubVO club : teamList) {
+            club.setPendingJoinRequest(
+                    pendingClubNumSet.contains(Integer.valueOf(club.getClubNum()))
+            );
+        }
 
         int startPage = ((currentPage - 1) / PAGE_BLOCK) * PAGE_BLOCK + 1;
         int endPage = startPage + PAGE_BLOCK - 1;

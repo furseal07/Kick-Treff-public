@@ -10,7 +10,7 @@
 <c:set var="pageCss" value="team-join-applications.css?v=2" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <div class="join-app-page">
 

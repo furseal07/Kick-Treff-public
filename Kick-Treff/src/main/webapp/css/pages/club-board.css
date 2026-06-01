@@ -1416,3 +1416,532 @@
     height: 40px;
   }
 }
+
+/* =========================================================
+   Club Board Readability Patch
+   클럽 게시판 목록/상세/작성 화면 가독성 개선
+   - 한글 글꼴, 글자 크기, 글자색, 줄간격 보정
+========================================================= */
+
+.tb-page,
+.tbf-page,
+.tbd-page {
+  --cb-text-main: rgba(255, 255, 255, 0.94);
+  --cb-text-sub: rgba(255, 255, 255, 0.74);
+  --cb-text-muted: rgba(255, 255, 255, 0.58);
+  --cb-text-dim: rgba(255, 255, 255, 0.42);
+  --cb-lime: var(--bs-lime, #c9ff00);
+  --cb-amber: #f59e0b;
+  --cb-red: #ef4444;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif !important;
+
+  color: var(--cb-text-main) !important;
+}
+
+/* 숫자, 아이콘성 수치만 기존 게임 폰트 유지 */
+.tb-num,
+.tbd-stat strong {
+  font-family: var(--bs-font-display, Impact, sans-serif) !important;
+}
+
+/* 한글 영역 전체 산세리프 통일 */
+.tb-title,
+.tbf-title,
+.tbd-hero-title,
+.tb-subtitle,
+.tbf-subtitle,
+.tbd-hero-subtitle,
+.tb-side-label,
+.tb-club-name,
+.tb-club-meta,
+.tb-category-item,
+.tb-result-text,
+.tb-select,
+.tb-input,
+.tb-search-btn,
+.tb-table,
+.tb-title-link,
+.tb-writer,
+.tb-date,
+.tb-empty-title,
+.tb-empty-desc,
+.tbf-label,
+.tbf-input,
+.tbf-textarea,
+.tbf-select,
+.tbf-help,
+.tbd-title,
+.tbd-author-name,
+.tbd-author-sub,
+.tbd-stat-list,
+.tbd-content,
+.tbd-section-title,
+.tbd-comment-count,
+.tbd-textarea,
+.tbd-hint,
+.tbd-comment-name,
+.tbd-comment-date,
+.tbd-comment-content,
+.tbd-empty-title,
+.tbd-empty-desc,
+.tb-btn,
+.tbf-btn,
+.tbd-btn,
+.tb-badge,
+.tbf-badge,
+.tbd-badge {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    system-ui,
+    sans-serif !important;
+}
+
+/* ─────────────────────────────
+   Hero
+───────────────────────────── */
+
+.tb-kicker,
+.tbf-kicker,
+.tbd-kicker {
+  color: var(--cb-lime) !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.tb-title,
+.tbf-title,
+.tbd-hero-title {
+  color: var(--cb-text-main) !important;
+  font-size: clamp(34px, 3.4vw, 50px) !important;
+  font-weight: 950 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.065em !important;
+  text-transform: none !important;
+  word-break: keep-all !important;
+}
+
+.tb-subtitle,
+.tbf-subtitle,
+.tbd-hero-subtitle {
+  color: var(--cb-text-sub) !important;
+  font-size: 15px !important;
+  font-weight: 550 !important;
+  line-height: 1.75 !important;
+  letter-spacing: -0.035em !important;
+  word-break: keep-all !important;
+}
+
+/* ─────────────────────────────
+   Buttons
+───────────────────────────── */
+
+.tb-btn,
+.tbf-btn,
+.tbd-btn {
+  min-height: 40px !important;
+  padding: 0 16px !important;
+
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+}
+
+.tb-btn-primary,
+.tbf-btn-primary,
+.tbd-btn-primary,
+.tb-btn-accent,
+.tbf-btn-accent,
+.tbd-btn-accent {
+  color: #050505 !important;
+  font-weight: 950 !important;
+}
+
+.tb-btn-ghost,
+.tbf-btn-ghost,
+.tbd-btn-ghost,
+.tb-btn-outline,
+.tbf-btn-outline,
+.tbd-btn-outline {
+  color: var(--cb-text-sub) !important;
+}
+
+.tb-btn-ghost:hover,
+.tbf-btn-ghost:hover,
+.tbd-btn-ghost:hover,
+.tb-btn-outline:hover,
+.tbf-btn-outline:hover,
+.tbd-btn-outline:hover {
+  color: var(--cb-lime) !important;
+}
+
+/* ─────────────────────────────
+   Sidebar / Category
+───────────────────────────── */
+
+.tb-side-label {
+  color: var(--cb-lime) !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.12em !important;
+}
+
+.tb-club-name {
+  color: var(--cb-text-main) !important;
+  font-size: 22px !important;
+  font-weight: 950 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.055em !important;
+  word-break: keep-all !important;
+}
+
+.tb-club-meta {
+  color: var(--cb-text-muted) !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+
+.tb-category-item {
+  min-height: 42px !important;
+  color: var(--cb-text-sub) !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tb-category-item:hover {
+  color: var(--cb-text-main) !important;
+}
+
+.tb-category-item.on {
+  color: var(--cb-lime) !important;
+}
+
+.tb-category-count {
+  font-size: 13px !important;
+  font-weight: 900 !important;
+}
+
+.tb-help {
+  color: var(--cb-text-muted) !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  line-height: 1.75 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tb-help strong {
+  color: var(--cb-lime) !important;
+  font-weight: 950 !important;
+}
+
+/* ─────────────────────────────
+   Toolbar / Search
+───────────────────────────── */
+
+.tb-result-text {
+  color: var(--cb-text-sub) !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tb-result-text strong {
+  color: var(--cb-lime) !important;
+  font-weight: 950 !important;
+}
+
+.tb-select,
+.tb-input {
+  height: 42px !important;
+  color: var(--cb-text-main) !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tb-input::placeholder {
+  color: rgba(255, 255, 255, 0.34) !important;
+}
+
+.tb-search-btn {
+  font-size: 13px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* ─────────────────────────────
+   Board List Table
+───────────────────────────── */
+
+.tb-table {
+  font-size: 14px !important;
+  color: var(--cb-text-main) !important;
+}
+
+.tb-table th {
+  color: rgba(255, 255, 255, 0.66) !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+.tb-table td {
+  color: var(--cb-text-sub) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tb-table tbody tr:hover td {
+  background: rgba(201, 255, 0, 0.045) !important;
+}
+
+.tb-num {
+  color: var(--cb-text-muted) !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+}
+
+.tb-title-link {
+  color: var(--cb-text-main) !important;
+  font-size: 15.5px !important;
+  font-weight: 850 !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.tb-title-link:hover {
+  color: var(--cb-lime) !important;
+}
+
+.tb-title-text {
+  min-width: 0 !important;
+}
+
+.tb-comment-mini {
+  color: var(--cb-lime) !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+.tb-writer {
+  color: var(--cb-text-sub) !important;
+  font-size: 13.5px !important;
+  font-weight: 750 !important;
+}
+
+.tb-date {
+  color: var(--cb-text-muted) !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+
+.tb-badge {
+  min-height: 25px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* 빈 목록 */
+.tb-empty-title {
+  color: var(--cb-text-main) !important;
+  font-size: 24px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.055em !important;
+}
+
+.tb-empty-desc {
+  color: var(--cb-text-muted) !important;
+  font-size: 14px !important;
+  font-weight: 550 !important;
+  line-height: 1.7 !important;
+}
+
+/* ─────────────────────────────
+   Detail Page
+───────────────────────────── */
+
+.tbd-post-head {
+  padding: 28px 30px 22px !important;
+}
+
+.tbd-title {
+  color: var(--cb-text-main) !important;
+  font-size: clamp(28px, 3vw, 42px) !important;
+  font-weight: 950 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.06em !important;
+  word-break: keep-all !important;
+  overflow-wrap: anywhere !important;
+}
+
+.tbd-author-name {
+  color: var(--cb-text-main) !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.tbd-author-sub {
+  color: var(--cb-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.tbd-stat-list {
+  color: var(--cb-text-muted) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.tbd-stat {
+  min-height: 26px !important;
+  padding: 3px 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+}
+
+.tbd-content {
+  color: rgba(255, 255, 255, 0.84) !important;
+  font-size: 16.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.95 !important;
+  letter-spacing: -0.04em !important;
+  word-break: keep-all !important;
+  overflow-wrap: anywhere !important;
+}
+
+.tbd-image-caption {
+  color: var(--cb-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.tbd-section-title {
+  color: var(--cb-text-main) !important;
+  font-size: 26px !important;
+  font-weight: 950 !important;
+  letter-spacing: -0.055em !important;
+}
+
+.tbd-comment-count {
+  color: var(--cb-lime) !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+
+.tbd-textarea {
+  color: var(--cb-text-main) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.75 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tbd-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.34) !important;
+}
+
+.tbd-hint {
+  color: var(--cb-text-muted) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.tbd-comment-name {
+  color: var(--cb-text-main) !important;
+  font-size: 14.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.tbd-comment-date {
+  color: var(--cb-text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.tbd-comment-content {
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.85 !important;
+  letter-spacing: -0.04em !important;
+  word-break: keep-all !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* ─────────────────────────────
+   Write / Update Form
+───────────────────────────── */
+
+.tbf-label {
+  color: var(--cb-text-main) !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tbf-help,
+.tbf-hint,
+.tbf-file-hint {
+  color: var(--cb-text-muted) !important;
+  font-size: 13px !important;
+  font-weight: 550 !important;
+  line-height: 1.7 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tbf-input,
+.tbf-select,
+.tbf-textarea {
+  color: var(--cb-text-main) !important;
+  font-size: 15px !important;
+  font-weight: 550 !important;
+  line-height: 1.75 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.tbf-input::placeholder,
+.tbf-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.34) !important;
+}
+
+/* 모바일에서 표가 너무 작아지는 것 방지 */
+@media (max-width: 760px) {
+  .tb-table {
+    min-width: 820px !important;
+  }
+
+  .tb-table-wrap {
+    overflow-x: auto !important;
+  }
+
+  .tb-title,
+  .tbf-title,
+  .tbd-hero-title {
+    font-size: 32px !important;
+  }
+
+  .tbd-content {
+    font-size: 15.5px !important;
+  }
+}

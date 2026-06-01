@@ -56,7 +56,7 @@
 <c:set var="hasSidebar" value="true" />
 <c:set var="activeSide" value="club-board" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp" %>
+<%@ include file="/WEB-INF/views/common/header.jsp" %>
 
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 <link rel="stylesheet" href="${ctx}/css/pages/club-board.css">

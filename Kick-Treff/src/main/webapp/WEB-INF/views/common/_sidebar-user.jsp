@@ -81,12 +81,9 @@
   <c:choose>
     <c:when test="${userRole eq 'LDR'}">
       <div class="sb-section">
-        <div class="sb-group-title">내 클럽 운영</div>
+        <div class="sb-group-title">내 클럽</div>
         <a class="sb-item ${activeSide eq 'club-info'    ? 'on' : ''}" href="${ctx}/user/team/detail.do">
           <span class="sb-dot"></span>클럽 정보
-        </a>
-        <a class="sb-item ${activeSide eq 'club-edit'    ? 'on' : ''}" href="${ctx}/user/team/updateForm.do">
-          <span class="sb-dot"></span>클럽 정보 수정
         </a>
         <a class="sb-item ${activeSide eq 'club-board' ? 'on' : ''}"
 		   href="${ctx}/user/team/board/list.do?club_num=${sidebarClubNum}">
@@ -100,13 +97,6 @@
 		    <span class="sb-badge">${pendingJoinCount}</span>
 		  </c:if>
 		</a>
-        <a class="sb-item ${activeSide eq 'club-members' ? 'on' : ''}"
-		   href="${ctx}/user/team/members.do">
-		  <span class="sb-dot"></span>클럽 선수 관리
-		</a>
-        <a class="sb-item ${activeSide eq 'club-disband' ? 'on' : ''}" href="${ctx}/user/team/disbandForm.do?club_num=${sidebarClubNum}">
-          <span class="sb-dot"></span>클럽 해체
-        </a>
       </div>
       <div class="sb-divider"></div>
     </c:when>

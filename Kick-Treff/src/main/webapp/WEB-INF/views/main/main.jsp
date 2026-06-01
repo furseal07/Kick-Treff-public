@@ -293,7 +293,7 @@
 					<c:if test="${pOption eq 'goal'}">
 						<c:forEach var="p" items="${rankingGoal}">
 							<a class="mp-rk-item"
-								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+								href="${ctx}/user/player/detail.do?userNum=${p.userNum}">
 
 								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
 									<c:choose>
@@ -325,7 +325,7 @@
 					<c:if test="${pOption eq 'assist'}">
 						<c:forEach var="p" items="${rankingAssist}">
 							<a class="mp-rk-item"
-								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+								href="${ctx}/user/player/detail.do?userNum=${p.userNum}">
 
 								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
 									<c:choose>
@@ -356,7 +356,7 @@
 					<c:if test="${pOption eq 'mom'}">
 						<c:forEach var="p" items="${rankingMom}">
 							<a class="mp-rk-item"
-								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+								href="${ctx}/com/team/detail.do?club_num=${p.clubNum}">
 
 								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
 									<c:choose>
@@ -386,7 +386,7 @@
 					<c:if test="${pOption eq 'manner'}">
 						<c:forEach var="p" items="${rankingManner}">
 							<a class="mp-rk-item"
-								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+								href="${ctx}/user/player/detail.do?userNum=${p.userNum}">
 
 								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
 									<c:choose>
@@ -420,7 +420,7 @@
 					<c:if test="${pOption eq 'goal'}">
 						<c:forEach var="p" items="${rankingGoal}">
 							<a class="mp-rk-item"
-								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+								href="${ctx}/com/team/detail.do?club_num=${p.clubNum}">
 
 								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
 									<c:choose>
@@ -446,12 +446,12 @@
 							</a>
 						</c:forEach>
 					</c:if>
-					
+
 					<%-- MOM 랭킹 --%>
 					<c:if test="${pOption eq 'mom'}">
 						<c:forEach var="p" items="${rankingMom}">
 							<a class="mp-rk-item"
-								href="${ctx}/user/profile.do?nickname=${p.nickName}">
+								href="${ctx}/user/player/detail.do?userNum=${p.userNum}">
 
 								<div class="mp-rk-rank ${p.rank <= 3 ? 'top' : ''}">
 									<c:choose>
@@ -529,9 +529,33 @@
 								</div>
 								<div class="mp-sc-matches">
 									<c:forEach var="m" items="${entry.value}">
-										<a class="mp-sc-match"
-											href="${ctx}/com/match/detail.do?match_num=${m.match_num}"> <span
-											class="mp-sc-level tier-${m.tierClass}"> <span
+
+									    <c:choose>
+									        <%-- 비로그인: 상세로 바로 보내지 않고 로그인 페이지로 이동 --%>
+									        <c:when test="${empty sessionScope.loginUser}">
+									            <c:set var="scheduleMatchHref"
+									                   value="${ctx}/users/loginUserForm.do" />
+									            <c:set var="scheduleMatchClass"
+									                   value="mp-sc-match js-login-required" />
+									            <c:set var="scheduleMatchMessage"
+									                   value="로그인 후 경기 상세정보를 확인할 수 있습니다." />
+									        </c:when>
+									
+									        <%-- 로그인: 경기 상세 이동 --%>
+									        <c:otherwise>
+									            <c:set var="scheduleMatchHref"
+									                   value="${ctx}/com/match/detail.do?match_num=${m.match_num}" />
+									            <c:set var="scheduleMatchClass"
+									                   value="mp-sc-match" />
+									            <c:set var="scheduleMatchMessage"
+									                   value="" />
+									        </c:otherwise>
+									    </c:choose>
+									
+									    <a class="${scheduleMatchClass}"
+									       href="${scheduleMatchHref}"
+									       data-message="${scheduleMatchMessage}">
+											<span class="mp-sc-level tier-${m.tierClass}"> <span
 												class="mp-sc-tier-prefix">티어</span> <c:out
 													value="${m.tierLabel}" />
 										</span>
@@ -1274,5 +1298,22 @@ window.addEventListener('load', function(){
 
   document.addEventListener('DOMContentLoaded', initMainCounters);
 })();
+</script>
+<script>
+document.addEventListener('click', function(event) {
+    const loginRequiredLink = event.target.closest('.js-login-required');
+
+    if (!loginRequiredLink) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const message = loginRequiredLink.dataset.message || '로그인 후 이용 가능합니다.';
+    const loginUrl = loginRequiredLink.getAttribute('href');
+
+    alert(message);
+    location.href = loginUrl;
+});
 </script>
 <%@ include file="/WEB-INF/views/common/footer.jsp"%>

@@ -929,25 +929,36 @@ public class ClubDAO {
             conn = DBUtil.getConnection();
  
             String sql =
-                "UPDATE clubs " +
-                "   SET region      = ?, " +
-                "       descri      = ?, " +
-                "       max_number  = ?, " +
-                "       photo       = ?, " +
-                "       status      = ?, " +
-                "       updated_at  = SYSDATE " +
-                " WHERE club_num    = ? " +
-                "   AND user_num    = ? " +
-                "   AND status     <> 3";  // 해체된 클럽은 수정 불가
+            	    "UPDATE clubs c " +
+            	    "   SET region      = ?, " +
+            	    "       descri      = ?, " +
+            	    "       max_number  = ?, " +
+            	    "       photo       = ?, " +
+            	    "       status      = ?, " +
+            	    "       updated_at  = SYSDATE " +
+            	    " WHERE c.club_num  = ? " +
+            	    "   AND c.status   <> 3 " +
+            	    "   AND ( " +
+            	    "         c.user_num = ? " +
+            	    "         OR EXISTS ( " +
+            	    "              SELECT 1 " +
+            	    "                FROM clubs_member cm " +
+            	    "               WHERE cm.clubs_num = c.club_num " +
+            	    "                 AND cm.user_num = ? " +
+            	    "                 AND cm.status = 1 " +
+            	    "                 AND cm.role = 2 " +
+            	    "         ) " +
+            	    "       )";
  
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, club.getRegion());
             pstmt.setString(2, club.getDescri());
             pstmt.setInt   (3, club.getMaxNumber());
-            pstmt.setString(4, club.getPhoto());       // null 허용 (로고 삭제)
+            pstmt.setString(4, club.getPhoto());
             pstmt.setInt   (5, club.getStatus());
             pstmt.setInt   (6, club.getClubNum());
             pstmt.setInt   (7, club.getUserNum());
+            pstmt.setInt   (8, club.getUserNum());
  
             int updateCount = pstmt.executeUpdate();
  
@@ -1143,17 +1154,28 @@ public class ClubDAO {
  
             // ── Step 2. clubs.user_num 변경 ───────────────────────────
             String updateClubSql =
-                "UPDATE clubs " +
-                "   SET user_num   = ?, " +
-                "       updated_at = SYSDATE " +
-                " WHERE club_num  = ? " +
-                "   AND user_num  = ? " +   // 현재 팀장 이중 확인
-                "   AND status   <> 3";
+            	    "UPDATE clubs c " +
+            	    "   SET user_num   = ?, " +
+            	    "       updated_at = SYSDATE " +
+            	    " WHERE c.club_num = ? " +
+            	    "   AND c.status  <> 3 " +
+            	    "   AND ( " +
+            	    "         c.user_num = ? " +
+            	    "         OR EXISTS ( " +
+            	    "              SELECT 1 " +
+            	    "                FROM clubs_member cm " +
+            	    "               WHERE cm.clubs_num = c.club_num " +
+            	    "                 AND cm.user_num = ? " +
+            	    "                 AND cm.status = 1 " +
+            	    "                 AND cm.role = 2 " +
+            	    "         ) " +
+            	    "       )";
  
             pstmt = conn.prepareStatement(updateClubSql);
             pstmt.setInt(1, newLeader);
             pstmt.setInt(2, clubNum);
             pstmt.setInt(3, currentLeader);
+            pstmt.setInt(4, currentLeader);
             int updated = pstmt.executeUpdate();
             close(pstmt); pstmt = null;
  
@@ -1479,6 +1501,55 @@ public class ClubDAO {
             }
 
             return 0;
+        } finally {
+            DBUtil.executeClose(rs, pstmt, conn);
+        }
+    }
+    
+    /**
+     * 해당 사용자가 해당 클럽의 팀장인지 확인.
+     *
+     * 팀장 판정 기준:
+     * 1. clubs.user_num = userNum
+     * 2. 또는 clubs_member.role = 2 and status = 1
+     *
+     * 권한 양도 후 clubs.user_num과 clubs_member.role 값이 잠깐 어긋나도
+     * role=2 기준으로 팀장 권한을 인정한다.
+     */
+    public boolean isClubLeader(int clubNum, int userNum) throws Exception {
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBUtil.getConnection();
+
+            String sql =
+                "SELECT COUNT(*) " +
+                "  FROM clubs c " +
+                " WHERE c.club_num = ? " +
+                "   AND c.status <> 3 " +
+                "   AND ( " +
+                "         c.user_num = ? " +
+                "         OR EXISTS ( " +
+                "              SELECT 1 " +
+                "                FROM clubs_member cm " +
+                "               WHERE cm.clubs_num = c.club_num " +
+                "                 AND cm.user_num = ? " +
+                "                 AND cm.status = 1 " +
+                "                 AND cm.role = 2 " +
+                "         ) " +
+                "       )";
+
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, clubNum);
+            pstmt.setInt(2, userNum);
+            pstmt.setInt(3, userNum);
+
+            rs = pstmt.executeQuery();
+
+            return rs.next() && rs.getInt(1) > 0;
+
         } finally {
             DBUtil.executeClose(rs, pstmt, conn);
         }

@@ -21,7 +21,7 @@
 <c:set var="pageCss" value="club-create.css?v=4" />
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
-<%@ include file="/WEB-INF/views/common/header_dashboard.jsp"%>
+<%@ include file="/WEB-INF/views/common/header.jsp"%>
 
 <div class="club-create-layout">
   <div class="club-create-main">

@@ -74,17 +74,9 @@ public class UserTeamDetailAction implements Action {
             myClubFlag = true;
         }
 
-        if (club.getUserNum() == userNum) {
-            captainFlag = true;
-        }
+        captainFlag = dao.isClubLeader(club.getClubNum(), userNum);
 
-        if (myClub == null && club.getStatus() == 1) {
-            canApply = true;
-        }
-        
-        if (myClub == null && club.getStatus() == 1 && !isBanned) {
-            canApply = true;
-        }
+        canApply = myClub == null && club.getStatus() == 1 && !isBanned;
         
         if (myClub != null) {
             request.getSession().setAttribute("myClubNum", myClub.getClubNum());

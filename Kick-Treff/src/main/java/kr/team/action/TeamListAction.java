@@ -3,12 +3,14 @@ package kr.team.action;
 import java.net.URLEncoder;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import kr.controller.Action;
 import kr.team.dao.ClubDAO;
+import kr.team.dao.ClubJoinRequestDAO;
 import kr.team.vo.ClubSearchVO;
 import kr.team.vo.ClubVO;
 import kr.util.AuthUtil;
@@ -65,12 +67,13 @@ public class TeamListAction implements Action {
         ClubVO myClub = null;
         Map<String, Integer> myClubStat = null;
         int myClubMemberCount = 0;
+        int loginUserNum = 0;
 
         if (AuthUtil.isLogin(request)) {
-            int userNum = AuthUtil.getLoginUserNum(request);
+            loginUserNum = AuthUtil.getLoginUserNum(request);
 
-            if (userNum > 0) {
-                myClub = dao.getMyClub(userNum);
+            if (loginUserNum > 0) {
+                myClub = dao.getMyClub(loginUserNum);
 
                 if (myClub != null) {
                     myClubMemberCount = dao.getClubMemberCount(myClub.getClubNum());
@@ -79,6 +82,17 @@ public class TeamListAction implements Action {
                 } else {
                     request.getSession().removeAttribute("myClubNum");
                 }
+            }
+        }
+        
+        if (loginUserNum > 0) {
+            Set<Integer> pendingClubNumSet =
+                    ClubJoinRequestDAO.getInstance().getMyPendingClubNumSet(loginUserNum);
+
+            for (ClubVO club : teamList) {
+                club.setPendingJoinRequest(
+                        pendingClubNumSet.contains(Integer.valueOf(club.getClubNum()))
+                );
             }
         }
 

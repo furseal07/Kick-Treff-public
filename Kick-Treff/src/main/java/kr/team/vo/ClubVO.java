@@ -24,6 +24,7 @@ public class ClubVO {
     private int win;
     private int draw;
     private int loss;
+    private boolean pendingJoinRequest;
     private List<ClubMemberBriefVO> memberList = new ArrayList<ClubMemberBriefVO>();
 
     public int getClubNum() {
@@ -190,5 +191,13 @@ public class ClubVO {
     public Date getUpdated_at() {
         return updatedAt;
     }
+
+	public boolean isPendingJoinRequest() {
+		return pendingJoinRequest;
+	}
+
+	public void setPendingJoinRequest(boolean pendingJoinRequest) {
+		this.pendingJoinRequest = pendingJoinRequest;
+	}
 
 }

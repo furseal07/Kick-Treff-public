@@ -2,6 +2,7 @@ package kr.record.vo;
 
 public class RecordVO {
 	private int userNum;
+	private int clubNum;
 	private String nickName;
 	private String clubName;
 	private int totalGoal;
@@ -12,6 +13,14 @@ public class RecordVO {
 	private String region;
 	
 	
+	
+	
+	public int getClubNum() {
+		return clubNum;
+	}
+	public void setClubNum(int clubNum) {
+		this.clubNum = clubNum;
+	}
 	public String getRegion() {
 		return region;
 	}

@@ -1266,3 +1266,1209 @@ body.modal-open {
     flex-wrap: wrap;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   LDR-TEAM-05 · 가입 신청 관리
+   My Join Applications Style Sync Patch
+   - 내 가입 신청 목록 페이지와 동일한 블랙/라임/직각 카드 톤 적용
+   - 기능 구조는 유지하고 화면 톤만 통일
+   ══════════════════════════════════════════════════════════════ */
+
+.manage-app-page {
+  max-width: 1240px;
+  padding: 36px 28px 72px;
+  color: #F3F4F6;
+  font-family: var(--bs-font-body, 'DM Sans', system-ui, sans-serif);
+}
+
+/* ─────────────────────────────────────────
+   Hero
+   ───────────────────────────────────────── */
+
+.manage-app-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.manage-app-hero-main {
+  min-height: 206px;
+  padding: 34px 38px;
+  border: 1px solid #2B2B2B;
+  border-top: 3px solid #C9FF00;
+  border-radius: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px),
+    #101010;
+  background-size: 40px 40px;
+  box-shadow: none;
+}
+
+.manage-app-hero-main::before,
+.manage-app-hero-main::after {
+  display: none;
+}
+
+.manage-app-kicker {
+  margin-bottom: 14px;
+  color: #C9FF00;
+  font-family: var(--bs-font-mono, monospace);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2.6px;
+}
+
+.manage-app-kicker::before {
+  content: "— ";
+  color: #C9FF00;
+}
+
+.manage-app-hero h1 {
+  margin: 0 0 14px;
+  color: #FFFFFF;
+  font-family: var(--bs-font-heading, 'Barlow Condensed', sans-serif);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.4px;
+}
+
+.manage-app-hero p {
+  max-width: 760px;
+  color: #B8C0CC;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.75;
+}
+
+.manage-app-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.summary-box {
+  min-height: 62px;
+  padding: 15px 18px;
+  border: 1px solid #2B2B2B;
+  border-radius: 0;
+  background: #101010;
+  box-shadow: none;
+}
+
+.summary-box.primary {
+  border-color: rgba(201, 255, 0, 0.45);
+  background:
+    linear-gradient(135deg, rgba(201,255,0,0.11), rgba(201,255,0,0.02)),
+    #101010;
+}
+
+.summary-box span {
+  color: #AEB7C3;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.summary-box strong {
+  color: #FFFFFF;
+  font-family: var(--bs-font-display, 'Bebas Neue', Impact, sans-serif);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.summary-box.primary strong {
+  color: #C9FF00;
+}
+
+/* ─────────────────────────────────────────
+   Alert
+   ───────────────────────────────────────── */
+
+.manage-app-alert-wrap {
+  margin-bottom: 16px;
+}
+
+.manage-alert {
+  min-height: 46px;
+  padding: 13px 15px;
+  border-radius: 0;
+  border: 1px solid #2B2B2B;
+  background: #101010;
+  color: #E5E7EB;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.manage-alert span {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+}
+
+.manage-alert.success {
+  border-color: rgba(201, 255, 0, 0.42);
+  color: #D9F99D;
+}
+
+.manage-alert.success span {
+  color: #050505;
+  background: #C9FF00;
+}
+
+.manage-alert.warning {
+  border-color: rgba(245, 158, 11, 0.48);
+  color: #FCD34D;
+}
+
+.manage-alert.warning span {
+  color: #050505;
+  background: #F59E0B;
+}
+
+.manage-alert.danger {
+  border-color: rgba(239, 68, 68, 0.48);
+  color: #FCA5A5;
+}
+
+.manage-alert.danger span {
+  color: #FFFFFF;
+  background: #EF4444;
+}
+
+/* ─────────────────────────────────────────
+   Toolbar / Status Tabs
+   ───────────────────────────────────────── */
+
+.manage-app-toolbar {
+  margin-bottom: 13px;
+  padding: 14px;
+  border: 1px solid #2B2B2B;
+  border-radius: 0;
+  background: #101010;
+}
+
+.manage-status-tabs {
+  gap: 8px;
+}
+
+.manage-status-tab {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #333333;
+  border-radius: 0;
+  background: #151515;
+  color: #AEB7C3;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.manage-status-tab span {
+  min-width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: #242424;
+  color: #E5E7EB;
+}
+
+.manage-status-tab:hover {
+  border-color: rgba(201, 255, 0, 0.55);
+  color: #FFFFFF;
+  background: #191919;
+}
+
+.manage-status-tab.on {
+  border-color: #C9FF00;
+  background: rgba(201, 255, 0, 0.11);
+  color: #C9FF00;
+}
+
+.manage-status-tab.on span {
+  background: #C9FF00;
+  color: #050505;
+}
+
+.manage-status-tab.pending.on {
+  border-color: #F59E0B;
+  color: #FBBF24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.manage-status-tab.pending.on span {
+  background: #F59E0B;
+  color: #050505;
+}
+
+.manage-status-tab.approved.on {
+  border-color: #C9FF00;
+  color: #C9FF00;
+  background: rgba(201, 255, 0, 0.11);
+}
+
+.manage-status-tab.approved.on span {
+  background: #C9FF00;
+  color: #050505;
+}
+
+.manage-status-tab.rejected.on {
+  border-color: #EF4444;
+  color: #F87171;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.manage-status-tab.rejected.on span {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+.manage-status-tab.canceled.on {
+  border-color: #6B7280;
+  color: #D1D5DB;
+  background: rgba(107, 114, 128, 0.14);
+}
+
+.manage-status-tab.canceled.on span {
+  background: #6B7280;
+  color: #FFFFFF;
+}
+
+/* 검색창 */
+.manage-search input[type="text"] {
+  height: 36px;
+  border: 1px solid #333333;
+  border-radius: 0;
+  background: #080808;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.manage-search input[type="text"]::placeholder {
+  color: #777777;
+}
+
+.manage-search input[type="text"]:focus {
+  border-color: #C9FF00;
+  box-shadow: 0 0 0 2px rgba(201, 255, 0, 0.12);
+}
+
+/* ─────────────────────────────────────────
+   Buttons
+   ───────────────────────────────────────── */
+
+.kt-local-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 0;
+  font-family: var(--bs-font-body, system-ui, sans-serif);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.kt-local-btn.accent {
+  color: #050505;
+  border-color: #C9FF00;
+  background: #C9FF00;
+}
+
+.kt-local-btn.accent:hover {
+  border-color: #DFFF3A;
+  background: #DFFF3A;
+}
+
+.kt-local-btn.ghost {
+  color: #E5E7EB;
+  border-color: #333333;
+  background: #151515;
+}
+
+.kt-local-btn.ghost:hover {
+  color: #FFFFFF;
+  border-color: #555555;
+  background: #1C1C1C;
+}
+
+.kt-local-btn.danger {
+  color: #FF7373;
+  border-color: rgba(239, 68, 68, 0.6);
+  background: rgba(239, 68, 68, 0.09);
+}
+
+.kt-local-btn.danger:hover {
+  color: #FFFFFF;
+  background: #EF4444;
+  border-color: #EF4444;
+}
+
+.kt-local-btn.disabled,
+.kt-local-btn:disabled {
+  color: #777777;
+  border-color: #2B2B2B;
+  background: #111111;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ─────────────────────────────────────────
+   Result Line
+   ───────────────────────────────────────── */
+
+.manage-result-line {
+  margin: 2px 0 12px;
+  color: #AEB7C3;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.manage-result-line strong {
+  color: #C9FF00;
+  font-weight: 900;
+}
+
+.manage-chip {
+  border-radius: 0;
+  border-color: #333333;
+  background: #151515;
+  color: #E5E7EB;
+}
+
+.manage-chip.accent {
+  color: #C9FF00;
+  border-color: rgba(201, 255, 0, 0.42);
+  background: rgba(201, 255, 0, 0.10);
+}
+
+/* ─────────────────────────────────────────
+   Empty
+   ───────────────────────────────────────── */
+
+.manage-empty {
+  padding: 60px 24px;
+  border: 1px dashed #333333;
+  border-radius: 0;
+  background: #101010;
+}
+
+.manage-empty h2 {
+  color: #FFFFFF;
+  font-family: var(--bs-font-heading, 'Barlow Condensed', sans-serif);
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.manage-empty p {
+  color: #AEB7C3;
+  font-size: 14px;
+}
+
+/* ─────────────────────────────────────────
+   Application Card
+   ───────────────────────────────────────── */
+
+.manage-app-list {
+  gap: 12px;
+}
+
+.manage-app-card {
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid #2B2B2B;
+  border-left-width: 4px;
+  border-radius: 0;
+  background: #101010;
+  box-shadow: none;
+}
+
+.manage-app-card:hover {
+  border-color: #3A3A3A;
+  background: #121212;
+}
+
+.manage-app-card.status-pending {
+  border-left-color: #F59E0B;
+}
+
+.manage-app-card.status-approved {
+  border-left-color: #C9FF00;
+}
+
+.manage-app-card.status-rejected {
+  border-left-color: #EF4444;
+}
+
+.manage-app-card.status-canceled {
+  border-left-color: #6B7280;
+}
+
+/* 신청자 프로필 영역 */
+.applicant-profile {
+  align-items: flex-start;
+}
+
+.applicant-avatar-btn {
+  width: 78px;
+  height: 78px;
+  border: 2px solid rgba(201, 255, 0, 0.25);
+  border-radius: 0;
+  background: #171717;
+}
+
+.applicant-avatar-btn:hover {
+  border-color: rgba(201, 255, 0, 0.65);
+  transform: none;
+}
+
+.applicant-avatar {
+  object-fit: cover;
+}
+
+.applicant-avatar.fallback {
+  color: #C9FF00;
+  font-size: 36px;
+  background:
+    linear-gradient(135deg, rgba(201, 255, 0, 0.12), transparent),
+    #151515;
+}
+
+.profile-open-btn {
+  width: 78px;
+  min-height: 30px;
+  border-radius: 0;
+  border-color: #333333;
+  background: #151515;
+  color: #AEB7C3;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.profile-open-btn:hover {
+  color: #C9FF00;
+  border-color: rgba(201, 255, 0, 0.55);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+/* 카드 본문 */
+.manage-card-head {
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.applicant-name-row {
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.applicant-name {
+  color: #FFFFFF;
+  font-family: var(--bs-font-heading, 'Barlow Condensed', sans-serif);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+}
+
+.applicant-name:hover {
+  color: #C9FF00;
+}
+
+.applicant-meta {
+  gap: 7px 12px;
+  color: #AEB7C3;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.applicant-meta strong {
+  color: #FFFFFF;
+  font-weight: 900;
+}
+
+.applicant-meta > span:not(.tier-badge)::before {
+  color: #555555;
+}
+
+.manage-card-actions {
+  gap: 8px;
+}
+
+/* 상태 / 유저 / 포지션 / 티어 뱃지 */
+.join-state-badge,
+.user-state-badge,
+.tier-badge,
+.position-tag {
+  min-height: 25px;
+  padding: 4px 10px;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.join-state-badge.pending {
+  color: #FBBF24;
+  background: rgba(245, 158, 11, 0.13);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+
+.join-state-badge.approved {
+  color: #C9FF00;
+  background: rgba(201, 255, 0, 0.11);
+  border: 1px solid rgba(201, 255, 0, 0.42);
+}
+
+.join-state-badge.rejected {
+  color: #F87171;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.42);
+}
+
+.join-state-badge.canceled,
+.join-state-badge.unknown {
+  color: #D1D5DB;
+  background: rgba(107, 114, 128, 0.15);
+  border: 1px solid rgba(107, 114, 128, 0.35);
+}
+
+.user-state-badge.active {
+  color: #C9FF00;
+  background: rgba(201, 255, 0, 0.10);
+  border: 1px solid rgba(201, 255, 0, 0.42);
+}
+
+.user-state-badge.suspended {
+  color: #FBBF24;
+  background: rgba(245, 158, 11, 0.13);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+}
+
+.user-state-badge.deleted,
+.user-state-badge.unknown {
+  color: #D1D5DB;
+  background: rgba(107, 114, 128, 0.14);
+  border: 1px solid rgba(107, 114, 128, 0.35);
+}
+
+.position-tag {
+  color: #D1D5DB;
+  background: rgba(107, 114, 128, 0.14);
+  border: 1px solid rgba(107, 114, 128, 0.35);
+}
+
+.tier-badge {
+  font-family: var(--bs-font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.2px;
+}
+
+.tier-badge.tier-bronze,
+.tier-badge.bronze {
+  color: #FFB86B;
+  background: rgba(180, 83, 9, 0.18);
+  border: 1px solid rgba(205, 127, 50, 0.75);
+}
+
+.tier-badge.tier-silver,
+.tier-badge.silver {
+  color: #F3F4F6;
+  background: rgba(156, 163, 175, 0.18);
+  border: 1px solid rgba(209, 213, 219, 0.75);
+}
+
+.tier-badge.tier-gold,
+.tier-badge.gold {
+  color: #FFE66D;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(255, 215, 0, 0.75);
+}
+
+.tier-badge.tier-platinum,
+.tier-badge.platinum {
+  color: #67E8F9;
+  background: rgba(14, 116, 144, 0.22);
+  border: 1px solid rgba(6, 182, 212, 0.75);
+}
+
+.tier-badge.tier-diamond,
+.tier-badge.diamond {
+  color: #C9FF00;
+  background: rgba(201, 255, 0, 0.16);
+  border: 1px solid rgba(201, 255, 0, 0.8);
+}
+
+.tier-badge.tier-unranked,
+.tier-badge.unranked {
+  color: #AEB7C3;
+  background: rgba(107, 114, 128, 0.14);
+  border: 1px solid rgba(107, 114, 128, 0.35);
+}
+
+/* 메시지 박스 */
+.blocked-box,
+.request-message-box,
+.reject-reason-box {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 0;
+  border: 1px solid #2B2B2B;
+  background: #080808;
+}
+
+.blocked-box {
+  border-color: rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.07);
+}
+
+.reject-reason-box {
+  border-color: rgba(239, 68, 68, 0.38);
+  background: rgba(239, 68, 68, 0.07);
+}
+
+.blocked-box strong,
+.box-label {
+  color: #8A8A8A;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.blocked-box strong {
+  color: #FBBF24;
+}
+
+.blocked-box p,
+.request-message-box p,
+.reject-reason-box p {
+  color: #E5E7EB;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.blocked-box p {
+  color: #FCD34D;
+}
+
+.reject-reason-box p {
+  color: #FCA5A5;
+}
+
+.request-message-box p.muted {
+  color: #777777;
+}
+
+/* 거절 입력 폼 */
+.reject-inline-form {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #2B2B2B;
+}
+
+.reject-inline-form input[type="text"] {
+  height: 36px;
+  border: 1px solid #333333;
+  border-radius: 0;
+  background: #080808;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.reject-inline-form input[type="text"]::placeholder {
+  color: #777777;
+}
+
+.reject-inline-form input[type="text"]:focus {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.12);
+}
+
+/* ─────────────────────────────────────────
+   Applicant Modal
+   ───────────────────────────────────────── */
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.applicant-modal-backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: none;
+}
+
+.applicant-modal-panel {
+  width: min(620px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid #2B2B2B;
+  border-top: 3px solid #C9FF00;
+  border-radius: 0;
+  background: #101010;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+
+.modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  border: 1px solid #333333;
+  background: #151515;
+  color: #D1D5DB;
+}
+
+.modal-close:hover {
+  color: #C9FF00;
+  border-color: rgba(201, 255, 0, 0.55);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+.modal-profile-head {
+  padding-right: 42px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2B2B2B;
+}
+
+.modal-avatar {
+  width: 86px;
+  height: 86px;
+  border: 2px solid rgba(201, 255, 0, 0.25);
+  border-radius: 0;
+  background: #171717;
+}
+
+.modal-avatar.fallback {
+  color: #C9FF00;
+  background:
+    linear-gradient(135deg, rgba(201, 255, 0, 0.12), transparent),
+    #151515;
+}
+
+.modal-kicker {
+  color: #C9FF00;
+  font-family: var(--bs-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.modal-profile-head h2 {
+  color: #FFFFFF;
+  font-family: var(--bs-font-heading, 'Barlow Condensed', sans-serif);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.2px;
+}
+
+.modal-info-grid > div,
+.modal-message,
+.modal-warning {
+  border-radius: 0;
+  border: 1px solid #2B2B2B;
+  background: #080808;
+}
+
+.modal-info-grid span,
+.modal-message > span {
+  color: #8A8A8A;
+}
+
+.modal-info-grid strong {
+  color: #F3F4F6;
+}
+
+.modal-message p,
+.modal-warning p {
+  color: #E5E7EB;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal-message p.muted {
+  color: #777777;
+}
+
+.modal-warning {
+  border-color: rgba(245, 158, 11, 0.38);
+  background: rgba(245, 158, 11, 0.07);
+}
+
+.modal-warning strong {
+  color: #FBBF24;
+}
+
+/* ─────────────────────────────────────────
+   Pagination
+   ───────────────────────────────────────── */
+
+.manage-pagination {
+  margin-top: 24px;
+}
+
+.page-btn {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 0;
+  border-color: #333333;
+  background: #151515;
+  color: #AEB7C3;
+  font-size: 13px;
+}
+
+.page-btn:hover {
+  border-color: rgba(201, 255, 0, 0.55);
+  color: #FFFFFF;
+  background: #191919;
+}
+
+.page-btn.on {
+  color: #050505;
+  border-color: #C9FF00;
+  background: #C9FF00;
+}
+
+/* ─────────────────────────────────────────
+   Responsive
+   ───────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .manage-app-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-app-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .summary-box {
+    min-height: 70px;
+  }
+}
+
+@media (max-width: 780px) {
+  .manage-app-page {
+    padding: 24px 14px 56px;
+  }
+
+  .manage-app-hero-main {
+    min-height: auto;
+    padding: 28px 24px;
+  }
+
+  .manage-app-hero h1 {
+    font-size: 40px;
+  }
+
+  .manage-app-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-app-card {
+    grid-template-columns: 1fr;
+  }
+
+  .applicant-profile {
+    align-items: flex-start;
+    flex-direction: row;
+  }
+
+  .applicant-avatar-btn {
+    width: 88px;
+    height: 88px;
+  }
+
+  .profile-open-btn {
+    align-self: center;
+    width: auto;
+    padding: 0 12px;
+  }
+
+  .manage-card-head {
+    flex-direction: column;
+  }
+
+  .manage-card-actions,
+  .manage-card-actions form,
+  .manage-card-actions button {
+    width: 100%;
+  }
+
+  .reject-inline-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal-profile-head {
+    align-items: flex-start;
+  }
+
+  .modal-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .manage-status-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .manage-status-tab {
+    justify-content: space-between;
+  }
+
+  .manage-search {
+    flex-wrap: wrap;
+  }
+
+  .manage-search input[type="text"] {
+    flex: 1 1 100%;
+  }
+
+  .manage-search button,
+  .manage-search a {
+    flex: 1 1 auto;
+  }
+
+  .applicant-name {
+    font-size: 24px;
+  }
+
+  .applicant-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .applicant-meta > span::before {
+    display: none !important;
+  }
+
+  .modal-profile-head {
+    flex-direction: column;
+  }
+
+  .modal-profile-head h2 {
+    font-size: 32px;
+  }
+
+  .manage-pagination {
+    flex-wrap: wrap;
+  }
+  
+  /* =========================================================
+   Applicant Modal Stats
+   가입 신청 관리 > 프로필 보기 모달 > 신청자 누적 스탯
+========================================================= */
+
+.modal-stat-section {
+  margin-bottom: 14px;
+  padding: 13px 14px;
+  border: 1px solid #242424;
+  border-radius: 4px;
+  background: #070707;
+}
+
+.modal-section-title {
+  margin-bottom: 10px;
+  color: #a3e635;
+  font-family: var(--kt-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.modal-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.modal-stat-card {
+  min-height: 64px;
+  padding: 10px 8px;
+  border: 1px solid #242424;
+  border-radius: 4px;
+  background: #101010;
+  text-align: center;
+}
+
+.modal-stat-card strong {
+  display: block;
+  color: #ffffff;
+  font-family: var(--kt-font-display, Impact, sans-serif);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+
+.modal-stat-card span {
+  display: block;
+  margin-top: 6px;
+  color: #8a8a8a;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* 주요 수치 컬러 */
+.modal-stat-card.win strong,
+.modal-stat-card.goal strong,
+.modal-stat-card.manner strong {
+  color: #a3e635;
+}
+
+.modal-stat-card.draw strong,
+.modal-stat-card.assist strong {
+  color: #d1d5db;
+}
+
+.modal-stat-card.lose strong,
+.modal-stat-card.card-red strong {
+  color: #ef4444;
+}
+
+.modal-stat-card.rate strong,
+.modal-stat-card.mom strong,
+.modal-stat-card.point strong,
+.modal-stat-card.card-yellow strong {
+  color: #f59e0b;
+}
+
+.modal-stat-card.goal {
+  border-color: rgba(163, 230, 53, 0.24);
+  background: rgba(163, 230, 53, 0.045);
+}
+
+.modal-stat-card.assist {
+  border-color: rgba(59, 130, 246, 0.24);
+  background: rgba(59, 130, 246, 0.045);
+}
+
+.modal-stat-card.mom,
+.modal-stat-card.point {
+  border-color: rgba(245, 158, 11, 0.26);
+  background: rgba(245, 158, 11, 0.055);
+}
+
+.modal-stat-card.card-red {
+  border-color: rgba(239, 68, 68, 0.26);
+  background: rgba(239, 68, 68, 0.055);
+}
+
+@media (max-width: 620px) {
+  .modal-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+}
+
+/* =========================================================
+   가입 신청 관리 > 프로필 보기 모달 > PLAYER STATS
+   카드 그리드 강제 적용 패치
+========================================================= */
+
+.applicant-modal-panel .modal-stat-section {
+  margin: 16px 0 14px !important;
+  padding: 14px !important;
+  border: 1px solid #2b2b2b !important;
+  background: #080808 !important;
+}
+
+.applicant-modal-panel .modal-section-title {
+  margin-bottom: 11px !important;
+  color: var(--bs-lime, #c9ff00) !important;
+  font-family: var(--bs-font-mono, monospace) !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.8px !important;
+}
+
+.applicant-modal-panel .modal-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.applicant-modal-panel .modal-stat-card {
+  min-height: 68px !important;
+  padding: 11px 8px !important;
+  border: 1px solid #262626 !important;
+  background: #111111 !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.applicant-modal-panel .modal-stat-card strong {
+  display: block !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-family: var(--bs-font-display, Impact, sans-serif) !important;
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.3px !important;
+}
+
+.applicant-modal-panel .modal-stat-card span {
+  display: block !important;
+  margin-top: 7px !important;
+  color: #8a8a8a !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+}
+
+/* 주요 수치 색상 */
+.applicant-modal-panel .modal-stat-card.win strong,
+.applicant-modal-panel .modal-stat-card.goal strong,
+.applicant-modal-panel .modal-stat-card.manner strong {
+  color: var(--bs-lime, #c9ff00) !important;
+}
+
+.applicant-modal-panel .modal-stat-card.draw strong,
+.applicant-modal-panel .modal-stat-card.assist strong {
+  color: #d1d5db !important;
+}
+
+.applicant-modal-panel .modal-stat-card.lose strong,
+.applicant-modal-panel .modal-stat-card.card-red strong {
+  color: #ef4444 !important;
+}
+
+.applicant-modal-panel .modal-stat-card.rate strong,
+.applicant-modal-panel .modal-stat-card.point strong,
+.applicant-modal-panel .modal-stat-card.mom strong,
+.applicant-modal-panel .modal-stat-card.card-yellow strong {
+  color: #f59e0b !important;
+}
+
+.applicant-modal-panel .modal-stat-card.goal {
+  border-color: rgba(201, 255, 0, 0.32) !important;
+  background: rgba(201, 255, 0, 0.045) !important;
+}
+
+.applicant-modal-panel .modal-stat-card.assist {
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  background: rgba(59, 130, 246, 0.045) !important;
+}
+
+.applicant-modal-panel .modal-stat-card.point,
+.applicant-modal-panel .modal-stat-card.mom {
+  border-color: rgba(245, 158, 11, 0.32) !important;
+  background: rgba(245, 158, 11, 0.055) !important;
+}
+
+.applicant-modal-panel .modal-stat-card.card-red {
+  border-color: rgba(239, 68, 68, 0.32) !important;
+  background: rgba(239, 68, 68, 0.055) !important;
+}
+
+@media (max-width: 620px) {
+  .applicant-modal-panel .modal-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

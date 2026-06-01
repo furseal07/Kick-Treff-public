@@ -10,7 +10,7 @@
 
 <c:set var="pageTitle" value="회원가입" />
 <c:set var="activeNav" value="" />
-<c:set var="pageCss" value="signup.css?v=14" />
+<c:set var="pageCss" value="signup.css?v=15" />
 
 <%-- 공통 헤더를 쓰되 회원가입 전용 body/main 클래스 부여 --%>
 <c:set var="bodyClass" value="signup-body" />
@@ -300,26 +300,60 @@
           <span class="agree-all-label">전체 동의</span>
           <span class="agree-sub">필수 · 선택 항목 포함</span>
         </label>
-        <div>
-          <label class="agree-item" for="agreeService">
-            <input class="agree-check required-agree" type="checkbox" id="agreeService" name="agreeService" value="Y">
-            <span class="chk-box"><span class="chk-icon">✓</span></span>
-            <span class="agree-text">서비스 이용약관에 동의합니다</span>
-            <span class="a-req">필수</span><span class="a-arrow">→</span>
-          </label>
-          <label class="agree-item" for="agreePrivacy">
-            <input class="agree-check required-agree" type="checkbox" id="agreePrivacy" name="agreePrivacy" value="Y">
-            <span class="chk-box"><span class="chk-icon">✓</span></span>
-            <span class="agree-text">개인정보 수집 및 이용에 동의합니다</span>
-            <span class="a-req">필수</span><span class="a-arrow">→</span>
-          </label>
-          <label class="agree-item" for="agreeMarketing">
-            <input class="agree-check" type="checkbox" id="agreeMarketing" name="agreeMarketing" value="Y">
-            <span class="chk-box"><span class="chk-icon">✓</span></span>
-            <span class="agree-text">마케팅 및 이벤트 알림 수신에 동의합니다</span>
-            <span class="a-opt">선택</span><span class="a-arrow">→</span>
-          </label>
-        </div>
+		<div class="agree-list">
+		
+		  <div class="agree-item">
+		    <label class="agree-check-label" for="agreeService">
+		      <input class="agree-check required-agree" type="checkbox"
+		             id="agreeService" name="agreeService" value="Y">
+		      <span class="chk-box"><span class="chk-icon">✓</span></span>
+		      <span class="agree-text">서비스 이용약관에 동의합니다</span>
+		      <span class="a-req">필수</span>
+		    </label>
+		
+		    <button type="button"
+		            class="terms-open-btn"
+		            data-terms="service"
+		            aria-label="서비스 이용약관 보기">
+		      <span class="a-arrow">→</span>
+		    </button>
+		  </div>
+		
+		  <div class="agree-item">
+		    <label class="agree-check-label" for="agreePrivacy">
+		      <input class="agree-check required-agree" type="checkbox"
+		             id="agreePrivacy" name="agreePrivacy" value="Y">
+		      <span class="chk-box"><span class="chk-icon">✓</span></span>
+		      <span class="agree-text">개인정보 수집 및 이용에 동의합니다</span>
+		      <span class="a-req">필수</span>
+		    </label>
+		
+		    <button type="button"
+		            class="terms-open-btn"
+		            data-terms="privacy"
+		            aria-label="개인정보 수집 및 이용 약관 보기">
+		      <span class="a-arrow">→</span>
+		    </button>
+		  </div>
+		
+		  <div class="agree-item">
+		    <label class="agree-check-label" for="agreeMarketing">
+		      <input class="agree-check" type="checkbox"
+		             id="agreeMarketing" name="agreeMarketing" value="Y">
+		      <span class="chk-box"><span class="chk-icon">✓</span></span>
+		      <span class="agree-text">마케팅 및 이벤트 알림 수신에 동의합니다</span>
+		      <span class="a-opt">선택</span>
+		    </label>
+		
+		    <button type="button"
+		            class="terms-open-btn"
+		            data-terms="marketing"
+		            aria-label="마케팅 및 이벤트 알림 약관 보기">
+		      <span class="a-arrow">→</span>
+		    </button>
+		  </div>
+		
+		</div>
       </div>
       <div class="f-feedback f-hint" id="msg_terms">필수 약관 2개에 동의해야 가입이 가능합니다.</div>
 
@@ -334,6 +368,39 @@
         </div>
       </div>
     </form>
+		<%-- 약관 상세 모달 --%>
+		    <div class="terms-modal" id="termsModal" aria-hidden="true">
+		      <div class="terms-modal-backdrop" data-terms-close></div>
+		
+		      <section class="terms-modal-card"
+		               role="dialog"
+		               aria-modal="true"
+		               aria-labelledby="termsModalTitle"
+		               tabindex="-1">
+		
+		        <div class="terms-modal-head">
+		          <div>
+		            <div class="terms-modal-eyebrow" id="termsModalBadge">TERMS</div>
+		            <h2 class="terms-modal-title" id="termsModalTitle">약관 상세</h2>
+		          </div>
+		
+		          <button type="button"
+		                  class="terms-modal-close"
+		                  data-terms-close
+		                  aria-label="약관 모달 닫기">
+		            ×
+		          </button>
+		        </div>
+		
+		        <div class="terms-modal-body" id="termsModalBody"></div>
+		
+		        <div class="terms-modal-foot">
+		          <button type="button" class="terms-modal-confirm" data-terms-close>
+		            확인했습니다
+		          </button>
+		        </div>
+		      </section>
+		    </div>    
   </main>
 </div>
 
@@ -844,6 +911,185 @@ $('zipcode').addEventListener('change', validateZipcodeLive);
   });
 
   updateProgress();
+})();
+</script>
+
+<script>
+/* =========================================================
+   회원가입 약관 상세 모달
+   - 화살표 버튼 클릭 시 약관 내용 표시
+   - 체크박스 동작과 분리
+========================================================= */
+(function() {
+  const modal = document.getElementById('termsModal');
+  const modalCard = modal ? modal.querySelector('.terms-modal-card') : null;
+  const modalTitle = document.getElementById('termsModalTitle');
+  const modalBadge = document.getElementById('termsModalBadge');
+  const modalBody = document.getElementById('termsModalBody');
+
+  if (!modal || !modalCard || !modalTitle || !modalBadge || !modalBody) {
+    return;
+  }
+
+  let lastFocusedButton = null;
+
+  const termsData = {
+    service: {
+      badge: 'REQUIRED · SERVICE',
+      title: '서비스 이용약관',
+      sections: [
+        {
+          heading: '1. 목적',
+          items: [
+            '본 약관은 KICK-TREFF가 제공하는 아마추어 축구·풋살 매칭 및 팀 관리 서비스의 이용 조건과 절차를 정합니다.',
+            '회원은 본 서비스를 통해 팀 생성, 팀 가입 신청, 매치 조회, 매치 신청, 게시판, 채팅, 랭킹 등의 기능을 이용할 수 있습니다.'
+          ]
+        },
+        {
+          heading: '2. 회원의 의무',
+          items: [
+            '회원은 가입 시 정확한 정보를 입력해야 하며, 타인의 정보를 도용해서는 안 됩니다.',
+            '회원은 경기 매칭, 게시글, 댓글, 채팅 이용 시 욕설, 비방, 허위 정보, 스팸성 행위를 해서는 안 됩니다.',
+            '매치 신청 및 팀 가입 신청 후에는 상대 팀과 팀원에게 피해가 가지 않도록 성실하게 서비스를 이용해야 합니다.'
+          ]
+        },
+        {
+          heading: '3. 서비스 이용 제한',
+          items: [
+            '운영자는 허위 정보 입력, 부정 이용, 반복적인 노쇼, 비매너 행위, 신고 누적 등 서비스 운영에 피해를 주는 행위에 대해 이용을 제한할 수 있습니다.',
+            '회원 탈퇴 또는 제재 시에도 경기 기록, 게시글 등 서비스 운영상 필요한 데이터는 관련 정책에 따라 보존될 수 있습니다.'
+          ]
+        }
+      ]
+    },
+
+    privacy: {
+      badge: 'REQUIRED · PRIVACY',
+      title: '개인정보 수집 및 이용',
+      sections: [
+        {
+          heading: '1. 수집 항목',
+          items: [
+            '필수 항목: 이름, 아이디, 비밀번호, 닉네임, 이메일, 전화번호, 생년월일, 성별, 주소, 주 포지션',
+            '선택 또는 서비스 이용 중 생성 항목: 부 포지션, 프로필 이미지, 소속 팀, 경기 기록, 게시글, 댓글, 문의 및 신고 내역'
+          ]
+        },
+        {
+          heading: '2. 이용 목적',
+          items: [
+            '회원 식별, 로그인, 아이디·비밀번호 찾기, 회원 관리에 사용합니다.',
+            '팀 가입, 매치 신청, 경기 기록, 랭킹 산정, 알림, 고객 문의 및 신고 처리에 사용합니다.',
+            '서비스 부정 이용 방지와 안전한 커뮤니티 운영을 위해 사용합니다.'
+          ]
+        },
+        {
+          heading: '3. 보관 및 동의 거부',
+          items: [
+            '회원 탈퇴 시 개인정보는 정책에 따라 삭제 또는 마스킹 처리될 수 있으며, 경기 기록처럼 서비스 운영에 필요한 정보는 비식별 형태로 보존될 수 있습니다.',
+            '개인정보 수집 및 이용에 동의하지 않을 수 있으나, 필수 항목 동의 거부 시 회원가입이 제한됩니다.'
+          ]
+        }
+      ]
+    },
+
+    marketing: {
+      badge: 'OPTIONAL · MARKETING',
+      title: '마케팅 및 이벤트 알림 수신',
+      sections: [
+        {
+          heading: '1. 수신 내용',
+          items: [
+            'KICK-TREFF의 이벤트, 신규 기능, 서비스 안내, 매칭 관련 프로모션 정보를 받을 수 있습니다.',
+            '알림은 서비스 내 알림, 이메일 등 프로젝트에서 제공하는 방식으로 발송될 수 있습니다.'
+          ]
+        },
+        {
+          heading: '2. 선택 동의',
+          items: [
+            '마케팅 및 이벤트 알림 수신 동의는 선택 항목입니다.',
+            '동의하지 않아도 회원가입과 기본 서비스 이용에는 제한이 없습니다.'
+          ]
+        }
+      ]
+    }
+  };
+
+  function renderTerms(data) {
+    modalBadge.textContent = data.badge;
+    modalTitle.textContent = data.title;
+    modalBody.innerHTML = '';
+
+    data.sections.forEach(function(section) {
+      const sectionEl = document.createElement('div');
+      sectionEl.className = 'terms-modal-section';
+
+      const headingEl = document.createElement('h3');
+      headingEl.textContent = section.heading;
+      sectionEl.appendChild(headingEl);
+
+      const listEl = document.createElement('ul');
+
+      section.items.forEach(function(item) {
+        const itemEl = document.createElement('li');
+        itemEl.textContent = item;
+        listEl.appendChild(itemEl);
+      });
+
+      sectionEl.appendChild(listEl);
+      modalBody.appendChild(sectionEl);
+    });
+  }
+
+  function openTerms(type, triggerButton) {
+    const data = termsData[type];
+
+    if (!data) {
+      return;
+    }
+
+    lastFocusedButton = triggerButton || null;
+
+    renderTerms(data);
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('terms-modal-open');
+
+    setTimeout(function() {
+      modalCard.focus();
+    }, 0);
+  }
+
+  function closeTerms() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('terms-modal-open');
+
+    if (lastFocusedButton) {
+      lastFocusedButton.focus();
+    }
+  }
+
+  document.querySelectorAll('.terms-open-btn').forEach(function(button) {
+    button.addEventListener('click', function(event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      openTerms(button.dataset.terms, button);
+    });
+  });
+
+  document.querySelectorAll('[data-terms-close]').forEach(function(closeButton) {
+    closeButton.addEventListener('click', function() {
+      closeTerms();
+    });
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeTerms();
+    }
+  });
 })();
 </script>
 
