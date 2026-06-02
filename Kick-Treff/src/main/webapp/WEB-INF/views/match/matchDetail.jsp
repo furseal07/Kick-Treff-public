@@ -585,8 +585,20 @@
 		                    <div class="md-vote-player-img">
 		                      <c:choose>
 		                        <c:when test="${not empty p.profile_image}">
-		                          <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
-		                        </c:when>
+  <c:choose>
+    <c:when test="${fn:startsWith(p.profile_image, 'http://') or fn:startsWith(p.profile_image, 'https://')}">
+      <c:set var="voteProfileSrc" value="${p.profile_image}" />
+    </c:when>
+    <c:when test="${fn:startsWith(p.profile_image, '/')}">
+      <c:set var="voteProfileSrc" value="${ctx}${p.profile_image}" />
+    </c:when>
+    <c:otherwise>
+      <c:set var="voteProfileSrc" value="${ctx}/upload/${p.profile_image}" />
+    </c:otherwise>
+  </c:choose>
+  <img src="${voteProfileSrc}" alt="프로필"
+       onerror="this.onerror=null; this.src='${ctx}/images/default-profile.svg';">
+</c:when>
 		                        <c:otherwise>
 		                          <span>U</span>
 		                        </c:otherwise>
@@ -664,8 +676,20 @@
 		                    <div class="md-vote-player-img">
 		                      <c:choose>
 		                        <c:when test="${not empty p.profile_image}">
-		                          <img src="${ctx}/upload/${p.profile_image}" alt="프로필">
-		                        </c:when>
+  <c:choose>
+    <c:when test="${fn:startsWith(p.profile_image, 'http://') or fn:startsWith(p.profile_image, 'https://')}">
+      <c:set var="voteProfileSrc" value="${p.profile_image}" />
+    </c:when>
+    <c:when test="${fn:startsWith(p.profile_image, '/')}">
+      <c:set var="voteProfileSrc" value="${ctx}${p.profile_image}" />
+    </c:when>
+    <c:otherwise>
+      <c:set var="voteProfileSrc" value="${ctx}/upload/${p.profile_image}" />
+    </c:otherwise>
+  </c:choose>
+  <img src="${voteProfileSrc}" alt="프로필"
+       onerror="this.onerror=null; this.src='${ctx}/images/default-profile.svg';">
+</c:when>
 		                        <c:otherwise>
 		                          <span>U</span>
 		                        </c:otherwise>

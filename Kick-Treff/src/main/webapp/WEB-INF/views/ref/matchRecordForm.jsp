@@ -58,9 +58,21 @@
         <div class="rr-team-box">
           <div class="rr-logo">
             <c:choose>
-              <c:when test="${not empty detail.home_photo}">
-                <img src="${ctx}/upload/${detail.home_photo}" alt="홈팀 로고">
-              </c:when>
+             <c:when test="${not empty detail.home_photo}">
+  <c:choose>
+    <c:when test="${fn:startsWith(detail.home_photo, 'http://') or fn:startsWith(detail.home_photo, 'https://')}">
+      <c:set var="rrHomePhotoSrc" value="${detail.home_photo}" />
+    </c:when>
+    <c:when test="${fn:startsWith(detail.home_photo, '/')}">
+      <c:set var="rrHomePhotoSrc" value="${ctx}${detail.home_photo}" />
+    </c:when>
+    <c:otherwise>
+      <c:set var="rrHomePhotoSrc" value="${ctx}/upload/${detail.home_photo}" />
+    </c:otherwise>
+  </c:choose>
+  <img src="${rrHomePhotoSrc}" alt="홈팀 로고"
+       onerror="this.onerror=null; this.src='${ctx}/images/default-club.svg';">
+</c:when>
               <c:otherwise>
                 <span>H</span>
               </c:otherwise>
@@ -87,8 +99,20 @@
           <div class="rr-logo">
             <c:choose>
               <c:when test="${not empty detail.away_photo}">
-                <img src="${ctx}/upload/${detail.away_photo}" alt="어웨이팀 로고">
-              </c:when>
+  <c:choose>
+    <c:when test="${fn:startsWith(detail.away_photo, 'http://') or fn:startsWith(detail.away_photo, 'https://')}">
+      <c:set var="rrAwayPhotoSrc" value="${detail.away_photo}" />
+    </c:when>
+    <c:when test="${fn:startsWith(detail.away_photo, '/')}">
+      <c:set var="rrAwayPhotoSrc" value="${ctx}${detail.away_photo}" />
+    </c:when>
+    <c:otherwise>
+      <c:set var="rrAwayPhotoSrc" value="${ctx}/upload/${detail.away_photo}" />
+    </c:otherwise>
+  </c:choose>
+  <img src="${rrAwayPhotoSrc}" alt="어웨이팀 로고"
+       onerror="this.onerror=null; this.src='${ctx}/images/default-club.svg';">
+</c:when>
               <c:otherwise>
                 <span>A</span>
               </c:otherwise>
