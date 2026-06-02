@@ -396,12 +396,7 @@
             </div>
           </div>
 
-          <div class="room-header-right">
-            <a class="room-header-btn"
-               href="${ctx}/user/chat/room.do?chatroomNum=${selectedRoom.chatroomNum}">
-              전체화면
-            </a>
-          </div>
+
         </section>
 
         <!-- 상대 상태 안내 -->
