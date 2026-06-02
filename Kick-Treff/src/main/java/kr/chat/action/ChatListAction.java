@@ -14,6 +14,7 @@ import kr.chat.vo.ChatRoomListVO;
 import kr.chat.vo.ChatSummaryVO;
 import kr.controller.Action;
 import kr.util.AuthUtil;
+import kr.chat.vo.ChatMessageVO;
 
 /**
  * 사용자 채팅방 목록 화면 Action
@@ -32,8 +33,9 @@ import kr.util.AuthUtil;
  */
 public class ChatListAction implements Action {
 
-    private static final int ROW_COUNT = 20;
-    private static final int PAGE_COUNT = 5;
+	private static final int ROW_COUNT = 20;
+	private static final int PAGE_COUNT = 5;
+	private static final int INITIAL_MESSAGE_LIMIT = 50;
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -66,6 +68,51 @@ public class ChatListAction implements Action {
 
         // 기존 프로젝트가 pageNum을 많이 쓰고 있어서 pageNum 기준으로 처리
         int currentPage = parsePositiveInt(request.getParameter("pageNum"), 1);
+        
+     // 오른쪽 패널에 띄울 선택된 채팅방
+        int selectedChatroomNum = parsePositiveInt(request.getParameter("chatroomNum"), 0);
+
+        ChatRoomListVO selectedRoom = null;
+        List<ChatMessageVO> messages = null;
+        int lastChatNum = 0;
+        boolean canSend = false;
+
+        if (selectedChatroomNum > 0) {
+
+            // 선택된 채팅방도 반드시 참여자 검증
+            if (!dao.isRoomParticipant(selectedChatroomNum, userNum)) {
+                request.setAttribute("alertMsg", "접근 권한이 없는 채팅방입니다.");
+                request.setAttribute("redirectUrl", request.getContextPath() + "/user/chat/list.do");
+                return "common/alert.jsp";
+            }
+
+            selectedRoom = dao.getChatRoom(selectedChatroomNum, userNum);
+
+            if (selectedRoom == null) {
+                request.setAttribute("alertMsg", "존재하지 않는 채팅방입니다.");
+                request.setAttribute("redirectUrl", request.getContextPath() + "/user/chat/list.do");
+                return "common/alert.jsp";
+            }
+
+            // 상대방이 정지/탈퇴면 조회만 허용, 전송은 제한
+            canSend = selectedRoom.getPartnerStatus() == 1;
+
+            // 목록 페이지 안에서 채팅방을 열었으므로 미읽음 처리
+            dao.readPartnerMessages(selectedChatroomNum, userNum);
+
+            // 최근 메시지 50건 조회
+            messages = dao.getRecentMessages(
+                    selectedChatroomNum,
+                    userNum,
+                    INITIAL_MESSAGE_LIMIT
+            );
+
+            if (messages != null && !messages.isEmpty()) {
+                lastChatNum = messages.get(messages.size() - 1).getChatNum();
+            } else {
+                lastChatNum = dao.getLastChatNum(selectedChatroomNum);
+            }
+        }
 
         // 4. 전체 개수 조회
         int totalCount = dao.getChatRoomCount(userNum, unread, keyword);
@@ -140,6 +187,13 @@ public class ChatListAction implements Action {
         request.setAttribute("pKeyword", keyword);
 
         request.setAttribute("loginUserNum", userNum);
+
+        request.setAttribute("selectedChatroomNum", selectedChatroomNum);
+        request.setAttribute("selectedRoom", selectedRoom);
+        request.setAttribute("messages", messages);
+        request.setAttribute("chatroomNum", selectedChatroomNum);
+        request.setAttribute("lastChatNum", lastChatNum);
+        request.setAttribute("canSend", canSend);
 
         return "user/chat/list.jsp";
     }

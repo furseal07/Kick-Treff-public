@@ -59,13 +59,13 @@ public class ChatSendAction implements Action {
 
         if (message.length() == 0) {
             request.setAttribute("alertMsg", "메시지를 입력해주세요.");
-            request.setAttribute("redirectUrl", request.getContextPath() + "/user/chat/room.do?chatroomNum=" + chatroomNum);
+            request.setAttribute("redirectUrl", request.getContextPath() + "/user/chat/list.do?chatroomNum=" + chatroomNum);
             return "common/alert.jsp";
         }
 
         if (message.length() > MAX_MESSAGE_LENGTH) {
             request.setAttribute("alertMsg", "메시지는 최대 1000자까지 입력할 수 있습니다.");
-            request.setAttribute("redirectUrl", request.getContextPath() + "/user/chat/room.do?chatroomNum=" + chatroomNum);
+            request.setAttribute("redirectUrl", request.getContextPath() + "/user/chat/list.do?chatroomNum=" + chatroomNum);
             return "common/alert.jsp";
         }
 
@@ -99,7 +99,7 @@ public class ChatSendAction implements Action {
         // USERS.status = 1 ACTIVE 기준
         if (room.getPartnerStatus() != 1) {
             request.setAttribute("alertMsg", "대화할 수 없는 상대입니다.");
-            request.setAttribute("redirectUrl", request.getContextPath() + "/user/chat/room.do?chatroomNum=" + chatroomNum);
+            request.setAttribute("redirectUrl", request.getContextPath() + "/user/chat/list.do?chatroomNum=" + chatroomNum);
             return "common/alert.jsp";
         }
 
@@ -128,7 +128,7 @@ public class ChatSendAction implements Action {
         }
 
         // 11. 전송 후 같은 채팅방으로 이동
-        return "redirect:/user/chat/room.do?chatroomNum=" + chatroomNum;
+        return "redirect:/user/chat/list.do?chatroomNum=" + chatroomNum;
     }
 
     /**

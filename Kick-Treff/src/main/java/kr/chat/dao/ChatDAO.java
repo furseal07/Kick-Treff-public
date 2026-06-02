@@ -1025,7 +1025,7 @@ public class ChatDAO {
             	}
             	pstmt.setString(2, title);
             	pstmt.setString(3, content);
-            	pstmt.setString(4, "/user/chat/room.do?chatroomNum=" + chatroomNum);
+            	pstmt.setString(4, "/user/chat/list.do?chatroomNum=" + chatroomNum);
             pstmt.executeUpdate();
 
         } finally {

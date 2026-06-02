@@ -92,7 +92,7 @@ public class ChatStartAction implements Action {
         }
 
         // 8. 채팅방으로 이동
-        return "redirect:/user/chat/room.do?chatroomNum=" + chatroomNum;
+        return "redirect:/user/chat/list.do?chatroomNum=" + chatroomNum;
     }
 
     /**

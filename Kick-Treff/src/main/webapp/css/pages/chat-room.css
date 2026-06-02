@@ -774,3 +774,188 @@
         display: none;
     }
 }
+
+/* =========================================================
+   Embedded Chat Input Dark Fix
+   문제:
+   - 채팅 목록 오른쪽 패널에 room.jsp UI를 임베드하면서
+   - chat-room.css의 focus 스타일이 입력창을 흰색으로 덮어씀
+   해결:
+   - .chat-room-page--embedded 내부 입력창만 다크 스타일로 강제 고정
+========================================================= */
+
+.chat-room-page--embedded .room-input-panel {
+    border-top: 1px solid var(--chat-line, #2b2b2b) !important;
+    background: #101010 !important;
+}
+
+.chat-room-page--embedded .room-input-form {
+    background: #101010 !important;
+}
+
+/* 입력창 외곽 박스 */
+.chat-room-page--embedded .room-input-wrap,
+.chat-room-page--embedded .room-input-wrap:hover,
+.chat-room-page--embedded .room-input-wrap:focus,
+.chat-room-page--embedded .room-input-wrap:focus-within {
+    background: #171717 !important;
+    border: 1px solid #3a3a3a !important;
+    box-shadow: none !important;
+}
+
+/* focus 상태 */
+.chat-room-page--embedded .room-input-wrap:focus-within {
+    border-color: var(--chat-lime, var(--bs-lime, #C9FF00)) !important;
+    box-shadow: 0 0 0 3px rgba(201, 255, 0, 0.12) !important;
+}
+
+/* textarea 본체 */
+.chat-room-page--embedded textarea.room-message-input,
+.chat-room-page--embedded textarea.room-message-input:hover,
+.chat-room-page--embedded textarea.room-message-input:focus,
+.chat-room-page--embedded textarea.room-message-input:active,
+.chat-room-page--embedded textarea.room-message-input:valid,
+.chat-room-page--embedded textarea.room-message-input:invalid {
+    background: transparent !important;
+    background-color: transparent !important;
+
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    caret-color: var(--chat-lime, var(--bs-lime, #C9FF00)) !important;
+
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        var(--bs-font-body),
+        sans-serif !important;
+
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.65 !important;
+}
+
+/* placeholder */
+.chat-room-page--embedded textarea.room-message-input::placeholder {
+    color: #777777 !important;
+    -webkit-text-fill-color: #777777 !important;
+    font-weight: 500 !important;
+}
+
+/* 입력 중 드래그 선택 영역 */
+.chat-room-page--embedded textarea.room-message-input::selection {
+    background: rgba(201, 255, 0, 0.35) !important;
+    color: #FFFFFF !important;
+}
+
+/* Chrome 자동완성/브라우저 보정으로 흰색 배경이 들어오는 경우 방어 */
+.chat-room-page--embedded textarea.room-message-input:-webkit-autofill,
+.chat-room-page--embedded textarea.room-message-input:-webkit-autofill:hover,
+.chat-room-page--embedded textarea.room-message-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #FFFFFF !important;
+    box-shadow: 0 0 0 1000px #171717 inset !important;
+    transition: background-color 99999s ease-in-out 0s !important;
+}
+
+/* 하단 안내문/글자수 카운트 */
+.chat-room-page--embedded .room-input-footer {
+    background: transparent !important;
+}
+
+.chat-room-page--embedded .room-input-hint,
+.chat-room-page--embedded .room-char-count {
+    color: #8d8d8d !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+}
+
+/* 전송 버튼은 기존 라임 컨셉 유지 */
+.chat-room-page--embedded .room-send-btn {
+    background: var(--chat-lime, var(--bs-lime, #C9FF00)) !important;
+    color: #050505 !important;
+    border-color: var(--chat-lime, var(--bs-lime, #C9FF00)) !important;
+}
+
+.chat-room-page--embedded .room-send-btn:hover {
+    background: #D8FF3C !important;
+    border-color: #D8FF3C !important;
+    color: #050505 !important;
+}
+
+.chat-room-page--embedded .room-send-btn:disabled {
+    background: #2A2A2A !important;
+    border-color: #333333 !important;
+    color: #777777 !important;
+}
+
+/* =========================================================
+   Embedded Chat Unread Badge Readability Fix
+   문제:
+   - 안읽음 표시가 흰 배경 + 형광색 글자로 보여서 가독성이 낮음
+   해결:
+   - 다크 배경 + 흰색 글자 + 라임 테두리로 변경
+========================================================= */
+
+.chat-room-page--embedded .msg-read-state {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 18px !important;
+    padding: 3px 7px !important;
+
+    border-radius: 999px !important;
+    border: 1px solid rgba(201, 255, 0, 0.55) !important;
+    background: rgba(5, 5, 5, 0.92) !important;
+
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        var(--bs-font-body),
+        sans-serif !important;
+
+    font-size: 10.5px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.1px !important;
+
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.24) !important;
+}
+
+/* 내 메시지 아래 메타 영역에서 시간과 안읽음 간격 정리 */
+.chat-room-page--embedded .room-message-row.mine .msg-meta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+
+    color: #BDBDBD !important;
+}
+
+/* 내 메시지의 시간도 너무 흐리지 않게 보정 */
+.chat-room-page--embedded .room-message-row.mine .msg-time {
+    color: #BDBDBD !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+}
+
+/* hover 시 살짝 더 선명하게 */
+.chat-room-page--embedded .msg-read-state:hover {
+    border-color: var(--chat-lime, var(--bs-lime, #C9FF00)) !important;
+    background: #050505 !important;
+    color: var(--chat-lime, var(--bs-lime, #C9FF00)) !important;
+    -webkit-text-fill-color: var(--chat-lime, var(--bs-lime, #C9FF00)) !important;
+}

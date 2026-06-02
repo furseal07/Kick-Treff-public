@@ -810,3 +810,306 @@
         display: none;
     }
 }
+/* =========================================================
+   Chat List + Room Embedded Panel
+   오른쪽 "채팅방을 선택하세요" 영역에 채팅 상세를 표시
+========================================================= */
+
+/* 선택된 채팅방 강조 */
+.chat-room.is-active {
+    background:
+        linear-gradient(90deg, rgba(201,255,0,0.12), rgba(201,255,0,0.025)),
+        #171717;
+}
+
+.chat-room.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--chat-lime);
+}
+
+/* 오른쪽 패널 안에 채팅방 상세가 들어올 때 */
+.chat-room-embed-panel {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(201,255,0,0.055), transparent 34%),
+        #0b0b0b;
+}
+
+.chat-room-page--embedded {
+    width: 100%;
+    height: calc(100vh - 56px);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    color: #f2f2f2;
+}
+
+/* chat-room.css의 밝은 화면 톤을 다크 톤으로 덮어쓰기 */
+.chat-room-page--embedded .room-header {
+    margin: 0;
+    padding: 18px 22px;
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--chat-line);
+    background:
+        radial-gradient(circle at left top, rgba(201,255,0,0.12), transparent 38%),
+        #101010;
+    box-shadow: none;
+}
+
+.chat-room-page--embedded .room-back {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #d8d8d8;
+    font-size: 22px;
+}
+
+.chat-room-page--embedded .room-back:hover {
+    border-color: rgba(201,255,0,0.65);
+    color: var(--chat-lime);
+}
+
+.chat-room-page--embedded .room-partner-avatar {
+    border-color: #343434;
+    background: #171717;
+    color: var(--chat-lime);
+}
+
+.chat-room-page--embedded .room-online-dot {
+    border-color: #101010;
+    background: var(--chat-lime);
+}
+
+.chat-room-page--embedded .room-eyebrow {
+    color: var(--chat-lime);
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        var(--bs-font-body),
+        sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .04em;
+}
+
+.chat-room-page--embedded .room-partner-name {
+    color: #ffffff;
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        var(--bs-font-body),
+        sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.chat-room-page--embedded .room-meta {
+    color: #9f9f9f;
+    font-size: 12px;
+}
+
+.chat-room-page--embedded .room-header-btn {
+    background: #191919;
+    border: 1px solid #343434;
+    color: #d8d8d8;
+}
+
+.chat-room-page--embedded .room-header-btn:hover {
+    border-color: rgba(201,255,0,0.65);
+    color: var(--chat-lime);
+    background: rgba(201,255,0,0.08);
+}
+
+.chat-room-page--embedded .room-alert {
+    margin: 14px 18px 0;
+    border-color: rgba(255,184,0,0.38);
+    background: rgba(255,184,0,0.10);
+    color: #ffd166;
+}
+
+.chat-room-page--embedded .room-alert-desc {
+    color: #e7d7a0;
+}
+
+.chat-room-page--embedded .room-shell {
+    flex: 1;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    background: #0b0b0b;
+    box-shadow: none;
+}
+
+.chat-room-page--embedded .room-message-area {
+    flex: 1;
+    min-height: 0;
+    padding: 22px 24px;
+    background:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px),
+        #0b0b0b;
+    background-size: 38px 38px;
+}
+
+.chat-room-page--embedded .room-empty-title {
+    color: #ffffff;
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        var(--bs-font-body),
+        sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.chat-room-page--embedded .room-empty-desc {
+    color: #bdbdbd;
+}
+
+.chat-room-page--embedded .room-empty-icon {
+    background: #171717;
+    color: var(--chat-lime);
+}
+
+.chat-room-page--embedded .msg-sender {
+    color: #bdbdbd;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.chat-room-page--embedded .msg-avatar {
+    border-color: #343434;
+    background: #171717;
+    color: var(--chat-lime);
+}
+
+.chat-room-page--embedded .room-message-row.partner .msg-bubble {
+    background: #1b1b1b;
+    border: 1px solid #2e2e2e;
+    color: #ededed;
+    box-shadow: none;
+}
+
+.chat-room-page--embedded .room-message-row.mine .msg-bubble {
+    background: var(--chat-lime);
+    border: 1px solid var(--chat-lime);
+    color: #050505;
+    box-shadow: 0 12px 24px rgba(201,255,0,0.12);
+}
+
+.chat-room-page--embedded .msg-bubble {
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        var(--bs-font-body),
+        sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+.chat-room-page--embedded .msg-meta {
+    color: #8a8a8a;
+}
+
+.chat-room-page--embedded .msg-read-state {
+    color: var(--chat-lime);
+}
+
+.chat-room-page--embedded .room-input-panel {
+    border-top: 1px solid var(--chat-line);
+    background: #101010;
+}
+
+.chat-room-page--embedded .room-input-form {
+    padding: 14px 16px;
+}
+
+.chat-room-page--embedded .room-input-wrap {
+    border: 1px solid #343434;
+    background: #171717;
+}
+
+.chat-room-page--embedded .room-input-wrap:focus-within {
+    border-color: var(--chat-lime);
+    box-shadow: 0 0 0 3px rgba(201,255,0,0.12);
+}
+
+.chat-room-page--embedded .room-message-input {
+    color: #ffffff;
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        var(--bs-font-body),
+        sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.chat-room-page--embedded .room-message-input::placeholder {
+    color: #777777;
+}
+
+.chat-room-page--embedded .room-input-hint,
+.chat-room-page--embedded .room-char-count {
+    color: #8d8d8d;
+}
+
+.chat-room-page--embedded .room-send-btn {
+    background: var(--chat-lime);
+    color: #050505;
+    font-family:
+        "Pretendard",
+        "Noto Sans KR",
+        "Apple SD Gothic Neo",
+        "Malgun Gothic",
+        var(--bs-font-body),
+        sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.chat-room-page--embedded .room-send-btn:disabled {
+    background: #2a2a2a;
+    color: #777777;
+}
+
+/* 오른쪽 패널이 들어오면 모바일에서는 목록/채팅을 세로로 */
+@media (max-width: 980px) {
+    .chat-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-inbox {
+        min-height: auto;
+    }
+
+    .chat-preview-panel {
+        min-height: 720px;
+    }
+
+    .chat-room-page--embedded {
+        height: 720px;
+    }
+}
