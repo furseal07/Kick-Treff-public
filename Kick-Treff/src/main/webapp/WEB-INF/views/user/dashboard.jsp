@@ -256,7 +256,7 @@
           <c:otherwise>
             <div class="match-list">
               <c:forEach var="m" items="${dashboard.matches}">
-                <a class="match-item" href="${ctx}/com/match/detail.do?matchNum=${m.matchNum}">
+                <a class="match-item" href="${ctx}/com/match/detail.do?match_num=${m.matchNum}">
                   <div class="mi-date">
                     <div class="md">
                       <fmt:formatDate value="${m.matchDate}" pattern="MM.dd" />
