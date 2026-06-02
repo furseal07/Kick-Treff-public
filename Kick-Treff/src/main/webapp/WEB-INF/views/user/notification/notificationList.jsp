@@ -18,7 +18,7 @@
 <c:set var="pageTitle"  value="내 알림" />
 <c:set var="useSidebar" value="user" />
 <c:set var="hasSidebar" value="true" />
-<c:set var="activeSide" value="notification" />
+<c:set var="activeSide" value="notifications" />
 <c:set var="pageCss"    value="notification-list.css" />
 <c:set var="ctx"        value="${pageContext.request.contextPath}" />
 
