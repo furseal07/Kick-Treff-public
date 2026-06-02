@@ -386,7 +386,7 @@
             <div class="chat-list dash-chat-list">
               <c:forEach var="c" items="${dashboard.chats}">
                 <a class="chat-item ${c.unreadCount > 0 ? 'unread' : ''}"
-                   href="${ctx}/user/chat/room.do?chatroomNum=${c.chatroomNum}">
+ 				  href="${ctx}/user/chat/list.do?chatroomNum=${c.chatroomNum}">
 
                   <div class="ci-avatar-wrap">
                     <c:set var="chatPartnerProfileSrc" value="${defaultProfileImg}" />
