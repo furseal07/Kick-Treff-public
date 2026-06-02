@@ -75,6 +75,7 @@ public class NotificationListAction implements Action{
 		request.setAttribute("unreadCount", unread_list.size());
 		request.setAttribute("matchCount", match_list.size());
 		request.setAttribute("clubCount", club_list.size());
+		request.setAttribute("activeSide", "notifications");
 		
 
 		
