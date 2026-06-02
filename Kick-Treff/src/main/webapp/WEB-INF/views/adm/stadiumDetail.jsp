@@ -11,6 +11,8 @@
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
+<div class="as-stadium-detail-page">
+
 <c:choose>
   <c:when test="${empty stadium}">
     <section class="as-hero as-hero--detail">
@@ -41,7 +43,6 @@
 		     href="${ctx}/adm/stadium/updateForm.do?stadium_num=${stadium.stadiumNum}">
 		    정보 수정
 		 </a>
-		 <a class="bs-btn bs-btn-outline-lime bs-btn-sm" href="${ctx}/com/match/list.do">매치 목록</a>
 	  </div>
     </section>
 
@@ -297,5 +298,8 @@
     </section>
   </c:otherwise>
 </c:choose>
+
+</div>
+<!-- /.as-stadium-detail-page -->
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

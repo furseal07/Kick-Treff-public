@@ -11,6 +11,7 @@
 <c:set var="pagingCss"  value="paging-util.css" />
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
+<div class="as-stadium-list-page">
 
 <section class="as-hero">
   <div>
@@ -201,4 +202,6 @@
   </c:choose>
 </section>
 
+</div>
+<!-- /.as-stadium-list-page -->
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

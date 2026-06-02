@@ -859,3 +859,12 @@
     overflow: visible !important;
   }
 }
+
+/* 관리자/심판 화면에서는 일반 사용자 상단 메뉴를 숨기고,
+   오른쪽 알림/프로필 영역 위치만 유지 */
+.bs-nav-links--empty {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  pointer-events: none;
+}

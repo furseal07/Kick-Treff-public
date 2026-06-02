@@ -12,6 +12,8 @@
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 
+<div class="as-stadium-form-page ${isUpdate ? 'as-stadium-edit-page' : 'as-stadium-create-page'}">
+
 <section class="as-hero as-hero--form">
   <div>
     <div class="as-eyebrow">ADM · STADIUM FORM</div>
@@ -324,5 +326,8 @@
     </article>
   </aside>
 </section>
+
+</div>
+<!-- /.as-stadium-form-page -->
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

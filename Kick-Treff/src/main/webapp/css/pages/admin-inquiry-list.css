@@ -726,3 +726,1060 @@
     justify-content: flex-end;
   }
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   Admin Inquiry List Readability Override
+   적용 대상: WEB-INF/views/inquiry/adminInquiryList.jsp
+
+   목적:
+   1) 상단 타이틀을 회원 목록 페이지 au-hero 스타일과 같은 패널 느낌으로 정리
+   2) 문의 목록 화면의 글꼴, 글자크기, 글자색 가독성 개선
+   3) 기존 다크/라임 컨셉 유지
+══════════════════════════════════════════════════════════════ */
+
+.ail-inquiry-list-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+/* ─────────────────────────────────────────────
+   상단 타이틀 패널
+   회원 목록의 au-hero와 같은 방향
+───────────────────────────────────────────── */
+
+.ail-inquiry-list-page .ail-header {
+  margin-bottom: 18px;
+  padding: 30px;
+
+  border: 1px solid var(--bs-border);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(201,255,0,0.12), transparent 30%),
+    linear-gradient(135deg, var(--bs-black-90), var(--bs-black));
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+
+  border-bottom: 1px solid var(--bs-border);
+}
+
+.ail-inquiry-list-page .ail-header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.ail-inquiry-list-page .ail-eyebrow,
+.ail-inquiry-list-page .ail-panel-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-title {
+  margin-top: 8px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .ail-desc {
+  margin-top: 14px;
+  max-width: 820px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+
+  color: #D6D6D6;
+}
+
+.ail-inquiry-list-page .ail-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.ail-inquiry-list-page .ail-header-actions .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* 기존 pg-*가 남아 있을 경우도 방어 */
+.ail-inquiry-list-page .pg-eyebrow {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .pg-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .pg-desc {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #D6D6D6;
+}
+
+/* ─────────────────────────────────────────────
+   통계 카드
+───────────────────────────────────────────── */
+
+.ail-inquiry-list-page .ail-stats {
+  margin-bottom: 18px;
+  gap: 12px;
+  background: transparent;
+  border: none;
+}
+
+.ail-inquiry-list-page .ail-stat-card {
+  min-height: 112px;
+  padding: 20px;
+
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black-90);
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ail-inquiry-list-page .ail-stat-card.lime {
+  border-left: 4px solid var(--bs-lime, #C9FF00);
+  background: rgba(201, 255, 0, 0.055);
+}
+
+.ail-inquiry-list-page .ail-stat-card.muted {
+  border-left: 4px solid #888888;
+  background: var(--bs-black-90);
+}
+
+.ail-inquiry-list-page .ail-stat-card.danger {
+  border-left: 4px solid var(--bs-red, #FF3333);
+  background: rgba(255, 51, 51, 0.045);
+}
+
+.ail-inquiry-list-page .ail-stat-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D4D4D4;
+}
+
+.ail-inquiry-list-page .ail-stat-card.lime .ail-stat-label {
+  color: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-stat-card.danger .ail-stat-label {
+  color: #FF8A8A;
+}
+
+.ail-inquiry-list-page .ail-stat-sub {
+  margin-top: 5px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+
+  color: #AFAFAF;
+}
+
+.ail-inquiry-list-page .ail-stat-value {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .ail-stat-card.lime .ail-stat-value {
+  color: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-stat-card.muted .ail-stat-value {
+  color: #D8D8D8;
+}
+
+.ail-inquiry-list-page .ail-stat-card.danger .ail-stat-value {
+  color: #FF8A8A;
+}
+
+/* ─────────────────────────────────────────────
+   목록 패널
+───────────────────────────────────────────── */
+
+.ail-inquiry-list-page .ail-panel {
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black-90);
+  margin-bottom: 20px;
+}
+
+.ail-inquiry-list-page .ail-panel-head {
+  min-height: 76px;
+  padding: 18px 20px;
+
+  border-bottom: 1px solid var(--bs-border);
+  background: var(--bs-black);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.ail-inquiry-list-page .ail-panel-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .ail-panel-title::before {
+  height: 22px;
+  background: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-panel-desc {
+  margin-top: 7px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.1px;
+
+  color: #BDBDBD;
+}
+
+.ail-inquiry-list-page .ail-panel-badge {
+  min-height: 28px;
+  padding: 5px 10px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   검색 / 필터
+───────────────────────────────────────────── */
+
+.ail-inquiry-list-page .ail-controls {
+  gap: 12px;
+  padding: 18px 20px;
+  background: var(--bs-black-90);
+}
+
+.ail-inquiry-list-page .ail-search {
+  min-height: 46px;
+  border: 1px solid #353535;
+  background: #080808;
+}
+
+.ail-inquiry-list-page .ail-search-type,
+.ail-inquiry-list-page .ail-filter {
+  height: 46px;
+  background-color: #080808;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .ail-search-type {
+  width: 132px;
+}
+
+.ail-inquiry-list-page .ail-filter {
+  width: 148px;
+  border-color: #353535;
+}
+
+.ail-inquiry-list-page .ail-search-type option,
+.ail-inquiry-list-page .ail-filter option {
+  color: #111111;
+}
+
+.ail-inquiry-list-page .ail-search-input {
+  height: 46px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .ail-search-input::placeholder {
+  color: #8C8C8C;
+  font-weight: 500;
+}
+
+.ail-inquiry-list-page .ail-search-btn {
+  height: 46px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .ail-search-btn:hover {
+  background: var(--bs-lime, #C9FF00);
+  color: #050505;
+}
+
+/* ─────────────────────────────────────────────
+   테이블
+───────────────────────────────────────────── */
+
+.ail-inquiry-list-page .ail-table {
+  border-top: 2px solid var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-row {
+  grid-template-columns: 76px 170px minmax(260px, 1fr) 118px 132px 132px 120px;
+  min-height: 72px;
+}
+
+.ail-inquiry-list-page .ail-row-head {
+  min-height: 48px;
+  background: #050505;
+}
+
+.ail-inquiry-list-page .ail-row-head .ail-col {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D0D0D0;
+}
+
+.ail-inquiry-list-page .ail-row:not(.ail-row-head) {
+  background: var(--bs-black-90);
+}
+
+.ail-inquiry-list-page .ail-row:not(.ail-row-head):hover {
+  background: var(--bs-black-80);
+}
+
+.ail-inquiry-list-page .ail-row.completed-row {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.ail-inquiry-list-page .ail-row.deleted-row {
+  opacity: 0.66;
+}
+
+.ail-inquiry-list-page .ail-col {
+  padding: 0 13px;
+  min-width: 0;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+
+  color: #E6E6E6;
+}
+
+/* 번호 */
+.ail-inquiry-list-page .ail-num {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+
+  color: #BDBDBD;
+}
+
+/* 작성자 */
+.ail-inquiry-list-page .ail-user {
+  gap: 10px;
+}
+
+.ail-inquiry-list-page .ail-user-avatar {
+  width: 34px;
+  height: 34px;
+
+  border: 1px solid #3A3A3A;
+  background:
+    radial-gradient(circle at 40% 20%, rgba(201, 255, 0, 0.16), transparent 42%),
+    #111111;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-user-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+}
+
+/* 문의 제목 */
+.ail-inquiry-list-page .ail-col-title {
+  gap: 9px;
+}
+
+.ail-inquiry-list-page .ail-title-link {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 850;
+  line-height: 1.45;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .ail-title-link:hover {
+  color: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-new-tag {
+  min-height: 24px;
+  padding: 4px 8px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.4);
+}
+
+/* 상태 칩 */
+.ail-inquiry-list-page .ail-status-chip {
+  min-width: 82px;
+  min-height: 30px;
+  height: auto;
+  padding: 5px 10px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ail-inquiry-list-page .ail-status-chip.pending {
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.48);
+  background: rgba(201, 255, 0, 0.10);
+}
+
+.ail-inquiry-list-page .ail-status-chip.completed {
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.48);
+  background: rgba(74, 222, 128, 0.09);
+}
+
+.ail-inquiry-list-page .ail-status-chip.deleted {
+  color: #FF8A8A;
+  border-color: rgba(255, 138, 138, 0.48);
+  background: rgba(255, 138, 138, 0.08);
+}
+
+/* 날짜 */
+.ail-inquiry-list-page .ail-col-date {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+
+  color: #BDBDBD;
+}
+
+.ail-inquiry-list-page .ail-date-empty {
+  color: #888888;
+}
+
+/* 관리 버튼 */
+.ail-inquiry-list-page .ail-col-action {
+  gap: 7px;
+}
+
+.ail-inquiry-list-page .ail-action-btn {
+  min-width: 58px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 12px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D8D8D8;
+}
+
+.ail-inquiry-list-page .ail-action-btn.answer {
+  color: #050505;
+  border-color: var(--bs-lime, #C9FF00);
+  background: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-action-btn.edit {
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.45);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+.ail-inquiry-list-page .ail-action-btn.view:hover,
+.ail-inquiry-list-page .ail-action-btn.edit:hover {
+  color: var(--bs-lime, #C9FF00);
+  border-color: var(--bs-lime, #C9FF00);
+  background: rgba(201, 255, 0, 0.12);
+}
+
+.ail-inquiry-list-page .ail-action-btn.disabled {
+  color: #999999;
+  border-color: #3A3A3A;
+  background: rgba(255,255,255,0.035);
+}
+
+/* ─────────────────────────────────────────────
+   빈 상태
+───────────────────────────────────────────── */
+
+.ail-inquiry-list-page .ail-empty {
+  padding: 78px 20px;
+  background: var(--bs-black-90);
+}
+
+.ail-inquiry-list-page .ail-empty-msg {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+
+  color: #D8D8D8;
+}
+
+.ail-inquiry-list-page .ail-empty-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   페이징
+   PagingUtil 출력 클래스도 같이 대응
+───────────────────────────────────────────── */
+
+.ail-inquiry-list-page .al-pager-wrap {
+  padding: 20px;
+  border-top: 1px solid var(--bs-border);
+
+  display: flex;
+  justify-content: center;
+}
+
+.ail-inquiry-list-page .al-pager-wrap .anl-pagination,
+.ail-inquiry-list-page .ail-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 0;
+  border-top: none;
+}
+
+.ail-inquiry-list-page .al-pager-wrap .anl-page-num,
+.ail-inquiry-list-page .al-pager-wrap .anl-page-btn,
+.ail-inquiry-list-page .ail-page-btn,
+.ail-inquiry-list-page .ail-page-num,
+.ail-inquiry-list-page .ail-pagination a,
+.ail-inquiry-list-page .ail-pagination span {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black-80);
+  color: #CFCFCF;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+
+  transition: all 0.12s;
+}
+
+.ail-inquiry-list-page .al-pager-wrap .anl-page-num:hover,
+.ail-inquiry-list-page .al-pager-wrap .anl-page-btn:hover,
+.ail-inquiry-list-page .ail-pagination a:hover {
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.7);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+.ail-inquiry-list-page .al-pager-wrap .anl-page-num.active,
+.ail-inquiry-list-page .ail-page-num.active,
+.ail-inquiry-list-page .ail-pagination .current,
+.ail-inquiry-list-page .ail-pagination strong,
+.ail-inquiry-list-page .ail-pagination span.current {
+  color: #050505;
+  background: var(--bs-lime, #C9FF00);
+  border-color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   하단 안내 카드
+───────────────────────────────────────────── */
+
+.ail-inquiry-list-page .ail-guide-grid {
+  margin-top: 18px;
+  margin-bottom: 32px;
+}
+
+.ail-inquiry-list-page .ail-guide-card {
+  padding: 20px;
+  background: var(--bs-black-90);
+  border: 1px solid var(--bs-border);
+}
+
+.ail-inquiry-list-page .ail-guide-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.25px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.ail-inquiry-list-page .ail-guide-card.lime .ail-guide-title {
+  color: var(--bs-lime, #C9FF00);
+}
+
+.ail-inquiry-list-page .ail-guide-list li {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: -0.15px;
+
+  color: #CFCFCF;
+}
+
+.ail-inquiry-list-page .ail-guide-list strong {
+  color: #FFFFFF;
+  font-weight: 900;
+}
+
+.ail-inquiry-list-page .ail-guide-text {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.15px;
+
+  color: #CFCFCF;
+}
+
+/* ─────────────────────────────────────────────
+   반응형 보정
+───────────────────────────────────────────── */
+
+@media (max-width: 1280px) {
+  .ail-inquiry-list-page .ail-row {
+    grid-template-columns: 64px 150px minmax(220px, 1fr) 112px 124px 124px 112px;
+  }
+}
+
+@media (max-width: 900px) {
+  .ail-inquiry-list-page .ail-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ail-inquiry-list-page .ail-header-actions {
+    justify-content: flex-start;
+  }
+
+  .ail-inquiry-list-page .ail-controls {
+    flex-direction: column;
+  }
+
+  .ail-inquiry-list-page .ail-search,
+  .ail-inquiry-list-page .ail-filter {
+    width: 100%;
+  }
+
+  .ail-inquiry-list-page .ail-row {
+    grid-template-columns: 60px minmax(0, 1fr) 104px 112px;
+  }
+
+  .ail-inquiry-list-page .ail-col-user,
+  .ail-inquiry-list-page .ail-col-date,
+  .ail-inquiry-list-page .ail-row-head .ail-col-user,
+  .ail-inquiry-list-page .ail-row-head .ail-col-date {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ail-inquiry-list-page .ail-title {
+    font-size: 36px;
+  }
+
+  .ail-inquiry-list-page .ail-desc {
+    font-size: 14.5px;
+  }
+
+  .ail-inquiry-list-page .ail-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ail-inquiry-list-page .ail-search {
+    flex-direction: column;
+  }
+
+  .ail-inquiry-list-page .ail-search-type {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--bs-border);
+  }
+
+  .ail-inquiry-list-page .ail-search-btn {
+    border-left: none;
+    border-top: 1px solid var(--bs-border);
+  }
+
+  .ail-inquiry-list-page .ail-row {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    padding: 12px 0;
+    row-gap: 10px;
+  }
+
+  .ail-inquiry-list-page .ail-col-num,
+  .ail-inquiry-list-page .ail-col-status,
+  .ail-inquiry-list-page .ail-row-head {
+    display: none;
+  }
+
+  .ail-inquiry-list-page .ail-col-action {
+    justify-content: flex-end;
+  }
+}
+/* wrapper 오타 방어용 alias */
+.all-inquiry-list-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+.all-inquiry-list-page .ail-header {
+  margin-bottom: 18px;
+  padding: 30px;
+  border: 1px solid var(--bs-border);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(201,255,0,0.12), transparent 30%),
+    linear-gradient(135deg, var(--bs-black-90), var(--bs-black));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}

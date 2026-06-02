@@ -26,6 +26,23 @@
 <c:if test="${empty pageTitle}"><c:set var="pageTitle" value="KICK-TREFF" /></c:if>
 
 <c:set var="hasSidebar" value="${not empty useSidebar}" />
+<%-- 관리자/심판 계정 또는 관리자/심판 레이아웃에서는 일반 사용자 상단 메뉴 숨김 --%>
+<c:set var="loginRole" value="${empty sessionScope.loginUser ? 0 : sessionScope.loginUser.role}" />
+
+<c:set var="isAdminHeader" value="${useSidebar eq 'admin' or loginRole == 9}" />
+<c:set var="isRefHeader" value="${useSidebar eq 'ref' or loginRole == 3}" />
+<c:set var="hidePublicHeaderMenu" value="${isAdminHeader or isRefHeader}" />
+
+<%-- 로고 클릭 시 일반 메인으로 가지 않도록 Role별 대시보드로 연결 --%>
+<c:set var="headerLogoUrl" value="/" />
+
+<c:if test="${isAdminHeader}">
+  <c:set var="headerLogoUrl" value="/adm/dashboard.do" />
+</c:if>
+
+<c:if test="${isRefHeader}">
+  <c:set var="headerLogoUrl" value="/ref/dashboard.do" />
+</c:if>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -67,18 +84,28 @@
 
   <%-- ══════════════════ 상단 네비게이션 ══════════════════ --%>
   <header class="bs-navbar">
-    <a class="bs-nav-logo" href="${ctx}/">
+    <a class="bs-nav-logo" href="${ctx}${headerLogoUrl}">
       <span class="bs-nav-wordmark">KICK<span class="lime">-</span>TREFF</span>
     </a>
+    <c:choose>
+  <%-- 관리자/심판 화면에서는 일반 사용자 상단 메뉴 제거 --%>
+  <c:when test="${hidePublicHeaderMenu}">
+    <div class="bs-nav-links bs-nav-links--empty" aria-hidden="true"></div>
+  </c:when>
+
+  <%-- 일반 사용자/비로그인 화면에서만 공통 메뉴 노출 --%>
+  <c:otherwise>
     <nav class="bs-nav-links">
-	  <a class="bs-nav-link ${activeNav eq 'home'      ? 'active' : ''}" href="${ctx}/">홈</a>
-	  <a class="bs-nav-link ${activeNav eq 'about'     ? 'active' : ''}" href="${ctx}/com/about.do">서비스 소개</a>
-	  <a class="bs-nav-link ${activeNav eq 'match'     ? 'active' : ''}" href="${ctx}/com/match/list.do">매치</a>
-	  <a class="bs-nav-link ${activeNav eq 'team'      ? 'active' : ''}" href="${ctx}/com/team/list.do">클럽</a>
-	  <a class="bs-nav-link ${activeNav eq 'rank'      ? 'active' : ''}" href="${ctx}/com/rank/list.do">랭킹</a>
-	  <a class="bs-nav-link ${activeNav eq 'community' ? 'active' : ''}" href="${ctx}/com/community/list.do">커뮤니티</a>
-	  <a class="bs-nav-link ${activeNav eq 'cs'        ? 'active' : ''}" href="${ctx}/com/cs/main.do">고객센터</a>
-	</nav>
+      <a class="bs-nav-link ${activeNav eq 'home'      ? 'active' : ''}" href="${ctx}/">홈</a>
+      <a class="bs-nav-link ${activeNav eq 'about'     ? 'active' : ''}" href="${ctx}/com/about.do">서비스 소개</a>
+      <a class="bs-nav-link ${activeNav eq 'match'     ? 'active' : ''}" href="${ctx}/com/match/list.do">매치</a>
+      <a class="bs-nav-link ${activeNav eq 'team'      ? 'active' : ''}" href="${ctx}/com/team/list.do">클럽</a>
+      <a class="bs-nav-link ${activeNav eq 'rank'      ? 'active' : ''}" href="${ctx}/com/rank/list.do">랭킹</a>
+      <a class="bs-nav-link ${activeNav eq 'community' ? 'active' : ''}" href="${ctx}/com/community/list.do">커뮤니티</a>
+      <a class="bs-nav-link ${activeNav eq 'cs'        ? 'active' : ''}" href="${ctx}/com/cs/main.do">고객센터</a>
+    </nav>
+  </c:otherwise>
+</c:choose>
     <div class="bs-nav-right">
       <c:choose>
         <c:when test="${not empty sessionScope.loginUser}">

@@ -39,19 +39,26 @@
 
 <%@ include file="/WEB-INF/views/common/header.jsp" %>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pages/paging-util.css">
+
+<div class="ail-inquiry-list-page">
+
 <section class="ail-header">
   <div class="ail-header-left">
-    <div class="pg-eyebrow">ADM · CS · INQUIRY</div>
-    <h1 class="pg-title">INQUIRY <span class="invert">MANAGEMENT</span></h1>
-    <p class="pg-desc">
+    <div class="ail-eyebrow">ADM · CS MANAGEMENT</div>
+    <h1 class="ail-title">INQUIRY CONTROL</h1>
+    <p class="ail-desc">
       사용자가 작성한 1:1 문의를 확인하고 답변 상태를 관리합니다.
-      답변 대기 문의를 우선적으로 처리하세요. 
+      답변 대기 문의를 우선 처리하고, 완료된 문의는 수정 내역을 확인할 수 있습니다.
     </p>
   </div>
 
   <div class="ail-header-actions">
-    
-  
+    <a class="bs-btn bs-btn-ghost bs-btn-sm" href="${ctx}/adm/dashboard.do">
+      대시보드
+    </a>
+    <a class="bs-btn bs-btn-outline-lime bs-btn-sm" href="${ctx}/adm/inquiryList.do?status=1">
+      답변대기 보기
+    </a>
   </div>
 </section>
 
@@ -61,12 +68,12 @@
       <div class="ail-stat-label">Pending</div>
       <div class="ail-stat-sub">답변 대기</div>
     </div>
-    <div class="ail-stat-value">
-      <c:choose>
-        <c:when test="${not empty pendingCount}">${pendingCount}</c:when>
-        <c:otherwise>-</c:otherwise>
-      </c:choose>
-    </div>
+	<div class="ail-stat-value">
+	  <c:choose>
+	    <c:when test="${not empty totalCount}">${totalCount}</c:when>
+	    <c:otherwise>${count}</c:otherwise>
+	  </c:choose>
+	</div>
   </div>
 
   <div class="ail-stat-card">
@@ -243,15 +250,14 @@
       </c:otherwise>
     </c:choose>
   </div>
-<%--페이징 --%>
+<%-- 페이징 --%>
   <c:if test="${not empty pagingHtml}">
-  <div class="al-pager-wrap">
-    ${pagingHtml}
-  </div>
-</c:if>
-
-
-
+    <div class="al-pager-wrap">
+      ${pagingHtml}
+    </div>
+  </c:if>
+</section>
+<!-- /.ail-panel -->
 
 <section class="ail-guide-grid">
   <div class="ail-guide-card">
@@ -270,5 +276,8 @@
     </p>
   </div>
 </section>
+
+</div>
+<!-- /.ail-inquiry-list-page -->
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>

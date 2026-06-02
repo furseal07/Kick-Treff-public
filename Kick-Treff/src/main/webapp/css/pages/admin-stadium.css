@@ -945,3 +945,1941 @@
     flex-direction: column;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Admin Stadium List Readability Override
+   적용 대상: WEB-INF/views/adm/stadiumList.jsp
+
+   목적:
+   - 구장 관리 목록 화면의 글꼴, 글자크기, 글자색 개선
+   - 기존 다크/라임 컨셉 유지
+   - 구장 상세/등록 화면에는 영향 없도록 .as-stadium-list-page 내부만 적용
+══════════════════════════════════════════════════════════════ */
+
+.as-stadium-list-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+/* ─────────────────────────────────────────────
+   상단 타이틀 패널
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-hero {
+  margin-bottom: 18px;
+}
+
+.as-stadium-list-page .as-eyebrow,
+.as-stadium-list-page .as-panel-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.as-stadium-list-page .as-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(40px, 4.5vw, 60px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1.2px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-list-page .as-desc {
+  margin-top: 14px;
+  max-width: 820px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+
+  color: #D6D6D6;
+}
+
+.as-stadium-list-page .as-hero-actions .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   상단 통계 카드
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-stat-card {
+  min-height: 118px;
+}
+
+.as-stadium-list-page .as-stat-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D4D4D4;
+}
+
+.as-stadium-list-page .as-stat-value {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-list-page .as-stat-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #AFAFAF;
+}
+
+.as-stadium-list-page .as-stat-card.success .as-stat-value {
+  color: #4ADE80;
+}
+
+.as-stadium-list-page .as-stat-card.warning .as-stat-value {
+  color: #FFCB66;
+}
+
+.as-stadium-list-page .as-stat-card.danger .as-stat-value {
+  color: #FF8A8A;
+}
+
+/* ─────────────────────────────────────────────
+   종목 필터 칩
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-sport-chip span {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D8D8D8;
+}
+
+.as-stadium-list-page .as-sport-chip strong {
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 26px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+
+.as-stadium-list-page .as-sport-chip.on span,
+.as-stadium-list-page .as-sport-chip:hover span {
+  color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   검색 / 필터 영역
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .bs-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+
+  color: #E8E8E8;
+}
+
+.as-stadium-list-page .bs-select,
+.as-stadium-list-page .bs-input {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-list-page .bs-input::placeholder {
+  color: #8C8C8C;
+  font-weight: 500;
+}
+
+.as-stadium-list-page .bs-select option {
+  color: #111111;
+}
+
+.as-stadium-list-page .as-filter-actions .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   목록 패널 헤더
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-panel-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-list-page .as-panel-count,
+.as-stadium-list-page .as-panel-more {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+
+  color: #D8D8D8;
+}
+
+/* ─────────────────────────────────────────────
+   테이블 헤더
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-thead {
+  min-height: 50px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D0D0D0;
+}
+
+.as-stadium-list-page .as-thead > div {
+  color: #D0D0D0;
+}
+
+/* ─────────────────────────────────────────────
+   테이블 본문 공통
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-row {
+  min-height: 96px;
+}
+
+.as-stadium-list-page .as-cell {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+
+  color: #E6E6E6;
+}
+
+/* 번호 / 운영시간 / 대관료 */
+.as-stadium-list-page .as-num,
+.as-stadium-list-page .as-mono,
+.as-stadium-list-page .as-fee {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+
+  color: #BDBDBD;
+}
+
+.as-stadium-list-page .as-fee {
+  color: #FFFFFF;
+}
+
+/* 구장명 */
+.as-stadium-list-page .as-stadium-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+
+  color: #FFFFFF;
+}
+
+/* 주소 / 전화번호 */
+.as-stadium-list-page .as-stadium-address,
+.as-stadium-list-page .as-stadium-phone {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.05px;
+
+  color: #B8B8B8;
+}
+
+.as-stadium-list-page .as-stadium-phone {
+  color: #AFAFAF;
+}
+
+/* 담당 심판 */
+.as-stadium-list-page .as-ref-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-list-page .as-ref-id {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+
+  color: #9F9F9F;
+}
+
+/* 예약 수 */
+.as-stadium-list-page .as-count-main {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.4;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-list-page .as-count-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+
+  color: #AFAFAF;
+}
+
+/* ─────────────────────────────────────────────
+   상태 / 종목 배지
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-status,
+.as-stadium-list-page .as-sport,
+.as-stadium-list-page .as-info-chip {
+  min-height: 30px;
+  padding: 5px 10px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.as-stadium-list-page .status-available {
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.48);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.as-stadium-list-page .status-suspended {
+  color: #FFCB66;
+  border-color: rgba(255, 203, 102, 0.48);
+  background: rgba(255, 203, 102, 0.08);
+}
+
+.as-stadium-list-page .status-deleted {
+  color: #BDBDBD;
+  border-color: rgba(189, 189, 189, 0.38);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.as-stadium-list-page .status-unknown {
+  color: #AFAFAF;
+  border-color: rgba(175, 175, 175, 0.35);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.as-stadium-list-page .sport-football {
+  color: #74B9FF;
+  border-color: rgba(116, 185, 255, 0.45);
+  background: rgba(116, 185, 255, 0.08);
+}
+
+.as-stadium-list-page .sport-futsal {
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.45);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+.as-stadium-list-page .sport-etc {
+  color: #BDBDBD;
+  border-color: rgba(189, 189, 189, 0.35);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+/* ─────────────────────────────────────────────
+   상세 버튼
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-action {
+  min-width: 64px;
+  min-height: 32px;
+  padding: 0 12px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.as-stadium-list-page .as-action:hover {
+  color: #050505;
+  background: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   빈 상태
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-empty-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-list-page .as-empty-desc {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.7;
+
+  color: #BDBDBD;
+}
+
+/* ─────────────────────────────────────────────
+   페이징
+   PagingUtil 출력 클래스 대응
+───────────────────────────────────────────── */
+
+.as-stadium-list-page .as-paging {
+  padding: 20px;
+}
+
+.as-stadium-list-page .as-paging .anl-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.as-stadium-list-page .as-paging .anl-page-num,
+.as-stadium-list-page .as-paging .anl-page-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--bs-border);
+  background: var(--bs-black-80);
+  color: #CFCFCF;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+
+  transition: all 0.12s;
+}
+
+.as-stadium-list-page .as-paging .anl-page-num:hover,
+.as-stadium-list-page .as-paging .anl-page-btn:hover {
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.7);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+.as-stadium-list-page .as-paging .anl-page-num.active {
+  color: #050505;
+  background: var(--bs-lime, #C9FF00);
+  border-color: var(--bs-lime, #C9FF00);
+}
+
+/* ─────────────────────────────────────────────
+   모바일 / 좁은 화면 보정
+───────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .as-stadium-list-page .as-title {
+    font-size: 36px;
+  }
+
+  .as-stadium-list-page .as-desc {
+    font-size: 14.5px;
+  }
+
+  .as-stadium-list-page .as-stat-value {
+    font-size: 40px;
+  }
+
+  .as-stadium-list-page .as-panel-title {
+    font-size: 22px;
+  }
+}
+/* ══════════════════════════════════════════════════════════════
+   Admin Stadium Detail Readability Override
+   적용 대상: WEB-INF/views/adm/stadiumDetail.jsp
+
+   목적:
+   - 구장 관리 상세페이지 전용 가독성 보강
+   - 기존 다크/라임 컨셉 유지
+   - 글꼴, 글자크기, 글자색 중심 개선
+   - 목록/등록/수정 화면에는 영향 없도록 .as-stadium-detail-page 내부만 적용
+══════════════════════════════════════════════════════════════ */
+
+.as-stadium-detail-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+/* ─────────────────────────────────────────────
+   상단 타이틀 패널
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-eyebrow,
+.as-stadium-detail-page .as-panel-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.as-stadium-detail-page .as-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(38px, 4.2vw, 56px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-detail-page .as-desc {
+  max-width: 820px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+
+  color: #D6D6D6;
+}
+
+.as-stadium-detail-page .as-hero-actions .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   구장 프로필 헤더
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-profile-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(30px, 3.2vw, 42px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  text-transform: none;
+
+  color: #FFFFFF;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.as-stadium-detail-page .as-profile-address {
+  margin-top: 9px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.2px;
+
+  color: #D4D4D4;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.as-stadium-detail-page .as-profile-side-item span {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #BDBDBD;
+}
+
+.as-stadium-detail-page .as-profile-side-item strong {
+  margin-top: 7px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 상태 / 종목 / 가격 칩 */
+.as-stadium-detail-page .as-status,
+.as-stadium-detail-page .as-sport,
+.as-stadium-detail-page .as-info-chip {
+  min-height: 30px;
+  padding: 6px 11px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 상태 색상 선명하게 */
+.as-stadium-detail-page .status-available {
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.48);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.as-stadium-detail-page .status-suspended {
+  color: #FFCB66;
+  border-color: rgba(255, 203, 102, 0.48);
+  background: rgba(255, 203, 102, 0.08);
+}
+
+.as-stadium-detail-page .status-deleted {
+  color: #BDBDBD;
+  border-color: rgba(189, 189, 189, 0.38);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.as-stadium-detail-page .status-unknown {
+  color: #AFAFAF;
+  border-color: rgba(175, 175, 175, 0.35);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.as-stadium-detail-page .sport-football {
+  color: #74B9FF;
+  border-color: rgba(116, 185, 255, 0.45);
+  background: rgba(116, 185, 255, 0.08);
+}
+
+.as-stadium-detail-page .sport-futsal {
+  color: var(--bs-lime, #C9FF00);
+  border-color: rgba(201, 255, 0, 0.45);
+  background: rgba(201, 255, 0, 0.08);
+}
+
+/* ─────────────────────────────────────────────
+   상단 지표 카드
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-detail-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #D8D8D8;
+}
+
+.as-stadium-detail-page .as-detail-value {
+  margin-top: 10px;
+
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-detail-page .as-detail-card.success .as-detail-value {
+  color: #4ADE80;
+}
+
+.as-stadium-detail-page .as-detail-card.warning .as-detail-value {
+  color: #FFCB66;
+}
+
+.as-stadium-detail-page .as-detail-card.danger .as-detail-value {
+  color: #FF8A8A;
+}
+
+.as-stadium-detail-page .as-detail-sub {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #AAAAAA;
+}
+
+/* ─────────────────────────────────────────────
+   패널 헤더
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-panel-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-detail-page .as-panel-more {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.as-stadium-detail-page .as-panel-more:hover {
+  color: #E0FF68;
+}
+
+/* ─────────────────────────────────────────────
+   구장 정보 행
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-info-row span {
+  flex-shrink: 0;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.15px;
+  text-transform: none;
+
+  color: #BDBDBD;
+}
+
+.as-stadium-detail-page .as-info-row strong {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+  text-align: right;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.as-stadium-detail-page .as-info-row--wide {
+  align-items: flex-start;
+}
+
+.as-stadium-detail-page .as-info-row--wide strong {
+  max-width: 78%;
+  text-align: right;
+}
+
+/* ─────────────────────────────────────────────
+   구장 소개
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-content-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.as-stadium-detail-page .as-content-text {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.15px;
+
+  color: #E2E2E2;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ─────────────────────────────────────────────
+   구장별 경기 현황
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-match-status-item span {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+
+  color: #BDBDBD;
+}
+
+.as-stadium-detail-page .as-match-status-item strong {
+  margin-top: 9px;
+
+  font-family:
+    var(--bs-font-display),
+    "Pretendard",
+    "Noto Sans KR",
+    sans-serif;
+
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+
+  color: #FFFFFF;
+}
+
+/* ─────────────────────────────────────────────
+   담당 심판 카드
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-ref-avatar {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+
+  color: #74B9FF;
+}
+
+.as-stadium-detail-page .as-ref-card-name {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-detail-page .as-ref-card-id,
+.as-stadium-detail-page .as-ref-card-meta {
+  margin-top: 5px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.05px;
+
+  color: #B8B8B8;
+}
+
+.as-stadium-detail-page .as-ref-card-meta {
+  color: #AFAFAF;
+}
+
+.as-stadium-detail-page .as-side-hint {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.75;
+  letter-spacing: -0.15px;
+
+  color: #CFCFCF;
+}
+
+/* ─────────────────────────────────────────────
+   상태 변경 패널
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-status-current span,
+.as-stadium-detail-page .as-status-current em {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #BDBDBD;
+}
+
+.as-stadium-detail-page .as-status-current strong {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  text-transform: none;
+}
+
+/* 폼 라벨 */
+.as-stadium-detail-page .bs-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+
+  color: #E8E8E8;
+}
+
+/* select / textarea */
+.as-stadium-detail-page .bs-select,
+.as-stadium-detail-page .bs-textarea {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-detail-page .bs-textarea::placeholder {
+  color: #8C8C8C;
+  font-weight: 500;
+}
+
+.as-stadium-detail-page .bs-select option {
+  color: #111111;
+}
+
+/* 도움말 */
+.as-stadium-detail-page .form-hint {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: #AAAAAA;
+}
+
+/* 상태 변경 저장 버튼 */
+.as-stadium-detail-page .as-status-form .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   Not Found 상태도 같이 보정
+───────────────────────────────────────────── */
+
+.as-stadium-detail-page .as-hero--detail .as-desc {
+  color: #D6D6D6;
+}
+
+/* ─────────────────────────────────────────────
+   모바일 보정
+───────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .as-stadium-detail-page .as-title {
+    font-size: 34px;
+  }
+
+  .as-stadium-detail-page .as-desc {
+    font-size: 14.5px;
+  }
+
+  .as-stadium-detail-page .as-profile-name {
+    font-size: 28px;
+  }
+
+  .as-stadium-detail-page .as-detail-value {
+    font-size: 36px;
+  }
+
+  .as-stadium-detail-page .as-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .as-stadium-detail-page .as-info-row strong,
+  .as-stadium-detail-page .as-info-row--wide strong {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Admin Stadium Edit Form Readability Override
+   적용 대상: WEB-INF/views/adm/stadiumForm.jsp
+   조건: 수정 화면일 때 .as-stadium-edit-page 클래스가 붙음
+
+   목적:
+   - 구장 정보 수정 페이지 전용 가독성 보강
+   - 기존 다크/라임 컨셉 유지
+   - 글꼴, 글자크기, 글자색 중심 개선
+   - 구장 목록/상세/등록 화면에는 영향 최소화
+══════════════════════════════════════════════════════════════ */
+
+.as-stadium-edit-page {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+  color: #F2F2F2;
+}
+
+/* ─────────────────────────────────────────────
+   상단 타이틀 영역
+───────────────────────────────────────────── */
+
+.as-stadium-edit-page .as-eyebrow,
+.as-stadium-edit-page .as-panel-kicker {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: none;
+
+  color: var(--bs-lime, #C9FF00);
+}
+
+.as-stadium-edit-page .as-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: clamp(38px, 4.2vw, 56px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -1.1px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-edit-page .as-desc {
+  max-width: 820px;
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: -0.2px;
+
+  color: #D6D6D6;
+}
+
+/* 상단 버튼 */
+.as-stadium-edit-page .as-hero-actions .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   패널 헤더
+───────────────────────────────────────────── */
+
+.as-stadium-edit-page .as-panel-head {
+  min-height: 76px;
+}
+
+.as-stadium-edit-page .as-panel-title {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+  text-transform: none;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-edit-page .as-panel-kicker {
+  margin-bottom: 3px;
+}
+
+/* ─────────────────────────────────────────────
+   입력 폼 공통
+───────────────────────────────────────────── */
+
+.as-stadium-edit-page .form-group {
+  gap: 8px;
+}
+
+.as-stadium-edit-page .bs-label {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+
+  color: #EDEDED;
+}
+
+.as-stadium-edit-page .req {
+  color: #FF8A8A;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* input/select/textarea */
+.as-stadium-edit-page .bs-input,
+.as-stadium-edit-page .bs-select,
+.as-stadium-edit-page .bs-textarea {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.15px;
+
+  color: #FFFFFF;
+  background-color: #070707;
+  border-color: #353535;
+}
+
+.as-stadium-edit-page .bs-input {
+  min-height: 46px;
+}
+
+.as-stadium-edit-page .bs-select {
+  min-height: 46px;
+}
+
+.as-stadium-edit-page .bs-textarea {
+  min-height: 132px;
+}
+
+.as-stadium-edit-page .as-form-textarea {
+  min-height: 164px;
+}
+
+.as-stadium-edit-page .as-reason {
+  min-height: 132px;
+}
+
+.as-stadium-edit-page .bs-input::placeholder,
+.as-stadium-edit-page .bs-textarea::placeholder {
+  color: #8C8C8C;
+  font-weight: 500;
+}
+
+.as-stadium-edit-page .bs-input:focus,
+.as-stadium-edit-page .bs-select:focus,
+.as-stadium-edit-page .bs-textarea:focus {
+  border-color: var(--bs-lime, #C9FF00);
+  box-shadow: 0 0 0 3px rgba(201, 255, 0, 0.13);
+}
+
+.as-stadium-edit-page .bs-select option {
+  color: #111111;
+  background: #FFFFFF;
+}
+
+/* 숫자 input도 과하게 작아 보이지 않게 */
+.as-stadium-edit-page input[type="number"].bs-input {
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 크롬 숫자 스피너 기본 여백 완화 */
+.as-stadium-edit-page input[type="number"]::-webkit-outer-spin-button,
+.as-stadium-edit-page input[type="number"]::-webkit-inner-spin-button {
+  margin-left: 4px;
+}
+
+/* 파일 input */
+.as-stadium-edit-page input[type="file"].bs-input {
+  padding: 9px 12px;
+  font-size: 14px;
+  color: #DCDCDC;
+}
+
+.as-stadium-edit-page input[type="file"].bs-input::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 12px;
+
+  border: 1px solid rgba(201, 255, 0, 0.45);
+  background: rgba(201, 255, 0, 0.09);
+  color: var(--bs-lime, #C9FF00);
+
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.as-stadium-edit-page input[type="file"].bs-input::file-selector-button:hover {
+  background: var(--bs-lime, #C9FF00);
+  color: #050505;
+}
+
+/* 안내문 */
+.as-stadium-edit-page .form-hint {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.1px;
+
+  color: #AFAFAF;
+}
+
+/* ─────────────────────────────────────────────
+   입력 오류 안내
+───────────────────────────────────────────── */
+
+.as-stadium-edit-page .as-form-alert {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  color: #F2F2F2;
+}
+
+.as-stadium-edit-page .as-form-alert strong {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.1px;
+  text-transform: none;
+
+  color: #FF8A8A;
+}
+
+/* ─────────────────────────────────────────────
+   구장 이미지 영역
+───────────────────────────────────────────── */
+
+.as-stadium-edit-page .as-photo-preview {
+  border-color: #3A3A3A;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201, 255, 0, 0.08), transparent 40%),
+    #050505;
+}
+
+.as-stadium-edit-page .as-photo-preview.no-img::after {
+  font-size: 48px;
+  opacity: 0.62;
+}
+
+.as-stadium-edit-page .as-check {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.15px;
+
+  color: #D2D2D2;
+}
+
+.as-stadium-edit-page .as-check:hover {
+  color: #FFFFFF;
+}
+
+.as-stadium-edit-page .as-check input {
+  width: 16px;
+  height: 16px;
+}
+
+/* ─────────────────────────────────────────────
+   수정 사유 영역
+───────────────────────────────────────────── */
+
+.as-stadium-edit-page .as-form-reason {
+  padding: 22px;
+}
+
+.as-stadium-edit-page .as-form-reason .bs-label {
+  margin-bottom: 8px;
+}
+
+.as-stadium-edit-page #reason {
+  color: #FFFFFF;
+}
+
+/* ─────────────────────────────────────────────
+   우측 선택 가능 심판 목록
+───────────────────────────────────────────── */
+
+.as-stadium-edit-page .as-form-side .as-panel {
+  background: var(--bs-black-90);
+}
+
+.as-stadium-edit-page .as-side-empty {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.75;
+  letter-spacing: -0.15px;
+
+  color: #D2D2D2;
+}
+
+.as-stadium-edit-page .as-ref-option {
+  min-height: 82px;
+}
+
+.as-stadium-edit-page .as-ref-avatar {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-heading),
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+
+  color: #74B9FF;
+}
+
+.as-stadium-edit-page .as-ref-option-body strong {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.25px;
+
+  color: #FFFFFF;
+}
+
+.as-stadium-edit-page .as-ref-option-body span,
+.as-stadium-edit-page .as-ref-option-body em {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.05px;
+
+  color: #B8B8B8;
+}
+
+.as-stadium-edit-page .as-ref-option-body em {
+  color: #AFAFAF;
+}
+
+/* ─────────────────────────────────────────────
+   하단 버튼
+───────────────────────────────────────────── */
+
+.as-stadium-edit-page .as-form-actions .bs-btn {
+  font-family:
+    "Pretendard",
+    "Noto Sans KR",
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    var(--bs-font-body),
+    sans-serif;
+
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.2px;
+  text-transform: none;
+}
+
+/* ─────────────────────────────────────────────
+   모바일 보정
+───────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .as-stadium-edit-page .as-title {
+    font-size: 34px;
+  }
+
+  .as-stadium-edit-page .as-desc {
+    font-size: 14.5px;
+  }
+
+  .as-stadium-edit-page .as-panel-title {
+    font-size: 22px;
+  }
+
+  .as-stadium-edit-page .bs-input,
+  .as-stadium-edit-page .bs-select,
+  .as-stadium-edit-page .bs-textarea {
+    font-size: 15px;
+  }
+
+  .as-stadium-edit-page .as-form-actions {
+    gap: 10px;
+  }
+}
